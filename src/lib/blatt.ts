@@ -1,5 +1,6 @@
 // Macht aus einer Aufgabe einen Eintrag für das Übungsblatt zum Ausdrucken.
 import { erzeuge, ergebnisText, teileText } from './mathe/generatoren';
+import type { Notenbild } from './noten';
 import type { Aufgabe } from './types';
 import { mischenAnders } from './zufall';
 
@@ -13,6 +14,8 @@ export type BlattEintrag = {
   rechts?: string[];
   /** Ordnen: gemischte Teile */
   teile?: string[];
+  /** Musik: Notensystem über der Aufgabe */
+  noten?: Notenbild;
   /** Anzahl Schreiblinien */
   linien: number;
   loesung: string;
@@ -21,6 +24,11 @@ export type BlattEintrag = {
 export const BUCHSTABEN = 'abcdefghij';
 
 export function blattEintrag(a: Aufgabe): BlattEintrag {
+  const e = blattOhneNoten(a);
+  return a.noten ? { ...e, noten: a.noten } : e;
+}
+
+function blattOhneNoten(a: Aufgabe): BlattEintrag {
   switch (a.typ) {
     case 'komma':
       return {

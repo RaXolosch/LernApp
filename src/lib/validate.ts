@@ -1,6 +1,7 @@
 // Prüft Modul-Dateien. Wird von der App (Modul-Lader) und vor jedem Build
 // (scripts/check-content.ts) benutzt. Andere Dateien nur mit Endung „.ts“
 // importieren, damit Node die Datei direkt ausführen kann.
+import { pruefeNotenbild } from './noten.ts';
 import { GENERATOR_ARTEN } from './mathe/generatoren.ts';
 import type { Aufgabe, AufgabenTyp, Klassenarbeit, Modul, Regel } from './types';
 
@@ -64,6 +65,11 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
       else if (aufgabenIds.has(a.id)) f(`${wo}: id kommt doppelt vor.`);
       else aufgabenIds.add(a.id);
       if (a.typ !== 'karteikarte' && a.typ !== 'generator' && !istText(a.erklaerung)) f(`${wo}: Feld "erklaerung" fehlt.`);
+      if (a.noten !== undefined) {
+        if (!['auswahl', 'richtigfalsch', 'luecke'].includes(String(a.typ))) f(`${wo}: "noten" geht nur bei auswahl, richtigfalsch und luecke.`);
+        const nf = pruefeNotenbild(a.noten);
+        if (nf) f(`${wo}: ${nf}`);
+      }
       if (!istText(a.regel)) f(`${wo}: Feld "regel" fehlt.`);
       else if (!regelIds.has(a.regel)) f(`${wo}: Regel "${a.regel}" gibt es in "regeln" nicht.`);
 

@@ -1,0 +1,51 @@
+{
+  "id": "musikarbeit-klasse-6",
+  "fach": "Musik",
+  "titel": "Musikarbeit",
+  "datum": "2026-12-16",
+  "module": ["musik-noten-moll-orchester"],
+  "themen": [
+    {
+      "titel": "Violinschlüssel",
+      "regel": "Kringel um die 2. Linie = g1. Linien: e1 g1 h1 d2 f2. Räume: f1 a1 c2 e2.",
+      "beispiel": "Es Geht Hurtig Durch Fleiß · c1 = Hilfslinie unten",
+      "falle": "Zwischen a und c kommt h, nicht b!",
+      "regeln": ["violin"]
+    },
+    {
+      "titel": "Bassschlüssel",
+      "regel": "Punkte um die 4. Linie = f. Linien: G H d f a. Räume: A c e g.",
+      "beispiel": "Große Hunde Dürfen Fast Alles · Alle Cowboys Essen Gern",
+      "falle": "Nicht wie Violin lesen: gleiche Linie, 2 Buchstaben weiter (e → G).",
+      "regeln": ["bass"]
+    },
+    {
+      "titel": "Moll-Tonleiter",
+      "regel": "Natürlich Moll: Halbtöne bei 2–3 und 5–6. Harmonisch: 7. Stufe erhöht.",
+      "beispiel": "a-Moll: a h c d e f g a · harmonisch mit gis",
+      "falle": "Dur hat Halbtöne bei 3–4 und 7–8 – nicht verwechseln!",
+      "regeln": ["moll"]
+    },
+    {
+      "titel": "Paralleltonarten",
+      "regel": "Moll liegt 3 Halbtöne unter Dur und hat dieselben Vorzeichen.",
+      "beispiel": "C-Dur ↔ a-Moll · G-Dur ↔ e-Moll · F-Dur ↔ d-Moll",
+      "falle": "Abwärts zählen, nicht aufwärts!",
+      "regeln": ["moll"]
+    },
+    {
+      "titel": "Instrumentengruppen",
+      "regel": "Streicher, Holzbläser, Blechbläser, Schlagwerk – es zählt, wie der Ton entsteht.",
+      "beispiel": "Geige · Klarinette · Trompete · Pauke",
+      "falle": "Querflöte und Saxofon sind Holzbläser, obwohl aus Metall!",
+      "regeln": ["gruppen"]
+    },
+    {
+      "titel": "Orchester",
+      "regel": "Vorne Streicher, dann Holz, dann Blech, hinten Schlagwerk. Groß = tief.",
+      "beispiel": "Tiefste: Kontrabass, Fagott, Tuba · Oboe gibt das a1",
+      "falle": "Oboe/Fagott: Doppelrohrblatt, Klarinette: einfaches Rohrblatt.",
+      "regeln": ["orchester"]
+    }
+  ]
+}

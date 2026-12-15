@@ -1,5 +1,6 @@
 // Datenformat der Module (src/content/<fach>/<thema>.json). Siehe PLAN.md → „Modul-Format“.
 import type { GeneratorArt } from './mathe/generatoren.ts';
+import type { Notenbild } from './noten.ts';
 
 export type Regel = {
   id: string;
@@ -15,6 +16,8 @@ type AufgabeBasis = {
   regel: string;
   /** Pflicht – außer bei Karteikarten und Generatoren (die zeigen ihren Rechenweg). */
   erklaerung?: string;
+  /** Musik: Notensystem mit Noten, wird über der Frage gezeichnet (auswahl, richtigfalsch, luecke) */
+  noten?: Notenbild;
 };
 
 /** Satz mit Kommas an den richtigen Stellen; "(,)" = erlaubt, aber nicht nötig. */

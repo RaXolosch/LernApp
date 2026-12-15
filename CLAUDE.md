@@ -43,6 +43,7 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
   - `ordnen`: `frage`, `teile` (richtige Reihenfolge), optional `alternativen` (weitere richtige Reihenfolgen, Groß/klein egal).
   - `karteikarte`: `vorne`, `hinten`, optional `sprache` (z. B. "en-GB" fürs Vorlesen); `erklaerung` hier optional.
   - `generator`: `art` (eine aus `GENERATOR_ARTEN` in `src/lib/mathe/generatoren.ts`), optional `nenner` [min, max] für Brüche; `erklaerung` hier optional (es gibt den Rechenweg). Zu kurze Runden werden mit Generator-Aufgaben aufgefüllt, die Stufe 1–3 folgt dem Lernkartei-Fach. Neue Rechenart = Code-Änderung in `generatoren.ts`.
+- Musik: `auswahl`, `richtigfalsch` und `luecke` können `noten` haben: `{ "schluessel": "violin"|"bass", "noten": ["c1", "fis1", "b", "G"] }` (deutsche Tonnamen, 1–10 Noten) – die App zeichnet dann ein Notensystem über die Frage (`src/components/Notenzeile.tsx`, Logik in `src/lib/noten.ts`).
 - Beispiel im Detail: PLAN.md → „Modul-Format“.
 
 **Klassenarbeiten** liegen als `material/klassenarbeiten/<name>.json` (nur diese JSON-Dateien kommen ins Git, die `.md`-Übungstests dort nicht): `id`, `fach`, `titel`, `datum` (JJJJ-MM-TT), `module` (Modul-ids), `themen[]` mit `titel`, `regel`, `beispiel`, `falle` (je höchstens 120 Zeichen) und `regeln` (Regel-ids aus diesen Modulen, für die Fehler-Statistik). Daraus entsteht der Spickzettel, siehe PLAN.md.

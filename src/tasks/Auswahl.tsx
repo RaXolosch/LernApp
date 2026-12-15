@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Notenzeile } from '../components/Notenzeile';
 import type { AuswahlAufgabe } from '../lib/types';
 
 type Props = { aufgabe: AuswahlAufgabe; onAntwort: (richtig: boolean) => void };
@@ -14,6 +15,7 @@ export function Auswahl({ aufgabe, onAntwort }: Props) {
 
   return (
     <div className="aufgabe">
+      {aufgabe.noten && <Notenzeile bild={aufgabe.noten} />}
       <p className="frage">{aufgabe.frage}</p>
       <div className="optionen">
         {aufgabe.optionen.map((opt, i) => {

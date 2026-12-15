@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Konfetti } from '../components/Feier';
+import { Notenzeile } from '../components/Notenzeile';
 import { speichereAntwort, speichereProbe, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { fokusAktivitaet } from '../lib/fokus';
@@ -227,6 +228,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
                 <p className="probe-falsch-thema">
                   Aufgabe {i + 1} · {p.gruppe}
                 </p>
+                {p.aufgabe.noten && <Notenzeile bild={p.aufgabe.noten} klein />}
                 <p className="probe-falsch-frage">{r.frage}</p>
                 {r.loesung && (
                   <p className="probe-falsch-loesung">

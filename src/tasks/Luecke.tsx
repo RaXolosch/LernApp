@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Notenzeile } from '../components/Notenzeile';
 import type { LueckeAufgabe } from '../lib/types';
 
 type Props = { aufgabe: LueckeAufgabe; onAntwort: (richtig: boolean) => void };
@@ -34,6 +35,7 @@ export function Luecke({ aufgabe, onAntwort }: Props) {
 
   return (
     <div className="aufgabe">
+      {aufgabe.noten && <Notenzeile bild={aufgabe.noten} />}
       <p className="frage">{aufgabe.frage}</p>
       <form
         className="luecke-form"

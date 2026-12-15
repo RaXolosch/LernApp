@@ -665,3 +665,14 @@ button { font: inherit; color: inherit; }
 .countdown-plan { margin: 0.9rem 0 0.2rem; }
 .countdown-plan.geschafft { color: var(--gruen); font-weight: 700; }
 .tagesplan-geschafft { font-weight: 700; color: var(--gruen); }
+
+/* Musik: Notensystem */
+.notenzeile { display: block; max-width: 100%; height: auto; margin: 0.4rem 0 0.8rem; color: var(--text); }
+.notenlinie { stroke: currentColor; stroke-width: 1.3; }
+.notenkopf { fill: none; stroke: currentColor; stroke-width: 2.6; }
+
+.violinschluessel path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.violinschluessel circle, .bassschluessel circle { fill: currentColor; }
+.bassschluessel circle { fill: currentColor; }
+.bassschluessel path { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; }
+.vorzeichen { fill: currentColor; font-size: 24px; font-family: 'Apple Symbols', 'Segoe UI Symbol', serif; }

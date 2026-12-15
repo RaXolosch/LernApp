@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Notenzeile } from '../components/Notenzeile';
 import { BUCHSTABEN, blattEintrag, type BlattEintrag } from '../lib/blatt';
 import { kartenFuerModul, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
@@ -47,6 +48,7 @@ export function Uebungsblatt({ modul, profil, onZurueck }: Props) {
             {eintraege.map((e, i) => (
               <li key={i} className="blatt-aufgabe">
                 <p className="blatt-anweisung">{e.anweisung}</p>
+                {e.noten && <Notenzeile bild={e.noten} klein />}
                 <p className="blatt-text">{e.text}</p>
                 {e.ankreuzen && (
                   <ul className="blatt-ankreuzen">

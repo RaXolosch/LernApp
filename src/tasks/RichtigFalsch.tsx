@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Notenzeile } from '../components/Notenzeile';
 import type { RichtigFalschAufgabe } from '../lib/types';
 
 type Props = { aufgabe: RichtigFalschAufgabe; onAntwort: (richtig: boolean) => void };
@@ -21,6 +22,7 @@ export function RichtigFalsch({ aufgabe, onAntwort }: Props) {
   return (
     <div className="aufgabe">
       <p className="anweisung">Stimmt das?</p>
+      {aufgabe.noten && <Notenzeile bild={aufgabe.noten} />}
       <p className="frage">{aufgabe.aussage}</p>
       <div className="optionen zwei">
         <button type="button" className={klasse(true)} onClick={() => waehlen(true)} disabled={gewaehlt !== null}>
