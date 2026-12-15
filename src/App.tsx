@@ -14,7 +14,7 @@ import { Uebungsblatt } from './screens/Uebungsblatt';
 type Ansicht =
   | { name: 'start' }
   | { name: 'modul'; modulId: string }
-  | { name: 'runde'; modulId: string; art: RundenArt }
+  | { name: 'runde'; modulId: string; art: RundenArt; regel?: string }
   | { name: 'tagesplan'; arbeitId: string }
   | { name: 'thema'; arbeitId: string; thema: number }
   | { name: 'blatt'; modulId: string }
@@ -134,6 +134,7 @@ export function App() {
         profil={profil}
         onRunde={() => setAnsicht({ name: 'runde', modulId: modul.id, art: 'normal' })}
         onFehlerheft={() => setAnsicht({ name: 'runde', modulId: modul.id, art: 'fehlerheft' })}
+        onRegel={(regel) => setAnsicht({ name: 'runde', modulId: modul.id, art: 'normal', regel })}
         onBlatt={() => setAnsicht({ name: 'blatt', modulId: modul.id })}
         onProbe={() => setAnsicht({ name: 'probe', quelle: 'modul', id: modul.id })}
         onMerkzettel={() => setMerkzettel(modul.id)}
@@ -145,8 +146,8 @@ export function App() {
   } else {
     inhalt = (
       <Runde
-        key={`${modul.id}-${ansicht.art}`}
-        quelle={{ art: ansicht.art, modul }}
+        key={`${modul.id}-${ansicht.art}-${ansicht.regel ?? ''}`}
+        quelle={ansicht.regel ? { art: 'regel', modul, regel: ansicht.regel } : { art: ansicht.art, modul }}
         profil={profil}
         onEnde={() => setAnsicht({ name: 'modul', modulId: modul.id })}
         onMerkzettel={setMerkzettel}

@@ -39,6 +39,7 @@ export type RundenArt = 'normal' | 'fehlerheft';
 /** Woher die Aufgaben kommen: ein Modul (normal/Fehlerheft) oder der Tagesplan einer Klassenarbeit. */
 export type RundenQuelle =
   | { art: RundenArt; modul: Modul }
+  | { art: 'regel'; modul: Modul; regel: string }
   | { art: 'tagesplan'; arbeit: Klassenarbeit }
   | { art: 'thema'; arbeit: Klassenarbeit; thema: SpickThema };
 
@@ -91,6 +92,11 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         return;
       }
       const { modul } = quelle;
+      if (quelle.art === 'regel') {
+        const nurRegel = sichtbar(modul).filter((a) => a.regel === quelle.regel);
+        setAufgaben(auffuellen(waehleAufgaben(nurRegel, listen[0], RUNDEN_LAENGE, jetzt), nurRegel).map((aufgabe) => ({ modul, aufgabe })));
+        return;
+      }
       const auswahl =
         quelle.art === 'fehlerheft'
           ? waehleFehlerheft(sichtbar(modul), listen[0], RUNDEN_LAENGE)
@@ -265,6 +271,9 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
       </header>
 
       {art === 'fehlerheft' && <p className="runde-art">📕 Fehlerheft – Aufgaben, die zuletzt falsch waren</p>}
+      {quelle.art === 'regel' && (
+        <p className="runde-art">🎯 Nur „{quelle.modul.regeln.find((r) => r.id === quelle.regel)?.titel}“</p>
+      )}
       {quelle.art === 'thema' && (
         <p className="runde-art">
           🎯 {quelle.arbeit.titel} · nur „{quelle.thema.titel}“

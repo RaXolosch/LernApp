@@ -696,3 +696,4 @@ button { font: inherit; color: inherit; }
 .spick-thema-kopf h3 { margin: 0; }
 .spick-thema-kopf .knopf { min-height: 48px; flex-shrink: 0; }
 @media print { .spick-ueben, .spick-thema-kopf .knopf { display: none; } }
+.regel-ueben { margin-top: 0.6rem; min-height: 48px; }

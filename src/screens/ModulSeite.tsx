@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { anzahlAusgeblendet } from '../lib/ausgeblendet';
+import { anzahlAusgeblendet, sichtbar } from '../lib/ausgeblendet';
 import { blendeEin, kartenFuerModul, letzteProbe, setzeModulZurueck, type ProbeErgebnis, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
@@ -11,13 +11,15 @@ type Props = {
   profil: Profil;
   onRunde: () => void;
   onFehlerheft: () => void;
+  /** Nur eine Regel üben */
+  onRegel: (regelId: string) => void;
   onBlatt: () => void;
   onProbe: () => void;
   onMerkzettel: () => void;
   onZurueck: () => void;
 };
 
-export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onProbe, onMerkzettel, onZurueck }: Props) {
+export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBlatt, onProbe, onMerkzettel, onZurueck }: Props) {
   const [status, setStatus] = useState<ModulStatus | null>(null);
   const [zuruecksetzen, setZuruecksetzen] = useState<'aus' | 'fragen' | 'erledigt'>('aus');
   const [neuLaden, setNeuLaden] = useState(0);
@@ -130,6 +132,11 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onPr
               <p>{r.text}</p>
               <p className="beispiel">{r.beispiel}</p>
               {r.merkspruch && <p className="merkspruch">💡 {r.merkspruch}</p>}
+              {sichtbar(modul).some((a) => a.regel === r.id) && (
+                <button type="button" className="knopf regel-ueben" onClick={() => onRegel(r.id)}>
+                  ▶ Nur das üben
+                </button>
+              )}
             </article>
           );
         })}
