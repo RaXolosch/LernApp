@@ -371,3 +371,18 @@ button { font: inherit; color: inherit; }
   .begruessung { flex-wrap: wrap; }
   .punkt { width: 11px; height: 11px; }
 }
+
+/* Lücke (eintippen) */
+.luecke-form { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.luecke-eingabe {
+  flex: 1; min-width: 220px; min-height: 60px; padding: 0.5rem 1rem;
+  font: inherit; font-size: 1.3rem; color: var(--text);
+  background: var(--karte); border: 2px solid var(--rand); border-radius: 16px; box-shadow: var(--schatten);
+}
+.luecke-eingabe:focus { outline: none; border-color: var(--akzent); }
+.luecke-eingabe.richtig { border-color: var(--gruen); background: var(--gruen-hell); }
+.luecke-eingabe.falsch { border-color: var(--rot); background: var(--rot-hell); text-decoration: line-through; }
+.luecke-eingabe:disabled { opacity: 1; color: var(--text); -webkit-text-fill-color: var(--text); }
+.luecke-form .knopf { min-height: 60px; }
+.luecke-loesung { margin: 0.7rem 0 0; font-size: 1.15rem; }
+.luecke-loesung strong { color: var(--gruen); }

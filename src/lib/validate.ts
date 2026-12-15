@@ -3,7 +3,7 @@
 // Datei direkt ausführen kann.
 import type { Aufgabe, AufgabenTyp, Modul, Regel } from './types';
 
-export const BEKANNTE_TYPEN: AufgabenTyp[] = ['komma', 'auswahl', 'richtigfalsch'];
+export const BEKANNTE_TYPEN: AufgabenTyp[] = ['komma', 'auswahl', 'richtigfalsch', 'luecke'];
 
 type Obj = Record<string, unknown>;
 const istObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -76,6 +76,12 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
           }
           break;
         }
+        case 'luecke':
+          if (!istText(a.frage)) f(`${wo}: Feld "frage" fehlt.`);
+          if (!Array.isArray(a.loesungen) || a.loesungen.length === 0 || !a.loesungen.every(istText)) {
+            f(`${wo}: "loesungen" muss mindestens eine richtige Antwort enthalten.`);
+          }
+          break;
         case 'richtigfalsch':
           if (!istText(a.aussage)) f(`${wo}: Feld "aussage" fehlt.`);
           if (typeof a.richtig !== 'boolean') f(`${wo}: "richtig" muss true oder false sein.`);

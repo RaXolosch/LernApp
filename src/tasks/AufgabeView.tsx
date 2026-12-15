@@ -3,6 +3,7 @@
 import type { Aufgabe } from '../lib/types';
 import { Auswahl } from './Auswahl';
 import { Komma } from './Komma';
+import { Luecke } from './Luecke';
 import { RichtigFalsch } from './RichtigFalsch';
 
 type Props = { aufgabe: Aufgabe; onAntwort: (richtig: boolean) => void };
@@ -15,5 +16,7 @@ export function AufgabeView({ aufgabe, onAntwort }: Props) {
       return <Auswahl aufgabe={aufgabe} onAntwort={onAntwort} />;
     case 'richtigfalsch':
       return <RichtigFalsch aufgabe={aufgabe} onAntwort={onAntwort} />;
+    case 'luecke':
+      return <Luecke aufgabe={aufgabe} onAntwort={onAntwort} />;
   }
 }

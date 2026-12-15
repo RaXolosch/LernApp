@@ -1,0 +1,81 @@
+{
+  "id": "deutsch-satzreihe-satzgefuege",
+  "fach": "Deutsch",
+  "titel": "Satzreihe & Satzgefüge",
+  "klasse": 7,
+  "merkzettel": "## Hauptsatz\nKann **allein stehen**. Im Aussagesatz steht das gebeugte Verb (Prädikat) an **2. Stelle**.\n- Ich **lese** ein Buch.\n- Heute **regnet** es.\n\n## Nebensatz\nKann **nicht allein stehen**. Er beginnt meist mit einer **Konjunktion** (weil, dass, wenn, als, ob, obwohl, nachdem, damit) oder einem **Relativpronomen** (der, die, das). Das gebeugte Verb steht **am Ende**.\n- … weil ich müde **bin**.\n\n## Satzreihe = Hauptsatz + Hauptsatz\n- Es regnet, aber wir gehen raus.\n- Er kam zu spät, denn der Bus hatte Verspätung.\n- Vor **aber, denn, doch, sondern** muss ein Komma stehen. Vor **und / oder** darf eins stehen, muss aber nicht.\n\n## Satzgefüge = Hauptsatz + Nebensatz\nZwischen Haupt- und Nebensatz steht **immer** ein Komma.\n- **vorangestellt** (Nebensatz vorne): **Weil es regnet,** bleiben wir drinnen.\n- **eingeschoben** (Nebensatz in der Mitte, Komma davor und danach): Der Hund**, der bellt,** gehört Tom.\n- **nachgestellt** (Nebensatz hinten): Wir bleiben drinnen**, weil es regnet.**\n\n## Fachbegriffe\n- **Prädikat:** Satzaussage, das gebeugte Verb (Was tut jemand?)\n- **Subjekt:** Satzgegenstand (Wer oder was?)\n- **Konjunktion:** Bindewort. Verbindet Hauptsätze (und, oder, aber, denn) oder leitet Nebensätze ein (weil, dass, obwohl …)\n- **Relativpronomen:** der, die, das, welcher … leitet einen Relativsatz ein\n\n**Merkspruch:** Haupt + Haupt = Reihe. Haupt + Neben = Gefüge. Verb am Ende – Nebensatz!",
+  "regeln": [
+    {
+      "id": "hauptsatz",
+      "titel": "Hauptsatz erkennen",
+      "text": "Ein Hauptsatz kann allein stehen. Im Aussagesatz steht das gebeugte Verb (Prädikat) an zweiter Stelle.",
+      "beispiel": "Meine Schwester spielt Klavier.",
+      "merkspruch": "Hauptsatz: Verb an Platz zwei.",
+      "anders": "Mach den Test: Kann der Satz ganz allein auf einem Zettel stehen und man versteht ihn? Dann ist es ein Hauptsatz. „Ich esse Pizza.“ – ja. „weil ich Hunger habe“ – nein."
+    },
+    {
+      "id": "nebensatz",
+      "titel": "Nebensatz erkennen",
+      "text": "Ein Nebensatz kann nicht allein stehen. Er beginnt meist mit einer Konjunktion (weil, dass, wenn, obwohl …) oder einem Relativpronomen (der, die, das), und das gebeugte Verb steht am Ende.",
+      "beispiel": "…, weil ich keine Zeit habe.",
+      "merkspruch": "Verb am Ende – Nebensatz!",
+      "anders": "Such das gebeugte Verb. Rutscht es ganz ans Ende („…, dass er morgen kommt“), ist es ein Nebensatz."
+    },
+    {
+      "id": "satzreihe",
+      "titel": "Satzreihe",
+      "text": "Eine Satzreihe besteht aus zwei oder mehr Hauptsätzen. Vor aber, denn, doch und sondern muss ein Komma stehen, vor und/oder darf eins stehen.",
+      "beispiel": "Ich wollte ins Kino, aber es war ausverkauft.",
+      "merkspruch": "Haupt + Haupt = Reihe.",
+      "anders": "Trenn den Satz am Komma auf. Kann jeder Teil allein stehen? „Ich wollte ins Kino.“ – „Aber es war ausverkauft.“ Dann sind es zwei Hauptsätze, also eine Satzreihe."
+    },
+    {
+      "id": "satzgefuege",
+      "titel": "Satzgefüge",
+      "text": "Ein Satzgefüge besteht aus einem Hauptsatz und mindestens einem Nebensatz. Dazwischen steht immer ein Komma. Der Nebensatz kann vorangestellt, eingeschoben oder nachgestellt sein.",
+      "beispiel": "Als ich nach Hause kam, war niemand da.",
+      "merkspruch": "Haupt + Neben = Gefüge – Komma muss!",
+      "anders": "Wo steht der Nebensatz? Vorne = vorangestellt, in der Mitte = eingeschoben (Komma davor und danach), hinten = nachgestellt."
+    },
+    {
+      "id": "fachbegriffe",
+      "titel": "Fachbegriffe",
+      "text": "Prädikat = Satzaussage, das gebeugte Verb. Subjekt = wer oder was? Konjunktion = Bindewort (und, aber, weil, dass …). Relativpronomen = der, die, das am Anfang eines Relativsatzes.",
+      "beispiel": "Der Hund (Subjekt) bellt (Prädikat), weil (Konjunktion) es klingelt.",
+      "merkspruch": "Prädikat = was passiert, Subjekt = wer.",
+      "anders": "Frag nach dem Satz: „Was tut jemand?“ – die Antwort ist das Prädikat. „Wer oder was tut es?“ – die Antwort ist das Subjekt."
+    }
+  ],
+  "aufgaben": [
+    { "id": "s1", "typ": "komma", "regel": "satzgefuege", "satz": "Weil es stark regnete, blieben wir zu Hause.", "erklaerung": "Vorangestellter Nebensatz („Weil es stark regnete“). Danach kommt das Komma." },
+    { "id": "s2", "typ": "komma", "regel": "satzgefuege", "satz": "Der Hund, der im Garten bellt, gehört unserem Nachbarn.", "erklaerung": "Eingeschobener Nebensatz (Relativsatz): Komma davor und danach." },
+    { "id": "s3", "typ": "komma", "regel": "satzgefuege", "satz": "Wir gehen ins Schwimmbad, wenn die Sonne scheint.", "erklaerung": "Nachgestellter Nebensatz mit „wenn“. Das Komma steht davor." },
+    { "id": "s4", "typ": "komma", "regel": "satzreihe", "satz": "Ich wollte ins Kino, aber meine Schwester hatte keine Lust.", "erklaerung": "Satzreihe aus zwei Hauptsätzen. Vor „aber“ muss ein Komma stehen." },
+    { "id": "s5", "typ": "komma", "regel": "satzreihe", "satz": "Tim spielt Fußball(,) und Lena liest ein Buch.", "erklaerung": "Zwei Hauptsätze mit „und“: Das Komma darf stehen, muss aber nicht." },
+    { "id": "s6", "typ": "komma", "regel": "satzgefuege", "satz": "Mein Bruder, obwohl er müde war, half mir bei den Hausaufgaben.", "erklaerung": "Der Nebensatz „obwohl er müde war“ ist eingeschoben: Komma davor und danach." },
+    { "id": "s7", "typ": "komma", "regel": "satzgefuege", "satz": "Nachdem wir gegessen hatten, spielten wir ein Spiel.", "erklaerung": "Vorangestellter Nebensatz mit „nachdem“. Danach kommt das Komma." },
+    { "id": "s8", "typ": "komma", "regel": "satzgefuege", "satz": "Ich weiß genau, dass du das schaffst.", "erklaerung": "Nachgestellter Nebensatz mit „dass“. Das Komma steht davor." },
+    { "id": "s9", "typ": "komma", "regel": "satzreihe", "satz": "Er kam zu spät, denn der Bus hatte Verspätung.", "erklaerung": "Satzreihe: „denn“ verbindet zwei Hauptsätze. Davor muss ein Komma stehen." },
+    { "id": "s10", "typ": "komma", "regel": "satzgefuege", "satz": "Das Fahrrad, das ich mir gewünscht habe, ist rot.", "erklaerung": "Eingeschobener Relativsatz: Komma davor und danach." },
+    { "id": "s11", "typ": "komma", "regel": "satzgefuege", "satz": "Als ich nach Hause kam, war niemand da.", "erklaerung": "Vorangestellter Nebensatz mit „als“. Danach kommt das Komma." },
+    { "id": "s12", "typ": "auswahl", "regel": "satzreihe", "frage": "Was ist das? „Es regnet, aber wir spielen draußen.“", "optionen": ["Satzreihe", "Satzgefüge", "nur ein Hauptsatz"], "richtig": 0, "erklaerung": "„Es regnet.“ und „Aber wir spielen draußen.“ können beide allein stehen: zwei Hauptsätze = Satzreihe." },
+    { "id": "s13", "typ": "auswahl", "regel": "satzgefuege", "frage": "Was ist das? „Ich bleibe drinnen, weil es regnet.“", "optionen": ["Satzreihe", "Satzgefüge", "nur ein Nebensatz"], "richtig": 1, "erklaerung": "„weil es regnet“ ist ein Nebensatz (Verb am Ende). Hauptsatz + Nebensatz = Satzgefüge." },
+    { "id": "s14", "typ": "auswahl", "regel": "satzgefuege", "frage": "Wo steht der Nebensatz? „Als ich nach Hause kam, war niemand da.“", "optionen": ["vorangestellt", "eingeschoben", "nachgestellt"], "richtig": 0, "erklaerung": "Der Nebensatz steht vorne: vorangestellt." },
+    { "id": "s15", "typ": "auswahl", "regel": "satzgefuege", "frage": "Wo steht der Nebensatz? „Das Fahrrad, das ich mir gewünscht habe, ist rot.“", "optionen": ["vorangestellt", "eingeschoben", "nachgestellt"], "richtig": 1, "erklaerung": "Der Nebensatz steht mitten im Hauptsatz: eingeschoben." },
+    { "id": "s16", "typ": "auswahl", "regel": "satzgefuege", "frage": "Wo steht der Nebensatz? „Wir freuen uns, weil morgen Ferien sind.“", "optionen": ["vorangestellt", "eingeschoben", "nachgestellt"], "richtig": 2, "erklaerung": "Der Nebensatz steht hinten: nachgestellt." },
+    { "id": "s17", "typ": "auswahl", "regel": "nebensatz", "frage": "Woran erkennst du einen Nebensatz?", "optionen": ["Das gebeugte Verb steht am Ende.", "Er steht immer am Satzanfang.", "Er hat kein Verb."], "richtig": 0, "erklaerung": "Im Nebensatz rutscht das gebeugte Verb ans Ende: „…, weil ich müde bin.“" },
+    { "id": "s18", "typ": "auswahl", "regel": "nebensatz", "frage": "Welche Konjunktion leitet einen Nebensatz ein?", "optionen": ["aber", "und", "weil", "denn"], "richtig": 2, "erklaerung": "Nach „weil“ steht das Verb am Ende (Nebensatz). „aber“, „und“, „denn“ verbinden Hauptsätze." },
+    { "id": "s19", "typ": "auswahl", "regel": "hauptsatz", "frage": "Wo steht das gebeugte Verb in einem Hauptsatz (Aussagesatz)?", "optionen": ["an erster Stelle", "an zweiter Stelle", "am Ende"], "richtig": 1, "erklaerung": "Im Aussagesatz steht das gebeugte Verb an 2. Stelle: „Heute regnet es.“" },
+    { "id": "s20", "typ": "auswahl", "regel": "fachbegriffe", "frage": "Was ist das Prädikat in „Der Hund bellt laut.“?", "optionen": ["Der Hund", "bellt", "laut"], "richtig": 1, "erklaerung": "Das Prädikat ist das gebeugte Verb: „bellt“. „Der Hund“ ist das Subjekt." },
+    { "id": "s21", "typ": "auswahl", "regel": "fachbegriffe", "frage": "Was ist eine Konjunktion?", "optionen": ["ein Bindewort, das Wörter oder Sätze verbindet", "ein Tuwort", "ein Namenwort"], "richtig": 0, "erklaerung": "Konjunktion = Bindewort: und, oder, aber, weil, dass, obwohl …" },
+    { "id": "s22", "typ": "auswahl", "regel": "fachbegriffe", "frage": "Was ist das Subjekt in „Am Morgen trinkt meine Mutter Kaffee.“?", "optionen": ["Am Morgen", "trinkt", "meine Mutter", "Kaffee"], "richtig": 2, "erklaerung": "Wer trinkt? – meine Mutter. Das ist das Subjekt." },
+    { "id": "s23", "typ": "auswahl", "regel": "hauptsatz", "frage": "Welcher Teil ist ein Hauptsatz?", "optionen": ["obwohl es kalt war", "wir gingen trotzdem baden", "nachdem wir angekommen waren"], "richtig": 1, "erklaerung": "„Wir gingen trotzdem baden.“ kann allein stehen, das Verb steht an 2. Stelle. Die anderen beiden sind Nebensätze." },
+    { "id": "s24", "typ": "richtigfalsch", "regel": "nebensatz", "aussage": "Ein Nebensatz kann allein stehen.", "richtig": false, "erklaerung": "Falsch – ein Nebensatz braucht immer einen Hauptsatz." },
+    { "id": "s25", "typ": "richtigfalsch", "regel": "satzreihe", "aussage": "Eine Satzreihe besteht aus mindestens zwei Hauptsätzen.", "richtig": true, "erklaerung": "Stimmt: Haupt + Haupt = Reihe." },
+    { "id": "s26", "typ": "richtigfalsch", "regel": "satzgefuege", "aussage": "Ein Satzgefüge besteht aus einem Hauptsatz und mindestens einem Nebensatz.", "richtig": true, "erklaerung": "Stimmt: Haupt + Neben = Gefüge." },
+    { "id": "s27", "typ": "richtigfalsch", "regel": "satzgefuege", "aussage": "Ein eingeschobener Nebensatz wird vorne und hinten mit einem Komma abgetrennt.", "richtig": true, "erklaerung": "Stimmt: Der Hund, der bellt, gehört Tom." },
+    { "id": "s28", "typ": "richtigfalsch", "regel": "satzreihe", "aussage": "„denn“ leitet einen Nebensatz ein.", "richtig": false, "erklaerung": "Falsch – nach „denn“ steht das Verb an 2. Stelle: „…, denn der Bus hatte Verspätung.“ Es verbindet zwei Hauptsätze (Satzreihe)." },
+    { "id": "s29", "typ": "richtigfalsch", "regel": "satzreihe", "aussage": "Wenn „aber“ zwei Hauptsätze verbindet, steht davor ein Komma.", "richtig": true, "erklaerung": "Stimmt: Ich wollte kommen, aber ich war krank." },
+    { "id": "s30", "typ": "richtigfalsch", "regel": "satzgefuege", "aussage": "Zwischen Hauptsatz und Nebensatz darf man das Komma weglassen.", "richtig": false, "erklaerung": "Falsch – zwischen Haupt- und Nebensatz steht immer ein Komma." }
+  ]
+}

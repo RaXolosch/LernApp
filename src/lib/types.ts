@@ -32,7 +32,14 @@ export type RichtigFalschAufgabe = AufgabeBasis & {
   richtig: boolean;
 };
 
-export type Aufgabe = KommaAufgabe | AuswahlAufgabe | RichtigFalschAufgabe;
+/** Antwort eintippen. `loesungen`: alle richtigen Schreibweisen (Groß/klein egal). */
+export type LueckeAufgabe = AufgabeBasis & {
+  typ: 'luecke';
+  frage: string;
+  loesungen: string[];
+};
+
+export type Aufgabe = KommaAufgabe | AuswahlAufgabe | RichtigFalschAufgabe | LueckeAufgabe;
 export type AufgabenTyp = Aufgabe['typ'];
 
 export type Modul = {

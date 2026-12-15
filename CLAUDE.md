@@ -37,7 +37,8 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
   - `komma`: `satz` – Kommas an den richtigen Stellen; `(,)` = erlaubt, aber nicht nötig.
   - `auswahl`: `frage`, `optionen` (2–4), `richtig` (Index ab 0).
   - `richtigfalsch`: `aussage`, `richtig` (true/false).
-  - später: `luecke`, `zuordnen`, `ordnen`, `karteikarte`, Generator-Module (`"typ": "generator"`).
+  - `luecke`: `frage`, `loesungen` (alle richtigen Schreibweisen; Groß/klein egal, ein vorangestelltes Pronomen wie „wir …“ wird akzeptiert).
+  - später: `zuordnen`, `ordnen`, `karteikarte`, Generator-Module (`"typ": "generator"`).
 - Beispiel im Detail: PLAN.md → „Modul-Format“.
 
 ## Phasen

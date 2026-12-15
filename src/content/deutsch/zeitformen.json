@@ -1,0 +1,95 @@
+{
+  "id": "deutsch-zeitformen",
+  "fach": "Deutsch",
+  "titel": "Zeitformen",
+  "klasse": 7,
+  "merkzettel": "## Die 5 Zeitformen\n- **Präsens** (Gegenwart): ich spiele, ich gehe\n- **Präteritum** (1. Vergangenheit): ich spielte, ich ging\n- **Perfekt** (2. Vergangenheit): ich habe gespielt, ich bin gegangen\n- **Plusquamperfekt** (Vorvergangenheit): ich hatte gespielt, ich war gegangen\n- **Futur I** (Zukunft): ich werde spielen, ich werde gehen\n\n## So werden sie gebildet\n- **Präsens:** Verbstamm + Personalendung (ich spiel-e, du spiel-st)\n- **Präteritum:** schwache Verben: Stamm + -te (ich spiel-te); starke Verben ändern den Vokal (gehen → ging, lesen → las). Kein Hilfsverb!\n- **Perfekt:** haben oder sein im **Präsens** + Partizip II (ich habe gespielt, ich bin gelaufen)\n- **Plusquamperfekt:** haben oder sein im **Präteritum** + Partizip II (ich hatte gespielt, ich war gelaufen)\n- **Futur I:** werden im Präsens + **Infinitiv** (ich werde spielen)\n\n## Wann benutze ich welche?\n- **Präsens:** was jetzt passiert, Gewohnheiten, was immer gilt. Mit Zeitangabe auch für die Zukunft (Morgen fahre ich weg.)\n- **Präteritum:** Vergangenes, vor allem in geschriebenen Texten und Erzählungen\n- **Perfekt:** Vergangenes, vor allem beim Sprechen\n- **Plusquamperfekt:** etwas, das **vor** einem anderen vergangenen Ereignis passiert ist (Nachdem ich gegessen hatte, ging ich los.)\n- **Futur I:** Zukunft oder Vermutung (Er wird schon zu Hause sein.)\n\n## Haben oder sein?\n**sein** bei Bewegung von A nach B (laufen, fahren, gehen) und bei Veränderung (einschlafen, wachsen), außerdem bei sein und bleiben. Sonst meistens **haben**.\n\n## Fachbegriffe\n- **Infinitiv:** Grundform des Verbs (spielen, gehen)\n- **Partizip II:** meist mit ge- vorne und -t oder -en hinten (gespielt, gegangen)\n- **Personalform / gebeugtes Verb:** das Verb passend zur Person (du spielst)\n- **Hilfsverben:** haben, sein, werden\n- **schwache Verben:** regelmäßig (spielen – spielte – gespielt)\n- **starke Verben:** Vokalwechsel (singen – sang – gesungen)\n\n**Merkspruch:** Perfekt: haben/sein + Partizip II. Futur: werden + Infinitiv.",
+  "regeln": [
+    {
+      "id": "praesens",
+      "titel": "Präsens (Gegenwart)",
+      "text": "Verbstamm + Personalendung. Für das, was jetzt passiert, für Gewohnheiten und für Dinge, die immer gelten.",
+      "beispiel": "Ich spiele jeden Tag Gitarre.",
+      "merkspruch": "Jetzt und immer – Präsens.",
+      "anders": "Frag dich: Passiert das gerade oder immer wieder? Dann ist es Präsens. Es steht nur ein Verb da und kein Hilfsverb: „Er läuft.“"
+    },
+    {
+      "id": "praeteritum",
+      "titel": "Präteritum (1. Vergangenheit)",
+      "text": "Schwache Verben bekommen -te (spielte), starke Verben ändern den Vokal (ging, las). Es gibt kein Hilfsverb. Man benutzt es vor allem beim Schreiben und Erzählen.",
+      "beispiel": "Gestern spielte ich Fußball und ging danach nach Hause.",
+      "merkspruch": "Präteritum: ein Wort, kein Helfer.",
+      "anders": "Das Präteritum ist die Märchen-Zeit: „Es war einmal ein König, der lebte in einem Schloss.“ Die Vergangenheit steckt in einem einzigen Verb."
+    },
+    {
+      "id": "perfekt",
+      "titel": "Perfekt (2. Vergangenheit)",
+      "text": "haben oder sein im Präsens + Partizip II. Man benutzt es vor allem, wenn man von Vergangenem erzählt.",
+      "beispiel": "Ich habe Pizza gegessen. Wir sind ins Kino gegangen.",
+      "merkspruch": "Perfekt: habe/bin + Partizip II.",
+      "anders": "Stell dir vor, du erzählst deinem Freund von gestern: „Ich habe gezockt, ich bin rausgegangen.“ Zwei Teile: Hilfsverb (habe/bin) und das ge-Wort am Ende."
+    },
+    {
+      "id": "plusquamperfekt",
+      "titel": "Plusquamperfekt (Vorvergangenheit)",
+      "text": "haben oder sein im Präteritum + Partizip II. Für etwas, das vor einem anderen vergangenen Ereignis passiert ist.",
+      "beispiel": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+      "merkspruch": "Hatte/war + Partizip II – noch weiter zurück.",
+      "anders": "Es ist wie Perfekt, nur eine Stufe weiter zurück: aus „habe gegessen“ wird „hatte gegessen“, aus „bin gegangen“ wird „war gegangen“."
+    },
+    {
+      "id": "futur1",
+      "titel": "Futur I (Zukunft)",
+      "text": "werden im Präsens + Infinitiv. Für die Zukunft oder für eine Vermutung.",
+      "beispiel": "Morgen werden wir einen Ausflug machen.",
+      "merkspruch": "Futur: werden + Infinitiv.",
+      "anders": "Achte auf „werde, wirst, wird, werden, werdet“ und die Grundform am Satzende: „Ich werde lernen.“ Dann ist es Futur I."
+    },
+    {
+      "id": "fachbegriffe",
+      "titel": "Fachbegriffe",
+      "text": "Infinitiv = Grundform (gehen). Partizip II = ge-Form (gegangen). Hilfsverben = haben, sein, werden. Starke Verben ändern den Vokal, schwache nicht.",
+      "beispiel": "singen (Infinitiv) – sang (Präteritum) – gesungen (Partizip II)",
+      "merkspruch": "Infinitiv = Grundform, Partizip II = ge-Form.",
+      "anders": "Den Infinitiv findest du im Wörterbuch: „laufen“. Das Partizip II brauchst du für Perfekt und Plusquamperfekt: „gelaufen“."
+    }
+  ],
+  "aufgaben": [
+    { "id": "z1", "typ": "auswahl", "regel": "perfekt", "frage": "Welche Zeitform? „Ich habe meine Hausaufgaben gemacht.“", "optionen": ["Präteritum", "Perfekt", "Plusquamperfekt", "Präsens"], "richtig": 1, "erklaerung": "„habe“ (Präsens von haben) + „gemacht“ (Partizip II) = Perfekt." },
+    { "id": "z2", "typ": "auswahl", "regel": "praeteritum", "frage": "Welche Zeitform? „Sie las ein spannendes Buch.“", "optionen": ["Präsens", "Perfekt", "Präteritum", "Futur I"], "richtig": 2, "erklaerung": "„las“ ist ein einziges Verb in der Vergangenheit ohne Hilfsverb: Präteritum (lesen – las)." },
+    { "id": "z3", "typ": "auswahl", "regel": "futur1", "frage": "Welche Zeitform? „Morgen werden wir einen Ausflug machen.“", "optionen": ["Futur I", "Präsens", "Perfekt", "Präteritum"], "richtig": 0, "erklaerung": "„werden“ + „machen“ (Infinitiv) = Futur I." },
+    { "id": "z4", "typ": "auswahl", "regel": "plusquamperfekt", "frage": "Welche Zeitform hat „gegessen hatte“ in: „Nachdem er gegessen hatte, ging er schlafen.“?", "optionen": ["Perfekt", "Präteritum", "Plusquamperfekt", "Futur I"], "richtig": 2, "erklaerung": "„hatte“ (Präteritum von haben) + „gegessen“ (Partizip II) = Plusquamperfekt. Das Essen war vor dem Schlafengehen." },
+    { "id": "z5", "typ": "auswahl", "regel": "praesens", "frage": "Welche Zeitform? „Er spielt jeden Tag Fußball.“", "optionen": ["Präteritum", "Präsens", "Perfekt", "Futur I"], "richtig": 1, "erklaerung": "„spielt“ ist Gegenwart, und „jeden Tag“ zeigt eine Gewohnheit: Präsens." },
+    { "id": "z6", "typ": "auswahl", "regel": "perfekt", "frage": "Welche Zeitform? „Wir sind nach Berlin gefahren.“", "optionen": ["Plusquamperfekt", "Präteritum", "Perfekt", "Präsens"], "richtig": 2, "erklaerung": "„sind“ (Präsens von sein) + „gefahren“ = Perfekt. Bei „war gefahren“ wäre es Plusquamperfekt." },
+    { "id": "z7", "typ": "auswahl", "regel": "futur1", "frage": "Welche Zeitform? „Du wirst das schon schaffen.“", "optionen": ["Präsens", "Futur I", "Perfekt", "Präteritum"], "richtig": 1, "erklaerung": "„wirst“ (werden) + „schaffen“ (Infinitiv) = Futur I." },
+    { "id": "z8", "typ": "auswahl", "regel": "praeteritum", "frage": "Welche Zeitform? „Die Kinder liefen über die Wiese.“", "optionen": ["Präteritum", "Präsens", "Plusquamperfekt", "Perfekt"], "richtig": 0, "erklaerung": "„liefen“ ist laufen im Präteritum (starkes Verb: au → ie)." },
+    { "id": "z9", "typ": "auswahl", "regel": "plusquamperfekt", "frage": "Welche Zeitform? „Sie war schon losgegangen.“", "optionen": ["Perfekt", "Plusquamperfekt", "Präteritum", "Futur I"], "richtig": 1, "erklaerung": "„war“ (Präteritum von sein) + „losgegangen“ (Partizip II) = Plusquamperfekt." },
+    { "id": "z10", "typ": "auswahl", "regel": "praesens", "frage": "Welche Zeitform? „Ich fahre morgen zu Oma.“", "optionen": ["Futur I", "Präsens", "Perfekt", "Präteritum"], "richtig": 1, "erklaerung": "„fahre“ ist Präsens. Das Wort „morgen“ zeigt die Zukunft, aber die Zeitform bleibt Präsens. Futur I wäre „ich werde fahren“." },
+    { "id": "z11", "typ": "luecke", "regel": "praeteritum", "frage": "Konjugiere: ich – gehen – Präteritum", "loesungen": ["ging"], "erklaerung": "gehen ist ein starkes Verb: ich ging." },
+    { "id": "z12", "typ": "luecke", "regel": "perfekt", "frage": "Konjugiere: du – spielen – Perfekt", "loesungen": ["hast gespielt"], "erklaerung": "Perfekt: haben im Präsens + Partizip II: du hast gespielt." },
+    { "id": "z13", "typ": "luecke", "regel": "praesens", "frage": "Konjugiere: er – laufen – Präsens", "loesungen": ["läuft"], "erklaerung": "Bei „er“ wird aus au ein äu: er läuft." },
+    { "id": "z14", "typ": "luecke", "regel": "plusquamperfekt", "frage": "Konjugiere: wir – essen – Plusquamperfekt", "loesungen": ["hatten gegessen"], "erklaerung": "Plusquamperfekt: haben im Präteritum + Partizip II: wir hatten gegessen." },
+    { "id": "z15", "typ": "luecke", "regel": "futur1", "frage": "Konjugiere: ihr – kommen – Futur I", "loesungen": ["werdet kommen"], "erklaerung": "Futur I: werden + Infinitiv: ihr werdet kommen." },
+    { "id": "z16", "typ": "luecke", "regel": "perfekt", "frage": "Konjugiere: sie (Plural) – fahren – Perfekt", "loesungen": ["sind gefahren"], "erklaerung": "fahren ist eine Bewegung, deshalb sein: sie sind gefahren." },
+    { "id": "z17", "typ": "luecke", "regel": "praeteritum", "frage": "Konjugiere: ich – lesen – Präteritum", "loesungen": ["las"], "erklaerung": "lesen ist ein starkes Verb: ich las." },
+    { "id": "z18", "typ": "luecke", "regel": "praeteritum", "frage": "Konjugiere: du – singen – Präteritum", "loesungen": ["sangst"], "erklaerung": "singen – sang. Bei „du“ kommt -st dazu: du sangst." },
+    { "id": "z19", "typ": "luecke", "regel": "plusquamperfekt", "frage": "Konjugiere: es – regnen – Plusquamperfekt", "loesungen": ["hatte geregnet"], "erklaerung": "es hatte geregnet: hatte + Partizip II." },
+    { "id": "z20", "typ": "luecke", "regel": "fachbegriffe", "frage": "Wie heißt das Partizip II von „singen“?", "loesungen": ["gesungen"], "erklaerung": "singen – sang – gesungen." },
+    { "id": "z21", "typ": "luecke", "regel": "fachbegriffe", "frage": "Wie heißt das Partizip II von „bringen“?", "loesungen": ["gebracht"], "erklaerung": "bringen – brachte – gebracht. Nicht „gebringt“!" },
+    { "id": "z22", "typ": "luecke", "regel": "praesens", "frage": "Konjugiere: du – werfen – Präsens", "loesungen": ["wirfst"], "erklaerung": "Bei „du“ wird aus e ein i: du wirfst." },
+    { "id": "z23", "typ": "luecke", "regel": "praeteritum", "frage": "Konjugiere: ich – sein – Präteritum", "loesungen": ["war"], "erklaerung": "sein – war – gewesen." },
+    { "id": "z24", "typ": "luecke", "regel": "perfekt", "frage": "Konjugiere: ich – laufen – Perfekt", "loesungen": ["bin gelaufen"], "erklaerung": "laufen ist eine Bewegung, deshalb sein: ich bin gelaufen." },
+    { "id": "z25", "typ": "luecke", "regel": "futur1", "frage": "Konjugiere: er – schreiben – Futur I", "loesungen": ["wird schreiben"], "erklaerung": "werden + Infinitiv: er wird schreiben." },
+    { "id": "z26", "typ": "luecke", "regel": "plusquamperfekt", "frage": "Konjugiere: ich – gehen – Plusquamperfekt", "loesungen": ["war gegangen"], "erklaerung": "gehen bildet mit sein: ich war gegangen." },
+    { "id": "z27", "typ": "auswahl", "regel": "fachbegriffe", "frage": "Was ist der Infinitiv?", "optionen": ["die Grundform des Verbs (gehen)", "die gebeugte Form (geht)", "das Partizip II (gegangen)"], "richtig": 0, "erklaerung": "Der Infinitiv ist die Grundform, so wie das Verb im Wörterbuch steht." },
+    { "id": "z28", "typ": "auswahl", "regel": "fachbegriffe", "frage": "Wie heißt das Partizip II von „schreiben“?", "optionen": ["geschreibt", "schrieb", "geschrieben"], "richtig": 2, "erklaerung": "schreiben ist ein starkes Verb: schreiben – schrieb – geschrieben." },
+    { "id": "z29", "typ": "auswahl", "regel": "perfekt", "frage": "Welches Hilfsverb passt im Perfekt? „Ich ___ nach Hause gelaufen.“", "optionen": ["bin", "habe", "werde"], "richtig": 0, "erklaerung": "Bewegung von A nach B → sein: ich bin gelaufen." },
+    { "id": "z30", "typ": "auswahl", "regel": "praeteritum", "frage": "Wann benutzt man das Präteritum vor allem?", "optionen": ["beim Sprechen über die Zukunft", "in geschriebenen Texten und Erzählungen", "für Dinge, die gerade passieren"], "richtig": 1, "erklaerung": "Das Präteritum ist die typische Zeit für geschriebene Texte, Berichte und Geschichten." },
+    { "id": "z31", "typ": "auswahl", "regel": "fachbegriffe", "frage": "Welches Verb ist ein starkes Verb?", "optionen": ["spielen", "lachen", "trinken", "kaufen"], "richtig": 2, "erklaerung": "trinken – trank – getrunken: Der Vokal ändert sich, also ist es stark. Die anderen bekommen -te (spielte, lachte, kaufte)." },
+    { "id": "z32", "typ": "richtigfalsch", "regel": "perfekt", "aussage": "Das Perfekt bildet man mit „haben“ oder „sein“ im Präsens und dem Partizip II.", "richtig": true, "erklaerung": "Stimmt: ich habe gespielt, ich bin gegangen." },
+    { "id": "z33", "typ": "richtigfalsch", "regel": "futur1", "aussage": "Das Futur I bildet man mit „werden“ und dem Partizip II.", "richtig": false, "erklaerung": "Falsch – Futur I ist werden + Infinitiv: ich werde spielen (nicht „gespielt“)." },
+    { "id": "z34", "typ": "richtigfalsch", "regel": "plusquamperfekt", "aussage": "Das Plusquamperfekt beschreibt etwas, das vor einem anderen Ereignis in der Vergangenheit passiert ist.", "richtig": true, "erklaerung": "Stimmt – darum heißt es auch Vorvergangenheit." },
+    { "id": "z35", "typ": "richtigfalsch", "regel": "praeteritum", "aussage": "Für das Präteritum braucht man ein Hilfsverb.", "richtig": false, "erklaerung": "Falsch – das Präteritum ist ein einziges Wort: spielte, ging, las." },
+    { "id": "z36", "typ": "richtigfalsch", "regel": "fachbegriffe", "aussage": "„haben“, „sein“ und „werden“ nennt man Hilfsverben.", "richtig": true, "erklaerung": "Stimmt – mit ihnen bildet man Perfekt, Plusquamperfekt und Futur." }
+  ]
+}
