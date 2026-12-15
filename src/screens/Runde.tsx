@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Konfetti, Sterne } from '../components/Feier';
+import { VorleseKnopf } from '../components/Vorlesen';
 import { kartenFuerModul, speichereAntwort, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { waehleAufgaben } from '../lib/lernkartei';
@@ -24,6 +25,7 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
   const [ergebnisse, setErgebnisse] = useState<boolean[]>([]);
   const [fertig, setFertig] = useState(false);
   const [runde, setRunde] = useState(0);
+  const [anders, setAnders] = useState(false);
 
   // Runde aus der Lernkartei zusammenstellen: fällige zuerst, dann neue Aufgaben.
   useEffect(() => {
@@ -53,7 +55,10 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
   const weiter = () => {
     if (!aufgaben) return;
     if (index + 1 >= aufgaben.length) setFertig(true);
-    else setIndex(index + 1);
+    else {
+      setIndex(index + 1);
+      setAnders(false);
+    }
   };
 
   const nochmal = () => {
@@ -61,6 +66,7 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
     setIndex(0);
     setErgebnisse([]);
     setFertig(false);
+    setAnders(false);
     setRunde((r) => r + 1);
   };
 
@@ -123,8 +129,21 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
           <p className="feedback-titel">
             {ergebnis ? `✓ ${LOB[(index + runde) % LOB.length]}` : '✗ Leider nicht'}
           </p>
-          <p>{aufgabe.erklaerung}</p>
+          {aufgabe.erklaerung && <p>{aufgabe.erklaerung}</p>}
           {!ergebnis && regel?.merkspruch && <p className="merkspruch">💡 {regel.merkspruch}</p>}
+          {!ergebnis && regel?.anders && !anders && (
+            <button type="button" className="knopf klein anders-knopf" onClick={() => setAnders(true)}>
+              🤔 Erklär's mir anders
+            </button>
+          )}
+          {!ergebnis && regel?.anders && anders && (
+            <div className="anders-box">
+              <p className="anders-titel">Noch mal anders erklärt:</p>
+              <p>{regel.anders}</p>
+              <p className="beispiel">Beispiel: {regel.beispiel}</p>
+              <VorleseKnopf text={`${regel.anders} Beispiel: ${regel.beispiel}`} klein />
+            </div>
+          )}
           <div className="knopf-reihe">
             {!ergebnis && (
               <button type="button" className="knopf" onClick={onMerkzettel}>

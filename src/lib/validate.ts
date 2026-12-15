@@ -3,7 +3,15 @@
 // Datei direkt ausführen kann.
 import type { Aufgabe, AufgabenTyp, Modul, Regel } from './types';
 
-export const BEKANNTE_TYPEN: AufgabenTyp[] = ['komma', 'auswahl', 'richtigfalsch', 'luecke'];
+export const BEKANNTE_TYPEN: AufgabenTyp[] = [
+  'komma',
+  'auswahl',
+  'richtigfalsch',
+  'luecke',
+  'zuordnen',
+  'ordnen',
+  'karteikarte',
+];
 
 type Obj = Record<string, unknown>;
 const istObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -53,7 +61,7 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
       if (!istText(a.id)) f(`${wo}: Feld "id" fehlt.`);
       else if (aufgabenIds.has(a.id)) f(`${wo}: id kommt doppelt vor.`);
       else aufgabenIds.add(a.id);
-      if (!istText(a.erklaerung)) f(`${wo}: Feld "erklaerung" fehlt.`);
+      if (a.typ !== 'karteikarte' && !istText(a.erklaerung)) f(`${wo}: Feld "erklaerung" fehlt.`);
       if (!istText(a.regel)) f(`${wo}: Feld "regel" fehlt.`);
       else if (!regelIds.has(a.regel)) f(`${wo}: Regel "${a.regel}" gibt es in "regeln" nicht.`);
 
@@ -81,6 +89,38 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
           if (!Array.isArray(a.loesungen) || a.loesungen.length === 0 || !a.loesungen.every(istText)) {
             f(`${wo}: "loesungen" muss mindestens eine richtige Antwort enthalten.`);
           }
+          break;
+        case 'zuordnen': {
+          if (!istText(a.frage)) f(`${wo}: Feld "frage" fehlt.`);
+          const p = a.paare;
+          if (
+            !Array.isArray(p) || p.length < 2 || p.length > 6 ||
+            !p.every((x) => Array.isArray(x) && x.length === 2 && istText(x[0]) && istText(x[1]))
+          ) {
+            f(`${wo}: "paare" muss 2 bis 6 Paare der Form ["links", "rechts"] enthalten.`);
+          } else if (new Set(p.map((x: string[]) => x[1])).size !== p.length) {
+            f(`${wo}: Die rechten Seiten der Paare müssen verschieden sein.`);
+          }
+          break;
+        }
+        case 'ordnen': {
+          if (!istText(a.frage)) f(`${wo}: Feld "frage" fehlt.`);
+          const t = a.teile;
+          if (!Array.isArray(t) || t.length < 2 || t.length > 10 || !t.every(istText)) {
+            f(`${wo}: "teile" muss 2 bis 10 Texte enthalten.`);
+          } else if (a.alternativen !== undefined) {
+            const sortiert = (x: string[]) => [...x].map((s) => s.toLowerCase()).sort().join('|');
+            const ok =
+              Array.isArray(a.alternativen) &&
+              a.alternativen.every((alt: unknown) => Array.isArray(alt) && alt.every(istText) && sortiert(alt) === sortiert(t));
+            if (!ok) f(`${wo}: Jede Alternative muss genau dieselben Teile enthalten wie "teile".`);
+          }
+          break;
+        }
+        case 'karteikarte':
+          if (!istText(a.vorne)) f(`${wo}: Feld "vorne" fehlt.`);
+          if (!istText(a.hinten)) f(`${wo}: Feld "hinten" fehlt.`);
+          if (a.sprache !== undefined && !istText(a.sprache)) f(`${wo}: "sprache" muss Text sein, z. B. "en-GB".`);
           break;
         case 'richtigfalsch':
           if (!istText(a.aussage)) f(`${wo}: Feld "aussage" fehlt.`);

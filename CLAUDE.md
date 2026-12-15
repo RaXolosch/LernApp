@@ -39,7 +39,10 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
   - `auswahl`: `frage`, `optionen` (2–4), `richtig` (Index ab 0).
   - `richtigfalsch`: `aussage`, `richtig` (true/false).
   - `luecke`: `frage`, `loesungen` (alle richtigen Schreibweisen; Groß/klein egal, ein vorangestelltes Pronomen wie „wir …“ wird akzeptiert).
-  - später: `zuordnen`, `ordnen`, `karteikarte`, Generator-Module (`"typ": "generator"`).
+  - `zuordnen`: `frage`, `paare` (2–6 × ["links", "rechts"], rechte Seiten verschieden).
+  - `ordnen`: `frage`, `teile` (richtige Reihenfolge), optional `alternativen` (weitere richtige Reihenfolgen, Groß/klein egal).
+  - `karteikarte`: `vorne`, `hinten`, optional `sprache` (z. B. "en-GB" fürs Vorlesen); `erklaerung` hier optional.
+  - später: Generator-Module (`"typ": "generator"`).
 - Beispiel im Detail: PLAN.md → „Modul-Format“.
 
 ## Phasen

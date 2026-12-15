@@ -12,7 +12,8 @@ export type Regel = {
 type AufgabeBasis = {
   id: string;
   regel: string;
-  erklaerung: string;
+  /** Pflicht – außer bei Karteikarten. */
+  erklaerung?: string;
 };
 
 /** Satz mit Kommas an den richtigen Stellen; "(,)" = erlaubt, aber nicht nötig. */
@@ -39,7 +40,38 @@ export type LueckeAufgabe = AufgabeBasis & {
   loesungen: string[];
 };
 
-export type Aufgabe = KommaAufgabe | AuswahlAufgabe | RichtigFalschAufgabe | LueckeAufgabe;
+/** Paare verbinden: [links, rechts]. Die rechte Seite wird gemischt. */
+export type ZuordnenAufgabe = AufgabeBasis & {
+  typ: 'zuordnen';
+  frage: string;
+  paare: [string, string][];
+};
+
+/** Teile in die richtige Reihenfolge bringen. `teile` = richtige Reihenfolge. */
+export type OrdnenAufgabe = AufgabeBasis & {
+  typ: 'ordnen';
+  frage: string;
+  teile: string[];
+  /** weitere richtige Reihenfolgen (gleiche Teile, Groß/klein egal) */
+  alternativen?: string[][];
+};
+
+/** Vorderseite, umdrehen, selbst bewerten. `sprache` (z. B. "en-GB") fürs Vorlesen der Vorderseite. */
+export type KarteikarteAufgabe = AufgabeBasis & {
+  typ: 'karteikarte';
+  vorne: string;
+  hinten: string;
+  sprache?: string;
+};
+
+export type Aufgabe =
+  | KommaAufgabe
+  | AuswahlAufgabe
+  | RichtigFalschAufgabe
+  | LueckeAufgabe
+  | ZuordnenAufgabe
+  | OrdnenAufgabe
+  | KarteikarteAufgabe;
 export type AufgabenTyp = Aufgabe['typ'];
 
 export type Modul = {

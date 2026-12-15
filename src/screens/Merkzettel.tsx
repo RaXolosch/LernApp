@@ -1,3 +1,4 @@
+import { markdownZuText, VorleseKnopf } from '../components/Vorlesen';
 import { fachStil, fachVars } from '../lib/faecher';
 import { Markdown } from '../lib/markdown';
 import type { Modul } from '../lib/types';
@@ -21,6 +22,9 @@ export function Merkzettel({ modul, onZurueck }: Props) {
           <h1>{modul.titel}</h1>
         </div>
       </section>
+      <div className="knopf-reihe">
+        <VorleseKnopf text={markdownZuText(modul.merkzettel)} />
+      </div>
       <article className="karte merkzettel">
         <Markdown text={modul.merkzettel} />
       </article>

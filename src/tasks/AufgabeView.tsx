@@ -2,9 +2,12 @@
 // Neuer Aufgabentyp = neue Komponente hier + Eintrag in lib/types.ts und lib/validate.ts.
 import type { Aufgabe } from '../lib/types';
 import { Auswahl } from './Auswahl';
+import { Karteikarte } from './Karteikarte';
 import { Komma } from './Komma';
 import { Luecke } from './Luecke';
+import { Ordnen } from './Ordnen';
 import { RichtigFalsch } from './RichtigFalsch';
+import { Zuordnen } from './Zuordnen';
 
 type Props = { aufgabe: Aufgabe; onAntwort: (richtig: boolean) => void };
 
@@ -18,5 +21,11 @@ export function AufgabeView({ aufgabe, onAntwort }: Props) {
       return <RichtigFalsch aufgabe={aufgabe} onAntwort={onAntwort} />;
     case 'luecke':
       return <Luecke aufgabe={aufgabe} onAntwort={onAntwort} />;
+    case 'zuordnen':
+      return <Zuordnen aufgabe={aufgabe} onAntwort={onAntwort} />;
+    case 'ordnen':
+      return <Ordnen aufgabe={aufgabe} onAntwort={onAntwort} />;
+    case 'karteikarte':
+      return <Karteikarte aufgabe={aufgabe} onAntwort={onAntwort} />;
   }
 }

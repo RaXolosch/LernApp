@@ -401,3 +401,72 @@ button { font: inherit; color: inherit; }
 .stand-ueben { background: var(--rot-hell); color: var(--rot); }
 .stand-fast { background: var(--orange-hell); color: var(--orange); }
 .stand-sitzt { background: var(--gruen-hell); color: var(--gruen); }
+
+/* Zuordnen */
+.zuordnen { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
+.zuordnen-spalte { display: flex; flex-direction: column; gap: 0.6rem; }
+.zuordnen-feld {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 60px; padding: 0.5rem 0.8rem; text-align: left;
+  border-radius: 14px; border: 2px solid transparent; background: var(--karte); box-shadow: var(--schatten);
+  cursor: pointer; font-size: 1rem; transition: transform 0.1s;
+}
+.zuordnen-feld:active:not(:disabled) { transform: scale(0.98); }
+.zuordnen-feld:disabled { cursor: default; color: var(--text); }
+.zuordnen-feld.gewaehlt { border-color: var(--akzent); background: var(--akzent-hell); }
+.zuordnen-feld.richtig { border-color: var(--gruen); background: var(--gruen-hell); }
+.zuordnen-feld.falsch { border-color: var(--rot); background: var(--rot-hell); }
+.zuordnen-nr {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 0.8rem; font-weight: 800; color: #fff; background: var(--text-leise);
+}
+.zuordnen-nr.leer { background: transparent; border: 2px dashed var(--rand); }
+.loesung-liste { margin-top: 0.8rem; }
+.loesung-liste p { margin: 0 0 0.3rem; font-weight: 650; }
+.loesung-liste ul { margin: 0; padding-left: 1.2rem; }
+.loesung-liste li.markiert strong { color: var(--rot); }
+
+/* Ordnen */
+.ordnen-antwort, .ordnen-pool { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ordnen-antwort {
+  min-height: 76px; padding: 0.7rem; margin-bottom: 1rem; align-items: center;
+  border-radius: var(--radius); border: 2px dashed var(--rand); background: var(--karte);
+}
+.ordnen-antwort.richtig { border: 2px solid var(--gruen); background: var(--gruen-hell); }
+.ordnen-antwort.falsch { border: 2px solid var(--rot); background: var(--rot-hell); }
+.ordnen-platzhalter { color: var(--text-leise); font-style: italic; }
+.ordnen-pool { margin-bottom: 1rem; }
+.ordnen-teil {
+  min-height: 52px; padding: 0.4rem 0.9rem; border-radius: 12px; border: none;
+  background: var(--karte); box-shadow: var(--schatten); font-size: 1.1rem; cursor: pointer;
+  animation: plopp 0.2s ease-out;
+}
+.ordnen-antwort .ordnen-teil { background: var(--akzent-hell); box-shadow: none; }
+.ordnen-teil:disabled { cursor: default; color: var(--text); }
+
+/* Karteikarte */
+.karteikarte {
+  min-height: 200px; margin-bottom: 1.1rem; padding: 1.5rem; border-radius: 22px;
+  background: var(--karte); box-shadow: var(--schatten-hoch);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem; text-align: center;
+}
+.karteikarte-vorne { display: flex; align-items: center; gap: 0.8rem; font-size: 1.5rem; font-weight: 700; }
+.karteikarte-hinten {
+  width: 100%; padding-top: 1rem; border-top: 2px dashed var(--rand);
+  font-size: 1.35rem; color: var(--akzent); font-weight: 650; animation: hochgleiten 0.25s ease-out;
+}
+.karteikarte.umgedreht { animation: umdrehen 0.35s ease-out; }
+@keyframes umdrehen { 0% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
+
+/* Vorlesen und „Erklär's mir anders“ */
+.knopf.vorlesen.aktiv { background: var(--akzent-hell); color: var(--akzent); }
+.anders-knopf { margin-top: 0.5rem; background: var(--karte); }
+.anders-box {
+  margin-top: 0.7rem; padding: 0.8rem 1rem; border-radius: 14px; background: var(--karte);
+  animation: hochgleiten 0.25s ease-out;
+}
+.anders-box .anders-titel { font-weight: 750; color: var(--akzent); }
+
+@media (max-width: 500px) {
+  .zuordnen { gap: 0.5rem; }
+  .zuordnen-feld { font-size: 0.9rem; padding: 0.4rem 0.5rem; }
+}

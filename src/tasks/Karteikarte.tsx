@@ -1,0 +1,54 @@
+import { useState } from 'react';
+import { VorleseKnopf } from '../components/Vorlesen';
+import type { KarteikarteAufgabe } from '../lib/types';
+
+type Props = { aufgabe: KarteikarteAufgabe; onAntwort: (richtig: boolean) => void };
+
+export function Karteikarte({ aufgabe, onAntwort }: Props) {
+  const [umgedreht, setUmgedreht] = useState(false);
+  const [bewertet, setBewertet] = useState<boolean | null>(null);
+
+  const bewerten = (gewusst: boolean) => {
+    if (bewertet !== null) return;
+    setBewertet(gewusst);
+    onAntwort(gewusst);
+  };
+
+  return (
+    <div className="aufgabe">
+      <p className="anweisung">Überleg dir die Antwort, dann dreh die Karte um und sei ehrlich zu dir.</p>
+      <div className={'karteikarte' + (umgedreht ? ' umgedreht' : '')}>
+        <div className="karteikarte-vorne">
+          <span>{aufgabe.vorne}</span>
+          <VorleseKnopf text={aufgabe.vorne} sprache={aufgabe.sprache} klein />
+        </div>
+        {umgedreht && <div className="karteikarte-hinten">{aufgabe.hinten}</div>}
+      </div>
+      {!umgedreht && (
+        <button type="button" className="knopf haupt gross" onClick={() => setUmgedreht(true)}>
+          🔄 Umdrehen
+        </button>
+      )}
+      {umgedreht && (
+        <div className="optionen zwei">
+          <button
+            type="button"
+            className={'option' + (bewertet === true ? ' richtig' : bewertet === false ? ' blass' : '')}
+            onClick={() => bewerten(true)}
+            disabled={bewertet !== null}
+          >
+            ✓ Gewusst
+          </button>
+          <button
+            type="button"
+            className={'option' + (bewertet === false ? ' falsch' : bewertet === true ? ' blass' : '')}
+            onClick={() => bewerten(false)}
+            disabled={bewertet !== null}
+          >
+            ✗ Nicht gewusst
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
