@@ -19,6 +19,7 @@ const FAECHER: Record<string, FachStil> = {
   kunst: { icon: '🎨', hell: '#d0531f', dunkel: '#ff9c6e' },
   religion: { icon: '🕊️', hell: '#5a6b8c', dunkel: '#a9b8d6' },
   powi: { icon: '⚖️', hell: '#3d7a9c', dunkel: '#86c2e3' },
+  arbeitslehre: { icon: '🔧', hell: '#6b7a2a', dunkel: '#bccb6a' },
 };
 const ALIAS: Record<string, string> = {
   mathematik: 'mathe',
@@ -28,6 +29,8 @@ const ALIAS: Record<string, string> = {
   ethik: 'religion',
   politikundwirtschaft: 'powi',
   politik: 'powi',
+  politikwirtschaft: 'powi',
+  al: 'arbeitslehre',
 };
 const ERSATZ: Omit<FachStil, 'icon'>[] = [
   { hell: '#2f6fdf', dunkel: '#7ea6ff' },

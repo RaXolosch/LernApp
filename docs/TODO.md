@@ -1,0 +1,299 @@
+# Lern-App – To-do
+
+Stand: 2026-12-15
+
+Alles, was in der Lern-App noch umgesetzt wird. Claude Code arbeitet die Punkte in dieser Reihenfolge ab; der Gesamtplan steht in `PLAN.md`.
+
+## Reihenfolge
+
+1. **Bug: Fehler-Auswertung der Probearbeit** (Abschnitt 12, Unterpunkt)
+2. **Alle Fächer stabil** – vorhandene Module fertig und fehlerfrei, plus Standard-Aufgabenpool pro Fach nach Lehrplan (Abschnitt 15)
+3. **Lernzeit-Messung** (Abschnitt 11)
+4. **Probearbeiten jedes Mal anders** (Abschnitt 12)
+5. **Kalender für Klassenarbeiten** (Abschnitt 13)
+6. **Belohnungssystem** (Abschnitte 1–10)
+7. **Sammelkarten** als Bonus (Abschnitt 14)
+
+## Grundidee Belohnungssystem
+
+- Alles läuft lokal in der App (localStorage), kein Server, keine Zusatzkosten: **0 €**.
+- Zwei Werte: **XP** (nur für Level, wird nie ausgegeben) und **Münzen** (werden im Shop ausgegeben).
+- Münzen gibt es fürs Lernen. Die wichtigste echte Belohnung ist **Qustodio-Extrazeit**, die ein Elternteil nach Bestätigung von Hand in der Qustodio-Eltern-App einträgt.
+- Tägliche Aufgaben sorgen für einen festen Rhythmus, ein Streak hält ihn bei der Stange.
+
+## 1. Tägliche Aufgaben (Daily Quests)
+
+Jeden Tag 3 zufällige Aufgaben aus einem Pool, Reset um Mitternacht.
+
+| Aufgabe | Münzen | XP |
+|---|---|---|
+| Löse 15 Aufgaben richtig | 10 | 20 |
+| Mach die fällige Wiederholungsrunde | 10 | 20 |
+| Schaffe ein Modul mit mind. 80 % | 15 | 30 |
+| Übe 10 Minuten aktiv | 10 | 20 |
+| Fehler-Runde: 5 alte Fehler richtig lösen | 15 | 30 |
+| Neues Thema anfangen (1 Runde) | 10 | 20 |
+
+- **Alle 3 erledigt → Tagesbonus:** +15 Münzen und eine kleine „Truhe“ (Zufall: 5–25 Münzen oder ein Avatar-Teil).
+- Ziel: Ein normaler Lerntag bringt etwa **50 Münzen**.
+
+## 2. Münzen pro Aufgabe
+
+- Richtige Antwort: 1 Münze
+- Richtige Antwort in einem Schwach-Thema: 2 Münzen
+- Gemeisterte Aufgaben (z. B. 5× in Folge richtig) bringen 0 Münzen, damit nicht das Leichte gefarmt wird
+- **Tageslimit:** max. 80 Münzen pro Tag aus allen Quellen
+
+## 3. Streak
+
+- Ein Tag zählt, wenn mindestens 1 Daily Quest erledigt ist.
+- Meilensteine: 3 Tage +10, 7 Tage +30, 14 Tage +60, 30 Tage +150 Münzen und ein Abzeichen.
+- **Streak-Schutz:** 1 Freeze pro Woche automatisch (für Krankheit, Ausflug, Wochenende). Weitere Freezes im Shop für 30 Münzen.
+
+## 4. Wochen- und Sonder-Boni
+
+- **Wochentruhe:** an 5 von 7 Tagen alle Daily Quests erledigt → +100 Münzen.
+- **Klassenarbeits-Modus:** 3 Tage vor einer eingetragenen Arbeit doppelte Münzen für das passende Thema.
+- **Gute Note:** Note eintragen, Eltern bestätigen per PIN → Bonus (z. B. 1 = 150, 2 = 100, 3 = 50 Münzen).
+
+## 5. Level
+
+- XP aus Aufgaben und Quests, Level-Kurve: Level n braucht 100 × n XP.
+- Jedes Level schaltet etwas Virtuelles frei (Avatar-Teil, Farbe, Titel). Kostet nichts und motiviert trotzdem.
+
+## 6. Shop
+
+**Virtuell (kostenlos für euch):**
+
+- Avatar-Teile, Farbthemes für die App, Titel/Abzeichen, Konfetti-/Erfolgs-Effekte
+
+**Echt (braucht Eltern-Bestätigung, Preise im Eltern-Bereich änderbar):**
+
+| Belohnung | Preis | Limit |
+|---|---|---|
+| 15 Min. Extra-Bildschirmzeit (Qustodio) | 60 Münzen | max. 30 Min./Tag, 2 Std./Woche |
+| Wunschessen aussuchen | 200 Münzen | 1×/Woche |
+| Filmabend: Film aussuchen | 150 Münzen | 1×/Woche |
+| 30 Min. später ins Bett (Wochenende) | 150 Münzen | 1×/Woche |
+| Optional: 1 € Taschengeld-Extra | 250 Münzen | frei |
+
+Rechnung: Bei ~50 Münzen am Tag reicht das für knapp 15 Min. Extrazeit täglich, oder man spart für die größeren Sachen. Nach 1–2 Wochen nachjustieren.
+
+## 7. Einlösen (Qustodio-Ablauf)
+
+Qustodio lässt sich nicht automatisch ansteuern, deshalb läuft es über Gutscheine:
+
+1. Kind kauft „15 Min. Extrazeit“ → App erstellt einen **Gutschein** mit Status *offen*.
+2. Auf der Startseite und im Eltern-Bereich erscheint ein Hinweis „1 Gutschein offen“.
+3. Elternteil trägt die Extrazeit in der Qustodio-Eltern-App ein (geht nur, wenn ein Tageslimit gesetzt ist; gilt nur für den aktuellen Tag).
+4. Im Eltern-Bereich (PIN) auf **Erledigt** oder **Abgelehnt** tippen. Bei *Abgelehnt* gibt es die Münzen zurück.
+
+## 8. Fairness und Schutz
+
+- Münzen nur für richtige Antworten, mit Tageslimit
+- **Anti-Raten:** sehr schnelle Antworten (< 1,5 s) mit hoher Fehlerquote bringen keine Münzen
+- Eltern-PIN für Preise, Limits, Einlösen und Noten
+- **Datum-Trick abfangen:** letztes Nutzungsdatum speichern; springt das Datum zurück, gibt es keine Quests/Belohnungen
+- **Daten sichern:** Safari kann Website-Daten nach längerer Nichtnutzung löschen. Deshalb die App als Web-App auf den Home-Bildschirm legen und im Eltern-Bereich **Export/Import** (Backup-Code oder Datei) einbauen
+- Transaktions-Log für alles, was Münzen bewegt (taugt gleich für die Statistiken)
+
+## 9. Technik (für Claude Code)
+
+Datenmodell (TypeScript, gespeichert mit Versionsnummer):
+
+```ts
+type Wallet = { coins: number; xp: number; level: number };
+type DailyState = { date: string; questIds: string[]; done: string[]; bonusClaimed: boolean; coinsToday: number };
+type Streak = { current: number; best: number; lastActiveDate: string; freezes: number };
+type ShopItem = { id: string; name: string; price: number; kind: 'virtual' | 'real'; limitPerDay?: number; limitPerWeek?: number };
+type Redemption = { id: string; itemId: string; createdAt: string; status: 'offen' | 'erledigt' | 'abgelehnt' };
+type Tx = { at: string; amount: number; reason: string };
+```
+
+Vorgeschlagene Dateien:
+
+- `src/rewards/engine.ts` – Regeln zum Verdienen (pro Aufgabe, Limits, Anti-Raten)
+- `src/rewards/quests.ts` – Quest-Pool, Tagesauswahl, Reset
+- `src/rewards/streak.ts` – Streak, Freezes, Meilensteine
+- `src/rewards/shop.ts` – Shop, Limits, Gutscheine
+- `src/rewards/storage.ts` – Speichern, Migration, Export/Import
+- UI: Tagesübersicht auf der Startseite, Shop-Seite, Eltern-Bereich-Erweiterung
+
+## 10. Umsetzungs-Checkliste
+
+- [ ] Datenmodell + Speicherung (Versionsnummer, Export/Import)
+- [ ] Münzen/XP für richtige Antworten, Tageslimit, Anti-Raten
+- [ ] Daily Quests + Mitternachts-Reset + Tagesbonus/Truhe
+- [ ] Streak + Freeze + Meilensteine
+- [ ] Startseite: Tagesübersicht (Quests, Münzen, Streak)
+- [ ] Level + virtuelle Freischaltungen
+- [ ] Shop (virtuell)
+- [ ] Shop (echt) + Gutscheine + Eltern-Bereich mit PIN
+- [ ] Wochentruhe, Klassenarbeits-Bonus, Noten-Bonus
+- [ ] Preise nach 1–2 Wochen Testlauf anpassen
+
+## 11. Lernzeit-Messung
+
+Die App misst die aktive Lernzeit pro Modul und zeigt sie live und in der Statistik an. Sie gehört zum ersten Umsetzungsschritt, weil Quests („10 Minuten aktiv“), Statistiken und Eltern-Bereich darauf aufbauen.
+
+**Anzeige im Modul:** oben klein „Heute: 12:34“ plus die Zeit der aktuellen Runde.
+
+**Nur aktive Zeit zählt:**
+
+- Pause nach 60 s ohne Eingabe, weiter bei der nächsten Eingabe
+- Stopp, wenn die App in den Hintergrund geht oder das iPad gesperrt wird (Page Visibility API)
+- Sitzungen unter 10 s werden verworfen
+
+**Statistik-Seite (Kind und Eltern-Bereich):**
+
+- Zeit pro Modul: heute, diese Woche, gesamt
+- Wochenbalken: Lernminuten pro Tag
+- Ø Zeit pro Aufgabe je Modul (zeigt, wo es hakt)
+- Vor Klassenarbeiten: geübte Zeit für das Thema, z. B. „schon 1 Std. 20 Min.“
+
+**Datenmodell:**
+
+```ts
+type Session = { id: string; moduleId: string; start: string; activeMs: number; tasks: number; correct: number };
+```
+
+Datei: `src/stats/timer.ts` (Timer, Inaktivität, Sichtbarkeit) und `src/stats/sessions.ts` (Speichern, Auswertung).
+
+- [ ] Timer mit Inaktivitäts-Pause und Sichtbarkeits-Stopp
+- [ ] Sitzungs-Log speichern (mit Export/Import)
+- [ ] Live-Anzeige im Modul
+- [ ] Statistik-Seite: pro Modul, Wochenbalken, Ø Zeit pro Aufgabe
+- [ ] Gleiche Zahlen im Eltern-Bereich
+
+## 12. Probearbeiten: jedes Mal anders
+
+Jede Probearbeit wird neu zusammengestellt, sodass keine zwei gleich sind. Die Aufgaben kommen aus Pools und Generatoren statt aus fertigen Tests.
+
+**So entsteht die Abwechslung:**
+
+- **Aufgaben-Pools pro Thema:** viel mehr Aufgaben als eine Arbeit braucht (Faustregel: mind. 3–5× so viele). Die Markdown-Tests in `material/klassenarbeiten` werden zu Pools zerlegt, nicht 1:1 abgespielt.
+- **Generatoren mit Zufallswerten:** Mathe-Aufgaben aus Vorlagen mit neuen Zahlen (z. B. Brüche, Prozent, Gleichungen), inkl. automatisch berechneter Lösung. Bei Deutsch/Englisch: Satzbanken, aus denen Sätze gezogen werden.
+- **Mischen:** Reihenfolge der Aufgaben und der Antwortmöglichkeiten wird jedes Mal neu gemischt.
+- **Keine Wiederholung:** die Aufgaben der letzten 3 Probearbeiten zum selben Thema werden ausgeschlossen, solange der Pool groß genug ist.
+- **Abdeckung:** jede Probearbeit enthält jedes Unterthema der Klassenarbeit mind. einmal, damit trotz Zufall nichts fehlt.
+- **Schwächen gewichtet:** bis zu 30 % der Aufgaben aus Themen mit vielen Fehlern.
+- **Seed speichern:** jede Probearbeit bekommt eine Kennung, damit man sie hinterher genau so wieder ansehen und besprechen kann.
+- **Lösungen getrennt:** Lösungsblatt erst nach Abgabe, auf eigener Seite.
+
+```ts
+type PracticeTest = { id: string; seed: number; topicIds: string[]; itemIds: string[]; createdAt: string; score?: number };
+```
+
+Dateien: `src/exam/pool.ts` (Pools, Ausschluss, Gewichtung), `src/exam/generators/` (Aufgaben-Generatoren pro Fach), `src/exam/builder.ts` (Probearbeit zusammenstellen).
+
+- [ ] Vorhandene Markdown-Tests in Aufgaben-Pools umwandeln
+- [ ] Generatoren für Mathe (Zufallszahlen + Lösung)
+- [ ] Satzbanken für Deutsch/Englisch
+- [ ] Builder: Abdeckung, Mischen, Ausschluss der letzten 3, Schwächen-Gewichtung
+- [ ] Seed/Kennung speichern + Ansicht alter Probearbeiten
+- [ ] Warnung, wenn ein Pool zu klein für Abwechslung ist
+
+### Fehler-Auswertung nach der Abgabe (Bug, zuerst beheben)
+
+**Bekanntes Problem:** Nach einer Probearbeit werden die Fehler nicht richtig angezeigt, und die richtige Lösung fehlt.
+
+**So soll es aussehen:**
+
+- Nach „Abgeben“ kommt eine Auswertungsseite mit **jeder** Aufgabe: Aufgabe, eigene Antwort, richtig/falsch (grün/rot) und bei Fehlern die **richtige Lösung** direkt darunter.
+- Wo sinnvoll eine kurze Erklärung (z. B. die Kommaregel oder der Rechenweg).
+- Oben: Punkte, Prozent, Note-Schätzung und ein Filter „Nur Fehler anzeigen“.
+- Jede falsche Aufgabe landet automatisch im Pool der Fehler-Runde.
+- Die Auswertung bleibt gespeichert und ist über die Kennung der Probearbeit später wieder abrufbar.
+
+**Mögliche Ursachen, die Claude Code prüfen soll:**
+
+- Antworten werden zu streng verglichen (Leerzeichen, Groß-/Kleinschreibung, Satzzeichen, 0,5 vs. 0.5 vs. 1/2)
+- Die richtige Lösung wird beim Zusammenstellen der Probearbeit nicht mitgespeichert (v. a. bei generierten Aufgaben)
+- Die Antworten des Kindes gehen beim Abgeben verloren, weil der Zustand zurückgesetzt wird
+- Die Auswertung zeigt nur die Punktzahl, aber nicht die einzelnen Aufgaben
+
+- [ ] Ursache finden und beheben
+- [ ] Auswertungsseite mit eigener Antwort, richtig/falsch und Lösung
+- [ ] Toleranter Antwort-Vergleich (Normalisierung) pro Aufgabentyp
+- [ ] Fehler automatisch in den Pool der Fehler-Runde
+- [ ] Tests: je Aufgabentyp eine richtige und eine falsche Antwort durchspielen
+
+## 13. Kalender für Klassenarbeiten
+
+Klassenarbeiten werden direkt in der App über einen Kalender eingetragen statt nur als JSON-Datei unter `material/klassenarbeiten`. Countdown, Tagesplan und Probearbeit funktionieren dann automatisch auch für eingetragene Arbeiten.
+
+- **Monatsansicht** als eigene Seite (oder aufklappbar auf der Startseite); Tage mit Arbeit farbig nach Fach, Lerntage mit Punkt.
+- **Tag antippen** → Formular: Fach, Titel, Themen per Häkchen aus den vorhandenen Modulen des Fachs.
+- **Eingetragene Arbeit antippen** → bearbeiten, verschieben, löschen; nach der Arbeit Note eintragen (→ Noten-Bonus).
+- **Speichern** in der App-Datenbank (`src/lib/db.ts`, Dexie), zusätzlich zu den JSON-Dateien; beide Quellen werden zusammengeführt.
+- **Spickzettel:** bei Kalender-Arbeiten automatisch aus den Regeln der gewählten Module; handgeschriebene Spickzettel weiter über die JSON-Datei.
+- Eintragen und Löschen optional hinter Eltern-PIN.
+
+- [ ] Datenmodell: `Klassenarbeit` aus der DB, gleiche Form wie aus JSON (`src/lib/types.ts`)
+- [ ] Zusammenführen von DB- und JSON-Arbeiten in `src/lib/content.ts` / `klassenarbeit.ts`
+- [ ] Kalender-Seite mit Monatsansicht und Markierungen
+- [ ] Formular zum Anlegen/Bearbeiten/Löschen
+- [ ] Automatischer Spickzettel aus Modul-Regeln
+- [ ] Note nach der Arbeit eintragen
+
+## 14. Bonus für später: Sammelkarten
+
+Kommt erst, wenn die App mit allen Fächern stabil läuft. Die Karten bauen auf Münzen, XP und Truhen auf, deshalb muss dafür nichts am Kern umgebaut werden.
+
+**Stil:** düstere Gothic-Sci-Fi mit eigenen Kreaturen und Fraktionen, z. B. „Orden der Kommaregeln“ gegen „Schwarm der Rechtschreibfehler“. Keine Original-Warhammer-Figuren oder -Logos.
+
+| Seltenheit | Rahmenfarbe | Drop-Chance | Effekt |
+|---|---|---|---|
+| Gewöhnlich | Grau | 60 % | keiner |
+| Selten | Blau | 25 % | leichter Rand-Glanz |
+| Episch | Lila | 12 % | Schimmer |
+| Legendär | Gold | 3 % | Glitzern + Aufdeck-Animation |
+
+**Woher kommen Karten:**
+
+- Tagestruhe (alle 3 Daily Quests erledigt)
+- Wochentruhe und Level-Aufstiege (mind. „Selten“)
+- Klassenarbeits-Endboss besiegt bzw. gute Note → garantiert „Episch“ oder besser
+- **Foto-Karten:** eigene bemalte Minis fotografieren, Eltern bestätigen per PIN → neue Karte
+
+**Aufbau einer Karte:** feste SVG-Vorlage (Rahmen, Name, Seltenheit, ATK/DEF, Fach). Nur das Motiv in der Mitte wird getauscht: gezeichnet (SVG), generiert oder Foto. Am Anfang reichen Platzhalter.
+
+**Doppelte Karten:** in Münzen umtauschen (Gewöhnlich 2, Selten 5, Episch 15, Legendär 50).
+
+- [ ] Datenmodell: Card, Sammlung, Drop-Tabelle
+- [ ] SVG-Kartenvorlage mit 4 Seltenheitsrahmen
+- [ ] Sammelalbum-Seite (gesammelt / fehlt, Fortschritt pro Set)
+- [ ] Truhen-Öffnen mit Aufdeck-Animation
+- [ ] Foto-Karten im Eltern-Bereich anlegen
+- [ ] Erstes Set mit 12–20 Karten (Motive nach und nach)
+
+## 15. Standard-Aufgabenpool pro Fach (nach Lehrplan)
+
+Jedes Fach bekommt einen Grundstock an Fragen und Aufgaben, der den Stoff der 7. Klasse abdeckt, unabhängig von einzelnen Klassenarbeiten. Damit kann jederzeit geübt werden, und Probearbeiten haben genug Material für Abwechslung (Abschnitt 12).
+
+**Stand jetzt:** Inhalte gibt es nur für Deutsch (3 Module), Mathe (4), Englisch (1) und Musik (1).
+
+**Grundlage:**
+
+- Hessisches Kerncurriculum Sekundarstufe I, Realschule, Jahrgang 7/8 (Realschulzweig). Für Deutsch, Mathe und Englisch liegt es schon als JSON in `material/kerncurriculum-hessen/`, mit Links zu allen PDFs in der README. Englisch: Das Kerncurriculum nennt keine Grammatik und keine Vokabeln, die müssen aus dem Schulbuch kommen.
+- Besser noch: Stoffverteilungsplan / Schulcurriculum der Schule oder die Themenübersicht der Lehrkräfte, falls verfügbar
+- Inhaltsverzeichnisse der Schulbücher, die tatsächlich benutzt werden
+
+**Pro Fach:**
+
+1. Themenliste für das Schuljahr anlegen (Halbjahr 1 / 2), als `material/lehrplan/<fach>.json` (nicht unter `src/content`, sonst lädt die App die Datei als Modul); Buchfotos unter `material/schulbuecher/<fach>/`. Fertig: Biologie, Religion, Spanisch (Arbeitsheft), Deutsch-Rechtschreibung, Englisch (Workbook)
+2. Pro Thema ein Modul mit Regeln, Erklärung und Aufgaben in 3 Schwierigkeitsstufen
+3. Ziel pro Thema: mind. 30–50 Aufgaben bzw. ein Generator (Mathe), damit Probearbeiten nicht wiederholen
+4. Mix aus Aufgabentypen: Auswahl, Lückentext, freie Eingabe, Zuordnen, Karteikarten
+5. Abdeckungs-Übersicht: welche Lehrplan-Themen schon Module haben und welche fehlen (auch im Eltern-Bereich sichtbar)
+
+**Reihenfolge der Fächer:** Hauptfächer zuerst (Deutsch, Mathe, Englisch), dann die Nebenfächer mit Klassenarbeiten bzw. Tests.
+
+- [ ] Fehlende Inhaltsverzeichnisse fotografieren (liegen in der Schule): Mathebuch, Deutschbuch, Englisch-Schülerbuch Lighthouse 3, Spanisch-Schülerbuch ¿Qué pasa? 1; dazu klären, welche Kapitel Bio und Religion in Klasse 7 drankommen
+- [ ] Themenliste pro Fach (`material/lehrplan/<fach>.json`), dazu klären, welche Kapitel in Klasse 7 drankommen
+- [ ] Abdeckungs-Übersicht in der App (Thema → Modul vorhanden / fehlt)
+- [ ] Deutsch: fehlende Themen als Module
+- [ ] Mathe: fehlende Themen als Module + Generatoren
+- [ ] Englisch: fehlende Themen als Module (Grammatik, Vokabeln pro Unit)
+- [ ] Nebenfächer nach Bedarf
+- [ ] `scripts/check-content.ts` erweitern: Mindestanzahl Aufgaben pro Thema prüfen

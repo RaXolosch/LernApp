@@ -2,6 +2,8 @@
 
 Stand: 2026-12-15 · Quelle: Claude-Dokument „Lern-App – Projektplan“, Tab „Plan“
 
+**Offene Aufgaben und Reihenfolge:** siehe `docs/TODO.md` (Quelle: Claude-Dokument „Lern-App – To-do“). Vor jeder Sitzung lesen und dort die Reihenfolge einhalten.
+
 Eine Lern-App für das iPad (7. Klasse), die als Web-App läuft, aufs Home-Bildschirm kommt und Stück für Stück um neue Module erweitert wird. Gebaut wird sie am PC mit Claude Code, in 6 Phasen. Nach Phase 1 ist sie schon benutzbar.
 
 ## Technik
