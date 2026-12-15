@@ -3,8 +3,16 @@
   "fach": "Mathe",
   "titel": "Prozentrechnung",
   "klasse": 7,
-  "merkzettel": "## Die drei Größen\n- **Grundwert G:** das Ganze (100 %)\n- **Prozentsatz p:** wie viel Prozent\n- **Prozentwert W:** der Anteil in Euro, Stück …\n\n## Formeln\n- **W = G · p : 100** (Prozentwert)\n- **G = W · 100 : p** (Grundwert)\n- **p = W · 100 : G** (Prozentsatz)\n\n## Trick: über 1 %\n- 1 % von 240 € = 2,40 € → 15 % = 15 · 2,40 € = 36 €\n\n## Wichtige Werte\n- 50 % = 1/2 · 25 % = 1/4 · 10 % = 1/10 · 75 % = 3/4\n\n**Merkspruch:** Erst 1 %, dann den Rest.",
+  "merkzettel": "## Die drei Größen\n- **Grundwert G:** das Ganze (100 %)\n- **Prozentsatz p:** wie viel Prozent\n- **Prozentwert W:** der Anteil in Euro, Stück …\n\n## Formeln\n- **W = G · p : 100** (Prozentwert)\n- **G = W · 100 : p** (Grundwert)\n- **p = W · 100 : G** (Prozentsatz)\n\n## Trick: über 1 %\n- 1 % von 240 € = 2,40 € → 15 % = 15 · 2,40 € = 36 €\n\n## Wichtige Werte\n- 50 % = 1/2 · 25 % = 1/4 · 10 % = 1/10 · 75 % = 3/4\n\n**Merkspruch:** Erst 1 %, dann den Rest.\n\n## Prozent als Bruch\n- 1 % = 1/100 = 0,01 · 10 % = 1/10 · 20 % = 1/5\n\n## Rabatt und Aufschlag\n- **Rabatt:** Preis − Prozentwert (oder Preis · 0,8 bei 20 %)\n- **Aufschlag:** Preis + Prozentwert (oder Preis · 1,1 bei 10 %)",
   "regeln": [
+    {
+      "id": "grundlagen",
+      "titel": "Prozent, Bruch, Dezimalzahl",
+      "text": "Prozent heißt „von Hundert“: 1 % = 1/100 = 0,01. Jeder Prozentsatz lässt sich als Bruch oder Dezimalzahl schreiben.",
+      "beispiel": "25 % = 25/100 = 1/4 = 0,25",
+      "merkspruch": "Prozent = Hundertstel.",
+      "anders": "Stell dir 100 Kästchen vor. 25 % heißt: 25 von den 100 Kästchen sind bunt – das ist ein Viertel."
+    },
     {
       "id": "prozentwert",
       "titel": "Prozentwert",
@@ -28,15 +36,641 @@
       "beispiel": "30 € von 120 € → 30 · 100 : 120 = 25 %",
       "merkspruch": "Teil durch Ganzes, mal 100.",
       "anders": "Rechne erst, welcher Bruchteil es ist (30 von 120 = 1/4), und mach daraus Prozent (1/4 = 25 %)."
+    },
+    {
+      "id": "rabatt",
+      "titel": "Rabatt und Preiserhöhung",
+      "text": "Bei Rabatt zieht man den Prozentwert ab, bei einer Erhöhung zählt man ihn dazu. Schneller: 20 % Rabatt = man zahlt 80 % vom Preis.",
+      "beispiel": "80 € mit 25 % Rabatt: 25 % = 20 € → 80 € − 20 € = 60 €",
+      "merkspruch": "Rabatt: abziehen. Aufschlag: dazuzählen.",
+      "anders": "Rechne erst aus, wie viel Euro der Rabatt ist (Prozentwert). Dann ziehst du ihn vom alten Preis ab."
     }
   ],
   "aufgaben": [
-    { "id": "g-w", "typ": "generator", "regel": "prozentwert", "art": "prozentwert" },
-    { "id": "g-g", "typ": "generator", "regel": "grundwert", "art": "grundwert" },
-    { "id": "g-p", "typ": "generator", "regel": "prozentsatz", "art": "prozentsatz" },
-    { "id": "p1", "typ": "auswahl", "regel": "grundwert", "frage": "„20 % von 80 € sind 16 €.“ Was ist hier der Grundwert?", "optionen": ["80 €", "20 %", "16 €"], "richtig": 0, "erklaerung": "Der Grundwert ist das Ganze: 80 €. 20 % ist der Prozentsatz, 16 € der Prozentwert." },
-    { "id": "p2", "typ": "richtigfalsch", "regel": "prozentwert", "aussage": "50 % ist die Hälfte.", "richtig": true, "erklaerung": "Richtig – 50 % = 50/100 = 1/2." },
-    { "id": "p3", "typ": "auswahl", "regel": "prozentwert", "frage": "Wie viel sind 25 % als Bruch?", "optionen": ["1/4", "1/25", "2/5"], "richtig": 0, "erklaerung": "25 % = 25/100 = 1/4." },
-    { "id": "p4", "typ": "auswahl", "regel": "prozentwert", "frage": "Mit welcher Formel berechnest du den Prozentwert?", "optionen": ["W = G · p : 100", "W = G : p · 100", "W = p : G"], "richtig": 0, "erklaerung": "W = G · p : 100 – Grundwert mal Prozentsatz, geteilt durch 100." }
+    {
+      "id": "g-w",
+      "typ": "generator",
+      "regel": "prozentwert",
+      "art": "prozentwert"
+    },
+    {
+      "id": "g-g",
+      "typ": "generator",
+      "regel": "grundwert",
+      "art": "grundwert"
+    },
+    {
+      "id": "g-p",
+      "typ": "generator",
+      "regel": "prozentsatz",
+      "art": "prozentsatz"
+    },
+    {
+      "id": "p1",
+      "typ": "auswahl",
+      "regel": "grundwert",
+      "frage": "„20 % von 80 € sind 16 €.“ Was ist hier der Grundwert?",
+      "optionen": [
+        "80 €",
+        "20 %",
+        "16 €"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Grundwert ist das Ganze: 80 €. 20 % ist der Prozentsatz, 16 € der Prozentwert."
+    },
+    {
+      "id": "p2",
+      "typ": "richtigfalsch",
+      "regel": "prozentwert",
+      "aussage": "50 % ist die Hälfte.",
+      "richtig": true,
+      "erklaerung": "Richtig – 50 % = 50/100 = 1/2."
+    },
+    {
+      "id": "p3",
+      "typ": "auswahl",
+      "regel": "prozentwert",
+      "frage": "Wie viel sind 25 % als Bruch?",
+      "optionen": [
+        "1/4",
+        "1/25",
+        "2/5"
+      ],
+      "richtig": 0,
+      "erklaerung": "25 % = 25/100 = 1/4."
+    },
+    {
+      "id": "p4",
+      "typ": "auswahl",
+      "regel": "prozentwert",
+      "frage": "Mit welcher Formel berechnest du den Prozentwert?",
+      "optionen": [
+        "W = G · p : 100",
+        "W = G : p · 100",
+        "W = p : G"
+      ],
+      "richtig": 0,
+      "erklaerung": "W = G · p : 100 – Grundwert mal Prozentsatz, geteilt durch 100."
+    },
+    {
+      "id": "gl1",
+      "typ": "auswahl",
+      "regel": "grundlagen",
+      "frage": "Was bedeutet das Wort „Prozent“?",
+      "optionen": [
+        "von Hundert",
+        "von Tausend",
+        "von Zehn"
+      ],
+      "richtig": 0,
+      "erklaerung": "Prozent kommt aus dem Lateinischen: pro centum = von Hundert."
+    },
+    {
+      "id": "gl2",
+      "typ": "auswahl",
+      "regel": "grundlagen",
+      "frage": "Wie viel sind 10 % als Bruch?",
+      "optionen": [
+        "1/10",
+        "1/100",
+        "10/10"
+      ],
+      "richtig": 0,
+      "erklaerung": "10 % = 10/100 = 1/10."
+    },
+    {
+      "id": "gl3",
+      "typ": "auswahl",
+      "regel": "grundlagen",
+      "frage": "Wie viel sind 75 % als Bruch?",
+      "optionen": [
+        "3/4",
+        "7/5",
+        "1/75"
+      ],
+      "richtig": 0,
+      "erklaerung": "75 % = 75/100 = 3/4."
+    },
+    {
+      "id": "gl4",
+      "typ": "luecke",
+      "regel": "grundlagen",
+      "frage": "Schreib 1/5 in Prozent. (Nur die Zahl)",
+      "loesungen": [
+        "20 %",
+        "20",
+        "20%"
+      ],
+      "erklaerung": "1/5 = 20/100 = 20 %."
+    },
+    {
+      "id": "gl5",
+      "typ": "luecke",
+      "regel": "grundlagen",
+      "frage": "Schreib 0,35 in Prozent. (Nur die Zahl)",
+      "loesungen": [
+        "35 %",
+        "35",
+        "35%"
+      ],
+      "erklaerung": "0,35 = 35/100 = 35 %."
+    },
+    {
+      "id": "gl6",
+      "typ": "luecke",
+      "regel": "grundlagen",
+      "frage": "Schreib 8 % als Dezimalzahl.",
+      "loesungen": [
+        "0,08",
+        "0.08"
+      ],
+      "erklaerung": "8 % = 8/100 = 0,08."
+    },
+    {
+      "id": "gl7",
+      "typ": "zuordnen",
+      "regel": "grundlagen",
+      "frage": "Welcher Bruch gehört zu welchem Prozentsatz?",
+      "paare": [
+        [
+          "50 %",
+          "1/2"
+        ],
+        [
+          "25 %",
+          "1/4"
+        ],
+        [
+          "20 %",
+          "1/5"
+        ],
+        [
+          "10 %",
+          "1/10"
+        ],
+        [
+          "75 %",
+          "3/4"
+        ]
+      ],
+      "erklaerung": "Diese fünf solltest du auswendig können – damit rechnest du vieles im Kopf."
+    },
+    {
+      "id": "gl8",
+      "typ": "richtigfalsch",
+      "regel": "grundlagen",
+      "aussage": "100 % ist immer das Ganze.",
+      "richtig": true,
+      "erklaerung": "Genau: 100 % = 100/100 = 1, also alles."
+    },
+    {
+      "id": "gl9",
+      "typ": "richtigfalsch",
+      "regel": "grundlagen",
+      "aussage": "0,5 % ist dasselbe wie die Hälfte.",
+      "richtig": false,
+      "erklaerung": "Die Hälfte ist 50 %. 0,5 % ist nur ein halbes Hundertstel."
+    },
+    {
+      "id": "gl10",
+      "typ": "ordnen",
+      "regel": "grundlagen",
+      "frage": "Ordne vom Kleinsten zum Größten.",
+      "teile": [
+        "5 %",
+        "1/10",
+        "0,25",
+        "1/2",
+        "75 %"
+      ],
+      "erklaerung": "5 % = 0,05 · 1/10 = 0,1 · 0,25 · 1/2 = 0,5 · 75 % = 0,75."
+    },
+    {
+      "id": "w1",
+      "typ": "luecke",
+      "regel": "prozentwert",
+      "frage": "Wie viel sind 10 % von 70 €? (in €)",
+      "loesungen": [
+        "7 €",
+        "7",
+        "7€"
+      ],
+      "erklaerung": "10 % ist ein Zehntel: 70 € : 10 = 7 €."
+    },
+    {
+      "id": "w2",
+      "typ": "luecke",
+      "regel": "prozentwert",
+      "frage": "Wie viel sind 50 % von 36 Kindern?",
+      "loesungen": [
+        "18 Kinder",
+        "18"
+      ],
+      "erklaerung": "50 % ist die Hälfte: 36 : 2 = 18."
+    },
+    {
+      "id": "w3",
+      "typ": "luecke",
+      "regel": "prozentwert",
+      "frage": "Wie viel sind 25 % von 200 g? (in g)",
+      "loesungen": [
+        "50 g",
+        "50",
+        "50g"
+      ],
+      "erklaerung": "25 % ist ein Viertel: 200 g : 4 = 50 g."
+    },
+    {
+      "id": "w4",
+      "typ": "luecke",
+      "regel": "prozentwert",
+      "frage": "Wie viel ist 1 % von 350 €? (in €)",
+      "loesungen": [
+        "3,50 €",
+        "3,5",
+        "3,5 €",
+        "3,5€",
+        "3.5",
+        "3.5 €",
+        "3.5€",
+        "3.50",
+        "3.50 €",
+        "3.50€",
+        "3,50",
+        "3,50€"
+      ],
+      "erklaerung": "1 % = ein Hundertstel: 350 € : 100 = 3,50 €."
+    },
+    {
+      "id": "w5",
+      "typ": "luecke",
+      "regel": "prozentwert",
+      "frage": "In einer Klasse sind 25 Kinder. 40 % haben ein Haustier. Wie viele Kinder sind das?",
+      "loesungen": [
+        "10 Kinder",
+        "10"
+      ],
+      "erklaerung": "1 % von 25 = 0,25 → 40 % = 40 · 0,25 = 10 Kinder."
+    },
+    {
+      "id": "w6",
+      "typ": "luecke",
+      "regel": "prozentwert",
+      "frage": "Ein Handy kostet 300 €. Du bekommst 15 % Rabatt. Wie viel Euro sparst du?",
+      "loesungen": [
+        "45 €",
+        "45",
+        "45€"
+      ],
+      "erklaerung": "1 % = 3 € → 15 % = 15 · 3 € = 45 €."
+    },
+    {
+      "id": "w7",
+      "typ": "auswahl",
+      "regel": "prozentwert",
+      "frage": "Welche Rechnung passt zu „30 % von 60 €“?",
+      "optionen": [
+        "60 · 30 : 100",
+        "60 : 30 · 100",
+        "30 · 100 : 60"
+      ],
+      "richtig": 0,
+      "erklaerung": "W = G · p : 100 = 60 · 30 : 100 = 18 €."
+    },
+    {
+      "id": "w8",
+      "typ": "auswahl",
+      "regel": "prozentwert",
+      "frage": "Was ist mehr: 20 % von 50 € oder 50 % von 20 €?",
+      "optionen": [
+        "Beides gleich viel",
+        "20 % von 50 €",
+        "50 % von 20 €"
+      ],
+      "richtig": 0,
+      "erklaerung": "20 % von 50 € = 10 € und 50 % von 20 € = 10 €. Man darf Grundwert und Prozentsatz tauschen!"
+    },
+    {
+      "id": "w9",
+      "typ": "richtigfalsch",
+      "regel": "prozentwert",
+      "aussage": "5 % von 80 € sind 4 €.",
+      "richtig": true,
+      "erklaerung": "1 % = 0,80 € → 5 % = 5 · 0,80 € = 4 €."
+    },
+    {
+      "id": "w10",
+      "typ": "richtigfalsch",
+      "regel": "prozentwert",
+      "aussage": "30 % von 90 € sind 30 €.",
+      "richtig": false,
+      "erklaerung": "1 % = 0,90 € → 30 % = 30 · 0,90 € = 27 €."
+    },
+    {
+      "id": "w11",
+      "typ": "luecke",
+      "regel": "prozentwert",
+      "frage": "Von 800 Besuchern im Zoo sind 35 % Kinder. Wie viele Kinder sind das?",
+      "loesungen": [
+        "280 Kinder",
+        "280"
+      ],
+      "erklaerung": "1 % = 8 → 35 % = 35 · 8 = 280."
+    },
+    {
+      "id": "w12",
+      "typ": "ordnen",
+      "regel": "prozentwert",
+      "frage": "Bring die Rechenschritte für „15 % von 240 €“ in die richtige Reihenfolge.",
+      "teile": [
+        "Grundwert 240 €",
+        "1 % = 2,40 €",
+        "15 % = 15 · 2,40 €",
+        "= 36 €"
+      ],
+      "erklaerung": "Erst 1 % ausrechnen (240 € : 100), dann mal 15."
+    },
+    {
+      "id": "w13",
+      "typ": "zuordnen",
+      "regel": "prozentwert",
+      "frage": "„Von 500 € spart Mia 20 %, das sind 100 €.“ Was ist was?",
+      "paare": [
+        [
+          "500 €",
+          "Grundwert"
+        ],
+        [
+          "20 %",
+          "Prozentsatz"
+        ],
+        [
+          "100 €",
+          "Prozentwert"
+        ]
+      ],
+      "erklaerung": "Grundwert = das Ganze, Prozentsatz = die Prozentzahl, Prozentwert = der Anteil."
+    },
+    {
+      "id": "gw1",
+      "typ": "luecke",
+      "regel": "grundwert",
+      "frage": "10 % sind 8 €. Wie viel sind 100 %? (in €)",
+      "loesungen": [
+        "80 €",
+        "80",
+        "80€"
+      ],
+      "erklaerung": "10 % = 8 € → 100 % = 10 · 8 € = 80 €."
+    },
+    {
+      "id": "gw2",
+      "typ": "luecke",
+      "regel": "grundwert",
+      "frage": "25 % der Klasse sind 6 Kinder. Wie viele Kinder sind in der Klasse?",
+      "loesungen": [
+        "24 Kinder",
+        "24"
+      ],
+      "erklaerung": "25 % = 1/4 → das Ganze ist 4 · 6 = 24."
+    },
+    {
+      "id": "gw3",
+      "typ": "luecke",
+      "regel": "grundwert",
+      "frage": "1 % sind 3 €. Wie viel sind 100 %? (in €)",
+      "loesungen": [
+        "300 €",
+        "300",
+        "300€"
+      ],
+      "erklaerung": "100 % = 100 · 3 € = 300 €."
+    },
+    {
+      "id": "gw4",
+      "typ": "luecke",
+      "regel": "grundwert",
+      "frage": "Tim spart 30 % seines Taschengelds, das sind 6 €. Wie viel Taschengeld bekommt er? (in €)",
+      "loesungen": [
+        "20 €",
+        "20",
+        "20€"
+      ],
+      "erklaerung": "1 % = 6 € : 30 = 0,20 € → 100 % = 20 €."
+    },
+    {
+      "id": "gw5",
+      "typ": "auswahl",
+      "regel": "grundwert",
+      "frage": "40 % sind 20 €. Was rechnest du zuerst?",
+      "optionen": [
+        "1 % ausrechnen: 20 € : 40 = 0,50 €",
+        "20 € · 40 rechnen",
+        "40 − 20 rechnen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Erst auf 1 %: 20 € : 40 = 0,50 €. Dann mal 100 = 50 €."
+    },
+    {
+      "id": "gw6",
+      "typ": "richtigfalsch",
+      "regel": "grundwert",
+      "aussage": "50 % sind 15 €. Dann sind 100 % = 30 €.",
+      "richtig": true,
+      "erklaerung": "50 % ist die Hälfte – das Ganze ist doppelt so viel: 30 €."
+    },
+    {
+      "id": "gw7",
+      "typ": "richtigfalsch",
+      "regel": "grundwert",
+      "aussage": "20 % sind 10 €. Dann sind 100 % = 200 €.",
+      "richtig": false,
+      "erklaerung": "20 % = 1/5 → das Ganze ist 5 · 10 € = 50 €."
+    },
+    {
+      "id": "gw8",
+      "typ": "luecke",
+      "regel": "grundwert",
+      "frage": "Bei einer Umfrage haben 45 Kinder „Ja“ gesagt. Das sind 15 %. Wie viele Kinder wurden befragt?",
+      "loesungen": [
+        "300 Kinder",
+        "300"
+      ],
+      "erklaerung": "1 % = 45 : 15 = 3 → 100 % = 300."
+    },
+    {
+      "id": "gw9",
+      "typ": "auswahl",
+      "regel": "grundwert",
+      "frage": "„20 % von welcher Zahl sind 16?“ Was ist hier gesucht?",
+      "optionen": [
+        "Grundwert",
+        "Prozentwert",
+        "Prozentsatz"
+      ],
+      "richtig": 0,
+      "erklaerung": "Gesucht ist das Ganze – der Grundwert (hier 80)."
+    },
+    {
+      "id": "ps1",
+      "typ": "luecke",
+      "regel": "prozentsatz",
+      "frage": "Wie viel Prozent sind 25 € von 100 €? (Nur die Zahl)",
+      "loesungen": [
+        "25 %",
+        "25",
+        "25%"
+      ],
+      "erklaerung": "Bei 100 als Grundwert ist es einfach: 25 von 100 = 25 %."
+    },
+    {
+      "id": "ps2",
+      "typ": "luecke",
+      "regel": "prozentsatz",
+      "frage": "12 von 48 Kindern fahren mit dem Bus. Wie viel Prozent sind das? (Nur die Zahl)",
+      "loesungen": [
+        "25 %",
+        "25",
+        "25%"
+      ],
+      "erklaerung": "12/48 = 1/4 = 25 %."
+    },
+    {
+      "id": "ps3",
+      "typ": "luecke",
+      "regel": "prozentsatz",
+      "frage": "Wie viel Prozent sind 9 von 30? (Nur die Zahl)",
+      "loesungen": [
+        "30 %",
+        "30",
+        "30%"
+      ],
+      "erklaerung": "p = 9 · 100 : 30 = 30 %."
+    },
+    {
+      "id": "ps4",
+      "typ": "luecke",
+      "regel": "prozentsatz",
+      "frage": "Lena hat 18 von 20 Punkten. Wie viel Prozent sind das? (Nur die Zahl)",
+      "loesungen": [
+        "90 %",
+        "90",
+        "90%"
+      ],
+      "erklaerung": "18/20 = 90/100 = 90 %."
+    },
+    {
+      "id": "ps5",
+      "typ": "auswahl",
+      "regel": "prozentsatz",
+      "frage": "Mit welcher Formel berechnest du den Prozentsatz?",
+      "optionen": [
+        "p = W · 100 : G",
+        "p = G · 100 : W",
+        "p = W · G : 100"
+      ],
+      "richtig": 0,
+      "erklaerung": "Teil durch Ganzes, mal 100: p = W · 100 : G."
+    },
+    {
+      "id": "ps6",
+      "typ": "richtigfalsch",
+      "regel": "prozentsatz",
+      "aussage": "7 von 7 Aufgaben richtig sind 100 %.",
+      "richtig": true,
+      "erklaerung": "Alles richtig = das Ganze = 100 %."
+    },
+    {
+      "id": "ps7",
+      "typ": "auswahl",
+      "regel": "prozentsatz",
+      "frage": "Ein Pulli kostete 40 €, jetzt kostet er 30 €. Um wie viel Prozent ist er billiger geworden?",
+      "optionen": [
+        "25 %",
+        "10 %",
+        "75 %",
+        "30 %"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er ist 10 € billiger. 10 € von 40 € = 1/4 = 25 %."
+    },
+    {
+      "id": "ps8",
+      "typ": "richtigfalsch",
+      "regel": "prozentsatz",
+      "aussage": "Wenn der Prozentwert größer ist als der Grundwert, sind es mehr als 100 %.",
+      "richtig": true,
+      "erklaerung": "Stimmt – z. B. 60 € von 50 € = 120 %."
+    },
+    {
+      "id": "r1",
+      "typ": "luecke",
+      "regel": "rabatt",
+      "frage": "Eine Jacke kostet 80 €. Es gibt 25 % Rabatt. Was kostet sie jetzt? (in €)",
+      "loesungen": [
+        "60 €",
+        "60",
+        "60€"
+      ],
+      "erklaerung": "25 % von 80 € = 20 € → 80 € − 20 € = 60 €."
+    },
+    {
+      "id": "r2",
+      "typ": "luecke",
+      "regel": "rabatt",
+      "frage": "Ein Spiel kostet 50 €. Der Preis steigt um 10 %. Was kostet es jetzt? (in €)",
+      "loesungen": [
+        "55 €",
+        "55",
+        "55€"
+      ],
+      "erklaerung": "10 % von 50 € = 5 € → 50 € + 5 € = 55 €."
+    },
+    {
+      "id": "r3",
+      "typ": "auswahl",
+      "regel": "rabatt",
+      "frage": "Ein Preis sinkt um 20 %. Wie viel Prozent vom alten Preis zahlst du noch?",
+      "optionen": [
+        "80 %",
+        "20 %",
+        "120 %"
+      ],
+      "richtig": 0,
+      "erklaerung": "100 % − 20 % = 80 %."
+    },
+    {
+      "id": "r4",
+      "typ": "richtigfalsch",
+      "regel": "rabatt",
+      "aussage": "Erst 10 % teurer, dann wieder 10 % billiger – dann kostet es wieder genauso viel wie am Anfang.",
+      "richtig": false,
+      "erklaerung": "100 € → 110 € → 110 € − 11 € = 99 €. Die 10 % beziehen sich beim zweiten Mal auf einen größeren Grundwert!"
+    },
+    {
+      "id": "r5",
+      "typ": "luecke",
+      "regel": "rabatt",
+      "frage": "Ein Fahrrad kostet 400 €. Im Sale ist es 30 % billiger. Was kostet es jetzt? (in €)",
+      "loesungen": [
+        "280 €",
+        "280",
+        "280€"
+      ],
+      "erklaerung": "30 % von 400 € = 120 € → 400 € − 120 € = 280 €."
+    },
+    {
+      "id": "r6",
+      "typ": "auswahl",
+      "regel": "rabatt",
+      "frage": "Welche Rechnung ergibt „300 € minus 15 %“?",
+      "optionen": [
+        "300 · 0,85",
+        "300 · 0,15",
+        "300 − 15"
+      ],
+      "richtig": 0,
+      "erklaerung": "Man zahlt noch 85 % = 0,85 vom Preis. 300 · 0,15 wäre nur der Rabatt."
+    }
   ]
 }
