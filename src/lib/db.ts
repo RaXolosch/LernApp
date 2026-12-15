@@ -3,6 +3,7 @@ import { Dexie, type EntityTable, type Table } from 'dexie';
 import { merkeAusgeblendet, setzeAusgeblendet, vergissAusgeblendet } from './ausgeblendet';
 import { naechsterZustand, type KartenZustand } from './lernkartei';
 import { setzeEigeneArbeiten } from './content';
+import type { LernEintrag } from './lernzeit';
 import type { Aufgabe, Klassenarbeit, Modul } from './types';
 
 export interface Profil {
@@ -55,6 +56,13 @@ export interface EigeneArbeit extends Klassenarbeit {
   profilId: number;
 }
 
+/** Aktive Lernzeit einer Runde in einem Modul. id = "<start>-<modulId>", damit Zwischenstände dieselbe Zeile überschreiben. */
+export interface LernZeile extends LernEintrag {
+  id: string;
+  profilId: number;
+  start: number;
+}
+
 export const db = new Dexie('lernapp') as Dexie & {
   profile: EntityTable<Profil, 'id'>;
   antworten: EntityTable<Antwort, 'id'>;
@@ -62,6 +70,7 @@ export const db = new Dexie('lernapp') as Dexie & {
   probearbeiten: EntityTable<ProbeErgebnis, 'id'>;
   ausgeblendet: Table<Ausgeblendet, [number, string, string]>;
   arbeiten: EntityTable<EigeneArbeit, 'id'>;
+  lernzeit: EntityTable<LernZeile, 'id'>;
 };
 
 db.version(1).stores({
@@ -120,6 +129,30 @@ db.version(5).stores({
   ausgeblendet: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
   arbeiten: 'id, profilId',
 });
+
+// Version 6: Lernzeit (nur aktive Zeit, pro Runde und Modul)
+db.version(6).stores({
+  profile: '++id, name',
+  antworten: '++id, profilId, [profilId+modulId], zeit',
+  karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  probearbeiten: '++id, profilId, [profilId+ziel]',
+  ausgeblendet: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  arbeiten: 'id, profilId',
+  lernzeit: 'id, profilId, [profilId+modulId], [profilId+datum]',
+});
+
+export async function speichereLernzeit(zeile: LernZeile) {
+  await db.lernzeit.put(zeile);
+}
+
+export async function lernzeitEintraege(profilId: number): Promise<LernZeile[]> {
+  return db.lernzeit.where('profilId').equals(profilId).toArray();
+}
+
+export async function lernzeitAm(profilId: number, datum: string): Promise<number> {
+  const liste = await db.lernzeit.where('[profilId+datum]').equals([profilId, datum]).toArray();
+  return liste.reduce((s, z) => s + z.aktivMs, 0);
+}
 
 /** Lädt die Kalender-Arbeiten eines Profils in den Speicher. */
 export async function ladeArbeiten(profilId: number) {
@@ -213,7 +246,8 @@ export async function kartenFuerModul(profilId: number, modulId: string): Promis
  * und Antworten (Statistik) dieses Moduls werden gelöscht. Andere Module bleiben.
  */
 export async function setzeModulZurueck(profilId: number, modulId: string) {
-  await db.transaction('rw', db.antworten, db.karten, db.probearbeiten, async () => {
+  await db.transaction('rw', [db.antworten, db.karten, db.probearbeiten, db.lernzeit], async () => {
+    await db.lernzeit.where('[profilId+modulId]').equals([profilId, modulId]).delete();
     await db.karten.where('[profilId+modulId]').equals([profilId, modulId]).delete();
     await db.antworten.where('[profilId+modulId]').equals([profilId, modulId]).delete();
     await db.probearbeiten.where('[profilId+ziel]').equals([profilId, `modul:${modulId}`]).delete();

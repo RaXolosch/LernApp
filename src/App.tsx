@@ -10,11 +10,13 @@ import { ProfilWahl } from './screens/ProfilWahl';
 import { Runde, type RundenArt } from './screens/Runde';
 import { Spickzettel } from './screens/Spickzettel';
 import { Start } from './screens/Start';
+import { Statistik } from './screens/Statistik';
 import { Uebungsblatt } from './screens/Uebungsblatt';
 
 type Ansicht =
   | { name: 'start' }
   | { name: 'kalender' }
+  | { name: 'statistik' }
   | { name: 'modul'; modulId: string }
   | { name: 'runde'; modulId: string; art: RundenArt; regel?: string }
   | { name: 'tagesplan'; arbeitId: string }
@@ -67,7 +69,9 @@ export function App() {
   const probeArbeit = ansicht.name === 'probe' && ansicht.quelle === 'arbeit' ? findeKlassenarbeit(ansicht.id) : undefined;
 
   let inhalt;
-  if (ansicht.name === 'kalender') {
+  if (ansicht.name === 'statistik') {
+    inhalt = <Statistik profil={profil} onZurueck={() => setAnsicht({ name: 'start' })} />;
+  } else if (ansicht.name === 'kalender') {
     inhalt = (
       <Kalender
         profil={profil}
@@ -132,6 +136,7 @@ export function App() {
         onTagesplan={(arbeitId) => setAnsicht({ name: 'tagesplan', arbeitId })}
         onProbe={(arbeitId) => setAnsicht({ name: 'probe', quelle: 'arbeit', id: arbeitId })}
         onKalender={() => setAnsicht({ name: 'kalender' })}
+        onStatistik={() => setAnsicht({ name: 'statistik' })}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);
           setProfil(null);

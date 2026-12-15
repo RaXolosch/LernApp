@@ -159,10 +159,10 @@ type Session = { id: string; moduleId: string; start: string; activeMs: number; 
 
 Datei: `src/stats/timer.ts` (Timer, Inaktivität, Sichtbarkeit) und `src/stats/sessions.ts` (Speichern, Auswertung).
 
-- [ ] Timer mit Inaktivitäts-Pause und Sichtbarkeits-Stopp
-- [ ] Sitzungs-Log speichern (mit Export/Import)
-- [ ] Live-Anzeige im Modul
-- [ ] Statistik-Seite: pro Modul, Wochenbalken, Ø Zeit pro Aufgabe
+- [x] Timer mit Inaktivitäts-Pause und Sichtbarkeits-Stopp
+- [x] Sitzungs-Log speichern (Export/Import kommt mit dem Backup im Eltern-Bereich)
+- [x] Live-Anzeige im Modul
+- [x] Statistik-Seite: pro Modul, Wochenbalken, Ø Zeit pro Aufgabe
 - [ ] Gleiche Zahlen im Eltern-Bereich
 
 ## 12. Probearbeiten: jedes Mal anders
@@ -212,7 +212,7 @@ Dateien: `src/exam/pool.ts` (Pools, Ausschluss, Gewichtung), `src/exam/generator
 - Die Antworten des Kindes gehen beim Abgeben verloren, weil der Zustand zurückgesetzt wird
 - Die Auswertung zeigt nur die Punktzahl, aber nicht die einzelnen Aufgaben
 
-- [ ] Ursache finden und beheben
+- [x] Ursache finden und beheben (eigene Antwort wurde nicht gespeichert)
 - [ ] Auswertungsseite mit eigener Antwort, richtig/falsch und Lösung
 - [ ] Toleranter Antwort-Vergleich (Normalisierung) pro Aufgabentyp
 - [ ] Fehler automatisch in den Pool der Fehler-Runde
@@ -229,12 +229,12 @@ Klassenarbeiten werden direkt in der App über einen Kalender eingetragen statt 
 - **Spickzettel:** bei Kalender-Arbeiten automatisch aus den Regeln der gewählten Module; handgeschriebene Spickzettel weiter über die JSON-Datei.
 - Eintragen und Löschen optional hinter Eltern-PIN.
 
-- [ ] Datenmodell: `Klassenarbeit` aus der DB, gleiche Form wie aus JSON (`src/lib/types.ts`)
-- [ ] Zusammenführen von DB- und JSON-Arbeiten in `src/lib/content.ts` / `klassenarbeit.ts`
-- [ ] Kalender-Seite mit Monatsansicht und Markierungen
-- [ ] Formular zum Anlegen/Bearbeiten/Löschen
-- [ ] Automatischer Spickzettel aus Modul-Regeln
-- [ ] Note nach der Arbeit eintragen
+- [x] Datenmodell: `Klassenarbeit` aus der DB, gleiche Form wie aus JSON (`src/lib/types.ts`)
+- [x] Zusammenführen von DB- und JSON-Arbeiten in `src/lib/content.ts` / `klassenarbeit.ts`
+- [x] Kalender-Seite mit Monatsansicht und Markierungen
+- [x] Formular zum Anlegen/Bearbeiten/Löschen
+- [x] Automatischer Spickzettel aus Modul-Regeln
+- [x] Note nach der Arbeit eintragen
 
 ## 14. Bonus für später: Sammelkarten
 

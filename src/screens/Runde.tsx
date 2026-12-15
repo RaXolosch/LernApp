@@ -6,8 +6,10 @@ import { findeModul } from '../lib/content';
 import { sichtbar } from '../lib/ausgeblendet';
 import { blendeAus, kartenFuerModul, speichereAntwort, type Karte, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
-import { fokusAktivitaet, fokusLesen, gelernteMinuten, istPauseFaellig, pauseGemacht } from '../lib/fokus';
+import { fokusAktivitaet, fokusLesen, istPauseFaellig, pauseGemacht } from '../lib/fokus';
 import { naechsterZustand, waehleAufgaben, waehleFehlerheft } from '../lib/lernkartei';
+import { uhrText } from '../lib/lernzeit';
+import { useLernzeit } from '../lib/useLernzeit';
 import { stufeAusFach } from '../lib/mathe/generatoren';
 import { tageBis } from '../lib/klassenarbeit';
 import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, planeTagesrunde, planeThemenrunde, type PlanAufgabe } from '../lib/tagesplan';
@@ -60,13 +62,10 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   // Lernkartei-Stand während der Runde (Schlüssel "modulId/aufgabeId") – daraus kommt die Stufe der Generator-Aufgaben
   const [karten, setKarten] = useState<Map<string, Karte>>(new Map());
   const [pause, setPause] = useState(false);
-  const [minuten, setMinuten] = useState(() => gelernteMinuten(fokusLesen(), Date.now()));
 
-  // Fokus-Timer: Lernzeit läuft ab Rundenstart, die Anzeige wird regelmäßig aufgefrischt.
+  // Fokus-Timer (Pause nach 10 Minuten): läuft ab Rundenstart.
   useEffect(() => {
     fokusAktivitaet();
-    const t = setInterval(() => setMinuten(gelernteMinuten(fokusLesen(), Date.now())), 15_000);
-    return () => clearInterval(t);
   }, []);
 
   // Runde aus der Lernkartei zusammenstellen: fällige zuerst, dann neue Aufgaben.
@@ -110,6 +109,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   }, [art, herkunft, profil.id, runde]);
 
   const aktuell = aufgaben?.[index];
+  const lernzeit = useLernzeit(profil.id, aktuell?.modul.id);
   const aufgabe = aktuell?.aufgabe;
   const ergebnis: boolean | null = ergebnisse[index] ?? null;
   const regel = aktuell && aktuell.modul.regeln.find((r) => r.id === aktuell.aufgabe.regel);
@@ -117,6 +117,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   const richtigZahl = ergebnisse.filter(Boolean).length;
 
   const beantwortet = (richtig: boolean) => {
+    lernzeit.gezaehlt(richtig);
     setErgebnisse((e) => {
       const neu = [...e];
       neu[index] = richtig;
@@ -133,8 +134,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         return neu;
       });
     }
-    const stand = fokusAktivitaet();
-    setMinuten(gelernteMinuten(stand, Date.now()));
+    fokusAktivitaet();
   };
 
   /** „Hatten wir noch nicht“: Aufgabe für dieses Kind ausblenden und aus der Runde nehmen – zählt nicht als Fehler. */
@@ -180,7 +180,6 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         onFertig={() => {
           pauseGemacht();
           fokusAktivitaet();
-          setMinuten(0);
           setPause(false);
         }}
       />
@@ -262,8 +261,8 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
             return <span key={i} className={k} />;
           })}
         </div>
-        <span className="fokus-anzeige" title="Gelernte Minuten seit der letzten Pause">
-          ⏱ {Math.floor(minuten)} Min.
+        <span className="fokus-anzeige" title="Heute gelernt (nur aktive Zeit)" aria-label={`Heute gelernt: ${uhrText(lernzeit.heuteMs)}`}>
+          ⏱ {uhrText(lernzeit.heuteMs)}
         </span>
         <span className="zaehler">
           {index + 1}/{aufgaben.length}

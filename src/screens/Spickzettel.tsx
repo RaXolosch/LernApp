@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { antwortenFuerModule, letzteProbe, type ProbeErgebnis, type Profil } from '../lib/db';
+import { antwortenFuerModule, letzteProbe, lernzeitEintraege, type ProbeErgebnis, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { schwacheThemen, tageBis, wannText, type ThemaFehler } from '../lib/klassenarbeit';
+import { dauerText, tagIso, zeitFuerModule } from '../lib/lernzeit';
 import type { Klassenarbeit } from '../lib/types';
 
 type Props = {
@@ -18,10 +19,15 @@ type Props = {
 export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZurueck }: Props) {
   const [schwach, setSchwach] = useState<ThemaFehler[] | null>(null);
   const [probe, setProbe] = useState<ProbeErgebnis | undefined>();
+  const [geuebt, setGeuebt] = useState(0);
 
   useEffect(() => {
     antwortenFuerModule(profil.id, arbeit.module).then((a) => setSchwach(schwacheThemen(arbeit, a)));
     letzteProbe(profil.id, `arbeit:${arbeit.id}`).then(setProbe);
+    // Lernzeit für die Module der Arbeit in den 14 Tagen davor
+    const [j, m, t] = arbeit.datum.split('-').map(Number);
+    const ab = tagIso(new Date(j, m - 1, t - 14).getTime());
+    lernzeitEintraege(profil.id).then((e) => setGeuebt(zeitFuerModule(e, arbeit.module, ab)));
   }, [arbeit, profil.id]);
 
   return (
@@ -42,6 +48,7 @@ export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZ
           <p className="modul-hero-hinweis">
             Die Arbeit ist {wannText(arbeit, Date.now())}.{tageBis(arbeit.datum, Date.now()) >= 0 && ' Du schaffst das! 💪'}
           </p>
+          {geuebt > 0 && <p className="spick-geuebt">⏱ Dafür schon {dauerText(geuebt)} geübt</p>}
         </div>
       </section>
 

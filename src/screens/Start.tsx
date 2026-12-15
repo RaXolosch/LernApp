@@ -18,6 +18,7 @@ type Props = {
   onTagesplan: (arbeitId: string) => void;
   onProbe: (arbeitId: string) => void;
   onKalender: () => void;
+  onStatistik: () => void;
   onProfilWechsel: () => void;
 };
 
@@ -29,7 +30,7 @@ function gruss(): string {
   return 'Guten Abend';
 }
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
   const [zuletzt, setZuletzt] = useState<string | null>(null);
@@ -88,6 +89,9 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           </button>
           <button type="button" className="knopf klein leise" onClick={onKalender}>
             📅 Kalender
+          </button>
+          <button type="button" className="knopf klein leise" onClick={onStatistik}>
+            📊 Lernzeit
           </button>
           <button type="button" className="knopf klein leise" onClick={onProfilWechsel}>
             Profil wechseln

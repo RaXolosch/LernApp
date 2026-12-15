@@ -744,3 +744,32 @@ button { font: inherit; color: inherit; }
 .noten-wahl { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .note-knopf { min-width: 56px; min-height: 56px; font-size: 1.3rem; }
 .kalender-speichern { margin-top: 1rem; }
+
+/* Lernzeit-Statistik */
+.stat-kacheln { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 1rem 0; }
+.stat-kachel { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem; }
+.stat-label { font-size: 0.85rem; color: var(--text-leise); }
+.stat-wert { font-size: 1.25rem; font-weight: 750; }
+.stat-woche h2, .stat-arbeiten h2, .stat-module h2 { margin-top: 0; }
+.stat-auswahl { min-height: 1.5em; margin: 0 0 0.6rem; }
+.stat-balken { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; height: 180px; }
+.stat-spalte {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-height: 48px;
+  background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: var(--text);
+}
+.stat-saeule-platz { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--rand); }
+.stat-saeule { width: 60%; max-width: 36px; background: var(--akzent); border-radius: 4px 4px 0 0; opacity: 0.75; }
+.stat-spalte.gewaehlt .stat-saeule { opacity: 1; }
+.stat-spalte.zukunft .stat-tag { opacity: 0.5; }
+.stat-tag { font-size: 0.85rem; color: var(--text-leise); }
+.stat-tag.heute { font-weight: 750; color: var(--text); }
+.stat-arbeiten { margin-top: 1.2rem; }
+.stat-arbeit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; border-left: 6px solid var(--akzent); }
+.stat-arbeit-zeit { font-weight: 650; }
+.stat-module { margin-top: 1.2rem; }
+.stat-tabelle { width: 100%; border-collapse: collapse; background: var(--karte); border-radius: var(--radius); overflow: hidden; }
+.stat-tabelle th, .stat-tabelle td { padding: 0.6rem 0.5rem; text-align: left; border-bottom: 1px solid var(--rand); font-size: 0.95rem; }
+.stat-tabelle th { font-size: 0.8rem; color: var(--text-leise); font-weight: 650; }
+.stat-tabelle td:not(:first-child), .stat-tabelle th:not(:first-child) { text-align: right; white-space: nowrap; }
+@media (max-width: 520px) { .stat-kacheln { grid-template-columns: 1fr; } }
+.spick-geuebt { margin: 0.3rem 0 0; font-weight: 650; }

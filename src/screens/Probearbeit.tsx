@@ -18,6 +18,7 @@ import {
   type ProbeGruppe,
 } from '../lib/probearbeit';
 import { AufgabeView } from '../tasks/AufgabeView';
+import { useLernzeit } from '../lib/useLernzeit';
 
 type Props = {
   titel: string;
@@ -67,6 +68,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   const [abbrechen, setAbbrechen] = useState(false);
   const [uebersprungen, setUebersprungen] = useState(0);
 
+  const lernzeit = useLernzeit(profil.id, phase === 'laeuft' ? aufgaben[index]?.modul.id : undefined);
   const richtig = ergebnisse.filter(Boolean).length;
   const note = noteFuer(richtig, aufgaben.length);
 
@@ -75,6 +77,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   }, [phase]);
 
   const beantwortet = (ok: boolean, antwort?: string) => {
+    lernzeit.gezaehlt(ok);
     const p = aufgaben[index];
     void speichereAntwort(profil.id, p.modul, p.aufgabe, ok);
     fokusAktivitaet();
