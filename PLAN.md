@@ -124,6 +124,6 @@ Mehrere Profile mit Spitzname und Avatar, jedes mit eigenem Fortschritt. Es werd
 - [ ] Node.js (LTS) installieren
 - [ ] Git installieren
 - [ ] GitHub-Konto anlegen, falls noch keins da ist
-- [x] Einen leeren Projektordner anlegen (hier: `Documents\[LernApp]`)
+- [x] Einen leeren Projektordner anlegen (hier: `Documents\LernApp`)
 
 Beim Installieren hilft Claude Code auch selbst.

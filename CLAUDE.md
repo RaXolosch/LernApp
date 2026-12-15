@@ -61,4 +61,3 @@ Phase für Phase arbeiten. Nach jeder Phase kurz zusammenfassen und fragen, ob e
 - Keine echten Namen oder persönlichen Daten speichern (nur Spitzname + Avatar).
 - Vite `base` muss zum GitHub-Pages-Pfad passen (`/<repo-name>/`).
 - Vor jedem Commit: `npm run build` muss ohne Fehler durchlaufen (prüft auch alle Modul-JSONs).
-- Der Ordnername enthält eckige Klammern (`[LernApp]`): in PowerShell `-LiteralPath` verwenden.
