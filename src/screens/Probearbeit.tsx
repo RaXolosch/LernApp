@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Konfetti } from '../components/Feier';
 import { Notenzeile } from '../components/Notenzeile';
-import { speichereAntwort, speichereProbe, type Profil } from '../lib/db';
+import { antwortenFuerModule, letzteProbenAufgaben, speichereAntwort, speichereProbe, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { fokusAktivitaet } from '../lib/fokus';
 import { ergebnisText, teileText } from '../lib/mathe/generatoren';
@@ -11,6 +11,8 @@ import {
   PROBE_STUFE,
   noteFuer,
   prozentFuer,
+  schwaecheJeGruppe,
+  vorratReicht,
   themenErgebnis,
   waehleProbe,
   wackelt,
@@ -57,7 +59,20 @@ function rueckschau({ aufgabe: a, erzeugt }: ProbeAufgabe): { frage: string; loe
 export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehlerheft }: Props) {
   const [versuch, setVersuch] = useState(0);
   // Einmal zusammenstellen und festhalten – sonst würde jedes Neuzeichnen neu mischen
-  const [aufgaben, setAufgaben] = useState<ProbeAufgabe[]>(() => waehleProbe(gruppen));
+  const [geladen, setAufgaben] = useState<ProbeAufgabe[] | null>(null);
+  const aufgaben = geladen ?? [];
+
+  // Zusammenstellen mit Blick auf die letzten 3 Probearbeiten und die bisherigen Fehler
+  const zusammenstellen = async () => {
+    const modulIds = [...new Set(gruppen.flatMap((g) => g.aufgaben.map((x) => x.modul.id)))];
+    const [kuerzlich, antworten] = await Promise.all([letzteProbenAufgaben(profil.id, ziel, 3), antwortenFuerModule(profil.id, modulIds)]);
+    setAufgaben(waehleProbe(gruppen, undefined, undefined, { kuerzlich, schwach: schwaecheJeGruppe(gruppen, antworten) }));
+  };
+
+  useEffect(() => {
+    void zusammenstellen();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [phase, setPhase] = useState<'start' | 'laeuft' | 'ende'>('start');
   const [index, setIndex] = useState(0);
   const [ergebnisse, setErgebnisse] = useState<boolean[]>([]);
@@ -95,7 +110,15 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   const abgeben = (alle: boolean[], gesamt: number) => {
     const r = alle.filter(Boolean).length;
     setMinuten(Math.max(1, Math.round((Date.now() - start.current) / 60_000)));
-    void speichereProbe({ profilId: profil.id, ziel, zeit: Date.now(), richtig: r, gesamt, note: noteFuer(r, gesamt) });
+    void speichereProbe({
+      profilId: profil.id,
+      ziel,
+      zeit: Date.now(),
+      richtig: r,
+      gesamt,
+      note: noteFuer(r, gesamt),
+      aufgaben: aufgaben.map((p) => `${p.modul.id}/${p.aufgabe.id}`),
+    });
     setPhase('ende');
   };
 
@@ -111,13 +134,16 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
 
   const nochmal = () => {
     setVersuch((v) => v + 1);
-    setAufgaben(waehleProbe(gruppen));
+    setAufgaben(null);
+    void zusammenstellen();
     setIndex(0);
     setErgebnisse([]);
     setAntworten([]);
     setUebersprungen(0);
     setPhase('start');
   };
+
+  if (geladen === null) return null;
 
   if (aufgaben.length === 0) {
     return (
@@ -150,6 +176,11 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
           <li>Ob es richtig war, siehst du erst am Ende</li>
           <li>Am Ende gibt es eine Note 🎓</li>
         </ul>
+        {!vorratReicht(gruppen).reicht && (
+          <p className="probe-hinweis">
+            ℹ️ Für dieses Thema gibt es erst {vorratReicht(gruppen).feste} Aufgaben – Probearbeiten können sich deshalb ähneln.
+          </p>
+        )}
         <p className="probe-tipp">Nimm dir Zeit und lies jede Aufgabe genau. Du kannst nichts kaputt machen!</p>
         <button
           type="button"

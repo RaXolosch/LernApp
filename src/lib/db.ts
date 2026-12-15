@@ -41,6 +41,8 @@ export interface ProbeErgebnis {
   richtig: number;
   gesamt: number;
   note: number;
+  /** Welche Aufgaben drankamen ("modulId/aufgabeId") – damit die nächsten Probearbeiten andere nehmen */
+  aufgaben?: string[];
 }
 
 /** Aufgabe, die das Kind mit „Hatten wir noch nicht“ ausgeblendet hat. */
@@ -209,6 +211,12 @@ export async function speichereProbe(e: Omit<ProbeErgebnis, 'id'>) {
 export async function letzteProbe(profilId: number, ziel: string): Promise<ProbeErgebnis | undefined> {
   const alle = await db.probearbeiten.where('[profilId+ziel]').equals([profilId, ziel]).sortBy('zeit');
   return alle.at(-1);
+}
+
+/** Aufgaben der letzten n Probearbeiten zu einem Ziel. */
+export async function letzteProbenAufgaben(profilId: number, ziel: string, n = 3): Promise<Set<string>> {
+  const alle = await db.probearbeiten.where('[profilId+ziel]').equals([profilId, ziel]).sortBy('zeit');
+  return new Set(alle.slice(-n).flatMap((p) => p.aufgaben ?? []));
 }
 
 /** Speichert eine Antwort und schiebt die Karte in der Lernkartei weiter. */

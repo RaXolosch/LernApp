@@ -187,11 +187,11 @@ type PracticeTest = { id: string; seed: number; topicIds: string[]; itemIds: str
 Dateien: `src/exam/pool.ts` (Pools, Ausschluss, Gewichtung), `src/exam/generators/` (Aufgaben-Generatoren pro Fach), `src/exam/builder.ts` (Probearbeit zusammenstellen).
 
 - [ ] Vorhandene Markdown-Tests in Aufgaben-Pools umwandeln
-- [ ] Generatoren für Mathe (Zufallszahlen + Lösung)
+- [x] Generatoren für Mathe (Zufallszahlen + Lösung)
 - [ ] Satzbanken für Deutsch/Englisch
-- [ ] Builder: Abdeckung, Mischen, Ausschluss der letzten 3, Schwächen-Gewichtung
+- [x] Builder: Abdeckung, Mischen, Ausschluss der letzten 3, Schwächen-Gewichtung
 - [ ] Seed/Kennung speichern + Ansicht alter Probearbeiten
-- [ ] Warnung, wenn ein Pool zu klein für Abwechslung ist
+- [x] Warnung, wenn ein Pool zu klein für Abwechslung ist
 
 ### Fehler-Auswertung nach der Abgabe (Bug, zuerst beheben)
 
