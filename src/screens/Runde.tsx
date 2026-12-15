@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Konfetti, Sterne } from '../components/Feier';
+import { Pause } from '../components/Pause';
 import { VorleseKnopf } from '../components/Vorlesen';
 import { kartenFuerModul, speichereAntwort, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
-import { waehleAufgaben } from '../lib/lernkartei';
+import { fokusAktivitaet, fokusLesen, gelernteMinuten, istPauseFaellig, pauseGemacht } from '../lib/fokus';
+import { waehleAufgaben, waehleFehlerheft } from '../lib/lernkartei';
 import type { Aufgabe, Modul } from '../lib/types';
 import { AufgabeView } from '../tasks/AufgabeView';
 
@@ -17,26 +19,44 @@ function sterneFuer(richtig: number, gesamt: number): number {
 
 const LOB = ['Super!', 'Richtig!', 'Genau!', 'Stark!', 'Klasse!', 'Volltreffer!'];
 
-type Props = { modul: Modul; profil: Profil; onEnde: () => void; onMerkzettel: () => void };
+export type RundenArt = 'normal' | 'fehlerheft';
 
-export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
+type Props = { modul: Modul; profil: Profil; art?: RundenArt; onEnde: () => void; onMerkzettel: () => void };
+
+export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: Props) {
   const [aufgaben, setAufgaben] = useState<Aufgabe[] | null>(null);
   const [index, setIndex] = useState(0);
   const [ergebnisse, setErgebnisse] = useState<boolean[]>([]);
   const [fertig, setFertig] = useState(false);
   const [runde, setRunde] = useState(0);
   const [anders, setAnders] = useState(false);
+  const [pause, setPause] = useState(false);
+  const [minuten, setMinuten] = useState(() => gelernteMinuten(fokusLesen(), Date.now()));
+
+  // Fokus-Timer: Lernzeit läuft ab Rundenstart, die Anzeige wird regelmäßig aufgefrischt.
+  useEffect(() => {
+    fokusAktivitaet();
+    const t = setInterval(() => setMinuten(gelernteMinuten(fokusLesen(), Date.now())), 15_000);
+    return () => clearInterval(t);
+  }, []);
 
   // Runde aus der Lernkartei zusammenstellen: fällige zuerst, dann neue Aufgaben.
+  // Im Fehlerheft nur Aufgaben, die zuletzt falsch waren.
   useEffect(() => {
     let abbruch = false;
     kartenFuerModul(profil.id, modul.id).then((karten) => {
-      if (!abbruch) setAufgaben(waehleAufgaben(modul.aufgaben, karten, RUNDEN_LAENGE, Date.now()));
+      if (abbruch) return;
+      const jetzt = Date.now();
+      setAufgaben(
+        art === 'fehlerheft'
+          ? waehleFehlerheft(modul.aufgaben, karten, RUNDEN_LAENGE)
+          : waehleAufgaben(modul.aufgaben, karten, RUNDEN_LAENGE, jetzt),
+      );
     });
     return () => {
       abbruch = true;
     };
-  }, [modul, profil.id, runde]);
+  }, [modul, profil.id, runde, art]);
 
   const aufgabe = aufgaben?.[index];
   const ergebnis: boolean | null = ergebnisse[index] ?? null;
@@ -50,10 +70,14 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
       return neu;
     });
     if (aufgabe) void speichereAntwort(profil.id, modul, aufgabe, richtig);
+    const stand = fokusAktivitaet();
+    setMinuten(gelernteMinuten(stand, Date.now()));
   };
 
   const weiter = () => {
     if (!aufgaben) return;
+    // Pause erst zwischen zwei Aufgaben, nie mitten in einer
+    if (istPauseFaellig(fokusLesen(), Date.now())) setPause(true);
     if (index + 1 >= aufgaben.length) setFertig(true);
     else {
       setIndex(index + 1);
@@ -69,6 +93,34 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
     setAnders(false);
     setRunde((r) => r + 1);
   };
+
+  if (pause) {
+    return (
+      <Pause
+        onFertig={() => {
+          pauseGemacht();
+          fokusAktivitaet();
+          setMinuten(0);
+          setPause(false);
+        }}
+      />
+    );
+  }
+
+  if (aufgaben && aufgaben.length === 0) {
+    return (
+      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(modul.fach)}>
+        <p className="leer-icon">📕✨</p>
+        <h1>Dein Fehlerheft ist leer!</h1>
+        <p className="ergebnis-text">Alle Fehler sind ausgebessert – stark!</p>
+        <div className="knopf-reihe">
+          <button type="button" className="knopf haupt gross" onClick={onEnde}>
+            Zurück
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   if (!aufgaben || !aufgabe) return null;
 
@@ -115,10 +167,15 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
             return <span key={i} className={k} />;
           })}
         </div>
+        <span className="fokus-anzeige" title="Gelernte Minuten seit der letzten Pause">
+          ⏱ {Math.floor(minuten)} Min.
+        </span>
         <span className="zaehler">
           {index + 1}/{aufgaben.length}
         </span>
       </header>
+
+      {art === 'fehlerheft' && <p className="runde-art">📕 Fehlerheft – Aufgaben, die zuletzt falsch waren</p>}
 
       <div key={`${runde}-${index}`} className={'aufgabe-rahmen' + (ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}>
         <AufgabeView aufgabe={aufgabe} onAntwort={beantwortet} />

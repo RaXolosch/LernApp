@@ -470,3 +470,56 @@ button { font: inherit; color: inherit; }
   .zuordnen { gap: 0.5rem; }
   .zuordnen-feld { font-size: 0.9rem; padding: 0.4rem 0.5rem; }
 }
+
+/* Fehlerheft */
+.fehlerheft { margin-top: 1.2rem; border-left: 5px solid var(--orange, #e08a1e); }
+.fehlerheft h2 { margin: 0 0 0.3rem; }
+.fehlerheft p { margin: 0; }
+.fehlerheft .knopf-reihe { margin-top: 0.9rem; }
+.runde-art { margin: 0.2rem 0 0.6rem; font-weight: 650; color: var(--text-leise); }
+.leer-icon { font-size: 3rem; margin: 1rem 0 0; }
+
+/* Fokus-Timer */
+.fokus-anzeige {
+  flex: none; font-size: 0.85rem; font-weight: 650; color: var(--text-leise);
+  padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--karte); white-space: nowrap;
+}
+.pause { padding-top: 2.5rem; }
+.pause-kreis {
+  width: 140px; height: 140px; margin: 0 auto 1rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: 3.5rem;
+  background: color-mix(in srgb, #3fae6a 18%, var(--karte));
+  animation: atmen 8s ease-in-out infinite;
+}
+@keyframes atmen { 0%, 100% { transform: scale(0.85); } 50% { transform: scale(1.08); } }
+.pause-text { font-size: 1.1rem; }
+.pause-tipp { font-weight: 650; }
+.pause-uhr { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 1rem 0; }
+
+/* Übungsblatt */
+.blatt-kopf { margin: 1rem 0; }
+.blatt-fach { margin: 0; font-weight: 700; color: var(--akzent); }
+.blatt-datum { color: var(--text-leise); }
+.blatt-liste { padding-left: 1.6rem; }
+.blatt-aufgabe { margin-bottom: 1.4rem; break-inside: avoid; }
+.blatt-anweisung { margin: 0; font-size: 0.85rem; color: var(--text-leise); }
+.blatt-text { margin: 0.15rem 0 0.4rem; font-size: 1.1rem; }
+.blatt-ankreuzen { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+.blatt-zuordnen { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.blatt-zuordnen ol, .blatt-zuordnen ul { margin: 0; padding-left: 1.4rem; }
+.blatt-zuordnen ul { list-style: none; padding-left: 0; }
+.blatt-teile { font-style: italic; }
+.blatt-linie { height: 2rem; border-bottom: 1.5px solid var(--rand); }
+.blatt-loesungen { margin-top: 2rem; padding-top: 1rem; border-top: 2px dashed var(--rand); }
+.blatt-loesungen ol { padding-left: 1.6rem; }
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff !important; color: #000 !important; }
+  .nicht-drucken { display: none !important; }
+  .seite { max-width: none; padding: 0; }
+  .karte { box-shadow: none; border: 1px solid #ccc; }
+  .blatt-fach, .blatt-anweisung, .blatt-datum { color: #444 !important; }
+  .blatt-linie { border-color: #999; }
+  .blatt-loesungen { break-before: page; border-top: none; }
+}

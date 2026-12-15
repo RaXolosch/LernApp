@@ -9,11 +9,13 @@ type Props = {
   modul: Modul;
   profil: Profil;
   onRunde: () => void;
+  onFehlerheft: () => void;
+  onBlatt: () => void;
   onMerkzettel: () => void;
   onZurueck: () => void;
 };
 
-export function ModulSeite({ modul, profil, onRunde, onMerkzettel, onZurueck }: Props) {
+export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onMerkzettel, onZurueck }: Props) {
   const [status, setStatus] = useState<ModulStatus | null>(null);
 
   useEffect(() => {
@@ -52,6 +54,26 @@ export function ModulSeite({ modul, profil, onRunde, onMerkzettel, onZurueck }: 
           📄 Merkzettel
         </button>
       </div>
+
+      {status && status.fehler > 0 && (
+        <section className="karte fehlerheft">
+          <div>
+            <h2>📕 Fehlerheft</h2>
+            <p>
+              {status.fehler === 1 ? '1 Aufgabe' : `${status.fehler} Aufgaben`} warten darauf, ausgebessert zu werden. Eine
+              Aufgabe verschwindet, wenn du sie 3-mal hintereinander richtig hast.
+            </p>
+          </div>
+          <div className="knopf-reihe">
+            <button type="button" className="knopf haupt" onClick={onFehlerheft}>
+              Fehler üben
+            </button>
+            <button type="button" className="knopf" onClick={onBlatt}>
+              🖨 Übungsblatt
+            </button>
+          </div>
+        </section>
+      )}
 
       <h2>Regeln</h2>
       <div className="regel-liste">

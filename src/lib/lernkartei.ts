@@ -92,3 +92,17 @@ export function waehleAufgaben<T extends { id: string }>(
   const auswahl = [...faelligSortiert, ...mischen(neu, zufall), ...restSortiert].slice(0, anzahl);
   return mischen(auswahl, zufall);
 }
+
+/** Runde aus dem Fehlerheft: nur Aufgaben mit imFehlerheft, die schwächsten (niedrigstes Fach) zuerst. */
+export function waehleFehlerheft<T extends { id: string }>(
+  aufgaben: T[],
+  karten: Map<string, KartenZustand>,
+  anzahl: number,
+  zufall: () => number = Math.random,
+): T[] {
+  const drin = aufgaben.filter((a) => karten.get(a.id)?.imFehlerheft === 1);
+  const sortiert = mischen(drin, zufall)
+    .sort((a, b) => karten.get(a.id)!.fach - karten.get(b.id)!.fach)
+    .slice(0, anzahl);
+  return mischen(sortiert, zufall);
+}

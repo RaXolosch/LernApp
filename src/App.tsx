@@ -4,10 +4,15 @@ import { aktivesProfilId, db, setzeAktivesProfil, speicherSichern, type Profil }
 import { Merkzettel } from './screens/Merkzettel';
 import { ModulSeite } from './screens/ModulSeite';
 import { ProfilWahl } from './screens/ProfilWahl';
-import { Runde } from './screens/Runde';
+import { Runde, type RundenArt } from './screens/Runde';
 import { Start } from './screens/Start';
+import { Uebungsblatt } from './screens/Uebungsblatt';
 
-type Ansicht = { name: 'start' } | { name: 'modul'; modulId: string } | { name: 'runde'; modulId: string };
+type Ansicht =
+  | { name: 'start' }
+  | { name: 'modul'; modulId: string }
+  | { name: 'runde'; modulId: string; art: RundenArt }
+  | { name: 'blatt'; modulId: string };
 
 export function App() {
   const [profil, setProfil] = useState<Profil | null | undefined>(undefined);
@@ -49,7 +54,7 @@ export function App() {
       <Start
         profil={profil}
         onModul={(modulId) => setAnsicht({ name: 'modul', modulId })}
-        onRunde={(modulId) => setAnsicht({ name: 'runde', modulId })}
+        onRunde={(modulId) => setAnsicht({ name: 'runde', modulId, art: 'normal' })}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);
           setProfil(null);
@@ -61,16 +66,22 @@ export function App() {
       <ModulSeite
         modul={modul}
         profil={profil}
-        onRunde={() => setAnsicht({ name: 'runde', modulId: modul.id })}
+        onRunde={() => setAnsicht({ name: 'runde', modulId: modul.id, art: 'normal' })}
+        onFehlerheft={() => setAnsicht({ name: 'runde', modulId: modul.id, art: 'fehlerheft' })}
+        onBlatt={() => setAnsicht({ name: 'blatt', modulId: modul.id })}
         onMerkzettel={() => setMerkzettel(modul.id)}
         onZurueck={() => setAnsicht({ name: 'start' })}
       />
     );
+  } else if (ansicht.name === 'blatt') {
+    inhalt = <Uebungsblatt modul={modul} profil={profil} onZurueck={() => setAnsicht({ name: 'modul', modulId: modul.id })} />;
   } else {
     inhalt = (
       <Runde
+        key={`${modul.id}-${ansicht.art}`}
         modul={modul}
         profil={profil}
+        art={ansicht.art}
         onEnde={() => setAnsicht({ name: 'modul', modulId: modul.id })}
         onMerkzettel={() => setMerkzettel(modul.id)}
       />
