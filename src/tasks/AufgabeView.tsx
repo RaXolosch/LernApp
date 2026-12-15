@@ -12,7 +12,7 @@ import { RichtigFalsch } from './RichtigFalsch';
 import { Zuordnen } from './Zuordnen';
 
 /** stufe: Schwierigkeit für Generator-Aufgaben (1–3); vorgabe: schon gezogene Zahlen (Probearbeit) */
-type Props = { aufgabe: Aufgabe; stufe?: Stufe; vorgabe?: ErzeugteAufgabe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: Aufgabe; stufe?: Stufe; vorgabe?: ErzeugteAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 export function AufgabeView({ aufgabe, stufe, vorgabe, onAntwort }: Props) {
   switch (aufgabe.typ) {

@@ -3,7 +3,7 @@ import { gleich, leseAntwort, zahlText } from '../lib/mathe/bruch';
 import { erzeuge, ergebnisTeil, ergebnisText, type ErzeugteAufgabe, type Stufe, type Teil } from '../lib/mathe/generatoren';
 import type { GeneratorAufgabe } from '../lib/types';
 
-type Props = { aufgabe: GeneratorAufgabe; stufe?: Stufe; vorgabe?: ErzeugteAufgabe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: GeneratorAufgabe; stufe?: Stufe; vorgabe?: ErzeugteAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 /** Zeigt Text und Brüche (Zähler über Nenner). */
 export function Term({ teile }: { teile: Teil[] }) {
@@ -50,7 +50,7 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
     setWarnung('');
     setErgebnis({ richtig, ungekuerzt: richtig && !gelesen.gekuerzt });
     setWegOffen(!richtig);
-    onAntwort(richtig);
+    onAntwort(richtig, eingabe.trim());
   };
 
   const taste = (zeichen: string) => {

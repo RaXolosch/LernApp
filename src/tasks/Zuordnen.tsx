@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { ZuordnenAufgabe } from '../lib/types';
 import { mischenAnders } from '../lib/zufall';
 
-type Props = { aufgabe: ZuordnenAufgabe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: ZuordnenAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 // Farben, an denen man sieht, was zusammengehört (zusätzlich eine Nummer).
 const FARBEN = ['#3b6fd8', '#e0712c', '#8a4fd6', '#0f9a8a', '#c9387f', '#7a8a1d'];
@@ -44,7 +44,10 @@ export function Zuordnen({ aufgabe, onAntwort }: Props) {
   const pruefen = () => {
     setGeprueft(true);
     setGewaehlt(null);
-    onAntwort(aufgabe.paare.every((_, i) => istRichtig(i)));
+    onAntwort(
+      aufgabe.paare.every((_, i) => istRichtig(i)),
+      aufgabe.paare.map(([l], i) => `${l} → ${zuordnung[i] !== null ? rechts[zuordnung[i]!] : "–"}${istRichtig(i) ? "" : " ✗"}`).join("\n"),
+    );
   };
 
   return (

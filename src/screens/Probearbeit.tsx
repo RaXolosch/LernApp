@@ -43,7 +43,7 @@ function rueckschau({ aufgabe: a, erzeugt }: ProbeAufgabe): { frage: string; loe
     case 'luecke':
       return { frage: a.frage, loesung: a.loesungen[0] };
     case 'zuordnen':
-      return { frage: a.frage, loesung: a.paare.map(([l, r]) => `${l} → ${r}`).join(' · ') };
+      return { frage: a.frage, loesung: a.paare.map(([l, r]) => `${l} → ${r}`).join('\n') };
     case 'ordnen':
       return { frage: a.frage, loesung: a.teile.join(' ') };
     case 'karteikarte':
@@ -60,6 +60,8 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   const [phase, setPhase] = useState<'start' | 'laeuft' | 'ende'>('start');
   const [index, setIndex] = useState(0);
   const [ergebnisse, setErgebnisse] = useState<boolean[]>([]);
+  // Was das Kind tatsächlich geantwortet hat – für die Rückschau bei Fehlern
+  const [antworten, setAntworten] = useState<(string | undefined)[]>([]);
   const start = useRef(0);
   const [minuten, setMinuten] = useState(0);
   const [abbrechen, setAbbrechen] = useState(false);
@@ -71,12 +73,13 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     window.scrollTo(0, 0);
   }, [phase]);
 
-  const beantwortet = (ok: boolean) => {
+  const beantwortet = (ok: boolean, antwort?: string) => {
     const p = aufgaben[index];
     void speichereAntwort(profil.id, p.modul, p.aufgabe, ok);
     fokusAktivitaet();
     const neu = [...ergebnisse, ok];
     setErgebnisse(neu);
+    setAntworten((a) => [...a, antwort]);
     // Sofort weiter – das Ergebnis gibt es erst am Ende, wie in einer echten Arbeit
     if (index + 1 < aufgaben.length) {
       setIndex(index + 1);
@@ -93,6 +96,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     setAufgaben(waehleProbe(gruppen));
     setIndex(0);
     setErgebnisse([]);
+    setAntworten([]);
     setPhase('start');
   };
 
@@ -220,7 +224,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
 
       {falsch.length > 0 && (
         <section className="probe-falsch">
-          <h2>Das wäre richtig gewesen</h2>
+          <h2>Deine Fehler</h2>
           {falsch.map(({ p, i }) => {
             const r = rueckschau(p);
             return (
@@ -230,9 +234,14 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
                 </p>
                 {p.aufgabe.noten && <Notenzeile bild={p.aufgabe.noten} klein />}
                 <p className="probe-falsch-frage">{r.frage}</p>
+                {antworten[i] && (
+                  <p className="probe-falsch-deine">
+                    <span className="probe-falsch-label">Deine Antwort:</span> ✗ <strong>{antworten[i]}</strong>
+                  </p>
+                )}
                 {r.loesung && (
                   <p className="probe-falsch-loesung">
-                    ✓ <strong>{r.loesung}</strong>
+                    <span className="probe-falsch-label">Richtig wäre:</span> ✓ <strong>{r.loesung}</strong>
                   </p>
                 )}
                 {p.aufgabe.erklaerung && <p className="probe-falsch-erklaerung">{p.aufgabe.erklaerung}</p>}

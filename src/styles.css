@@ -639,6 +639,10 @@ button { font: inherit; color: inherit; }
 .probe-falsch-thema { font-size: 0.85rem; color: var(--text-leise); }
 .probe-falsch-frage { font-size: 1.05rem; }
 .probe-falsch-loesung { color: var(--gruen); }
+.probe-falsch-deine { color: var(--rot); }
+.probe-falsch-deine strong, .probe-falsch-loesung strong { white-space: pre-line; }
+.probe-falsch-deine, .probe-falsch-loesung { margin: 0.35rem 0; }
+.probe-falsch-label { color: var(--text-leise); font-size: 0.9rem; margin-right: 0.25rem; }
 .probe-falsch-erklaerung { color: var(--text-leise); font-size: 0.95rem; }
 .probe-hinweis { color: var(--text-leise); }
 .probe-knoepfe { justify-content: center; margin-top: 1.2rem; }

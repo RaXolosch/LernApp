@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Notenzeile } from '../components/Notenzeile';
 import type { LueckeAufgabe } from '../lib/types';
 
-type Props = { aufgabe: LueckeAufgabe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: LueckeAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 const PRONOMEN = ['ich', 'du', 'er', 'sie', 'es', 'man', 'wir', 'ihr'];
 
@@ -30,7 +30,7 @@ export function Luecke({ aufgabe, onAntwort }: Props) {
     if (ergebnis !== null || !eingabe.trim()) return;
     const richtig = istLueckeRichtig(eingabe, aufgabe.loesungen);
     setErgebnis(richtig);
-    onAntwort(richtig);
+    onAntwort(richtig, eingabe.trim());
   };
 
   return (

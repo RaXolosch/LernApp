@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Notenzeile } from '../components/Notenzeile';
 import type { RichtigFalschAufgabe } from '../lib/types';
 
-type Props = { aufgabe: RichtigFalschAufgabe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: RichtigFalschAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 export function RichtigFalsch({ aufgabe, onAntwort }: Props) {
   const [gewaehlt, setGewaehlt] = useState<boolean | null>(null);
@@ -10,7 +10,7 @@ export function RichtigFalsch({ aufgabe, onAntwort }: Props) {
   const waehlen = (wert: boolean) => {
     if (gewaehlt !== null) return;
     setGewaehlt(wert);
-    onAntwort(wert === aufgabe.richtig);
+    onAntwort(wert === aufgabe.richtig, wert ? "richtig" : "falsch");
   };
 
   const klasse = (wert: boolean) => {

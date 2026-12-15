@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { OrdnenAufgabe } from '../lib/types';
 import { mischenAnders } from '../lib/zufall';
 
-type Props = { aufgabe: OrdnenAufgabe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: OrdnenAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 const norm = (teile: string[]) => teile.map((t) => t.trim().toLowerCase()).join(' ');
 
@@ -32,7 +32,7 @@ export function Ordnen({ aufgabe, onAntwort }: Props) {
   const pruefen = () => {
     const richtig = istOrdnungRichtig(aufgabe, antwort.map((i) => aufgabe.teile[i]));
     setErgebnis(richtig);
-    onAntwort(richtig);
+    onAntwort(richtig, antwort.length ? antwort.map((i) => aufgabe.teile[i]).join(" ") : "(nichts gelegt)");
   };
 
   return (

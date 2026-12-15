@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Notenzeile } from '../components/Notenzeile';
 import type { AuswahlAufgabe } from '../lib/types';
 
-type Props = { aufgabe: AuswahlAufgabe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: AuswahlAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 export function Auswahl({ aufgabe, onAntwort }: Props) {
   const [gewaehlt, setGewaehlt] = useState<number | null>(null);
@@ -10,7 +10,7 @@ export function Auswahl({ aufgabe, onAntwort }: Props) {
   const waehlen = (i: number) => {
     if (gewaehlt !== null) return;
     setGewaehlt(i);
-    onAntwort(i === aufgabe.richtig);
+    onAntwort(i === aufgabe.richtig, aufgabe.optionen[i]);
   };
 
   return (

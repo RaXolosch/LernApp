@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { KommaAufgabe } from '../lib/types';
 import { bewerteLuecke, istKommaSatzRichtig, zerlegeKommaSatz } from '../lib/komma';
 
-type Props = { aufgabe: KommaAufgabe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: KommaAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 export function Komma({ aufgabe, onAntwort }: Props) {
   const woerter = useMemo(() => zerlegeKommaSatz(aufgabe.satz), [aufgabe.satz]);
@@ -16,7 +16,10 @@ export function Komma({ aufgabe, onAntwort }: Props) {
 
   const pruefen = () => {
     setGeprueft(true);
-    onAntwort(istKommaSatzRichtig(woerter, gesetzt));
+    onAntwort(
+      istKommaSatzRichtig(woerter, gesetzt),
+      woerter.map((w, i) => w.wort + (gesetzt[i] ? "," : "")).join(" "),
+    );
   };
 
   return (

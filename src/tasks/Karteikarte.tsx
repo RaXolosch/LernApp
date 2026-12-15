@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { VorleseKnopf } from '../components/Vorlesen';
 import type { KarteikarteAufgabe } from '../lib/types';
 
-type Props = { aufgabe: KarteikarteAufgabe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: KarteikarteAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 export function Karteikarte({ aufgabe, onAntwort }: Props) {
   const [umgedreht, setUmgedreht] = useState(false);
