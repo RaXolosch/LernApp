@@ -60,6 +60,7 @@ export function App() {
     inhalt = (
       <ModulSeite
         modul={modul}
+        profil={profil}
         onRunde={() => setAnsicht({ name: 'runde', modulId: modul.id })}
         onMerkzettel={() => setMerkzettel(modul.id)}
         onZurueck={() => setAnsicht({ name: 'start' })}

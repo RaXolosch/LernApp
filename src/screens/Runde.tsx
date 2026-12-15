@@ -1,20 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Konfetti, Sterne } from '../components/Feier';
-import { db, type Profil } from '../lib/db';
+import { kartenFuerModul, speichereAntwort, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
+import { waehleAufgaben } from '../lib/lernkartei';
 import type { Aufgabe, Modul } from '../lib/types';
 import { AufgabeView } from '../tasks/AufgabeView';
 
 const RUNDEN_LAENGE = 10;
-
-function mischen<T>(liste: T[]): T[] {
-  const a = [...liste];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 function sterneFuer(richtig: number, gesamt: number): number {
   if (richtig === gesamt) return 3;
@@ -27,13 +19,24 @@ const LOB = ['Super!', 'Richtig!', 'Genau!', 'Stark!', 'Klasse!', 'Volltreffer!'
 type Props = { modul: Modul; profil: Profil; onEnde: () => void; onMerkzettel: () => void };
 
 export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
-  const [aufgaben, setAufgaben] = useState<Aufgabe[]>(() => mischen(modul.aufgaben).slice(0, RUNDEN_LAENGE));
+  const [aufgaben, setAufgaben] = useState<Aufgabe[] | null>(null);
   const [index, setIndex] = useState(0);
   const [ergebnisse, setErgebnisse] = useState<boolean[]>([]);
   const [fertig, setFertig] = useState(false);
   const [runde, setRunde] = useState(0);
 
-  const aufgabe = aufgaben[index];
+  // Runde aus der Lernkartei zusammenstellen: fällige zuerst, dann neue Aufgaben.
+  useEffect(() => {
+    let abbruch = false;
+    kartenFuerModul(profil.id, modul.id).then((karten) => {
+      if (!abbruch) setAufgaben(waehleAufgaben(modul.aufgaben, karten, RUNDEN_LAENGE, Date.now()));
+    });
+    return () => {
+      abbruch = true;
+    };
+  }, [modul, profil.id, runde]);
+
+  const aufgabe = aufgaben?.[index];
   const ergebnis: boolean | null = ergebnisse[index] ?? null;
   const regel = aufgabe && modul.regeln.find((r) => r.id === aufgabe.regel);
   const richtigZahl = ergebnisse.filter(Boolean).length;
@@ -44,28 +47,24 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
       neu[index] = richtig;
       return neu;
     });
-    void db.antworten.add({
-      profilId: profil.id,
-      modulId: modul.id,
-      aufgabeId: aufgabe.id,
-      regelId: aufgabe.regel,
-      richtig,
-      zeit: Date.now(),
-    });
+    if (aufgabe) void speichereAntwort(profil.id, modul, aufgabe, richtig);
   };
 
   const weiter = () => {
+    if (!aufgaben) return;
     if (index + 1 >= aufgaben.length) setFertig(true);
     else setIndex(index + 1);
   };
 
   const nochmal = () => {
-    setAufgaben(mischen(modul.aufgaben).slice(0, RUNDEN_LAENGE));
+    setAufgaben(null);
     setIndex(0);
     setErgebnisse([]);
     setFertig(false);
     setRunde((r) => r + 1);
   };
+
+  if (!aufgaben || !aufgabe) return null;
 
   if (fertig) {
     const sterne = sterneFuer(richtigZahl, aufgaben.length);

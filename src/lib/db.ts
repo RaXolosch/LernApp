@@ -1,5 +1,7 @@
 // Speicher auf dem Gerät (IndexedDB über Dexie). Nur Spitzname + Avatar, keine echten Namen.
-import { Dexie, type EntityTable } from 'dexie';
+import { Dexie, type EntityTable, type Table } from 'dexie';
+import { naechsterZustand, type KartenZustand } from './lernkartei';
+import type { Aufgabe, Modul } from './types';
 
 export interface Profil {
   id: number;
@@ -18,15 +20,84 @@ export interface Antwort {
   zeit: number;
 }
 
+/** Lernkartei-Karte: eine pro Profil und Aufgabe. */
+export interface Karte extends KartenZustand {
+  profilId: number;
+  modulId: string;
+  aufgabeId: string;
+  regelId: string;
+  zuletzt: number;
+}
+
 export const db = new Dexie('lernapp') as Dexie & {
   profile: EntityTable<Profil, 'id'>;
   antworten: EntityTable<Antwort, 'id'>;
+  karten: Table<Karte, [number, string, string]>;
 };
 
 db.version(1).stores({
   profile: '++id, name',
   antworten: '++id, profilId, [profilId+modulId], zeit',
 });
+
+// Version 2: Lernkartei. Bisherige Antworten werden nachgespielt, damit nichts verloren geht.
+db.version(2)
+  .stores({
+    profile: '++id, name',
+    antworten: '++id, profilId, [profilId+modulId], zeit',
+    karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  })
+  .upgrade(async (tx) => {
+    const antworten = (await tx.table('antworten').orderBy('zeit').toArray()) as Antwort[];
+    const karten = new Map<string, Karte>();
+    for (const a of antworten) {
+      const key = `${a.profilId}|${a.modulId}|${a.aufgabeId}`;
+      const alt = karten.get(key);
+      karten.set(key, {
+        profilId: a.profilId,
+        modulId: a.modulId,
+        aufgabeId: a.aufgabeId,
+        regelId: a.regelId,
+        zuletzt: a.zeit,
+        ...naechsterZustand(alt, a.richtig, a.zeit),
+      });
+    }
+    await tx.table('karten').bulkPut([...karten.values()]);
+  });
+
+/** Speichert eine Antwort und schiebt die Karte in der Lernkartei weiter. */
+export async function speichereAntwort(profilId: number, modul: Modul, aufgabe: Aufgabe, richtig: boolean) {
+  const jetzt = Date.now();
+  await db.transaction('rw', db.antworten, db.karten, async () => {
+    await db.antworten.add({
+      profilId,
+      modulId: modul.id,
+      aufgabeId: aufgabe.id,
+      regelId: aufgabe.regel,
+      richtig,
+      zeit: jetzt,
+    } as Antwort);
+    const alt = await db.karten.get([profilId, modul.id, aufgabe.id]);
+    await db.karten.put({
+      profilId,
+      modulId: modul.id,
+      aufgabeId: aufgabe.id,
+      regelId: aufgabe.regel,
+      zuletzt: jetzt,
+      ...naechsterZustand(alt, richtig, jetzt),
+    });
+  });
+}
+
+/** Karten eines Moduls als Map aufgabeId → Karte. */
+export async function kartenFuerModul(profilId: number, modulId: string): Promise<Map<string, Karte>> {
+  const liste = await db.karten.where('[profilId+modulId]').equals([profilId, modulId]).toArray();
+  return new Map(liste.map((k) => [k.aufgabeId, k]));
+}
+
+export async function alleKarten(profilId: number): Promise<Karte[]> {
+  return db.karten.where('profilId').equals(profilId).toArray();
+}
 
 const AKTIV_KEY = 'lernapp.aktivesProfil';
 

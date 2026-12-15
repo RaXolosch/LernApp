@@ -386,3 +386,18 @@ button { font: inherit; color: inherit; }
 .luecke-form .knopf { min-height: 60px; }
 .luecke-loesung { margin: 0.7rem 0 0; font-size: 1.15rem; }
 .luecke-loesung strong { color: var(--gruen); }
+
+/* Lernkartei: Fällig-Marke und Stand pro Regel */
+.faellig-marke {
+  align-self: flex-start; margin-top: 0.2rem; padding: 0.1rem 0.55rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 700; color: var(--orange); background: var(--orange-hell);
+}
+.modul-hero-hinweis { margin: 0.2rem 0 0; color: var(--text-leise); font-weight: 600; }
+.regel-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.8rem; }
+.stand-marke {
+  flex: none; padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 750;
+  background: var(--rand); color: var(--text-leise);
+}
+.stand-ueben { background: var(--rot-hell); color: var(--rot); }
+.stand-fast { background: var(--orange-hell); color: var(--orange); }
+.stand-sitzt { background: var(--gruen-hell); color: var(--gruen); }

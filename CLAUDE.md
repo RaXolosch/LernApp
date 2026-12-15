@@ -20,7 +20,8 @@ Lern-App (PWA) für ein Kind der 7. Klasse, läuft auf dem iPad. Der vollständi
 ```
 src/
   content/<fach>/<thema>.json   Module (nur Daten)
-  lib/        Modul-Lader, Typen, Prüf-Logik, Datenbank (Dexie)
+  lib/        Modul-Lader, Typen, Prüf-Logik, Datenbank (Dexie),
+              Lernkartei (lernkartei.ts = reine Logik, fortschritt.ts = Stand pro Modul/Regel)
   components/ wiederverwendbare UI-Teile
   tasks/      eine Komponente pro Aufgabentyp (Komma.tsx, Auswahl.tsx, …)
   screens/    ganze Bildschirme (Profile, Start, Modul, Runde, Merkzettel)

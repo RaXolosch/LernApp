@@ -1,9 +1,32 @@
+import { useEffect, useState } from 'react';
+import { kartenFuerModul, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
+import { modulStatus, type ModulStatus } from '../lib/fortschritt';
+import { STAND_TEXT } from '../lib/lernkartei';
 import type { Modul } from '../lib/types';
 
-type Props = { modul: Modul; onRunde: () => void; onMerkzettel: () => void; onZurueck: () => void };
+type Props = {
+  modul: Modul;
+  profil: Profil;
+  onRunde: () => void;
+  onMerkzettel: () => void;
+  onZurueck: () => void;
+};
 
-export function ModulSeite({ modul, onRunde, onMerkzettel, onZurueck }: Props) {
+export function ModulSeite({ modul, profil, onRunde, onMerkzettel, onZurueck }: Props) {
+  const [status, setStatus] = useState<ModulStatus | null>(null);
+
+  useEffect(() => {
+    kartenFuerModul(profil.id, modul.id).then((k) => setStatus(modulStatus(modul, k, Date.now())));
+  }, [modul, profil.id]);
+
+  let hinweis = '';
+  if (status) {
+    if (status.faellig > 0) hinweis = `🔁 ${status.faellig} ${status.faellig === 1 ? 'Aufgabe' : 'Aufgaben'} zum Wiederholen`;
+    else if (status.neu > 0) hinweis = `✨ ${status.neu} neue Aufgaben`;
+    else hinweis = '✅ Heute ist alles wiederholt – du kannst trotzdem weiterüben.';
+  }
+
   return (
     <main className="seite fach-thema" style={fachVars(modul.fach)}>
       <header className="kopf">
@@ -17,6 +40,7 @@ export function ModulSeite({ modul, onRunde, onMerkzettel, onZurueck }: Props) {
         <div>
           <span className="modul-hero-fach">{modul.fach}</span>
           <h1>{modul.titel}</h1>
+          {hinweis && <p className="modul-hero-hinweis">{hinweis}</p>}
         </div>
       </section>
 
@@ -31,14 +55,20 @@ export function ModulSeite({ modul, onRunde, onMerkzettel, onZurueck }: Props) {
 
       <h2>Regeln</h2>
       <div className="regel-liste">
-        {modul.regeln.map((r) => (
-          <article key={r.id} className="karte regel">
-            <h3>{r.titel}</h3>
-            <p>{r.text}</p>
-            <p className="beispiel">{r.beispiel}</p>
-            {r.merkspruch && <p className="merkspruch">💡 {r.merkspruch}</p>}
-          </article>
-        ))}
+        {modul.regeln.map((r) => {
+          const stand = status?.regeln[r.id] ?? 'neu';
+          return (
+            <article key={r.id} className="karte regel">
+              <div className="regel-kopf">
+                <h3>{r.titel}</h3>
+                <span className={`stand-marke stand-${stand}`}>{STAND_TEXT[stand]}</span>
+              </div>
+              <p>{r.text}</p>
+              <p className="beispiel">{r.beispiel}</p>
+              {r.merkspruch && <p className="merkspruch">💡 {r.merkspruch}</p>}
+            </article>
+          );
+        })}
       </div>
     </main>
   );

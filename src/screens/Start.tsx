@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Ring } from '../components/Ring';
-import { findeModul, modulFehler, nachFach } from '../lib/content';
-import { db, type Profil } from '../lib/db';
+import { findeModul, modulFehler, module, nachFach } from '../lib/content';
+import { alleKarten, type Karte, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
+import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 
 type Props = {
   profil: Profil;
@@ -10,8 +11,6 @@ type Props = {
   onRunde: (id: string) => void;
   onProfilWechsel: () => void;
 };
-
-type Quote = { richtig: number; gesamt: number };
 
 function gruss(): string {
   const h = new Date().getHours();
@@ -22,30 +21,29 @@ function gruss(): string {
 }
 
 export function Start({ profil, onModul, onRunde, onProfilWechsel }: Props) {
-  const [quoten, setQuoten] = useState<Record<string, Quote>>({});
+  const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [zuletzt, setZuletzt] = useState<string | null>(null);
 
   useEffect(() => {
-    db.antworten
-      .where('profilId')
-      .equals(profil.id)
-      .toArray()
-      .then((alle) => {
-        const q: Record<string, Quote> = {};
-        let letzte: { zeit: number; modulId: string } | null = null;
-        for (const a of alle) {
-          const e = (q[a.modulId] ??= { richtig: 0, gesamt: 0 });
-          e.gesamt++;
-          if (a.richtig) e.richtig++;
-          if (!letzte || a.zeit > letzte.zeit) letzte = a;
-        }
-        setQuoten(q);
-        setZuletzt(letzte && findeModul(letzte.modulId) ? letzte.modulId : null);
-      });
+    alleKarten(profil.id).then((karten) => {
+      const proModul = new Map<string, Map<string, Karte>>();
+      let letzte: Karte | null = null;
+      for (const k of karten) {
+        if (!proModul.has(k.modulId)) proModul.set(k.modulId, new Map());
+        proModul.get(k.modulId)!.set(k.aufgabeId, k);
+        if (!letzte || k.zuletzt > letzte.zuletzt) letzte = k;
+      }
+      const jetzt = Date.now();
+      const s: Record<string, ModulStatus> = {};
+      for (const m of module) s[m.id] = modulStatus(m, proModul.get(m.id) ?? new Map(), jetzt);
+      setStatus(s);
+      setZuletzt(letzte && findeModul(letzte.modulId) ? letzte.modulId : null);
+    });
   }, [profil.id]);
 
   const faecher = nachFach();
   const weiter = zuletzt ? findeModul(zuletzt) : undefined;
+  const weiterFaellig = weiter ? (status[weiter.id]?.faellig ?? 0) : 0;
 
   return (
     <main className="seite">
@@ -73,7 +71,11 @@ export function Start({ profil, onModul, onRunde, onProfilWechsel }: Props) {
           <span className="weiterlernen-text">
             <span className="weiterlernen-label">Weiterlernen</span>
             <span className="weiterlernen-titel">{weiter.titel}</span>
-            <span className="weiterlernen-fach">{weiter.fach}</span>
+            <span className="weiterlernen-fach">
+              {weiterFaellig > 0
+                ? `${weiterFaellig} ${weiterFaellig === 1 ? 'Aufgabe wartet' : 'Aufgaben warten'} auf Wiederholung`
+                : weiter.fach}
+            </span>
           </span>
           <span className="weiterlernen-play" aria-hidden="true">
             ▶
@@ -92,7 +94,7 @@ export function Start({ profil, onModul, onRunde, onProfilWechsel }: Props) {
             </h2>
             <div className="modul-raster">
               {liste.map((m) => {
-                const q = quoten[m.id];
+                const s = status[m.id];
                 return (
                   <button key={m.id} type="button" className="modul-karte" onClick={() => onModul(m.id)}>
                     <span className="modul-text">
@@ -100,8 +102,9 @@ export function Start({ profil, onModul, onRunde, onProfilWechsel }: Props) {
                       <span className="modul-info">
                         {m.regeln.length} Regeln · {m.aufgaben.length} Aufgaben
                       </span>
+                      {s && s.faellig > 0 && <span className="faellig-marke">🔁 {s.faellig} fällig</span>}
                     </span>
-                    <Ring wert={q ? q.richtig / q.gesamt : null} />
+                    <Ring wert={s?.lernstand ?? null} />
                   </button>
                 );
               })}
