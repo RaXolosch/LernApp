@@ -148,3 +148,23 @@ export function heuteErledigt(profilId: number, arbeitId: string, jetzt: number)
 export function markiereErledigt(profilId: number, arbeitId: string, jetzt: number) {
   localStorage.setItem(erledigtKey(profilId, arbeitId), tagesKennung(jetzt));
 }
+
+/** Eine Runde nur zu einem Thema der Arbeit (z. B. „das sitzt noch nicht“). Fällige zuerst, dann neue. */
+export function planeThemenrunde(
+  arbeit: Klassenarbeit,
+  thema: SpickThema,
+  module: Modul[],
+  karten: KartenAlle,
+  jetzt: number,
+  laenge = TAGES_LAENGE,
+  zufall: () => number = Math.random,
+): PlanAufgabe[] {
+  const liste = themaAufgaben(thema, arbeit, module).map((p) => ({ ...p, id: kartenSchluessel(p.modul.id, p.aufgabe.id) }));
+  const runde: PlanAufgabe[] = waehleAufgaben(liste, karten, laenge, jetzt, zufall);
+  const generatoren = liste.filter((p) => p.aufgabe.typ === 'generator');
+  while (runde.length < laenge && generatoren.length > 0) runde.push(generatoren[Math.floor(zufall() * generatoren.length)]);
+  return mischen(
+    runde.map(({ modul, aufgabe }) => ({ modul, aufgabe })),
+    zufall,
+  );
+}

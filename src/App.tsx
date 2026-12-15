@@ -16,6 +16,7 @@ type Ansicht =
   | { name: 'modul'; modulId: string }
   | { name: 'runde'; modulId: string; art: RundenArt }
   | { name: 'tagesplan'; arbeitId: string }
+  | { name: 'thema'; arbeitId: string; thema: number }
   | { name: 'blatt'; modulId: string }
   | { name: 'spickzettel'; arbeitId: string }
   | { name: 'probe'; quelle: 'modul' | 'arbeit'; id: string };
@@ -79,6 +80,17 @@ export function App() {
         onFehlerheft={probeModul ? () => setAnsicht({ name: 'runde', modulId: probeModul.id, art: 'fehlerheft' }) : undefined}
       />
     );
+  } else if (ansicht.name === 'thema' && findeKlassenarbeit(ansicht.arbeitId)?.themen[ansicht.thema]) {
+    const a = findeKlassenarbeit(ansicht.arbeitId)!;
+    inhalt = (
+      <Runde
+        key={`thema-${a.id}-${ansicht.thema}`}
+        quelle={{ art: 'thema', arbeit: a, thema: a.themen[ansicht.thema] }}
+        profil={profil}
+        onEnde={() => setAnsicht({ name: 'spickzettel', arbeitId: a.id })}
+        onMerkzettel={setMerkzettel}
+      />
+    );
   } else if (ansicht.name === 'tagesplan' && findeKlassenarbeit(ansicht.arbeitId)) {
     inhalt = (
       <Runde
@@ -95,10 +107,12 @@ export function App() {
         arbeit={arbeit}
         profil={profil}
         onProbe={() => setAnsicht({ name: 'probe', quelle: 'arbeit', id: arbeit.id })}
+        onTagesplan={() => setAnsicht({ name: 'tagesplan', arbeitId: arbeit.id })}
+        onThema={(i) => setAnsicht({ name: 'thema', arbeitId: arbeit.id, thema: i })}
         onZurueck={() => setAnsicht({ name: 'start' })}
       />
     );
-  } else if (ansicht.name === 'start' || ansicht.name === 'spickzettel' || ansicht.name === 'probe' || ansicht.name === 'tagesplan' || !modul) {
+  } else if (ansicht.name === 'start' || ansicht.name === 'spickzettel' || ansicht.name === 'probe' || ansicht.name === 'tagesplan' || ansicht.name === 'thema' || !modul) {
     inhalt = (
       <Start
         profil={profil}

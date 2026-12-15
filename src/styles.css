@@ -686,3 +686,13 @@ button { font: inherit; color: inherit; }
 .ueberspringen-zeile .knopf { min-height: 48px; }
 .ausgeblendet-karte { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .ausgeblendet-karte p { margin: 0; flex: 1 1 18rem; }
+
+/* Spickzettel: gezielt üben */
+.spick-ueben h2 { margin-top: 0; }
+.spick-ueben p { margin: 0.2rem 0 0.8rem; color: var(--text-leise); }
+.spick-ueben-knoepfe { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.spick-ueben-knoepfe .knopf { min-height: 48px; }
+.spick-thema-kopf { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.spick-thema-kopf h3 { margin: 0; }
+.spick-thema-kopf .knopf { min-height: 48px; flex-shrink: 0; }
+@media print { .spick-ueben, .spick-thema-kopf .knopf { display: none; } }

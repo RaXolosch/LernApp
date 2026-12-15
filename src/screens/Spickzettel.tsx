@@ -4,9 +4,18 @@ import { fachStil, fachVars } from '../lib/faecher';
 import { schwacheThemen, wannText, type ThemaFehler } from '../lib/klassenarbeit';
 import type { Klassenarbeit } from '../lib/types';
 
-type Props = { arbeit: Klassenarbeit; profil: Profil; onProbe: () => void; onZurueck: () => void };
+type Props = {
+  arbeit: Klassenarbeit;
+  profil: Profil;
+  onProbe: () => void;
+  /** Alle Themen gemischt (Tagesplan) */
+  onTagesplan: () => void;
+  /** Nur ein Thema üben (Index in arbeit.themen) */
+  onThema: (index: number) => void;
+  onZurueck: () => void;
+};
 
-export function Spickzettel({ arbeit, profil, onProbe, onZurueck }: Props) {
+export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZurueck }: Props) {
   const [schwach, setSchwach] = useState<ThemaFehler[] | null>(null);
   const [probe, setProbe] = useState<ProbeErgebnis | undefined>();
 
@@ -55,6 +64,21 @@ export function Spickzettel({ arbeit, profil, onProbe, onZurueck }: Props) {
         </section>
       )}
 
+      <section className="karte spick-ueben" aria-label="Üben">
+        <h2>🎯 Üben</h2>
+        <p>Alles gemischt oder nur ein Thema, das noch nicht so gut sitzt:</p>
+        <div className="spick-ueben-knoepfe">
+          <button type="button" className="knopf haupt" onClick={onTagesplan}>
+            ▶ Alle Themen
+          </button>
+          {arbeit.themen.map((t, i) => (
+            <button key={t.titel} type="button" className="knopf" onClick={() => onThema(i)}>
+              {t.titel}
+            </button>
+          ))}
+        </div>
+      </section>
+
       <section className="karte spick-probe">
         <div>
           <h2>📝 Generalprobe</h2>
@@ -70,9 +94,14 @@ export function Spickzettel({ arbeit, profil, onProbe, onZurueck }: Props) {
       </section>
 
       <div className="spick-themen">
-        {arbeit.themen.map((t) => (
+        {arbeit.themen.map((t, i) => (
           <article key={t.titel} className="karte spick-thema">
-            <h3>{t.titel}</h3>
+            <div className="spick-thema-kopf">
+              <h3>{t.titel}</h3>
+              <button type="button" className="knopf klein" onClick={() => onThema(i)}>
+                ▶ Üben
+              </button>
+            </div>
             <p>
               <span className="spick-label">Regel</span>
               {t.regel}

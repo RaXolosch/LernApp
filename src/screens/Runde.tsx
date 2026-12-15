@@ -10,8 +10,8 @@ import { fokusAktivitaet, fokusLesen, gelernteMinuten, istPauseFaellig, pauseGem
 import { naechsterZustand, waehleAufgaben, waehleFehlerheft } from '../lib/lernkartei';
 import { stufeAusFach } from '../lib/mathe/generatoren';
 import { tageBis } from '../lib/klassenarbeit';
-import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, planeTagesrunde, type PlanAufgabe } from '../lib/tagesplan';
-import type { Aufgabe, Klassenarbeit, Modul } from '../lib/types';
+import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, planeTagesrunde, planeThemenrunde, type PlanAufgabe } from '../lib/tagesplan';
+import type { Aufgabe, Klassenarbeit, Modul, SpickThema } from '../lib/types';
 import { AufgabeView } from '../tasks/AufgabeView';
 
 const RUNDEN_LAENGE = 10;
@@ -37,15 +37,18 @@ const LOB = ['Super!', 'Richtig!', 'Genau!', 'Stark!', 'Klasse!', 'Volltreffer!'
 export type RundenArt = 'normal' | 'fehlerheft';
 
 /** Woher die Aufgaben kommen: ein Modul (normal/Fehlerheft) oder der Tagesplan einer Klassenarbeit. */
-export type RundenQuelle = { art: RundenArt; modul: Modul } | { art: 'tagesplan'; arbeit: Klassenarbeit };
+export type RundenQuelle =
+  | { art: RundenArt; modul: Modul }
+  | { art: 'tagesplan'; arbeit: Klassenarbeit }
+  | { art: 'thema'; arbeit: Klassenarbeit; thema: SpickThema };
 
 type Props = { quelle: RundenQuelle; profil: Profil; onEnde: () => void; onMerkzettel: (modulId: string) => void };
 
 export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   const art = quelle.art;
-  const fach = quelle.art === 'tagesplan' ? quelle.arbeit.fach : quelle.modul.fach;
+  const fach = 'arbeit' in quelle ? quelle.arbeit.fach : quelle.modul.fach;
   // Modul und Arbeit sind feste Objekte – daran hängt das Zusammenstellen, nicht am Quelle-Objekt selbst
-  const herkunft = quelle.art === 'tagesplan' ? quelle.arbeit : quelle.modul;
+  const herkunft = quelle.art === 'thema' ? quelle.thema : 'arbeit' in quelle ? quelle.arbeit : quelle.modul;
   const [aufgaben, setAufgaben] = useState<PlanAufgabe[] | null>(null);
   const [fokus, setFokus] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
@@ -69,13 +72,18 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   // Im Fehlerheft nur Aufgaben, die zuletzt falsch waren. Tagesplan: Schwerpunkt auf schwachen Themen.
   useEffect(() => {
     let abbruch = false;
-    const modulIds = quelle.art === 'tagesplan' ? quelle.arbeit.module : [quelle.modul.id];
+    const modulIds = 'arbeit' in quelle ? quelle.arbeit.module : [quelle.modul.id];
     Promise.all(modulIds.map((id) => kartenFuerModul(profil.id, id))).then((listen) => {
       if (abbruch) return;
       const alle = new Map<string, Karte>();
       listen.forEach((m, i) => m.forEach((k, aufgabeId) => alle.set(kartenSchluessel(modulIds[i], aufgabeId), k)));
       setKarten(alle);
       const jetzt = Date.now();
+      if (quelle.art === 'thema') {
+        const module = quelle.arbeit.module.map((id) => findeModul(id)).filter((m): m is Modul => !!m);
+        setAufgaben(planeThemenrunde(quelle.arbeit, quelle.thema, module, alle, jetzt));
+        return;
+      }
       if (quelle.art === 'tagesplan') {
         const module = quelle.arbeit.module.map((id) => findeModul(id)).filter((m): m is Modul => !!m);
         setFokus(heutigerFokus(quelle.arbeit, module, alle, jetzt).map((t) => t.titel));
@@ -257,6 +265,11 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
       </header>
 
       {art === 'fehlerheft' && <p className="runde-art">📕 Fehlerheft – Aufgaben, die zuletzt falsch waren</p>}
+      {quelle.art === 'thema' && (
+        <p className="runde-art">
+          🎯 {quelle.arbeit.titel} · nur „{quelle.thema.titel}“
+        </p>
+      )}
       {quelle.art === 'tagesplan' && (
         <p className="runde-art">
           📅 Tagesplan · {quelle.arbeit.titel}
