@@ -680,3 +680,9 @@ button { font: inherit; color: inherit; }
 .bassschluessel circle { fill: currentColor; }
 .bassschluessel path { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; }
 .vorzeichen { fill: currentColor; font-size: 24px; font-family: 'Apple Symbols', 'Segoe UI Symbol', serif; }
+
+/* „Hatten wir noch nicht“ */
+.ueberspringen-zeile { display: flex; justify-content: center; margin-top: 1.2rem; }
+.ueberspringen-zeile .knopf { min-height: 48px; }
+.ausgeblendet-karte { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.ausgeblendet-karte p { margin: 0; flex: 1 1 18rem; }

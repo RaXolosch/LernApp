@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Ring } from '../components/Ring';
+import { sichtbar } from '../lib/ausgeblendet';
 import { findeModul, klassenarbeiten, modulFehler, module, nachFach } from '../lib/content';
 import { alleKarten, type Karte, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
@@ -202,7 +203,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
                     <span className="modul-text">
                       <span className="modul-titel">{m.titel}</span>
                       <span className="modul-info">
-                        {m.regeln.length} Regeln · {m.aufgaben.length} Aufgaben
+                        {m.regeln.length} Regeln · {sichtbar(m).length} Aufgaben
                       </span>
                       {s && s.faellig > 0 && <span className="faellig-marke">🔁 {s.faellig} fällig</span>}
                     </span>

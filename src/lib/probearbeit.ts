@@ -3,6 +3,7 @@
 import { erzeuge, type ErzeugteAufgabe } from './mathe/generatoren.ts';
 import type { Aufgabe, Klassenarbeit, Modul } from './types.ts';
 import { mischen } from './zufall.ts';
+import { sichtbar } from './ausgeblendet.ts';
 
 export const PROBE_LAENGE = 15;
 
@@ -26,7 +27,7 @@ const passtInProbe = (a: Aufgabe) => a.typ !== 'karteikarte';
 export function gruppenAusModul(modul: Modul): ProbeGruppe[] {
   return modul.regeln.map((r) => ({
     titel: r.titel,
-    aufgaben: modul.aufgaben.filter((a) => a.regel === r.id && passtInProbe(a)).map((aufgabe) => ({ modul, aufgabe })),
+    aufgaben: sichtbar(modul).filter((a) => a.regel === r.id && passtInProbe(a)).map((aufgabe) => ({ modul, aufgabe })),
   }));
 }
 
@@ -35,7 +36,7 @@ export function gruppenAusArbeit(arbeit: Klassenarbeit, module: Modul[]): ProbeG
   return arbeit.themen.map((t) => ({
     titel: t.titel,
     aufgaben: dabei.flatMap((modul) =>
-      modul.aufgaben.filter((a) => t.regeln.includes(a.regel) && passtInProbe(a)).map((aufgabe) => ({ modul, aufgabe })),
+      sichtbar(modul).filter((a) => t.regeln.includes(a.regel) && passtInProbe(a)).map((aufgabe) => ({ modul, aufgabe })),
     ),
   }));
 }

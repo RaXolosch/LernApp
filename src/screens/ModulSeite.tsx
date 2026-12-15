@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { kartenFuerModul, letzteProbe, setzeModulZurueck, type ProbeErgebnis, type Profil } from '../lib/db';
+import { anzahlAusgeblendet } from '../lib/ausgeblendet';
+import { blendeEin, kartenFuerModul, letzteProbe, setzeModulZurueck, type ProbeErgebnis, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { STAND_TEXT } from '../lib/lernkartei';
@@ -30,6 +31,12 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onPr
   const zuruecksetzenBestaetigt = async () => {
     await setzeModulZurueck(profil.id, modul.id);
     setZuruecksetzen('erledigt');
+    setNeuLaden((n) => n + 1);
+  };
+
+  const versteckt = anzahlAusgeblendet(modul);
+  const einblenden = async () => {
+    await blendeEin(profil.id, modul.id);
     setNeuLaden((n) => n + 1);
   };
 
@@ -95,6 +102,18 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onPr
               🖨 Übungsblatt
             </button>
           </div>
+        </section>
+      )}
+
+      {versteckt > 0 && (
+        <section className="karte ausgeblendet-karte">
+          <p>
+            ⏭ <strong>{versteckt === 1 ? '1 Aufgabe' : `${versteckt} Aufgaben`}</strong> ausgeblendet („Hatten wir noch
+            nicht“). Wenn ihr das Thema im Unterricht hattet, hol sie zurück.
+          </p>
+          <button type="button" className="knopf" onClick={einblenden}>
+            Wieder einblenden
+          </button>
         </section>
       )}
 

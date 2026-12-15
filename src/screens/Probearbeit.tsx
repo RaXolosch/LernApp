@@ -65,6 +65,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   const start = useRef(0);
   const [minuten, setMinuten] = useState(0);
   const [abbrechen, setAbbrechen] = useState(false);
+  const [uebersprungen, setUebersprungen] = useState(0);
 
   const richtig = ergebnisse.filter(Boolean).length;
   const note = noteFuer(richtig, aufgaben.length);
@@ -85,10 +86,24 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
       setIndex(index + 1);
       return;
     }
-    const r = neu.filter(Boolean).length;
+    abgeben(neu, aufgaben.length);
+  };
+
+  const abgeben = (alle: boolean[], gesamt: number) => {
+    const r = alle.filter(Boolean).length;
     setMinuten(Math.max(1, Math.round((Date.now() - start.current) / 60_000)));
-    void speichereProbe({ profilId: profil.id, ziel, zeit: Date.now(), richtig: r, gesamt: aufgaben.length, note: noteFuer(r, aufgaben.length) });
+    void speichereProbe({ profilId: profil.id, ziel, zeit: Date.now(), richtig: r, gesamt, note: noteFuer(r, gesamt) });
     setPhase('ende');
+  };
+
+  /** „Hatten wir noch nicht“: Die Aufgabe fällt aus dieser Probearbeit heraus und zählt nicht zur Note. */
+  const ueberspringen = () => {
+    const rest = aufgaben.filter((_, i) => i !== index);
+    setAufgaben(rest);
+    setUebersprungen((n) => n + 1);
+    if (index < rest.length) return;
+    if (rest.length === 0) onEnde();
+    else abgeben(ergebnisse, rest.length);
   };
 
   const nochmal = () => {
@@ -97,6 +112,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     setIndex(0);
     setErgebnisse([]);
     setAntworten([]);
+    setUebersprungen(0);
     setPhase('start');
   };
 
@@ -181,8 +197,15 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
             </div>
           </section>
         ) : (
-          <div key={`${versuch}-${index}`} className="aufgabe-rahmen">
+          <div key={`${versuch}-${index}-${aufgaben.length}`} className="aufgabe-rahmen">
             <AufgabeView aufgabe={p.aufgabe} stufe={PROBE_STUFE} vorgabe={p.erzeugt} onAntwort={beantwortet} />
+          </div>
+        )}
+        {!abbrechen && (
+          <div className="ueberspringen-zeile">
+            <button type="button" className="knopf klein leise" onClick={ueberspringen}>
+              ⏭ Hatten wir noch nicht
+            </button>
           </div>
         )}
       </main>
@@ -207,6 +230,11 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
         {prozentFuer(richtig, aufgaben.length)} % · in {minuten} {minuten === 1 ? 'Minute' : 'Minuten'}
       </p>
       <p className="probe-noten-text">{NOTEN_TEXT[note]}</p>
+      {uebersprungen > 0 && (
+        <p className="probe-hinweis">
+          ⏭ {uebersprungen === 1 ? '1 Aufgabe' : `${uebersprungen} Aufgaben`} übersprungen („Hatten wir noch nicht“) – zählt nicht zur Note.
+        </p>
+      )}
 
       <section className="karte probe-themen">
         <h2>{wackelig.length > 0 ? '🎯 Das wackelt noch' : '✅ Alle Themen sitzen'}</h2>

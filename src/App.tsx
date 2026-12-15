@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { findeKlassenarbeit, findeModul, module as alleModule } from './lib/content';
 import { gruppenAusArbeit, gruppenAusModul } from './lib/probearbeit';
-import { aktivesProfilId, db, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
+import { aktivesProfilId, db, ladeAusgeblendet, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
 import { Merkzettel } from './screens/Merkzettel';
 import { ModulSeite } from './screens/ModulSeite';
 import { Probearbeit } from './screens/Probearbeit';
@@ -30,7 +30,11 @@ export function App() {
     speicherSichern();
     const id = aktivesProfilId();
     if (id === null) setProfil(null);
-    else db.profile.get(id).then((p) => setProfil(p ?? null));
+    else
+      db.profile.get(id).then(async (p) => {
+        if (p) await ladeAusgeblendet(p.id);
+        setProfil(p ?? null);
+      });
   }, []);
 
   useEffect(() => {
@@ -42,7 +46,8 @@ export function App() {
   if (profil === null) {
     return (
       <ProfilWahl
-        onGewaehlt={(p) => {
+        onGewaehlt={async (p) => {
+          await ladeAusgeblendet(p.id);
           setzeAktivesProfil(p.id);
           setProfil(p);
           setAnsicht({ name: 'start' });

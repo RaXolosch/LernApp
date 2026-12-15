@@ -3,7 +3,8 @@ import { Konfetti, Sterne } from '../components/Feier';
 import { Pause } from '../components/Pause';
 import { VorleseKnopf } from '../components/Vorlesen';
 import { findeModul } from '../lib/content';
-import { kartenFuerModul, speichereAntwort, type Karte, type Profil } from '../lib/db';
+import { sichtbar } from '../lib/ausgeblendet';
+import { blendeAus, kartenFuerModul, speichereAntwort, type Karte, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { fokusAktivitaet, fokusLesen, gelernteMinuten, istPauseFaellig, pauseGemacht } from '../lib/fokus';
 import { naechsterZustand, waehleAufgaben, waehleFehlerheft } from '../lib/lernkartei';
@@ -84,8 +85,8 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
       const { modul } = quelle;
       const auswahl =
         quelle.art === 'fehlerheft'
-          ? waehleFehlerheft(modul.aufgaben, listen[0], RUNDEN_LAENGE)
-          : auffuellen(waehleAufgaben(modul.aufgaben, listen[0], RUNDEN_LAENGE, jetzt), modul.aufgaben);
+          ? waehleFehlerheft(sichtbar(modul), listen[0], RUNDEN_LAENGE)
+          : auffuellen(waehleAufgaben(sichtbar(modul), listen[0], RUNDEN_LAENGE, jetzt), sichtbar(modul));
       setAufgaben(auswahl.map((aufgabe) => ({ modul, aufgabe })));
     });
     return () => {
@@ -120,6 +121,20 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     }
     const stand = fokusAktivitaet();
     setMinuten(gelernteMinuten(stand, Date.now()));
+  };
+
+  /** „Hatten wir noch nicht“: Aufgabe für dieses Kind ausblenden und aus der Runde nehmen – zählt nicht als Fehler. */
+  const ueberspringen = () => {
+    if (!aufgaben || !aktuell) return;
+    void blendeAus(profil.id, aktuell.modul.id, aktuell.aufgabe.id);
+    // Dieselbe Aufgabe kann (als Rechenaufgabe) mehrmals in der Runde stecken – alle späteren raus
+    const rest = aufgaben.filter((p, i) => i < index || p.modul.id !== aktuell.modul.id || p.aufgabe.id !== aktuell.aufgabe.id);
+    setAufgaben(rest);
+    setAnders(false);
+    if (index >= rest.length) {
+      if (index === 0) onEnde();
+      else setFertig(true);
+    }
   };
 
   const weiter = () => {
@@ -161,9 +176,19 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   if (aufgaben && aufgaben.length === 0) {
     return (
       <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(fach)}>
-        <p className="leer-icon">📕✨</p>
-        <h1>Dein Fehlerheft ist leer!</h1>
-        <p className="ergebnis-text">Alle Fehler sind ausgebessert – stark!</p>
+        {art === 'fehlerheft' ? (
+          <>
+            <p className="leer-icon">📕✨</p>
+            <h1>Dein Fehlerheft ist leer!</h1>
+            <p className="ergebnis-text">Alle Fehler sind ausgebessert – stark!</p>
+          </>
+        ) : (
+          <>
+            <p className="leer-icon">⏭</p>
+            <h1>Hier ist gerade nichts zu üben.</h1>
+            <p className="ergebnis-text">Alle Aufgaben sind als „Hatten wir noch nicht“ ausgeblendet. Auf der Modulseite kannst du sie wieder einblenden.</p>
+          </>
+        )}
         <div className="knopf-reihe">
           <button type="button" className="knopf haupt gross" onClick={onEnde}>
             Zurück
@@ -239,9 +264,17 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         </p>
       )}
 
-      <div key={`${runde}-${index}`} className={'aufgabe-rahmen' + (ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}>
+      <div key={`${runde}-${index}-${aufgaben.length}`} className={'aufgabe-rahmen' + (ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}>
         <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(schluessel)?.fach ?? 0)} onAntwort={beantwortet} />
       </div>
+
+      {ergebnis === null && (
+        <div className="ueberspringen-zeile">
+          <button type="button" className="knopf klein leise" onClick={ueberspringen}>
+            ⏭ Hatten wir noch nicht
+          </button>
+        </div>
+      )}
 
       {ergebnis !== null && (
         <section className={'feedback ' + (ergebnis ? 'gut' : 'schlecht')} aria-live="polite">

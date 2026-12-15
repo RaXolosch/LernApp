@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Notenzeile } from '../components/Notenzeile';
+import { sichtbar } from '../lib/ausgeblendet';
 import { BUCHSTABEN, blattEintrag, type BlattEintrag } from '../lib/blatt';
 import { kartenFuerModul, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
@@ -15,7 +16,7 @@ export function Uebungsblatt({ modul, profil, onZurueck }: Props) {
 
   useEffect(() => {
     kartenFuerModul(profil.id, modul.id).then((karten) =>
-      setEintraege(waehleFehlerheft(modul.aufgaben, karten, MAX_AUFGABEN).map(blattEintrag)),
+      setEintraege(waehleFehlerheft(sichtbar(modul), karten, MAX_AUFGABEN).map(blattEintrag)),
     );
   }, [modul, profil.id]);
 

@@ -1,5 +1,6 @@
 // Speicher auf dem Gerät (IndexedDB über Dexie). Nur Spitzname + Avatar, keine echten Namen.
 import { Dexie, type EntityTable, type Table } from 'dexie';
+import { merkeAusgeblendet, setzeAusgeblendet, vergissAusgeblendet } from './ausgeblendet';
 import { naechsterZustand, type KartenZustand } from './lernkartei';
 import type { Aufgabe, Modul } from './types';
 
@@ -40,11 +41,20 @@ export interface ProbeErgebnis {
   note: number;
 }
 
+/** Aufgabe, die das Kind mit „Hatten wir noch nicht“ ausgeblendet hat. */
+export interface Ausgeblendet {
+  profilId: number;
+  modulId: string;
+  aufgabeId: string;
+  zeit: number;
+}
+
 export const db = new Dexie('lernapp') as Dexie & {
   profile: EntityTable<Profil, 'id'>;
   antworten: EntityTable<Antwort, 'id'>;
   karten: Table<Karte, [number, string, string]>;
   probearbeiten: EntityTable<ProbeErgebnis, 'id'>;
+  ausgeblendet: Table<Ausgeblendet, [number, string, string]>;
 };
 
 db.version(1).stores({
@@ -84,6 +94,31 @@ db.version(3).stores({
   karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
   probearbeiten: '++id, profilId, [profilId+ziel]',
 });
+
+// Version 4: Aufgaben, die noch nicht im Unterricht dran waren
+db.version(4).stores({
+  profile: '++id, name',
+  antworten: '++id, profilId, [profilId+modulId], zeit',
+  karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  probearbeiten: '++id, profilId, [profilId+ziel]',
+  ausgeblendet: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+});
+
+/** Lädt die ausgeblendeten Aufgaben eines Profils in den Speicher (vor dem ersten Anzeigen). */
+export async function ladeAusgeblendet(profilId: number) {
+  setzeAusgeblendet(await db.ausgeblendet.where('profilId').equals(profilId).toArray());
+}
+
+export async function blendeAus(profilId: number, modulId: string, aufgabeId: string) {
+  merkeAusgeblendet(modulId, aufgabeId);
+  await db.ausgeblendet.put({ profilId, modulId, aufgabeId, zeit: Date.now() });
+}
+
+/** Holt alle ausgeblendeten Aufgaben eines Moduls zurück. */
+export async function blendeEin(profilId: number, modulId: string) {
+  vergissAusgeblendet(modulId);
+  await db.ausgeblendet.where('[profilId+modulId]').equals([profilId, modulId]).delete();
+}
 
 export async function speichereProbe(e: Omit<ProbeErgebnis, 'id'>) {
   await db.probearbeiten.add(e as ProbeErgebnis);

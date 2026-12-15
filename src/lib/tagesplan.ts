@@ -4,6 +4,7 @@ import { tageBis } from './klassenarbeit.ts';
 import { waehleAufgaben, type KartenZustand } from './lernkartei.ts';
 import type { Aufgabe, Klassenarbeit, Modul, SpickThema } from './types.ts';
 import { mischen } from './zufall.ts';
+import { sichtbar } from './ausgeblendet.ts';
 
 /** So viele Tage vorher erscheint die Arbeit mit Countdown auf dem Startbildschirm. */
 export const COUNTDOWN_TAGE = 14;
@@ -33,7 +34,7 @@ export function countdownText(tage: number): string {
 function themaAufgaben(thema: SpickThema, arbeit: Klassenarbeit, module: Modul[]): PlanAufgabe[] {
   return module
     .filter((m) => arbeit.module.includes(m.id))
-    .flatMap((modul) => modul.aufgaben.filter((a) => thema.regeln.includes(a.regel)).map((aufgabe) => ({ modul, aufgabe })));
+    .flatMap((modul) => sichtbar(modul).filter((a) => thema.regeln.includes(a.regel)).map((aufgabe) => ({ modul, aufgabe })));
 }
 
 export type ThemaStand = {
