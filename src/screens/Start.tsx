@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Ring } from '../components/Ring';
-import { findeModul, modulFehler, module, nachFach } from '../lib/content';
+import { findeModul, klassenarbeiten, modulFehler, module, nachFach } from '../lib/content';
 import { alleKarten, type Karte, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
+import { spickzettelSichtbar, wannText } from '../lib/klassenarbeit';
 
 type Props = {
   profil: Profil;
   onModul: (id: string) => void;
   onRunde: (id: string) => void;
+  onSpickzettel: (arbeitId: string) => void;
   onProfilWechsel: () => void;
 };
 
@@ -20,7 +22,7 @@ function gruss(): string {
   return 'Guten Abend';
 }
 
-export function Start({ profil, onModul, onRunde, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [zuletzt, setZuletzt] = useState<string | null>(null);
 
@@ -44,6 +46,8 @@ export function Start({ profil, onModul, onRunde, onProfilWechsel }: Props) {
   const faecher = nachFach();
   const weiter = zuletzt ? findeModul(zuletzt) : undefined;
   const weiterFaellig = weiter ? (status[weiter.id]?.faellig ?? 0) : 0;
+  const jetzt = Date.now();
+  const spickzettel = klassenarbeiten.filter((a) => spickzettelSichtbar(a, jetzt));
 
   return (
     <main className="seite">
@@ -59,6 +63,30 @@ export function Start({ profil, onModul, onRunde, onProfilWechsel }: Props) {
           Profil wechseln
         </button>
       </header>
+
+      {spickzettel.map((a) => (
+        <button
+          key={a.id}
+          type="button"
+          className="spick-knopf fach-thema"
+          style={fachVars(a.fach)}
+          onClick={() => onSpickzettel(a.id)}
+        >
+          <span className="spick-knopf-icon" aria-hidden="true">
+            📝
+          </span>
+          <span className="weiterlernen-text">
+            <span className="spick-knopf-label">Spickzettel</span>
+            <span className="weiterlernen-titel">
+              {a.titel} ist {wannText(a, jetzt)}
+            </span>
+            <span className="weiterlernen-fach">Alles Wichtige auf einen Blick</span>
+          </span>
+          <span className="weiterlernen-play" aria-hidden="true">
+            →
+          </span>
+        </button>
+      ))}
 
       {weiter && (
         <button

@@ -1,0 +1,65 @@
+{
+  "id": "englischarbeit-2",
+  "fach": "Englisch",
+  "titel": "Englischarbeit Nr. 2",
+  "datum": "2026-12-16",
+  "module": ["englisch-units-1-2"],
+  "themen": [
+    {
+      "titel": "-less oder -ful",
+      "regel": "-ful = mit · -less = ohne",
+      "beispiel": "careful (vorsichtig) – careless (leichtsinnig)",
+      "falle": "-ful nur mit einem l: careful, nicht carefull",
+      "regeln": ["lessful"]
+    },
+    {
+      "titel": "will-future",
+      "regel": "will + Grundform · Verneinung: won't",
+      "beispiel": "Tom will win. She won't come. Will you help me?",
+      "falle": "Nach will kein -s, kein to, kein -ing: nicht „will wins“",
+      "regeln": ["will"]
+    },
+    {
+      "titel": "if-Sätze (type 1)",
+      "regel": "If + simple present, Hauptsatz mit will",
+      "beispiel": "If it rains, we will stay at home.",
+      "falle": "Im if-Teil nie will! he/she/it → -s: If Tom misses …",
+      "regeln": ["ifsatz"]
+    },
+    {
+      "titel": "mustn't, needn't, could",
+      "regel": "mustn't = darf nicht · needn't = muss nicht · could = konnte/könnte",
+      "beispiel": "You mustn't use your phone. We needn't get up early.",
+      "falle": "mustn't heißt NICHT „muss nicht“ – es ist ein Verbot!",
+      "regeln": ["modal"]
+    },
+    {
+      "titel": "Ratschläge geben",
+      "regel": "should / could / Why don't you + Grundform · How about + -ing",
+      "beispiel": "You should ask your teacher. How about going to a charity shop?",
+      "falle": "Nicht „should to ask“, nicht „don't should“, nicht „How about go“",
+      "regeln": ["advice"]
+    },
+    {
+      "titel": "Manchester",
+      "regel": "north-west of England · Man United + Man City · früher cotton factories",
+      "beispiel": "Symbol: bee · Straßenbahn: tram · Musik: Oasis",
+      "falle": "Hauptstadt ist London! Die Tube fährt in London, nicht in Manchester.",
+      "regeln": ["manchester"]
+    },
+    {
+      "titel": "Fast & green fashion",
+      "regel": "fast = billig, kurz getragen, ständig Neues · green = second-hand, swap, organic cotton",
+      "beispiel": "You swap clothes with your friends. → green fashion",
+      "falle": "Neue Kollektionen alle paar Wochen → immer fast fashion",
+      "regeln": ["fashion"]
+    },
+    {
+      "titel": "Vokabeln",
+      "regel": "sustainable = nachhaltig · environment = Umwelt · earn = verdienen",
+      "beispiel": "fashion = Mode · cheap = billig · throw away = wegwerfen",
+      "falle": "fabric = Stoff, factory = Fabrik · advice (Rat) vs. advise (raten)",
+      "regeln": ["vokabeln"]
+    }
+  ]
+}

@@ -523,3 +523,49 @@ button { font: inherit; color: inherit; }
   .blatt-linie { border-color: #999; }
   .blatt-loesungen { break-before: page; border-top: none; }
 }
+
+/* Spickzettel: Button auf dem Startbildschirm */
+.spick-knopf {
+  width: 100%; display: flex; align-items: center; gap: 1.1rem; text-align: left; margin-bottom: 1rem;
+  padding: 1.1rem 1.4rem; border-radius: 22px; cursor: pointer; color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--orange) 55%, transparent);
+  background: var(--orange-hell); box-shadow: var(--schatten);
+  transition: transform 0.15s;
+}
+.spick-knopf:active { transform: scale(0.98); }
+.spick-knopf-icon {
+  font-size: 2.2rem; width: 68px; height: 68px; flex: none; display: grid; place-items: center;
+  border-radius: 18px; background: var(--karte); transform: rotate(-4deg);
+}
+.spick-knopf-label {
+  font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange);
+}
+
+/* Spickzettel-Seite: große Schrift, kurze Stichpunkte */
+.spickzettel { font-size: 1.1rem; }
+.spick-achtung {
+  margin: 1.2rem 0; padding: 1rem 1.2rem; border-radius: var(--radius);
+  background: var(--orange-hell); border: 2px solid color-mix(in srgb, var(--orange) 55%, transparent);
+}
+.spick-achtung h2 { margin: 0 0 0.6rem; font-size: 1.3rem; }
+.spick-achtung p { margin: 0; }
+.spick-achtung ol { margin: 0; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.spick-achtung li::marker { font-weight: 800; }
+.spick-achtung-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; }
+.spick-achtung-kopf strong { font-size: 1.15rem; }
+.spick-fehler {
+  font-size: 0.8rem; font-weight: 750; padding: 0.1rem 0.55rem; border-radius: 999px;
+  color: #fff; background: var(--orange);
+}
+.spick-achtung-falle { display: block; margin-top: 0.15rem; }
+.spick-themen { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.spick-thema h3 { margin: 0 0 0.6rem; font-size: 1.2rem; color: var(--akzent); }
+.spick-thema p { margin: 0.45rem 0 0; line-height: 1.4; }
+.spick-label {
+  display: inline-block; margin-right: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 8px;
+  font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  vertical-align: 0.12em; background: var(--akzent-hell); color: var(--akzent);
+}
+.spick-beispiel { font-style: italic; }
+.spick-falle .spick-label { background: var(--orange-hell); color: var(--orange); }
+.seite.schmal.spickzettel { max-width: 760px; }

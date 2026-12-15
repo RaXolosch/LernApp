@@ -83,3 +83,25 @@ export type Modul = {
   regeln: Regel[];
   aufgaben: Aufgabe[];
 };
+
+/** Ein Thema auf dem Spickzettel – kurze Stichpunkte, keine langen Texte. */
+export interface SpickThema {
+  titel: string;
+  regel: string;
+  beispiel: string;
+  /** typische Falle */
+  falle: string;
+  /** Regel-ids aus den Modulen der Arbeit – daraus werden die Fehler gezählt */
+  regeln: string[];
+}
+
+/** Eine Klassenarbeit: material/klassenarbeiten/<name>.json */
+export interface Klassenarbeit {
+  id: string;
+  fach: string;
+  titel: string;
+  /** JJJJ-MM-TT */
+  datum: string;
+  module: string[];
+  themen: SpickThema[];
+}

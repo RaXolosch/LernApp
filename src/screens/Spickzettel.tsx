@@ -1,0 +1,77 @@
+import { useEffect, useState } from 'react';
+import { antwortenFuerModule, type Profil } from '../lib/db';
+import { fachStil, fachVars } from '../lib/faecher';
+import { schwacheThemen, wannText, type ThemaFehler } from '../lib/klassenarbeit';
+import type { Klassenarbeit } from '../lib/types';
+
+type Props = { arbeit: Klassenarbeit; profil: Profil; onZurueck: () => void };
+
+export function Spickzettel({ arbeit, profil, onZurueck }: Props) {
+  const [schwach, setSchwach] = useState<ThemaFehler[] | null>(null);
+
+  useEffect(() => {
+    antwortenFuerModule(profil.id, arbeit.module).then((a) => setSchwach(schwacheThemen(arbeit, a)));
+  }, [arbeit, profil.id]);
+
+  return (
+    <main className="seite schmal fach-thema spickzettel" style={fachVars(arbeit.fach)}>
+      <header className="kopf">
+        <button type="button" className="knopf klein leise" onClick={onZurueck}>
+          ← Zurück
+        </button>
+      </header>
+
+      <section className="modul-hero">
+        <span className="modul-hero-icon">📝</span>
+        <div>
+          <span className="modul-hero-fach">
+            Spickzettel · {fachStil(arbeit.fach).icon} {arbeit.fach}
+          </span>
+          <h1>{arbeit.titel}</h1>
+          <p className="modul-hero-hinweis">Die Arbeit ist {wannText(arbeit, Date.now())}. Du schaffst das! 💪</p>
+        </div>
+      </section>
+
+      {schwach && (
+        <section className="spick-achtung" aria-label="Darauf musst du achten">
+          <h2>🎯 Darauf musst du achten</h2>
+          {schwach.length === 0 ? (
+            <p>In diesen Themen hattest du noch keine Fehler – super! Lies trotzdem alles einmal durch.</p>
+          ) : (
+            <ol>
+              {schwach.map(({ thema, fehler }) => (
+                <li key={thema.titel}>
+                  <span className="spick-achtung-kopf">
+                    <strong>{thema.titel}</strong>
+                    <span className="spick-fehler">{fehler}× falsch</span>
+                  </span>
+                  <span className="spick-achtung-falle">⚠️ {thema.falle}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      )}
+
+      <div className="spick-themen">
+        {arbeit.themen.map((t) => (
+          <article key={t.titel} className="karte spick-thema">
+            <h3>{t.titel}</h3>
+            <p>
+              <span className="spick-label">Regel</span>
+              {t.regel}
+            </p>
+            <p className="spick-beispiel">
+              <span className="spick-label">Beispiel</span>
+              {t.beispiel}
+            </p>
+            <p className="spick-falle">
+              <span className="spick-label">⚠️ Falle</span>
+              {t.falle}
+            </p>
+          </article>
+        ))}
+      </div>
+    </main>
+  );
+}

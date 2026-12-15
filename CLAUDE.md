@@ -45,11 +45,13 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
   - später: Generator-Module (`"typ": "generator"`).
 - Beispiel im Detail: PLAN.md → „Modul-Format“.
 
+**Klassenarbeiten** liegen als `material/klassenarbeiten/<name>.json` (nur diese JSON-Dateien kommen ins Git, die `.md`-Übungstests dort nicht): `id`, `fach`, `titel`, `datum` (JJJJ-MM-TT), `module` (Modul-ids), `themen[]` mit `titel`, `regel`, `beispiel`, `falle` (je höchstens 120 Zeichen) und `regeln` (Regel-ids aus diesen Modulen, für die Fehler-Statistik). Daraus entsteht der Spickzettel, siehe PLAN.md.
+
 ## Phasen
 
 1. Gerüst, PWA, Profile, Modul-Lader, Typen `komma`/`auswahl`/`richtigfalsch`, Merkzettel, Hosting
 2. Lernkartei (5 Fächer), Fortschritt pro Regel, restliche Typen, Vorlesen, Merksprüche, „Erklär's mir anders“, Fehlerheft, Fokus-Timer, Mathe-Generator
-3. Klassenarbeits-Modus, Countdown, Probearbeit mit Note
+3. Klassenarbeits-Modus, Countdown, Spickzettel, Probearbeit mit Note
 4. XP, Level, Tages-Serie, Abzeichen, Belohnungen
 5. Eltern-Bereich mit PIN, Statistiken, Backup
 6. Supabase-Sync, Eltern-Übersicht auf dem Handy

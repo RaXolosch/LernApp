@@ -81,6 +81,15 @@ Neben Modulen mit festen Fragen gibt es Generator-Module: Die App erzeugt die Au
 - Die App plant daraus jeden Tag eine Runde bis zum Termin, mit Fokus auf schwache Regeln. Auf dem Startbildschirm steht ein Countdown.
 - In den letzten 2 Tagen gibt es eine **Probearbeit** mit Zeitlimit, Punkten und Note nach einstellbarem Notenschlüssel.
 
+### Spickzettel
+
+- Jede Klassenarbeit ist eine Datei unter `material/klassenarbeiten/<name>.json`: Datum, Fach, Titel, die Module der Arbeit und der Spickzettel.
+- Der Spickzettel besteht aus Themen mit kurzen Stichpunkten: **Regel**, **Beispiel**, **typische Falle**. Jedes Thema verweist auf Regeln aus den Modulen.
+- **Ab dem Vortag** der Arbeit (und am Tag selbst) erscheint auf dem Startbildschirm der Button **„Spickzettel“**.
+- Oben steht der Block **„Darauf musst du achten“**: die 3 Themen mit den meisten falschen Antworten aus der Statistik, jeweils mit ihrer Falle.
+- Gut lesbar auf dem iPad: große Schrift, keine langen Texte. Die Prüfung vor dem Build lässt höchstens 120 Zeichen pro Stichpunkt zu.
+- Später legt der Eltern-Bereich Arbeiten auch direkt in der App an.
+
 ## Motivation
 
 - **Punkte (XP):** 10 pro richtiger Antwort, Bonus für eine fehlerfreie Runde.
@@ -111,7 +120,7 @@ Mehrere Profile mit Spitzname und Avatar, jedes mit eigenem Fortschritt. Es werd
 |---|---|---|
 | 1 | Gerüst, PWA, Profile, Modul-Lader, Typen `komma`, `auswahl`, `richtigfalsch`, Merkzettel, Hosting | erste Version läuft auf dem iPad |
 | 2 | Lernkartei, Fortschritt pro Regel, restliche Aufgabentypen, Vorlesen, Merksprüche, „Erklär's mir anders“, Fehlerheft, Fokus-Timer, Mathe-Generator | richtiges Lernen über mehrere Tage |
-| 3 | Klassenarbeits-Modus, Countdown, Probearbeit mit Note | gezielte Vorbereitung auf Arbeiten |
+| 3 | Klassenarbeits-Modus, Countdown, Spickzettel, Probearbeit mit Note | gezielte Vorbereitung auf Arbeiten |
 | 4 | XP, Level, Tages-Serie, Abzeichen, Belohnungen | Motivation |
 | 5 | Eltern-Bereich mit PIN, Statistiken, Backup | Überblick für die Eltern |
 | 6 | Supabase-Sync, Eltern-Übersicht auf dem Handy | Statistiken von überall |

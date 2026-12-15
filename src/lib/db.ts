@@ -95,6 +95,14 @@ export async function kartenFuerModul(profilId: number, modulId: string): Promis
   return new Map(liste.map((k) => [k.aufgabeId, k]));
 }
 
+/** Alle Antworten eines Profils in den angegebenen Modulen (für Statistiken). */
+export async function antwortenFuerModule(profilId: number, modulIds: string[]): Promise<Antwort[]> {
+  return db.antworten
+    .where('[profilId+modulId]')
+    .anyOf(modulIds.map((m) => [profilId, m]))
+    .toArray();
+}
+
 export async function alleKarten(profilId: number): Promise<Karte[]> {
   return db.karten.where('profilId').equals(profilId).toArray();
 }

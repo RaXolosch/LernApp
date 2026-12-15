@@ -1,7 +1,7 @@
 // Prüft Modul-Dateien. Wird von der App (Modul-Lader) und vor jedem Build
 // (scripts/check-content.ts) benutzt. Nur `import type` hier, damit Node die
 // Datei direkt ausführen kann.
-import type { Aufgabe, AufgabenTyp, Modul, Regel } from './types';
+import type { Aufgabe, AufgabenTyp, Klassenarbeit, Modul, Regel } from './types';
 
 export const BEKANNTE_TYPEN: AufgabenTyp[] = [
   'komma',
@@ -165,4 +165,77 @@ export function pruefeAlle(dateien: { datei: string; roh: unknown }[]): { module
   }
   module.sort((a, b) => a.fach.localeCompare(b.fach, 'de') || a.titel.localeCompare(b.titel, 'de'));
   return { module, fehler };
+}
+
+// ---------- Klassenarbeiten (material/klassenarbeiten/*.json) ----------
+
+/** Spickzettel bleiben kurz: so viele Zeichen höchstens pro Stichpunkt. */
+export const SPICK_MAX_ZEICHEN = 120;
+export const SPICK_MAX_TITEL = 40;
+
+export function pruefeKlassenarbeit(roh: unknown, datei: string, module: Modul[]): { arbeit: Klassenarbeit | null; fehler: string[] } {
+  const fehler: string[] = [];
+  const f = (msg: string) => fehler.push(`${datei}: ${msg}`);
+  if (!istObj(roh)) {
+    f('Die Datei muss ein JSON-Objekt { … } sein.');
+    return { arbeit: null, fehler };
+  }
+  for (const feld of ['id', 'fach', 'titel']) if (!istText(roh[feld])) f(`Feld "${feld}" fehlt oder ist leer.`);
+
+  const datum = roh.datum;
+  const m = typeof datum === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(datum) : null;
+  const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+  if (!m || !d || d.getMonth() !== Number(m[2]) - 1 || d.getDate() !== Number(m[3])) {
+    f('"datum" muss ein gültiges Datum im Format JJJJ-MM-TT sein, z. B. "2026-12-16".');
+  }
+
+  const regelIds = new Set<string>();
+  if (!Array.isArray(roh.module) || roh.module.length === 0) {
+    f('"module" muss eine Liste mit mindestens einer Modul-id sein.');
+  } else {
+    for (const id of roh.module) {
+      const modul = module.find((x) => x.id === id);
+      if (!modul) f(`Modul "${String(id)}" gibt es nicht.`);
+      else modul.regeln.forEach((r) => regelIds.add(r.id));
+    }
+  }
+
+  if (!Array.isArray(roh.themen) || roh.themen.length === 0 || roh.themen.length > 12) {
+    f('"themen" muss eine Liste mit 1 bis 12 Themen sein.');
+  } else {
+    roh.themen.forEach((t: unknown, i) => {
+      const wo = `themen[${i}]`;
+      if (!istObj(t)) return f(`${wo} ist kein Objekt.`);
+      if (!istText(t.titel)) f(`${wo}: "titel" fehlt.`);
+      else if (t.titel.length > SPICK_MAX_TITEL) f(`${wo}: "titel" ist zu lang (höchstens ${SPICK_MAX_TITEL} Zeichen).`);
+      for (const feld of ['regel', 'beispiel', 'falle']) {
+        const v = t[feld];
+        if (!istText(v)) f(`${wo}: "${feld}" fehlt.`);
+        else if (v.length > SPICK_MAX_ZEICHEN) f(`${wo}: "${feld}" ist zu lang (${v.length} von höchstens ${SPICK_MAX_ZEICHEN} Zeichen) – Spickzettel kurz halten.`);
+      }
+      if (!Array.isArray(t.regeln) || t.regeln.length === 0) f(`${wo}: "regeln" braucht mindestens eine Regel-id.`);
+      else for (const r of t.regeln) if (!regelIds.has(r as string)) f(`${wo}: Regel "${String(r)}" gibt es in den Modulen der Arbeit nicht.`);
+    });
+  }
+  return { arbeit: fehler.length === 0 ? (roh as unknown as Klassenarbeit) : null, fehler };
+}
+
+export function pruefeKlassenarbeiten(
+  dateien: { datei: string; roh: unknown }[],
+  module: Modul[],
+): { arbeiten: Klassenarbeit[]; fehler: string[] } {
+  const arbeiten: Klassenarbeit[] = [];
+  const fehler: string[] = [];
+  for (const { datei, roh } of dateien) {
+    const erg = pruefeKlassenarbeit(roh, datei, module);
+    fehler.push(...erg.fehler);
+    if (!erg.arbeit) continue;
+    if (arbeiten.some((a) => a.id === erg.arbeit!.id)) {
+      fehler.push(`${datei}: Klassenarbeit-id "${erg.arbeit.id}" gibt es schon.`);
+      continue;
+    }
+    arbeiten.push(erg.arbeit);
+  }
+  arbeiten.sort((a, b) => a.datum.localeCompare(b.datum));
+  return { arbeiten, fehler };
 }
