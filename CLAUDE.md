@@ -1,0 +1,62 @@
+# Lern-App – Regeln für Claude
+
+Lern-App (PWA) für ein Kind der 7. Klasse, läuft auf dem iPad. Der vollständige Plan steht in [PLAN.md](PLAN.md); bei Widersprüchen gilt PLAN.md.
+
+## Goldene Regel
+
+**Neue Module sind nur JSON-Dateien unter `src/content/`.** Für ein neues Thema wird kein Code geändert: eine Datei `src/content/<fach>/<thema>.json` anlegen, fertig. Die App findet sie automatisch (über `import.meta.glob`). Braucht ein Modul einen neuen Aufgabentyp, ist das eine Code-Änderung und gehört zur passenden Phase.
+
+## Technik-Stack
+
+- Vite + React + TypeScript
+- vite-plugin-pwa (Offline, Home-Bildschirm-Icon, Vollbild)
+- IndexedDB über Dexie (Profile, Fortschritt, Statistiken – nur lokal auf dem Gerät)
+- Hosting: GitHub Pages, Deploy automatisch per GitHub Actions bei jedem Push auf `main`
+- Vorlesen: Web Speech API · Sync ab Phase 6: Supabase (Free Tier)
+- Keine weiteren Laufzeit-Abhängigkeiten ohne guten Grund. Kein Backend vor Phase 6.
+
+## Ordnerstruktur
+
+```
+src/
+  content/<fach>/<thema>.json   Module (nur Daten)
+  lib/        Modul-Lader, Typen, Prüf-Logik, Datenbank (Dexie)
+  components/ wiederverwendbare UI-Teile
+  tasks/      eine Komponente pro Aufgabentyp (Komma.tsx, Auswahl.tsx, …)
+  screens/    ganze Bildschirme (Profile, Start, Modul, Runde, Merkzettel)
+public/       Icons, statische Dateien
+.github/workflows/deploy.yml   GitHub-Pages-Deploy
+```
+
+## Modul-Format (Kurzfassung)
+
+Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, `klasse`, `merkzettel` (Markdown), `regeln[]`, `aufgaben[]`.
+
+- Regel: `id`, `titel`, `text`, `beispiel`, optional `merkspruch`, `anders`.
+- Aufgabe: `id` (im Modul eindeutig), `typ`, `regel` (verweist auf eine Regel-`id`), `erklaerung`, plus typabhängige Felder:
+  - `komma`: `satz` – Kommas an den richtigen Stellen; `(,)` = erlaubt, aber nicht nötig.
+  - `auswahl`: `frage`, `optionen` (2–4), `richtig` (Index ab 0).
+  - `richtigfalsch`: `aussage`, `richtig` (true/false).
+  - später: `luecke`, `zuordnen`, `ordnen`, `karteikarte`, Generator-Module (`"typ": "generator"`).
+- Beispiel im Detail: PLAN.md → „Modul-Format“.
+
+## Phasen
+
+1. Gerüst, PWA, Profile, Modul-Lader, Typen `komma`/`auswahl`/`richtigfalsch`, Merkzettel, Hosting
+2. Lernkartei (5 Fächer), Fortschritt pro Regel, restliche Typen, Vorlesen, Merksprüche, „Erklär's mir anders“, Fehlerheft, Fokus-Timer, Mathe-Generator
+3. Klassenarbeits-Modus, Countdown, Probearbeit mit Note
+4. XP, Level, Tages-Serie, Abzeichen, Belohnungen
+5. Eltern-Bereich mit PIN, Statistiken, Backup
+6. Supabase-Sync, Eltern-Übersicht auf dem Handy
+
+Phase für Phase arbeiten. Nach jeder Phase kurz zusammenfassen und fragen, ob es weitergeht.
+
+## Weitere Regeln
+
+- UI-Texte auf Deutsch, kindgerecht, kurz. Lösungen erst nach der Antwort zeigen.
+- Tippflächen mindestens 48 px, große Schrift, iPad hoch und quer, Hell-/Dunkelmodus.
+- Feedback-Farben: grün = richtig, rot = falsch gesetzt, orange = hat gefehlt.
+- Keine echten Namen oder persönlichen Daten speichern (nur Spitzname + Avatar).
+- Vite `base` muss zum GitHub-Pages-Pfad passen (`/<repo-name>/`).
+- Vor jedem Commit: `npm run build` muss ohne Fehler durchlaufen (prüft auch alle Modul-JSONs).
+- Der Ordnername enthält eckige Klammern (`[LernApp]`): in PowerShell `-LiteralPath` verwenden.

@@ -1,0 +1,35 @@
+import { useState } from 'react';
+import type { RichtigFalschAufgabe } from '../lib/types';
+
+type Props = { aufgabe: RichtigFalschAufgabe; onAntwort: (richtig: boolean) => void };
+
+export function RichtigFalsch({ aufgabe, onAntwort }: Props) {
+  const [gewaehlt, setGewaehlt] = useState<boolean | null>(null);
+
+  const waehlen = (wert: boolean) => {
+    if (gewaehlt !== null) return;
+    setGewaehlt(wert);
+    onAntwort(wert === aufgabe.richtig);
+  };
+
+  const klasse = (wert: boolean) => {
+    if (gewaehlt === null) return 'option';
+    if (wert === aufgabe.richtig) return 'option richtig';
+    return wert === gewaehlt ? 'option falsch' : 'option blass';
+  };
+
+  return (
+    <div className="aufgabe">
+      <p className="anweisung">Stimmt das?</p>
+      <p className="frage">{aufgabe.aussage}</p>
+      <div className="optionen zwei">
+        <button type="button" className={klasse(true)} onClick={() => waehlen(true)} disabled={gewaehlt !== null}>
+          ✓ Richtig
+        </button>
+        <button type="button" className={klasse(false)} onClick={() => waehlen(false)} disabled={gewaehlt !== null}>
+          ✗ Falsch
+        </button>
+      </div>
+    </div>
+  );
+}

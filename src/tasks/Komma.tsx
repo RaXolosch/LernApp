@@ -1,0 +1,74 @@
+import { useMemo, useState } from 'react';
+import type { KommaAufgabe } from '../lib/types';
+import { bewerteLuecke, istKommaSatzRichtig, zerlegeKommaSatz } from '../lib/komma';
+
+type Props = { aufgabe: KommaAufgabe; onAntwort: (richtig: boolean) => void };
+
+export function Komma({ aufgabe, onAntwort }: Props) {
+  const woerter = useMemo(() => zerlegeKommaSatz(aufgabe.satz), [aufgabe.satz]);
+  const [gesetzt, setGesetzt] = useState<boolean[]>(() => woerter.map(() => false));
+  const [geprueft, setGeprueft] = useState(false);
+
+  const umschalten = (i: number) => {
+    if (geprueft || i === woerter.length - 1) return;
+    setGesetzt((g) => g.map((v, j) => (j === i ? !v : v)));
+  };
+
+  const pruefen = () => {
+    setGeprueft(true);
+    onAntwort(istKommaSatzRichtig(woerter, gesetzt));
+  };
+
+  return (
+    <div className="aufgabe">
+      <p className="anweisung">Tippe auf das Wort, hinter das ein Komma gehört.</p>
+      <div className="komma-satz">
+        {woerter.map((w, i) => {
+          const letztes = i === woerter.length - 1;
+          const ergebnis = geprueft ? bewerteLuecke(w.nachher, gesetzt[i]) : null;
+          return (
+            <span key={i} className="komma-wortgruppe">
+              <button
+                type="button"
+                className={'komma-wort' + (gesetzt[i] && !geprueft ? ' aktiv' : '')}
+                onClick={() => umschalten(i)}
+                disabled={geprueft || letztes}
+                aria-pressed={gesetzt[i]}
+              >
+                {w.wort}
+              </button>
+              {!letztes && <KommaZeichen gesetzt={gesetzt[i]} ergebnis={ergebnis} />}
+            </span>
+          );
+        })}
+      </div>
+      {!geprueft && (
+        <button type="button" className="knopf haupt" onClick={pruefen}>
+          Prüfen
+        </button>
+      )}
+      {geprueft && (
+        <p className="legende">
+          <span className="komma richtig">,</span> richtig <span className="komma falsch">,</span> falsch gesetzt{' '}
+          <span className="komma fehlt">,</span> hat gefehlt <span className="komma frei">(,)</span> darf, muss nicht
+        </p>
+      )}
+    </div>
+  );
+}
+
+function KommaZeichen({ gesetzt, ergebnis }: { gesetzt: boolean; ergebnis: ReturnType<typeof bewerteLuecke> | null }) {
+  if (ergebnis === null) return gesetzt ? <span className="komma gesetzt">,</span> : null;
+  switch (ergebnis) {
+    case 'richtig':
+      return <span className="komma richtig">,</span>;
+    case 'falsch':
+      return <span className="komma falsch" title="falsch gesetzt">,</span>;
+    case 'fehlt':
+      return <span className="komma fehlt" title="hat gefehlt">,</span>;
+    case 'frei':
+      return <span className="komma frei" title="darf, muss nicht">(,)</span>;
+    default:
+      return null;
+  }
+}

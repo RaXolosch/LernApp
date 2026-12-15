@@ -1,0 +1,49 @@
+{
+  "id": "deutsch-kommasetzung",
+  "fach": "Deutsch",
+  "titel": "Kommasetzung",
+  "klasse": 7,
+  "merkzettel": "## Nebensatz\nZwischen Hauptsatz und Nebensatz steht **immer** ein Komma. Nebensätze beginnen oft mit **weil, dass, wenn, als, ob, obwohl, damit** oder mit **der, die, das** (Relativsatz). Das gebeugte Verb steht im Nebensatz am Ende.\n- Ich bleibe zu Hause, weil ich krank bin.\n- Wenn es regnet, spielen wir drinnen.\n- Das Buch, das du mir geliehen hast, ist spannend.\n\n## Aufzählung\nGleichartige Wörter oder Wortgruppen werden durch Kommas getrennt. Vor **und** und **oder** steht kein Komma.\n- Wir brauchen Mehl, Eier, Milch und Zucker.\n\n## Infinitiv mit zu\nMit **um, ohne, statt, anstatt, außer, als** muss ein Komma stehen. Sonst ist das Komma oft freiwillig.\n- Sie lernt, um eine gute Note zu schreiben.\n- Er versprach(,) pünktlich zu kommen.\n\n**Merkspruch:** Verb, Verb – Komma!",
+  "regeln": [
+    {
+      "id": "nebensatz",
+      "titel": "Nebensatz abtrennen",
+      "text": "Zwischen Hauptsatz und Nebensatz steht immer ein Komma.",
+      "beispiel": "Wenn es regnet, spielen wir drinnen.",
+      "merkspruch": "Verb, Verb – Komma!",
+      "anders": "Such die gebeugten Verben. Stehen zwei davon im Satz, gehört meistens ein Komma dazwischen: „Ich weiß, dass du recht hast.“ – „weiß“ und „hast“."
+    },
+    {
+      "id": "aufzaehlung",
+      "titel": "Aufzählung",
+      "text": "Gleichartige Wörter in einer Aufzählung werden durch Kommas getrennt. Vor „und“ und „oder“ steht kein Komma.",
+      "beispiel": "Ich mag Hunde, Katzen und Pferde.",
+      "merkspruch": "Bei „und“ und „oder“ – kein Komma davor.",
+      "anders": "Stell dir vor, das Komma ersetzt das Wort „und“: „Hunde und Katzen und Pferde“ wird zu „Hunde, Katzen und Pferde“. Das letzte „und“ bleibt stehen – deshalb kein Komma davor."
+    },
+    {
+      "id": "infinitiv",
+      "titel": "Infinitiv mit zu",
+      "text": "Beginnt die Gruppe mit „um“, „ohne“, „statt“, „anstatt“, „außer“ oder „als“, muss ein Komma stehen. Sonst ist das Komma oft freiwillig.",
+      "beispiel": "Sie lernt, um eine gute Note zu schreiben.",
+      "merkspruch": "Um, ohne, statt – Komma hat's.",
+      "anders": "Achte auf das kleine Wort am Anfang: Bei „um … zu“ setzt du immer ein Komma davor. Steht nur „zu“ ohne so ein Wort, darfst du es setzen, musst aber nicht."
+    }
+  ],
+  "aufgaben": [
+    { "id": "k1", "typ": "komma", "regel": "nebensatz", "satz": "Ich bleibe zu Hause, weil ich krank bin.", "erklaerung": "Vor „weil“ beginnt ein Nebensatz, also kommt ein Komma." },
+    { "id": "k2", "typ": "komma", "regel": "nebensatz", "satz": "Als wir ankamen, war das Kino schon voll.", "erklaerung": "Der Nebensatz „Als wir ankamen“ steht vorne. Nach ihm kommt ein Komma." },
+    { "id": "k3", "typ": "komma", "regel": "nebensatz", "satz": "Das Buch, das du mir geliehen hast, ist spannend.", "erklaerung": "Der Relativsatz „das du mir geliehen hast“ ist eingeschoben. Er bekommt vorne und hinten ein Komma." },
+    { "id": "k4", "typ": "komma", "regel": "nebensatz", "satz": "Ich weiß nicht, ob er heute kommt.", "erklaerung": "„ob er heute kommt“ ist ein Nebensatz. Davor steht ein Komma." },
+    { "id": "k5", "typ": "komma", "regel": "aufzaehlung", "satz": "Wir brauchen Mehl, Eier, Milch und Zucker.", "erklaerung": "In der Aufzählung trennen Kommas die Wörter. Vor „und“ steht kein Komma." },
+    { "id": "k6", "typ": "komma", "regel": "aufzaehlung", "satz": "Am Wochenende gehen wir ins Kino oder ins Schwimmbad.", "erklaerung": "Hier gehört gar kein Komma hin. Vor „oder“ steht kein Komma, und es gibt keinen Nebensatz." },
+    { "id": "k7", "typ": "komma", "regel": "infinitiv", "satz": "Sie lernt jeden Tag, um eine gute Note zu schreiben.", "erklaerung": "Bei „um … zu“ muss ein Komma stehen." },
+    { "id": "k8", "typ": "komma", "regel": "infinitiv", "satz": "Er versprach(,) pünktlich zu kommen.", "erklaerung": "„pünktlich zu kommen“ beginnt nicht mit „um“, „ohne“ oder „statt“. Das Komma darfst du setzen, musst aber nicht." },
+    { "id": "k9", "typ": "auswahl", "regel": "nebensatz", "frage": "Welcher Satz ist richtig?", "optionen": ["Ich hoffe dass du kommst.", "Ich hoffe, dass du kommst.", "Ich hoffe dass, du kommst."], "richtig": 1, "erklaerung": "„dass du kommst“ ist ein Nebensatz. Das Komma steht direkt vor „dass“." },
+    { "id": "k10", "typ": "auswahl", "regel": "aufzaehlung", "frage": "Welcher Satz ist richtig?", "optionen": ["Ich mag Hunde, Katzen, und Pferde.", "Ich mag Hunde Katzen und Pferde.", "Ich mag Hunde, Katzen und Pferde."], "richtig": 2, "erklaerung": "Kommas trennen die Aufzählung, aber vor „und“ steht keins." },
+    { "id": "k11", "typ": "auswahl", "regel": "infinitiv", "frage": "In welchem Satz muss ein Komma stehen?", "optionen": ["Er ging nach Hause ohne sich zu verabschieden.", "Sie hat vor morgen zu kommen.", "Wir beginnen zu lesen."], "richtig": 0, "erklaerung": "Bei „ohne … zu“ ist das Komma Pflicht: „Er ging nach Hause, ohne sich zu verabschieden.“ In den anderen Sätzen ist es freiwillig oder fällt weg." },
+    { "id": "k12", "typ": "richtigfalsch", "regel": "nebensatz", "aussage": "Zwischen Hauptsatz und Nebensatz steht immer ein Komma.", "richtig": true, "erklaerung": "Stimmt – Nebensätze werden immer mit Komma abgetrennt." },
+    { "id": "k13", "typ": "richtigfalsch", "regel": "aufzaehlung", "aussage": "In einer Aufzählung steht vor „und“ ein Komma.", "richtig": false, "erklaerung": "Falsch – vor „und“ und „oder“ steht in einer Aufzählung kein Komma." },
+    { "id": "k14", "typ": "richtigfalsch", "regel": "infinitiv", "aussage": "Bei „um … zu“ muss ein Komma stehen.", "richtig": true, "erklaerung": "Stimmt – bei „um“, „ohne“, „statt“ ist das Komma Pflicht." }
+  ]
+}
