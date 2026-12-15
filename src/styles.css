@@ -19,11 +19,12 @@
   --fach-dunkel: #7ea6ff;
   --akzent: var(--fach-hell);
   --akzent-text: #ffffff;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/* Dunkel: data-theme setzt src/lib/thema.ts (Automatisch folgt dem iPad, sonst die Wahl in der App) */
+:root[data-theme='dunkel'] {
+  color-scheme: dark;
     --bg: #17151c;
     --karte: #221f29;
     --text: #efebf3;
@@ -39,14 +40,11 @@
     --orange-hell: #3b2c14;
     --akzent: var(--fach-dunkel);
     --akzent-text: #17151c;
-  }
 }
 
 /* Alles mit Fach-Farbe: --fach-hell/--fach-dunkel kommen aus fachVars() */
 .fach-thema { --akzent: var(--fach-hell); }
-@media (prefers-color-scheme: dark) {
-  .fach-thema { --akzent: var(--fach-dunkel); }
-}
+[data-theme='dunkel'] .fach-thema { --akzent: var(--fach-dunkel); }
 :root, .fach-thema {
   --akzent-hell: color-mix(in srgb, var(--akzent) 14%, var(--karte));
   --akzent-mittel: color-mix(in srgb, var(--akzent) 30%, var(--karte));
@@ -514,7 +512,9 @@ button { font: inherit; color: inherit; }
 .blatt-loesungen ol { padding-left: 1.6rem; }
 
 @media print {
-  :root { color-scheme: light; }
+  :root, :root[data-theme='dunkel'] {
+    color-scheme: light; --bg: #fff; --karte: #fff; --text: #000; --text-leise: #444; --rand: #ccc;
+  }
   body { background: #fff !important; color: #000 !important; }
   .nicht-drucken { display: none !important; }
   .seite { max-width: none; padding: 0; }
@@ -589,3 +589,14 @@ button { font: inherit; color: inherit; }
 .rechenweg-titel { margin: 0 0 0.3rem; font-weight: 750; }
 .rechenweg ol { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 1.1rem; }
 .rechenweg li span { white-space: pre-wrap; }
+
+/* Hell/Dunkel-Schalter */
+.begruessung-knoepfe { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+.thema-knopf { white-space: nowrap; }
+
+/* Modul zurücksetzen */
+.zuruecksetzen { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rand); }
+.zuruecksetzen-frage { border: 2px solid var(--rot); }
+.zuruecksetzen-frage p { margin: 0; }
+.zuruecksetzen-ok { color: var(--gruen); font-weight: 650; margin: 0 0 0.5rem; }
+.knopf.gefahr { background: var(--rot); color: #fff; border-color: var(--rot); }

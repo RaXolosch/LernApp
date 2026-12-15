@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { kartenFuerModul, type Profil } from '../lib/db';
+import { kartenFuerModul, setzeModulZurueck, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { STAND_TEXT } from '../lib/lernkartei';
@@ -17,10 +17,21 @@ type Props = {
 
 export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onMerkzettel, onZurueck }: Props) {
   const [status, setStatus] = useState<ModulStatus | null>(null);
+  const [zuruecksetzen, setZuruecksetzen] = useState<'aus' | 'fragen' | 'erledigt'>('aus');
+  const [neuLaden, setNeuLaden] = useState(0);
 
   useEffect(() => {
     kartenFuerModul(profil.id, modul.id).then((k) => setStatus(modulStatus(modul, k, Date.now())));
-  }, [modul, profil.id]);
+  }, [modul, profil.id, neuLaden]);
+
+  const zuruecksetzenBestaetigt = async () => {
+    await setzeModulZurueck(profil.id, modul.id);
+    setZuruecksetzen('erledigt');
+    setNeuLaden((n) => n + 1);
+  };
+
+  // Nur anbieten, wenn es überhaupt etwas zurückzusetzen gibt
+  const schonGeuebt = status !== null && status.lernstand !== null;
 
   let hinweis = '';
   if (status) {
@@ -92,6 +103,31 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onMe
           );
         })}
       </div>
+
+      <section className="zuruecksetzen">
+        {zuruecksetzen === 'erledigt' && <p className="zuruecksetzen-ok">✓ Zurückgesetzt – das Modul fängt wieder bei null an.</p>}
+        {zuruecksetzen !== 'fragen' && schonGeuebt && (
+          <button type="button" className="knopf klein leise" onClick={() => setZuruecksetzen('fragen')}>
+            ↺ Modul zurücksetzen
+          </button>
+        )}
+        {zuruecksetzen === 'fragen' && (
+          <div className="karte zuruecksetzen-frage" role="alertdialog" aria-label="Modul zurücksetzen?">
+            <p>
+              <strong>Wirklich alles löschen?</strong> Fortschritt, Fehlerheft und Statistik von „{modul.titel}“ fangen
+              wieder bei null an. Das kann man nicht rückgängig machen.
+            </p>
+            <div className="knopf-reihe">
+              <button type="button" className="knopf gefahr" onClick={zuruecksetzenBestaetigt}>
+                Ja, zurücksetzen
+              </button>
+              <button type="button" className="knopf" onClick={() => setZuruecksetzen('aus')} autoFocus>
+                Abbrechen
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
     </main>
   );
 }

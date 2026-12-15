@@ -112,7 +112,8 @@ Mehrere Profile mit Spitzname und Avatar, jedes mit eigenem Fortschritt. Es werd
 ## Design
 
 - Große Tippflächen (mindestens 48 px), große Schrift, iPad quer und hoch.
-- Hell- und Dunkelmodus, ruhige Farben, altersgerecht für die 7. Klasse.
+- Hell- und Dunkelmodus, ruhige Farben, altersgerecht für die 7. Klasse. Schalter auf dem Startbildschirm: Automatisch (wie das iPad), Hell oder Dunkel – pro Gerät gespeichert.
+- **Modul zurücksetzen:** Knopf unten auf der Modulseite mit Sicherheitsfrage. Löscht Fortschritt, Fehlerheft und Statistik nur dieses Moduls für dieses Kind. Wandert in Phase 5 in den Eltern-Bereich (PIN), damit Fehler nicht einfach weggezaubert werden.
 - Sofortiges Feedback: grün – richtig, rot – falsch gesetzt, orange – hat gefehlt.
 
 ## Phasen

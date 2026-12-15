@@ -95,6 +95,17 @@ export async function kartenFuerModul(profilId: number, modulId: string): Promis
   return new Map(liste.map((k) => [k.aufgabeId, k]));
 }
 
+/**
+ * Setzt ein Modul für ein Profil auf null zurück: Lernkartei (Fortschritt, Fehlerheft)
+ * und Antworten (Statistik) dieses Moduls werden gelöscht. Andere Module bleiben.
+ */
+export async function setzeModulZurueck(profilId: number, modulId: string) {
+  await db.transaction('rw', db.antworten, db.karten, async () => {
+    await db.karten.where('[profilId+modulId]').equals([profilId, modulId]).delete();
+    await db.antworten.where('[profilId+modulId]').equals([profilId, modulId]).delete();
+  });
+}
+
 /** Alle Antworten eines Profils in den angegebenen Modulen (für Statistiken). */
 export async function antwortenFuerModule(profilId: number, modulIds: string[]): Promise<Antwort[]> {
   return db.antworten

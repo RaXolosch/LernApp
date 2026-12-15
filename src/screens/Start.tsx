@@ -4,6 +4,7 @@ import { findeModul, klassenarbeiten, modulFehler, module, nachFach } from '../l
 import { alleKarten, type Karte, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
+import { leseThemaWahl, setzeThemaWahl, THEMA_REIHE, THEMA_TEXT, type ThemaWahl } from '../lib/thema';
 import { spickzettelSichtbar, wannText } from '../lib/klassenarbeit';
 
 type Props = {
@@ -25,6 +26,13 @@ function gruss(): string {
 export function Start({ profil, onModul, onRunde, onSpickzettel, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [zuletzt, setZuletzt] = useState<string | null>(null);
+  const [thema, setThema] = useState<ThemaWahl>(leseThemaWahl);
+
+  const themaWechseln = () => {
+    const naechstes = THEMA_REIHE[(THEMA_REIHE.indexOf(thema) + 1) % THEMA_REIHE.length];
+    setzeThemaWahl(naechstes);
+    setThema(naechstes);
+  };
 
   useEffect(() => {
     alleKarten(profil.id).then((karten) => {
@@ -59,9 +67,19 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onProfilWechsel
           </h1>
           <p>{weiter ? 'Schön, dass du wieder da bist.' : 'Such dir ein Thema aus und leg los.'}</p>
         </div>
-        <button type="button" className="knopf klein leise" onClick={onProfilWechsel}>
-          Profil wechseln
-        </button>
+        <div className="begruessung-knoepfe">
+          <button
+            type="button"
+            className="knopf klein leise thema-knopf"
+            onClick={themaWechseln}
+            aria-label={`Farben: ${THEMA_TEXT[thema].text}. Tippen zum Wechseln.`}
+          >
+            {THEMA_TEXT[thema].icon} {THEMA_TEXT[thema].text}
+          </button>
+          <button type="button" className="knopf klein leise" onClick={onProfilWechsel}>
+            Profil wechseln
+          </button>
+        </div>
       </header>
 
       {spickzettel.map((a) => (

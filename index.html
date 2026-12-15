@@ -11,6 +11,15 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Lern-App</title>
+    <script>
+      // Hell/Dunkel sofort setzen, damit nichts aufblitzt (Logik wie in src/lib/thema.ts)
+      (function () {
+        var w = null;
+        try { w = localStorage.getItem('lernapp.thema'); } catch (e) {}
+        var dunkel = w === 'dunkel' || (w !== 'hell' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dunkel ? 'dunkel' : 'hell';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -61,7 +61,7 @@ Phase für Phase arbeiten. Nach jeder Phase kurz zusammenfassen und fragen, ob e
 ## Weitere Regeln
 
 - UI-Texte auf Deutsch, kindgerecht, kurz. Lösungen erst nach der Antwort zeigen.
-- Tippflächen mindestens 48 px, große Schrift, iPad hoch und quer, Hell-/Dunkelmodus.
+- Tippflächen mindestens 48 px, große Schrift, iPad hoch und quer, Hell-/Dunkelmodus. Farben hängen an `:root[data-theme='dunkel']` (gesetzt von `src/lib/thema.ts` und dem Skript in `index.html`), nicht an `prefers-color-scheme`.
 - Feedback-Farben: grün = richtig, rot = falsch gesetzt, orange = hat gefehlt.
 - Jedes Fach hat Farbe + Symbol in `src/lib/faecher.ts` (unbekannte Fächer bekommen automatisch eine Ersatzfarbe). Bildschirme eines Moduls tragen `className="fach-thema"` + `style={fachVars(fach)}`, dann färbt `--akzent` alles passend.
 - Animationen kurz halten und `prefers-reduced-motion` respektieren. Systemschrift bleiben lassen (bewusste Entscheidung).
