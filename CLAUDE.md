@@ -46,7 +46,7 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
 - Musik: `auswahl`, `richtigfalsch` und `luecke` können `noten` haben: `{ "schluessel": "violin"|"bass", "noten": ["c1", "fis1", "b", "G"] }` (deutsche Tonnamen, 1–10 Noten) – die App zeichnet dann ein Notensystem über die Frage (`src/components/Notenzeile.tsx`, Logik in `src/lib/noten.ts`).
 - Beispiel im Detail: PLAN.md → „Modul-Format“.
 
-**Klassenarbeiten** liegen als `material/klassenarbeiten/<name>.json` (nur diese JSON-Dateien kommen ins Git, die `.md`-Übungstests dort nicht): `id`, `fach`, `titel`, `datum` (JJJJ-MM-TT), `module` (Modul-ids), `themen[]` mit `titel`, `regel`, `beispiel`, `falle` (je höchstens 120 Zeichen) und `regeln` (Regel-ids aus diesen Modulen, für die Fehler-Statistik). Daraus entsteht der Spickzettel, siehe PLAN.md.
+**Klassenarbeiten** liegen als `material/klassenarbeiten/<name>.json` (nur diese JSON-Dateien kommen ins Git, die `.md`-Übungstests dort nicht): `id`, `fach`, `titel`, `datum` (JJJJ-MM-TT), `module` (Modul-ids), `themen[]` mit `titel`, `regel`, `beispiel`, `falle` (je höchstens 120 Zeichen) und `regeln` (Regel-ids aus diesen Modulen, für die Fehler-Statistik). Daraus entsteht der Spickzettel, siehe PLAN.md. Zusätzlich kann man Arbeiten in der App im **Kalender** eintragen (pro Profil in Dexie, Tabelle `arbeiten`; Themen = angehakte Modul-Regeln). `alleArbeiten()` in `src/lib/content.ts` führt beide Quellen zusammen.
 
 ## Phasen
 

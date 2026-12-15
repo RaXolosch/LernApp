@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { antwortenFuerModule, letzteProbe, type ProbeErgebnis, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
-import { schwacheThemen, wannText, type ThemaFehler } from '../lib/klassenarbeit';
+import { schwacheThemen, tageBis, wannText, type ThemaFehler } from '../lib/klassenarbeit';
 import type { Klassenarbeit } from '../lib/types';
 
 type Props = {
@@ -39,7 +39,9 @@ export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZ
             Spickzettel · {fachStil(arbeit.fach).icon} {arbeit.fach}
           </span>
           <h1>{arbeit.titel}</h1>
-          <p className="modul-hero-hinweis">Die Arbeit ist {wannText(arbeit, Date.now())}. Du schaffst das! 💪</p>
+          <p className="modul-hero-hinweis">
+            Die Arbeit ist {wannText(arbeit, Date.now())}.{tageBis(arbeit.datum, Date.now()) >= 0 && ' Du schaffst das! 💪'}
+          </p>
         </div>
       </section>
 
@@ -56,7 +58,7 @@ export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZ
                     <strong>{thema.titel}</strong>
                     <span className="spick-fehler">{fehler}× falsch</span>
                   </span>
-                  <span className="spick-achtung-falle">⚠️ {thema.falle}</span>
+                  {thema.falle && <span className="spick-achtung-falle">⚠️ {thema.falle}</span>}
                 </li>
               ))}
             </ol>
@@ -110,10 +112,13 @@ export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZ
               <span className="spick-label">Beispiel</span>
               {t.beispiel}
             </p>
-            <p className="spick-falle">
-              <span className="spick-label">⚠️ Falle</span>
-              {t.falle}
-            </p>
+            {t.falle && (
+              <p className="spick-falle">
+                <span className="spick-label">⚠️ Falle</span>
+                {t.falle}
+              </p>
+            )}
+            {t.merkspruch && <p className="merkspruch">💡 {t.merkspruch}</p>}
           </article>
         ))}
       </div>

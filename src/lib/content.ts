@@ -23,11 +23,24 @@ if (arbeitErgebnis.fehler.length > 0) {
 }
 
 export const module: Modul[] = ergebnis.module;
+/** Klassenarbeiten aus den JSON-Dateien (für alle Profile gleich) */
 export const klassenarbeiten: Klassenarbeit[] = arbeitErgebnis.arbeiten;
+
+// Im Kalender eingetragene Arbeiten des aktiven Profils (geladen aus der Datenbank, siehe db.ts)
+let eigeneArbeiten: Klassenarbeit[] = [];
+
+export function setzeEigeneArbeiten(liste: Klassenarbeit[]) {
+  eigeneArbeiten = liste;
+}
+
+/** Alle Klassenarbeiten: JSON-Dateien und Kalender, nach Datum sortiert. */
+export function alleArbeiten(): Klassenarbeit[] {
+  return [...klassenarbeiten, ...eigeneArbeiten].sort((a, b) => a.datum.localeCompare(b.datum));
+}
 export const modulFehler: string[] = [...ergebnis.fehler, ...arbeitErgebnis.fehler];
 
 export function findeKlassenarbeit(id: string): Klassenarbeit | undefined {
-  return klassenarbeiten.find((a) => a.id === id);
+  return alleArbeiten().find((a) => a.id === id);
 }
 
 export function findeModul(id: string): Modul | undefined {

@@ -697,3 +697,50 @@ button { font: inherit; color: inherit; }
 .spick-thema-kopf .knopf { min-height: 48px; flex-shrink: 0; }
 @media print { .spick-ueben, .spick-thema-kopf .knopf { display: none; } }
 .regel-ueben { margin-top: 0.6rem; min-height: 48px; }
+
+/* Kalender */
+.kalender-monat { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.5rem 0; }
+.kalender-monat h2 { margin: 0; }
+.kalender-pfeil { min-width: 48px; min-height: 48px; font-size: 1.6rem; }
+.kalender-raster { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; }
+.kalender-wochentag { text-align: center; font-size: 0.85rem; color: var(--text-leise); padding-bottom: 0.2rem; }
+.kalender-tag {
+  position: relative; min-height: 56px; border-radius: 12px; border: 2px solid transparent;
+  background: var(--karte); color: var(--text); font: inherit; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 0.3rem 0.1rem;
+}
+.kalender-tag.vorbei { opacity: 0.55; }
+.kalender-tag.heute { border-color: var(--text-leise); font-weight: 700; }
+.kalender-tag.gewaehlt { border-color: var(--akzent); box-shadow: 0 0 0 2px var(--akzent) inset; }
+.kalender-tag.hat-arbeit { opacity: 1; }
+.kalender-zahl { font-size: 1rem; }
+.kalender-marken { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-top: 2px; }
+.kalender-marke { font-size: 0.85rem; line-height: 1; background: var(--akzent); border-radius: 6px; padding: 2px 3px; }
+.kalender-lernpunkt { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gruen); }
+.kalender-tag .kalender-lernpunkt { position: absolute; bottom: 5px; }
+.kalender-legende { font-size: 0.85rem; color: var(--text-leise); margin: 0.4rem 0 1rem; }
+.kalender-tagbox h2 { margin-bottom: 0.6rem; }
+.kalender-arbeit { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; border-left: 6px solid var(--akzent); }
+.kalender-arbeit h3 { margin: 0.2rem 0; }
+.kalender-note-text { font-weight: 700; margin: 0.2rem 0 0; }
+.kalender-neu { width: 100%; margin-top: 0.6rem; }
+.kalender-demnaechst ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.kalender-zeile {
+  width: 100%; display: flex; align-items: center; gap: 0.8rem; min-height: 56px; padding: 0.6rem 0.9rem;
+  border-radius: 14px; border: none; border-left: 6px solid var(--akzent); background: var(--karte); color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.kalender-zeile-icon { font-size: 1.4rem; }
+.kalender-zeile-text { display: flex; flex-direction: column; }
+.kalender-zeile-text span { color: var(--text-leise); font-size: 0.9rem; }
+.feld { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; }
+.feld-label { font-weight: 600; }
+.feld select, .feld input { min-height: 48px; font: inherit; font-size: 1.05rem; padding: 0 0.8rem; border-radius: 12px; border: 2px solid var(--rand); background: var(--karte); color: var(--text); }
+.feld-hinweis { color: var(--text-leise); font-size: 0.95rem; }
+.kalender-modul { margin-bottom: 0.6rem; }
+.haken { display: flex; align-items: center; gap: 0.7rem; min-height: 48px; cursor: pointer; }
+.haken input { width: 26px; height: 26px; accent-color: var(--akzent); flex-shrink: 0; }
+.haken-modul { font-weight: 700; }
+.kalender-regeln { padding-left: 1.6rem; }
+.noten-wahl { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.note-knopf { min-width: 56px; min-height: 56px; font-size: 1.3rem; }
+.kalender-speichern { margin-top: 1rem; }

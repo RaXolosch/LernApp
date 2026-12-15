@@ -105,6 +105,8 @@ export interface SpickThema {
   falle: string;
   /** Regel-ids aus den Modulen der Arbeit – daraus werden die Fehler gezählt */
   regeln: string[];
+  /** Nur bei Arbeiten aus dem Kalender: Merkspruch der Regel */
+  merkspruch?: string;
 }
 
 /** Eine Klassenarbeit: material/klassenarbeiten/<name>.json */
@@ -116,4 +118,8 @@ export interface Klassenarbeit {
   datum: string;
   module: string[];
   themen: SpickThema[];
+  /** true = im Kalender der App eingetragen (sonst aus material/klassenarbeiten/) */
+  eigen?: boolean;
+  /** Note nach der Arbeit (nur Kalender-Arbeiten) */
+  note?: number;
 }

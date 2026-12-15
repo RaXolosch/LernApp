@@ -2,7 +2,8 @@
 import { Dexie, type EntityTable, type Table } from 'dexie';
 import { merkeAusgeblendet, setzeAusgeblendet, vergissAusgeblendet } from './ausgeblendet';
 import { naechsterZustand, type KartenZustand } from './lernkartei';
-import type { Aufgabe, Modul } from './types';
+import { setzeEigeneArbeiten } from './content';
+import type { Aufgabe, Klassenarbeit, Modul } from './types';
 
 export interface Profil {
   id: number;
@@ -49,12 +50,18 @@ export interface Ausgeblendet {
   zeit: number;
 }
 
+/** Im Kalender eingetragene Klassenarbeit – gehört zu einem Profil. */
+export interface EigeneArbeit extends Klassenarbeit {
+  profilId: number;
+}
+
 export const db = new Dexie('lernapp') as Dexie & {
   profile: EntityTable<Profil, 'id'>;
   antworten: EntityTable<Antwort, 'id'>;
   karten: Table<Karte, [number, string, string]>;
   probearbeiten: EntityTable<ProbeErgebnis, 'id'>;
   ausgeblendet: Table<Ausgeblendet, [number, string, string]>;
+  arbeiten: EntityTable<EigeneArbeit, 'id'>;
 };
 
 db.version(1).stores({
@@ -103,6 +110,47 @@ db.version(4).stores({
   probearbeiten: '++id, profilId, [profilId+ziel]',
   ausgeblendet: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
 });
+
+// Version 5: Klassenarbeiten aus dem Kalender
+db.version(5).stores({
+  profile: '++id, name',
+  antworten: '++id, profilId, [profilId+modulId], zeit',
+  karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  probearbeiten: '++id, profilId, [profilId+ziel]',
+  ausgeblendet: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  arbeiten: 'id, profilId',
+});
+
+/** Lädt die Kalender-Arbeiten eines Profils in den Speicher. */
+export async function ladeArbeiten(profilId: number) {
+  const liste = await db.arbeiten.where('profilId').equals(profilId).toArray();
+  setzeEigeneArbeiten(liste.map(({ profilId: _, ...a }) => ({ ...a, eigen: true })));
+}
+
+export async function speichereArbeit(profilId: number, arbeit: Klassenarbeit) {
+  await db.arbeiten.put({ ...arbeit, eigen: true, profilId });
+  await ladeArbeiten(profilId);
+}
+
+export async function loescheArbeit(profilId: number, id: string) {
+  await db.arbeiten.delete(id);
+  await ladeArbeiten(profilId);
+}
+
+/** Alles, was ein Profil vor dem ersten Anzeigen braucht. */
+export async function ladeProfilDaten(profilId: number) {
+  await Promise.all([ladeAusgeblendet(profilId), ladeArbeiten(profilId)]);
+}
+
+/** Tage (JJJJ-MM-TT), an denen das Profil geübt hat – für die Punkte im Kalender. */
+export async function lerntage(profilId: number): Promise<Set<string>> {
+  const tage = new Set<string>();
+  await db.antworten.where('profilId').equals(profilId).each((a) => {
+    const d = new Date(a.zeit);
+    tage.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+  });
+  return tage;
+}
 
 /** Lädt die ausgeblendeten Aufgaben eines Profils in den Speicher (vor dem ersten Anzeigen). */
 export async function ladeAusgeblendet(profilId: number) {

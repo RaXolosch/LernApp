@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { findeKlassenarbeit, findeModul, module as alleModule } from './lib/content';
 import { gruppenAusArbeit, gruppenAusModul } from './lib/probearbeit';
-import { aktivesProfilId, db, ladeAusgeblendet, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
+import { aktivesProfilId, db, ladeProfilDaten, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
+import { Kalender } from './screens/Kalender';
 import { Merkzettel } from './screens/Merkzettel';
 import { ModulSeite } from './screens/ModulSeite';
 import { Probearbeit } from './screens/Probearbeit';
@@ -13,6 +14,7 @@ import { Uebungsblatt } from './screens/Uebungsblatt';
 
 type Ansicht =
   | { name: 'start' }
+  | { name: 'kalender' }
   | { name: 'modul'; modulId: string }
   | { name: 'runde'; modulId: string; art: RundenArt; regel?: string }
   | { name: 'tagesplan'; arbeitId: string }
@@ -33,7 +35,7 @@ export function App() {
     if (id === null) setProfil(null);
     else
       db.profile.get(id).then(async (p) => {
-        if (p) await ladeAusgeblendet(p.id);
+        if (p) await ladeProfilDaten(p.id);
         setProfil(p ?? null);
       });
   }, []);
@@ -48,7 +50,7 @@ export function App() {
     return (
       <ProfilWahl
         onGewaehlt={async (p) => {
-          await ladeAusgeblendet(p.id);
+          await ladeProfilDaten(p.id);
           setzeAktivesProfil(p.id);
           setProfil(p);
           setAnsicht({ name: 'start' });
@@ -65,7 +67,15 @@ export function App() {
   const probeArbeit = ansicht.name === 'probe' && ansicht.quelle === 'arbeit' ? findeKlassenarbeit(ansicht.id) : undefined;
 
   let inhalt;
-  if (ansicht.name === 'probe' && (probeModul || probeArbeit)) {
+  if (ansicht.name === 'kalender') {
+    inhalt = (
+      <Kalender
+        profil={profil}
+        onSpickzettel={(arbeitId) => setAnsicht({ name: 'spickzettel', arbeitId })}
+        onZurueck={() => setAnsicht({ name: 'start' })}
+      />
+    );
+  } else if (ansicht.name === 'probe' && (probeModul || probeArbeit)) {
     const zurueck = () =>
       setAnsicht(probeModul ? { name: 'modul', modulId: probeModul.id } : { name: 'spickzettel', arbeitId: probeArbeit!.id });
     inhalt = (
@@ -121,6 +131,7 @@ export function App() {
         onSpickzettel={(arbeitId) => setAnsicht({ name: 'spickzettel', arbeitId })}
         onTagesplan={(arbeitId) => setAnsicht({ name: 'tagesplan', arbeitId })}
         onProbe={(arbeitId) => setAnsicht({ name: 'probe', quelle: 'arbeit', id: arbeitId })}
+        onKalender={() => setAnsicht({ name: 'kalender' })}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);
           setProfil(null);

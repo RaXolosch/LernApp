@@ -24,6 +24,7 @@ export function spickzettelSichtbar(arbeit: Klassenarbeit, jetzt: number): boole
 
 export function wannText(arbeit: Klassenarbeit, jetzt: number): string {
   const t = tageBis(arbeit.datum, jetzt);
+  if (t < 0) return t === -1 ? 'gestern gewesen' : `vor ${-t} Tagen gewesen`;
   return t === 0 ? 'heute' : t === 1 ? 'morgen' : `in ${t} Tagen`;
 }
 

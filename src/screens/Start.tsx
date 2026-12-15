@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Ring } from '../components/Ring';
 import { sichtbar } from '../lib/ausgeblendet';
-import { findeModul, klassenarbeiten, modulFehler, module, nachFach } from '../lib/content';
+import { alleArbeiten, findeModul, modulFehler, module, nachFach } from '../lib/content';
 import { alleKarten, type Karte, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
@@ -17,6 +17,7 @@ type Props = {
   onSpickzettel: (arbeitId: string) => void;
   onTagesplan: (arbeitId: string) => void;
   onProbe: (arbeitId: string) => void;
+  onKalender: () => void;
   onProfilWechsel: () => void;
 };
 
@@ -28,7 +29,7 @@ function gruss(): string {
   return 'Guten Abend';
 }
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
   const [zuletzt, setZuletzt] = useState<string | null>(null);
@@ -62,6 +63,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
   const weiter = zuletzt ? findeModul(zuletzt) : undefined;
   const weiterFaellig = weiter ? (status[weiter.id]?.faellig ?? 0) : 0;
   const jetzt = Date.now();
+  const klassenarbeiten = alleArbeiten();
   const spickzettel = klassenarbeiten.filter((a) => spickzettelSichtbar(a, jetzt));
   const anstehend = klassenarbeiten.filter((a) => countdownSichtbar(a, jetzt));
 
@@ -83,6 +85,9 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
             aria-label={`Farben: ${THEMA_TEXT[thema].text}. Tippen zum Wechseln.`}
           >
             {THEMA_TEXT[thema].icon} {THEMA_TEXT[thema].text}
+          </button>
+          <button type="button" className="knopf klein leise" onClick={onKalender}>
+            📅 Kalender
           </button>
           <button type="button" className="knopf klein leise" onClick={onProfilWechsel}>
             Profil wechseln
