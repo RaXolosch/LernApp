@@ -1,4 +1,5 @@
 // Datenformat der Module (src/content/<fach>/<thema>.json). Siehe PLAN.md → „Modul-Format“.
+import type { GeneratorArt } from './mathe/generatoren.ts';
 
 export type Regel = {
   id: string;
@@ -12,7 +13,7 @@ export type Regel = {
 type AufgabeBasis = {
   id: string;
   regel: string;
-  /** Pflicht – außer bei Karteikarten. */
+  /** Pflicht – außer bei Karteikarten und Generatoren (die zeigen ihren Rechenweg). */
   erklaerung?: string;
 };
 
@@ -64,6 +65,13 @@ export type KarteikarteAufgabe = AufgabeBasis & {
   sprache?: string;
 };
 
+/** Die App erzeugt die Aufgabe selbst mit Zufallszahlen. `nenner`: Bereich für Brüche, z. B. [2, 12]. */
+export type GeneratorAufgabe = AufgabeBasis & {
+  typ: 'generator';
+  art: GeneratorArt;
+  nenner?: [number, number];
+};
+
 export type Aufgabe =
   | KommaAufgabe
   | AuswahlAufgabe
@@ -71,7 +79,8 @@ export type Aufgabe =
   | LueckeAufgabe
   | ZuordnenAufgabe
   | OrdnenAufgabe
-  | KarteikarteAufgabe;
+  | KarteikarteAufgabe
+  | GeneratorAufgabe;
 export type AufgabenTyp = Aufgabe['typ'];
 
 export type Modul = {

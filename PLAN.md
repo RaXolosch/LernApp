@@ -74,6 +74,7 @@ Neben Modulen mit festen Fragen gibt es Generator-Module: Die App erzeugt die Au
 - Nach jeder Aufgabe gibt es den **Rechenweg** Schritt für Schritt.
 - Die Schwierigkeit passt sich an: Läuft es gut, werden die Zahlen größer, bei Fehlern wieder leichter.
 - Fehler landen wie alle anderen im Fehlerheft.
+- **Umgesetzt (Phase 2):** Brüche (+ − · :), negative Zahlen (+ − · :), Prozentwert, Grundwert, Prozentsatz, Gleichungen. Die Stufe (★ bis ★★★) folgt dem Lernkartei-Fach der Aufgabe. Dezimalzahlen, Dreisatz und Terme kommen später dazu.
 
 ## Klassenarbeits-Modus und Probearbeit
 

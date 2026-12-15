@@ -569,3 +569,23 @@ button { font: inherit; color: inherit; }
 .spick-beispiel { font-style: italic; }
 .spick-falle .spick-label { background: var(--orange-hell); color: var(--orange); }
 .seite.schmal.spickzettel { max-width: 760px; }
+
+/* Mathe-Generator */
+.generator .anweisung { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.stufe { color: var(--orange); letter-spacing: 0.1em; font-size: 1.05rem; white-space: nowrap; }
+.rechnung {
+  margin: 0.4rem 0 1.1rem; font-size: 2rem; font-weight: 650; line-height: 1.5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.15em; font-variant-numeric: tabular-nums;
+}
+.rechnung span { white-space: pre-wrap; }
+.bruch-mit-vz { display: inline-flex; align-items: center; }
+.bruch { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.15em; line-height: 1.15; }
+.bruch-z { padding: 0 0.2em; border-bottom: 0.08em solid currentColor; }
+.bruch-n { padding: 0 0.2em; }
+.rechen-tasten { display: flex; gap: 0.6rem; margin-top: 0.7rem; }
+.rechen-taste { min-width: 64px; min-height: 52px; font-size: 1.5rem; font-weight: 700; }
+.generator-warnung { color: var(--orange); font-weight: 650; margin: 0.6rem 0 0; }
+.rechenweg { margin-top: 0.9rem; }
+.rechenweg-titel { margin: 0 0 0.3rem; font-weight: 750; }
+.rechenweg ol { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 1.1rem; }
+.rechenweg li span { white-space: pre-wrap; }

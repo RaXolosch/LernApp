@@ -1,0 +1,149 @@
+import { useRef, useState } from 'react';
+import { gleich, leseAntwort, zahlText } from '../lib/mathe/bruch';
+import { erzeuge, ergebnisTeil, ergebnisText, type Stufe, type Teil } from '../lib/mathe/generatoren';
+import type { GeneratorAufgabe } from '../lib/types';
+
+type Props = { aufgabe: GeneratorAufgabe; stufe?: Stufe; onAntwort: (richtig: boolean) => void };
+
+/** Zeigt Text und Brüche (Zähler über Nenner). */
+export function Term({ teile }: { teile: Teil[] }) {
+  return (
+    <>
+      {teile.map((t, i) =>
+        typeof t === 'string' ? (
+          <span key={i}>{t}</span>
+        ) : (
+          <span key={i} className="bruch-mit-vz">
+            {t.z < 0 && '−'}
+            <span className="bruch" role="math" aria-label={`${Math.abs(t.z)} von ${t.n}`}>
+              <span className="bruch-z">{Math.abs(t.z)}</span>
+              <span className="bruch-n">{t.n}</span>
+            </span>
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
+const PLATZHALTER = { bruch: 'z. B. 3/4', zahl: 'z. B. −12 oder 12,5', x: 'z. B. 7' };
+const TASTEN = ['−', '/', ','];
+
+export function Generator({ aufgabe, stufe: stufeStart = 1, onAntwort }: Props) {
+  // Stufe beim Erzeugen festhalten – sie ändert sich nach der Antwort schon für die nächste Aufgabe
+  const [stufe] = useState(stufeStart);
+  const [g] = useState(() => erzeuge(aufgabe, stufe));
+  const [eingabe, setEingabe] = useState('');
+  const [ergebnis, setErgebnis] = useState<{ richtig: boolean; ungekuerzt: boolean } | null>(null);
+  const [warnung, setWarnung] = useState('');
+  const [wegOffen, setWegOffen] = useState(false);
+  const feld = useRef<HTMLInputElement>(null);
+
+  const pruefen = () => {
+    if (ergebnis || !eingabe.trim()) return;
+    const gelesen = leseAntwort(eingabe);
+    if (!gelesen) {
+      setWarnung('Das ist keine Zahl. Schreib z. B. 3/4, −5 oder 2,5.');
+      return;
+    }
+    const richtig = gleich(gelesen.wert, g.ergebnis);
+    setWarnung('');
+    setErgebnis({ richtig, ungekuerzt: richtig && !gelesen.gekuerzt });
+    setWegOffen(!richtig);
+    onAntwort(richtig);
+  };
+
+  const taste = (zeichen: string) => {
+    setEingabe((e) => e + zeichen);
+    feld.current?.focus();
+  };
+
+  return (
+    <div className="aufgabe generator">
+      <p className="anweisung">
+        {g.anweisung}
+        <span className="stufe" title="Schwierigkeit – steigt, wenn es gut läuft">
+          {'★'.repeat(stufe)}
+          {'☆'.repeat(3 - stufe)}
+        </span>
+      </p>
+      <p className="rechnung">
+        <Term teile={g.frage} />
+      </p>
+      <form
+        className="luecke-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          pruefen();
+        }}
+      >
+        <input
+          ref={feld}
+          className={'luecke-eingabe' + (ergebnis ? (ergebnis.richtig ? ' richtig' : ' falsch') : '')}
+          value={eingabe}
+          onChange={(e) => {
+            setEingabe(e.target.value);
+            setWarnung('');
+          }}
+          disabled={!!ergebnis}
+          autoFocus
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          inputMode="text"
+          enterKeyHint="done"
+          placeholder={PLATZHALTER[g.eingabe]}
+          aria-label="Ergebnis"
+        />
+        {!ergebnis && (
+          <button type="submit" className="knopf haupt" disabled={!eingabe.trim()}>
+            Prüfen
+          </button>
+        )}
+      </form>
+      {!ergebnis && (
+        <div className="rechen-tasten" aria-label="Sonderzeichen">
+          {TASTEN.map((t) => (
+            <button key={t} type="button" className="knopf rechen-taste" onClick={() => taste(t === '−' ? '-' : t)}>
+              {t}
+            </button>
+          ))}
+        </div>
+      )}
+      {warnung && <p className="generator-warnung">{warnung}</p>}
+
+      {ergebnis?.ungekuerzt && (
+        <p className="luecke-loesung">
+          Stimmt! Noch schöner gekürzt: <strong>{zahlText(g.ergebnis, true)}</strong>
+        </p>
+      )}
+      {ergebnis && !ergebnis.richtig && (
+        <p className="luecke-loesung">
+          Richtig wäre:{' '}
+          <strong>{g.eingabe === 'bruch' ? <Term teile={[ergebnisTeil(g.ergebnis)]} /> : ergebnisText(g)}</strong>
+        </p>
+      )}
+      {ergebnis && (
+        <div className="rechenweg">
+          {!wegOffen ? (
+            <button type="button" className="knopf klein" onClick={() => setWegOffen(true)}>
+              🧮 Rechenweg ansehen
+            </button>
+          ) : (
+            <>
+              <p className="rechenweg-titel">🧮 So rechnest du:</p>
+              <ol>
+                {g.rechenweg.map((zeile, i) => (
+                  <li key={i}>
+                    <Term teile={zeile} />
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

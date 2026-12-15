@@ -1,0 +1,51 @@
+{
+  "id": "mathe-brueche",
+  "fach": "Mathe",
+  "titel": "Bruchrechnen",
+  "klasse": 7,
+  "merkzettel": "## Addieren und Subtrahieren\n- **Gleicher Nenner:** Zähler rechnen, der Nenner bleibt. 2/7 + 3/7 = 5/7\n- **Verschiedene Nenner:** erst auf den **Hauptnenner** erweitern (kleinstes gemeinsames Vielfaches).\n- 1/4 + 1/6 → Hauptnenner 12 → 3/12 + 2/12 = 5/12\n\n## Multiplizieren\n- **Zähler mal Zähler, Nenner mal Nenner.** 2/3 · 4/5 = 8/15\n- Bruch mal ganze Zahl: nur den Zähler malnehmen. 2/7 · 3 = 6/7\n\n## Dividieren\n- **Mit dem Kehrwert malnehmen.** 3/4 : 2/5 = 3/4 · 5/2 = 15/8\n- Kehrwert = Bruch umdrehen: 2/5 → 5/2\n\n## Kürzen\n- Zähler und Nenner durch **dieselbe Zahl** teilen. 12/18 = 2/3 (durch 6)\n\n**Merkspruch:** Plus und Minus nur mit gleichem Nenner!",
+  "regeln": [
+    {
+      "id": "addieren",
+      "titel": "Brüche addieren und subtrahieren",
+      "text": "Erst gleichnamig machen (Hauptnenner), dann die Zähler addieren oder subtrahieren. Der Nenner bleibt.",
+      "beispiel": "1/4 + 1/6 = 3/12 + 2/12 = 5/12",
+      "merkspruch": "Plus und Minus nur mit gleichem Nenner!",
+      "anders": "Stell dir Pizzastücke vor: Du kannst nur gleich große Stücke zusammenzählen. Viertel und Sechstel schneidest du deshalb erst in Zwölftel."
+    },
+    {
+      "id": "multiplizieren",
+      "titel": "Brüche multiplizieren",
+      "text": "Zähler mal Zähler, Nenner mal Nenner. Bei einer ganzen Zahl nur den Zähler malnehmen.",
+      "beispiel": "2/3 · 4/5 = 8/15",
+      "merkspruch": "Mal geht immer: oben mal oben, unten mal unten.",
+      "anders": "„2/3 · 4/5“ heißt: 2/3 von 4/5. Beim Malnehmen brauchst du keinen Hauptnenner – das ist einfacher als Plus!"
+    },
+    {
+      "id": "dividieren",
+      "titel": "Brüche dividieren",
+      "text": "Durch einen Bruch teilen heißt: mit seinem Kehrwert malnehmen.",
+      "beispiel": "3/4 : 2/5 = 3/4 · 5/2 = 15/8",
+      "merkspruch": "Teilen durch Bruch? Umdrehen und mal!",
+      "anders": "Den zweiten Bruch umdrehen (Zähler und Nenner tauschen), aus „:“ wird „·“ – dann ganz normal malnehmen."
+    },
+    {
+      "id": "kuerzen",
+      "titel": "Kürzen",
+      "text": "Zähler und Nenner durch dieselbe Zahl teilen. Vollständig gekürzt ist der Bruch, wenn das nicht mehr geht.",
+      "beispiel": "12/18 = 2/3 (durch 6)",
+      "merkspruch": "Oben und unten durch dasselbe.",
+      "anders": "Such die größte Zahl, durch die Zähler und Nenner beide teilbar sind. Bei 12 und 18 ist das 6."
+    }
+  ],
+  "aufgaben": [
+    { "id": "g-add", "typ": "generator", "regel": "addieren", "art": "brueche-addieren", "nenner": [2, 12] },
+    { "id": "g-mul", "typ": "generator", "regel": "multiplizieren", "art": "brueche-multiplizieren", "nenner": [2, 12] },
+    { "id": "g-div", "typ": "generator", "regel": "dividieren", "art": "brueche-dividieren", "nenner": [2, 12] },
+    { "id": "b1", "typ": "auswahl", "regel": "addieren", "frage": "Welcher Hauptnenner passt für 1/4 und 1/6?", "optionen": ["24", "12", "10"], "richtig": 1, "erklaerung": "12 ist die kleinste Zahl, die durch 4 und durch 6 teilbar ist. 24 geht auch, ist aber unnötig groß." },
+    { "id": "b2", "typ": "richtigfalsch", "regel": "addieren", "aussage": "1/3 + 1/4 = 2/7", "richtig": false, "erklaerung": "Falsch – Nenner nie addieren! 1/3 + 1/4 = 4/12 + 3/12 = 7/12." },
+    { "id": "b3", "typ": "auswahl", "regel": "dividieren", "frage": "Was ist der Kehrwert von 3/5?", "optionen": ["5/3", "3/5", "−3/5"], "richtig": 0, "erklaerung": "Kehrwert = Zähler und Nenner tauschen: 5/3." },
+    { "id": "b4", "typ": "auswahl", "regel": "kuerzen", "frage": "Kürze 12/18 vollständig.", "optionen": ["6/9", "2/3", "4/6"], "richtig": 1, "erklaerung": "12 und 18 sind beide durch 6 teilbar: 12/18 = 2/3." },
+    { "id": "b5", "typ": "richtigfalsch", "regel": "multiplizieren", "aussage": "Beim Multiplizieren von Brüchen braucht man einen Hauptnenner.", "richtig": false, "erklaerung": "Falsch – beim Malnehmen einfach Zähler mal Zähler und Nenner mal Nenner." }
+  ]
+}

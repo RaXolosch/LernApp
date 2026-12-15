@@ -1,0 +1,33 @@
+{
+  "id": "mathe-gleichungen",
+  "fach": "Mathe",
+  "titel": "Gleichungen lösen",
+  "klasse": 7,
+  "merkzettel": "## Grundidee\nEine Gleichung ist wie eine **Waage**: Was du auf einer Seite machst, musst du auch auf der anderen Seite machen.\n\n## Schritte\n- **x-Terme auf eine Seite:** auf beiden Seiten − 2x\n- **Zahlen auf die andere Seite:** auf beiden Seiten − 5 bzw. + 5\n- **Durch die Zahl vor x teilen:** 3x = 12 → x = 4\n\n## Beispiel\n- 5x + 3 = 2x + 15 · | − 2x\n- 3x + 3 = 15 · | − 3\n- 3x = 12 · | : 3\n- x = 4\n\n## Probe\n- x einsetzen: 5 · 4 + 3 = 23 und 2 · 4 + 15 = 23 ✓\n\n**Merkspruch:** Was du links machst, machst du auch rechts.",
+  "regeln": [
+    {
+      "id": "loesen",
+      "titel": "Gleichungen umformen",
+      "text": "Auf beiden Seiten dasselbe rechnen, bis x allein steht. Erst x-Terme sammeln, dann Zahlen, dann durch die Zahl vor x teilen.",
+      "beispiel": "3x + 4 = 19 → 3x = 15 → x = 5",
+      "merkspruch": "Was du links machst, machst du auch rechts.",
+      "anders": "Mach immer das Gegenteil: Steht „+ 4“ da, rechnest du „− 4“. Steht „3x“ da (also 3 mal x), teilst du durch 3."
+    },
+    {
+      "id": "probe",
+      "titel": "Probe",
+      "text": "Setz deine Lösung in die Gleichung ein. Kommt links und rechts dasselbe heraus, stimmt sie.",
+      "beispiel": "x = 5 in 3x + 4 = 19: 3 · 5 + 4 = 19 ✓",
+      "merkspruch": "Probe einsetzen – Fehler finden.",
+      "anders": "Die Probe ist wie Nachwiegen: Bleibt die Waage im Gleichgewicht, hast du richtig gerechnet."
+    }
+  ],
+  "aufgaben": [
+    { "id": "g-gl", "typ": "generator", "regel": "loesen", "art": "gleichungen" },
+    { "id": "gl1", "typ": "richtigfalsch", "regel": "loesen", "aussage": "Man darf auf beiden Seiten einer Gleichung dieselbe Zahl abziehen.", "richtig": true, "erklaerung": "Richtig – die Waage bleibt im Gleichgewicht." },
+    { "id": "gl2", "typ": "auswahl", "regel": "loesen", "frage": "3x = 12. Was rechnest du als Nächstes?", "optionen": [": 3", "− 3", "· 3"], "richtig": 0, "erklaerung": "3x heißt 3 mal x. Das Gegenteil von „mal 3“ ist „durch 3“: x = 4." },
+    { "id": "gl3", "typ": "auswahl", "regel": "loesen", "frage": "x − 7 = 5. Was rechnest du?", "optionen": ["auf beiden Seiten + 7", "auf beiden Seiten − 7", "auf beiden Seiten : 7"], "richtig": 0, "erklaerung": "Gegenteil von „− 7“ ist „+ 7“: x = 12." },
+    { "id": "gl4", "typ": "auswahl", "regel": "probe", "frage": "Ist x = 3 die Lösung von 2x + 5 = 11?", "optionen": ["ja", "nein"], "richtig": 0, "erklaerung": "Probe: 2 · 3 + 5 = 11 ✓" },
+    { "id": "gl5", "typ": "auswahl", "regel": "probe", "frage": "Ist x = 4 die Lösung von 5x − 2 = 3x + 4?", "optionen": ["ja", "nein"], "richtig": 1, "erklaerung": "Probe: 5 · 4 − 2 = 18, aber 3 · 4 + 4 = 16. Richtig wäre x = 3." }
+  ]
+}

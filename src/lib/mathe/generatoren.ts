@@ -1,0 +1,414 @@
+// Mathe-Generatoren: erzeugen Aufgaben mit Zufallszahlen, Ergebnis und Rechenweg.
+// Stufe 1–3: Läuft es gut, werden die Aufgaben schwerer, nach Fehlern wieder leichter.
+import { bruch, ggt, kgv, zahlText, type Bruch } from './bruch.ts';
+
+export const GENERATOR_ARTEN = [
+  'brueche-addieren',
+  'brueche-multiplizieren',
+  'brueche-dividieren',
+  'negative-addieren',
+  'negative-multiplizieren',
+  'prozentwert',
+  'grundwert',
+  'prozentsatz',
+  'gleichungen',
+] as const;
+export type GeneratorArt = (typeof GENERATOR_ARTEN)[number];
+
+export type Stufe = 1 | 2 | 3;
+
+/** Ein Stück Text oder ein Bruch, der übereinander (Zähler über Nenner) angezeigt wird. */
+export type Teil = string | { z: number; n: number };
+
+export type ErzeugteAufgabe = {
+  anweisung: string;
+  frage: Teil[];
+  ergebnis: Bruch;
+  /** Wie die Antwort aussieht – für den Platzhalter im Eingabefeld */
+  eingabe: 'bruch' | 'zahl' | 'x';
+  rechenweg: Teil[][];
+};
+
+export type GeneratorEinstellung = { art: GeneratorArt; nenner?: [number, number] };
+
+type Zufall = () => number;
+
+/** Stufe aus dem Lernkartei-Fach: neu/falsch → 1, Fach 2–3 → 2, Fach 4–5 → 3. */
+export function stufeAusFach(fach: number): Stufe {
+  return fach >= 4 ? 3 : fach >= 2 ? 2 : 1;
+}
+
+const zahl = (zufall: Zufall, min: number, max: number) => min + Math.floor(zufall() * (max - min + 1));
+const eins = <T,>(zufall: Zufall, liste: readonly T[]): T => liste[Math.floor(zufall() * liste.length)];
+const ohneNull = (zufall: Zufall, min: number, max: number) => {
+  let x = 0;
+  while (x === 0) x = zahl(zufall, min, max);
+  return x;
+};
+
+/** Zahl mit echtem Minuszeichen */
+const z = (x: number) => (x < 0 ? '−' : '') + Math.abs(x);
+/** Negative Zahlen in Klammern, wenn sie nach einem Rechenzeichen stehen */
+const k = (x: number) => (x < 0 ? `(${z(x)})` : z(x));
+const b = (zaehler: number, nenner: number): Teil => (nenner === 1 ? z(zaehler) : { z: zaehler, n: nenner });
+const ergebnisTeil = (e: Bruch): Teil => b(e.z, e.n);
+
+/** „Kürzen“-Schritt, wenn nötig */
+function kuerzen(zaehler: number, nenner: number): Teil[][] {
+  const g = ggt(zaehler, nenner);
+  if (g === 1) return [];
+  return [[`Kürzen durch ${g}: `, b(zaehler, nenner), ' = ', b(zaehler / g, nenner / g)]];
+}
+
+// ---------- Brüche ----------
+
+function bruecheAddieren(stufe: Stufe, [nMin, nMax]: [number, number], zufall: Zufall): ErzeugteAufgabe {
+  const plusRechnen = zufall() < 0.6;
+  const zeichen = plusRechnen ? ' + ' : ' − ';
+  let n1: number;
+  let n2: number;
+  if (stufe === 1) {
+    n1 = n2 = zahl(zufall, Math.max(nMin, 3), nMax);
+  } else if (stufe === 2) {
+    n1 = zahl(zufall, nMin, Math.max(nMin, Math.floor(nMax / 2)));
+    n2 = n1 * zahl(zufall, 2, Math.max(2, Math.floor(nMax / n1)));
+    if (zufall() < 0.5) [n1, n2] = [n2, n1];
+  } else {
+    let versuche = 0;
+    do {
+      n1 = zahl(zufall, nMin, nMax);
+      n2 = zahl(zufall, nMin, nMax);
+      versuche++;
+    } while (versuche < 50 && (n1 === n2 || n1 % n2 === 0 || n2 % n1 === 0 || kgv(n1, n2) > 60));
+    if (n1 === n2) n2 = n1 + 1;
+  }
+  let z1 = zahl(zufall, 1, n1 - 1);
+  let z2 = zahl(zufall, 1, n2 - 1);
+  // Beim Minus soll nichts Negatives herauskommen
+  if (!plusRechnen && z1 * n2 < z2 * n1) [z1, n1, z2, n2] = [z2, n2, z1, n1];
+  const hn = kgv(n1, n2);
+  const e1 = z1 * (hn / n1);
+  const e2 = z2 * (hn / n2);
+  const roh = plusRechnen ? e1 + e2 : e1 - e2;
+  const weg: Teil[][] = [];
+  if (n1 === n2) {
+    weg.push(['Gleicher Nenner: Zähler rechnen, der Nenner bleibt.']);
+  } else {
+    weg.push([`Hauptnenner (kleinstes gemeinsames Vielfaches von ${n1} und ${n2}): ${hn}`]);
+    weg.push(['Erweitern: ', b(z1, n1), ' = ', b(e1, hn), '   und   ', b(z2, n2), ' = ', b(e2, hn)]);
+  }
+  weg.push([b(e1, hn), zeichen, b(e2, hn), ' = ', b(roh, hn)]);
+  weg.push(...kuerzen(roh, hn));
+  return {
+    anweisung: 'Rechne aus. Kürze, wenn es geht.',
+    frage: [b(z1, n1), zeichen, b(z2, n2), ' ='],
+    ergebnis: bruch(roh, hn),
+    eingabe: 'bruch',
+    rechenweg: weg,
+  };
+}
+
+function bruecheMultiplizieren(stufe: Stufe, [nMin, nMax]: [number, number], zufall: Zufall): ErzeugteAufgabe {
+  const n1 = zahl(zufall, Math.max(nMin, 2), stufe === 3 ? nMax : Math.min(nMax, 9));
+  const z1 = zahl(zufall, 1, n1 - 1);
+  if (stufe === 1) {
+    const f = zahl(zufall, 2, 6);
+    return {
+      anweisung: 'Rechne aus. Kürze, wenn es geht.',
+      frage: [b(z1, n1), ` · ${f} =`],
+      ergebnis: bruch(z1 * f, n1),
+      eingabe: 'bruch',
+      rechenweg: [
+        ['Bruch mal ganze Zahl: nur den Zähler malnehmen, der Nenner bleibt.'],
+        [b(z1, n1), ` · ${f} = `, b(z1 * f, n1)],
+        ...kuerzen(z1 * f, n1),
+      ],
+    };
+  }
+  const n2 = zahl(zufall, Math.max(nMin, 2), stufe === 3 ? nMax : Math.min(nMax, 9));
+  const z2 = zahl(zufall, 1, n2 - 1);
+  return {
+    anweisung: 'Rechne aus. Kürze, wenn es geht.',
+    frage: [b(z1, n1), ' · ', b(z2, n2), ' ='],
+    ergebnis: bruch(z1 * z2, n1 * n2),
+    eingabe: 'bruch',
+    rechenweg: [
+      ['Zähler mal Zähler, Nenner mal Nenner.'],
+      [b(z1, n1), ' · ', b(z2, n2), ' = ', b(z1 * z2, n1 * n2)],
+      ...kuerzen(z1 * z2, n1 * n2),
+    ],
+  };
+}
+
+function bruecheDividieren(stufe: Stufe, [nMin, nMax]: [number, number], zufall: Zufall): ErzeugteAufgabe {
+  const n1 = zahl(zufall, Math.max(nMin, 2), stufe === 3 ? nMax : Math.min(nMax, 9));
+  const z1 = zahl(zufall, 1, n1 - 1);
+  if (stufe === 1) {
+    const d = zahl(zufall, 2, 5);
+    return {
+      anweisung: 'Rechne aus. Kürze, wenn es geht.',
+      frage: [b(z1, n1), ` : ${d} =`],
+      ergebnis: bruch(z1, n1 * d),
+      eingabe: 'bruch',
+      rechenweg: [
+        ['Bruch durch ganze Zahl: den Nenner malnehmen, der Zähler bleibt.'],
+        [b(z1, n1), ` : ${d} = `, b(z1, n1 * d)],
+        ...kuerzen(z1, n1 * d),
+      ],
+    };
+  }
+  const n2 = zahl(zufall, Math.max(nMin, 2), stufe === 3 ? nMax : Math.min(nMax, 9));
+  const z2 = zahl(zufall, 1, n2 - 1);
+  return {
+    anweisung: 'Rechne aus. Kürze, wenn es geht.',
+    frage: [b(z1, n1), ' : ', b(z2, n2), ' ='],
+    ergebnis: bruch(z1 * n2, n1 * z2),
+    eingabe: 'bruch',
+    rechenweg: [
+      ['Durch einen Bruch teilen = mit dem Kehrwert malnehmen.'],
+      [b(z1, n1), ' : ', b(z2, n2), ' = ', b(z1, n1), ' · ', b(n2, z2), ' = ', b(z1 * n2, n1 * z2)],
+      ...kuerzen(z1 * n2, n1 * z2),
+    ],
+  };
+}
+
+// ---------- Negative Zahlen ----------
+
+function plusRegel(a: number, c: number): string {
+  if (a >= 0 && c >= 0) return 'Beide positiv: einfach addieren.';
+  if ((a < 0) === (c < 0)) return 'Gleiche Vorzeichen: Beträge addieren, das Vorzeichen bleibt.';
+  return 'Verschiedene Vorzeichen: größerer Betrag minus kleinerer Betrag, Vorzeichen der Zahl mit dem größeren Betrag.';
+}
+
+function negativeAddieren(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const max = stufe === 1 ? 10 : stufe === 2 ? 50 : 30;
+  const a = ohneNull(zufall, -max, max);
+  const c = ohneNull(zufall, -max, max);
+  const weg: Teil[][] = [];
+  if (stufe < 3) {
+    const plusRechnen = zufall() < 0.5;
+    if (plusRechnen) {
+      weg.push([plusRegel(a, c)], [`${z(a)} + ${k(c)} = ${z(a + c)}`]);
+      return { anweisung: 'Rechne aus.', frage: [`${z(a)} + ${k(c)} =`], ergebnis: bruch(a + c), eingabe: 'zahl', rechenweg: weg };
+    }
+    weg.push(
+      ['Minus eine Zahl = plus ihre Gegenzahl.'],
+      [`${z(a)} − ${k(c)} = ${z(a)} + ${k(-c)}`],
+      [plusRegel(a, -c)],
+      [`${z(a)} + ${k(-c)} = ${z(a - c)}`],
+    );
+    return { anweisung: 'Rechne aus.', frage: [`${z(a)} − ${k(c)} =`], ergebnis: bruch(a - c), eingabe: 'zahl', rechenweg: weg };
+  }
+  const d = ohneNull(zufall, -max, max);
+  const zw = a - c;
+  return {
+    anweisung: 'Rechne aus. Von links nach rechts.',
+    frage: [`${z(a)} − ${k(c)} + ${k(d)} =`],
+    ergebnis: bruch(zw + d),
+    eingabe: 'zahl',
+    rechenweg: [
+      ['Minus eine Zahl = plus ihre Gegenzahl. Dann von links nach rechts.'],
+      [`${z(a)} − ${k(c)} = ${z(a)} + ${k(-c)} = ${z(zw)}`],
+      [`${z(zw)} + ${k(d)} = ${z(zw + d)}`],
+    ],
+  };
+}
+
+function malRegel(a: number, c: number): string {
+  return (a < 0) === (c < 0) ? 'Gleiche Vorzeichen → Ergebnis positiv.' : 'Verschiedene Vorzeichen → Ergebnis negativ.';
+}
+
+function negativeMultiplizieren(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const max = stufe === 1 ? 6 : stufe === 2 ? 12 : 9;
+  const a = ohneNull(zufall, -max, max);
+  const c = ohneNull(zufall, -max, max);
+  if (stufe === 3) {
+    const d = ohneNull(zufall, -5, 5);
+    const zw = a * c;
+    return {
+      anweisung: 'Rechne aus.',
+      frage: [`${z(a)} · ${k(c)} · ${k(d)} =`],
+      ergebnis: bruch(zw * d),
+      eingabe: 'zahl',
+      rechenweg: [
+        ['Schritt für Schritt: Vorzeichen bestimmen, dann die Beträge malnehmen.'],
+        [`${z(a)} · ${k(c)} = ${z(zw)}   (${malRegel(a, c)})`],
+        [`${z(zw)} · ${k(d)} = ${z(zw * d)}   (${malRegel(zw, d)})`],
+      ],
+    };
+  }
+  if (zufall() < 0.5) {
+    return {
+      anweisung: 'Rechne aus.',
+      frage: [`${z(a)} · ${k(c)} =`],
+      ergebnis: bruch(a * c),
+      eingabe: 'zahl',
+      rechenweg: [[malRegel(a, c)], [`${Math.abs(a)} · ${Math.abs(c)} = ${Math.abs(a * c)}`], [`${z(a)} · ${k(c)} = ${z(a * c)}`]],
+    };
+  }
+  const p = a * c;
+  return {
+    anweisung: 'Rechne aus.',
+    frage: [`${z(p)} : ${k(a)} =`],
+    ergebnis: bruch(c),
+    eingabe: 'zahl',
+    rechenweg: [[malRegel(p, a)], [`${Math.abs(p)} : ${Math.abs(a)} = ${Math.abs(c)}`], [`${z(p)} : ${k(a)} = ${z(c)}`]],
+  };
+}
+
+// ---------- Prozentrechnung ----------
+
+/** Euro-Betrag, Cent immer zweistellig: 3,50 € */
+const geld = (x: Bruch) => zahlText(x).replace(/,(\d)$/, (_, d: string) => `,${d}0`) + ' €';
+const gz = (x: number) => geld(bruch(x));
+
+function prozentwert(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  let p: number;
+  let g: number;
+  if (stufe === 1) {
+    p = eins(zufall, [10, 20, 25, 50, 75]);
+    g = 20 * zahl(zufall, 1, 20);
+  } else if (stufe === 2) {
+    p = eins(zufall, [5, 15, 30, 40, 60, 80, 12, 35]);
+    g = 10 * zahl(zufall, 3, 60);
+  } else {
+    p = zahl(zufall, 1, 99);
+    g = zahl(zufall, 20, 500);
+  }
+  const w = bruch(g * p, 100);
+  const frage =
+    zufall() < 0.5
+      ? `Ein Fahrrad kostet ${gz(g)}. Im Angebot gibt es ${p} % Rabatt. Wie viel Euro spart man?`
+      : `Wie viel sind ${p} % von ${gz(g)}?`;
+  return {
+    anweisung: 'Berechne den Prozentwert (in Euro).',
+    frage: [frage],
+    ergebnis: w,
+    eingabe: 'zahl',
+    rechenweg: [
+      ['Gesucht ist der Prozentwert W. Formel: W = G · p : 100'],
+      [`1 % von ${gz(g)} = ${geld(bruch(g, 100))}`],
+      [`${p} % = ${p} · ${geld(bruch(g, 100))} = ${geld(w)}`],
+    ],
+  };
+}
+
+function grundwert(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const p = stufe === 1 ? eins(zufall, [10, 20, 25, 50]) : stufe === 2 ? eins(zufall, [5, 15, 30, 40, 60, 75]) : eins(zufall, [2, 4, 8, 12, 35, 45, 64]);
+  // Grundwert so wählen, dass der Prozentwert eine glatte Zahl ist
+  const schritt = 100 / ggt(p, 100);
+  const g = schritt * zahl(zufall, 1, stufe === 3 ? 40 : 20);
+  const w = (g * p) / 100;
+  return {
+    anweisung: 'Berechne den Grundwert (in Euro).',
+    frage: [`${p} % sind ${gz(w)}. Wie viel sind 100 %?`],
+    ergebnis: bruch(g),
+    eingabe: 'zahl',
+    rechenweg: [
+      ['Gesucht ist der Grundwert G. Formel: G = W · 100 : p'],
+      [`1 % = ${gz(w)} : ${p} = ${geld(bruch(w, p))}`],
+      [`100 % = 100 · ${geld(bruch(w, p))} = ${gz(g)}`],
+    ],
+  };
+}
+
+function prozentsatz(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const g = stufe === 1 ? eins(zufall, [100, 200, 50, 400]) : stufe === 2 ? 100 * zahl(zufall, 2, 9) : eins(zufall, [20, 25, 40, 50, 80, 125, 250]);
+  const p = stufe === 1 ? eins(zufall, [10, 20, 25, 50, 75]) : stufe === 2 ? zahl(zufall, 1, 99) : 4 * zahl(zufall, 1, 24);
+  const w = bruch(g * p, 100);
+  return {
+    anweisung: 'Berechne den Prozentsatz (in %).',
+    frage: [`Wie viel Prozent sind ${geld(w)} von ${gz(g)}?`],
+    ergebnis: bruch(p),
+    eingabe: 'zahl',
+    rechenweg: [
+      ['Gesucht ist der Prozentsatz p. Formel: p = W · 100 : G'],
+      [`p = ${geld(w)} · 100 : ${gz(g)}`],
+      [`p = ${p} %`],
+    ],
+  };
+}
+
+// ---------- Gleichungen ----------
+
+/** „3x“, „x“, „−x“ */
+const xTerm = (a: number) => (a === 1 ? 'x' : a === -1 ? '−x' : `${z(a)}x`);
+/** „ + 4“ oder „ − 4“ */
+const plusZahl = (c: number) => (c < 0 ? ` − ${-c}` : ` + ${c}`);
+
+function gleichungen(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const x = ohneNull(zufall, stufe === 1 ? -10 : -12, stufe === 1 ? 20 : 12);
+  const weg: Teil[][] = [];
+  let frage: string;
+  if (stufe === 1) {
+    const c = ohneNull(zufall, -15, 15);
+    const r = x + c;
+    frage = `x${plusZahl(c)} = ${z(r)}`;
+    weg.push([`Auf beiden Seiten ${c < 0 ? `+ ${-c}` : `− ${c}`} rechnen:`], [`x = ${z(r)}${plusZahl(-c)} = ${z(x)}`]);
+  } else if (stufe === 2) {
+    const a = ohneNull(zufall, -9, 9);
+    const aa = Math.abs(a) === 1 ? a * 3 : a;
+    const c = ohneNull(zufall, -20, 20);
+    const r = aa * x + c;
+    frage = `${xTerm(aa)}${plusZahl(c)} = ${z(r)}`;
+    weg.push(
+      [`Auf beiden Seiten ${c < 0 ? `+ ${-c}` : `− ${c}`} rechnen:`],
+      [`${xTerm(aa)} = ${z(r - c)}`],
+      [`Durch ${k(aa)} teilen:`],
+      [`x = ${z(r - c)} : ${k(aa)} = ${z(x)}`],
+    );
+  } else {
+    const c2 = zahl(zufall, 1, 6);
+    const a = c2 + zahl(zufall, 1, 5);
+    const c = ohneNull(zufall, -15, 15);
+    const d = (a - c2) * x + c;
+    frage = `${xTerm(a)}${plusZahl(c)} = ${xTerm(c2)}${plusZahl(d)}`.replace(/ \+ 0$/, '');
+    weg.push(
+      [`Auf beiden Seiten − ${xTerm(c2)} rechnen:`],
+      [`${xTerm(a - c2)}${plusZahl(c)} = ${z(d)}`],
+      [`Auf beiden Seiten ${c < 0 ? `+ ${-c}` : `− ${c}`} rechnen:`],
+      [`${xTerm(a - c2)} = ${z(d - c)}`],
+      ...(a - c2 === 1 ? [] : [[`Durch ${a - c2} teilen:`], [`x = ${z(d - c)} : ${a - c2} = ${z(x)}`]]),
+    );
+  }
+  weg.push([`Probe: x = ${z(x)} einsetzen – beide Seiten sind gleich.`]);
+  return { anweisung: 'Löse die Gleichung. Gib x an.', frage: [frage], ergebnis: bruch(x), eingabe: 'x', rechenweg: weg };
+}
+
+// ---------- Auswahl ----------
+
+export function erzeuge(e: GeneratorEinstellung, stufe: Stufe, zufall: Zufall = Math.random): ErzeugteAufgabe {
+  const nenner = e.nenner ?? [2, 12];
+  switch (e.art) {
+    case 'brueche-addieren':
+      return bruecheAddieren(stufe, nenner, zufall);
+    case 'brueche-multiplizieren':
+      return bruecheMultiplizieren(stufe, nenner, zufall);
+    case 'brueche-dividieren':
+      return bruecheDividieren(stufe, nenner, zufall);
+    case 'negative-addieren':
+      return negativeAddieren(stufe, zufall);
+    case 'negative-multiplizieren':
+      return negativeMultiplizieren(stufe, zufall);
+    case 'prozentwert':
+      return prozentwert(stufe, zufall);
+    case 'grundwert':
+      return grundwert(stufe, zufall);
+    case 'prozentsatz':
+      return prozentsatz(stufe, zufall);
+    case 'gleichungen':
+      return gleichungen(stufe, zufall);
+  }
+}
+
+/** Ergebnis als Text (für Lösungen, Übungsblatt). Brüche bleiben Brüche. */
+export function ergebnisText(a: ErzeugteAufgabe): string {
+  return zahlText(a.ergebnis, a.eingabe === 'bruch');
+}
+
+/** Aufgabe als reiner Text (für das Übungsblatt). */
+export function teileText(teile: Teil[]): string {
+  return teile.map((t) => (typeof t === 'string' ? t : `${t.z < 0 ? '−' : ''}${Math.abs(t.z)}/${t.n}`)).join('');
+}
+
+export { ergebnisTeil };

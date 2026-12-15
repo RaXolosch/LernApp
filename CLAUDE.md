@@ -42,7 +42,7 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
   - `zuordnen`: `frage`, `paare` (2–6 × ["links", "rechts"], rechte Seiten verschieden).
   - `ordnen`: `frage`, `teile` (richtige Reihenfolge), optional `alternativen` (weitere richtige Reihenfolgen, Groß/klein egal).
   - `karteikarte`: `vorne`, `hinten`, optional `sprache` (z. B. "en-GB" fürs Vorlesen); `erklaerung` hier optional.
-  - später: Generator-Module (`"typ": "generator"`).
+  - `generator`: `art` (eine aus `GENERATOR_ARTEN` in `src/lib/mathe/generatoren.ts`), optional `nenner` [min, max] für Brüche; `erklaerung` hier optional (es gibt den Rechenweg). Zu kurze Runden werden mit Generator-Aufgaben aufgefüllt, die Stufe 1–3 folgt dem Lernkartei-Fach. Neue Rechenart = Code-Änderung in `generatoren.ts`.
 - Beispiel im Detail: PLAN.md → „Modul-Format“.
 
 **Klassenarbeiten** liegen als `material/klassenarbeiten/<name>.json` (nur diese JSON-Dateien kommen ins Git, die `.md`-Übungstests dort nicht): `id`, `fach`, `titel`, `datum` (JJJJ-MM-TT), `module` (Modul-ids), `themen[]` mit `titel`, `regel`, `beispiel`, `falle` (je höchstens 120 Zeichen) und `regeln` (Regel-ids aus diesen Modulen, für die Fehler-Statistik). Daraus entsteht der Spickzettel, siehe PLAN.md.

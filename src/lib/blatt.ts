@@ -1,4 +1,5 @@
 // Macht aus einer Aufgabe einen Eintrag für das Übungsblatt zum Ausdrucken.
+import { erzeuge, ergebnisText, teileText } from './mathe/generatoren';
 import type { Aufgabe } from './types';
 import { mischenAnders } from './zufall';
 
@@ -61,5 +62,9 @@ export function blattEintrag(a: Aufgabe): BlattEintrag {
       };
     case 'karteikarte':
       return { anweisung: 'Schreib die Antwort auf.', text: a.vorne, linien: 1, loesung: a.hinten };
+    case 'generator': {
+      const g = erzeuge(a, 2);
+      return { anweisung: g.anweisung, text: teileText(g.frage), linien: 2, loesung: ergebnisText(g) };
+    }
   }
 }

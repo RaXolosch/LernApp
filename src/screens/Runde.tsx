@@ -2,14 +2,25 @@ import { useEffect, useState } from 'react';
 import { Konfetti, Sterne } from '../components/Feier';
 import { Pause } from '../components/Pause';
 import { VorleseKnopf } from '../components/Vorlesen';
-import { kartenFuerModul, speichereAntwort, type Profil } from '../lib/db';
+import { kartenFuerModul, speichereAntwort, type Karte, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { fokusAktivitaet, fokusLesen, gelernteMinuten, istPauseFaellig, pauseGemacht } from '../lib/fokus';
-import { waehleAufgaben, waehleFehlerheft } from '../lib/lernkartei';
+import { naechsterZustand, waehleAufgaben, waehleFehlerheft } from '../lib/lernkartei';
+import { stufeAusFach } from '../lib/mathe/generatoren';
 import type { Aufgabe, Modul } from '../lib/types';
 import { AufgabeView } from '../tasks/AufgabeView';
 
 const RUNDEN_LAENGE = 10;
+
+/** Generator-Aufgaben gehen nie aus: Eine zu kurze Runde wird mit frisch erzeugten aufgefüllt. */
+function auffuellen(auswahl: Aufgabe[], alle: Aufgabe[]): Aufgabe[] {
+  const generatoren = alle.filter((a) => a.typ === 'generator');
+  const voll = [...auswahl];
+  while (generatoren.length > 0 && voll.length < RUNDEN_LAENGE) {
+    voll.push(generatoren[Math.floor(Math.random() * generatoren.length)]);
+  }
+  return voll;
+}
 
 function sterneFuer(richtig: number, gesamt: number): number {
   if (richtig === gesamt) return 3;
@@ -30,6 +41,8 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
   const [fertig, setFertig] = useState(false);
   const [runde, setRunde] = useState(0);
   const [anders, setAnders] = useState(false);
+  // Lernkartei-Stand während der Runde – daraus kommt die Stufe der Generator-Aufgaben
+  const [karten, setKarten] = useState<Map<string, Karte>>(new Map());
   const [pause, setPause] = useState(false);
   const [minuten, setMinuten] = useState(() => gelernteMinuten(fokusLesen(), Date.now()));
 
@@ -46,11 +59,12 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
     let abbruch = false;
     kartenFuerModul(profil.id, modul.id).then((karten) => {
       if (abbruch) return;
+      setKarten(karten);
       const jetzt = Date.now();
       setAufgaben(
         art === 'fehlerheft'
           ? waehleFehlerheft(modul.aufgaben, karten, RUNDEN_LAENGE)
-          : waehleAufgaben(modul.aufgaben, karten, RUNDEN_LAENGE, jetzt),
+          : auffuellen(waehleAufgaben(modul.aufgaben, karten, RUNDEN_LAENGE, jetzt), modul.aufgaben),
       );
     });
     return () => {
@@ -69,7 +83,16 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
       neu[index] = richtig;
       return neu;
     });
-    if (aufgabe) void speichereAntwort(profil.id, modul, aufgabe, richtig);
+    if (aufgabe) {
+      void speichereAntwort(profil.id, modul, aufgabe, richtig);
+      const jetzt = Date.now();
+      setKarten((alt) => {
+        const k = alt.get(aufgabe.id);
+        const neu = new Map(alt);
+        neu.set(aufgabe.id, { ...(k ?? { profilId: profil.id, modulId: modul.id, aufgabeId: aufgabe.id, regelId: aufgabe.regel }), zuletzt: jetzt, ...naechsterZustand(k, richtig, jetzt) });
+        return neu;
+      });
+    }
     const stand = fokusAktivitaet();
     setMinuten(gelernteMinuten(stand, Date.now()));
   };
@@ -178,7 +201,7 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
       {art === 'fehlerheft' && <p className="runde-art">📕 Fehlerheft – Aufgaben, die zuletzt falsch waren</p>}
 
       <div key={`${runde}-${index}`} className={'aufgabe-rahmen' + (ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}>
-        <AufgabeView aufgabe={aufgabe} onAntwort={beantwortet} />
+        <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(aufgabe.id)?.fach ?? 0)} onAntwort={beantwortet} />
       </div>
 
       {ergebnis !== null && (

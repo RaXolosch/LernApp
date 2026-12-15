@@ -1,0 +1,33 @@
+{
+  "id": "mathe-negative-zahlen",
+  "fach": "Mathe",
+  "titel": "Negative Zahlen",
+  "klasse": 7,
+  "merkzettel": "## Addieren\n- **Gleiche Vorzeichen:** Beträge addieren, Vorzeichen bleibt. −3 + (−5) = −8\n- **Verschiedene Vorzeichen:** größerer Betrag minus kleinerer, Vorzeichen der Zahl mit dem größeren Betrag. −7 + 3 = −4\n\n## Subtrahieren\n- **Minus eine Zahl = plus die Gegenzahl.** 4 − (−6) = 4 + 6 = 10\n\n## Multiplizieren und Dividieren\n- **Gleiche Vorzeichen → plus**, **verschiedene Vorzeichen → minus**.\n- (−4) · (−3) = 12 · (−20) : 5 = −4\n\n**Merkspruch:** Minus mal Minus gibt Plus.",
+  "regeln": [
+    {
+      "id": "addieren",
+      "titel": "Plus und Minus",
+      "text": "Gleiche Vorzeichen: Beträge addieren. Verschiedene: Beträge subtrahieren, Vorzeichen der größeren Zahl. Minus eine Zahl = plus die Gegenzahl.",
+      "beispiel": "−7 + 3 = −4 · 4 − (−6) = 10",
+      "merkspruch": "Zwei Minus nebeneinander werden zu Plus.",
+      "anders": "Denk an ein Thermometer: −7 °C und es wird 3 Grad wärmer → −4 °C. „Minus minus“ heißt: Schulden wegnehmen – das macht dich reicher."
+    },
+    {
+      "id": "multiplizieren",
+      "titel": "Mal und Geteilt",
+      "text": "Erst das Vorzeichen bestimmen (gleich → plus, verschieden → minus), dann die Beträge rechnen.",
+      "beispiel": "(−4) · (−3) = 12 · (−20) : 5 = −4",
+      "merkspruch": "Minus mal Minus gibt Plus.",
+      "anders": "Zähl die Minuszeichen: gerade Anzahl → Ergebnis positiv, ungerade Anzahl → Ergebnis negativ."
+    }
+  ],
+  "aufgaben": [
+    { "id": "g-add", "typ": "generator", "regel": "addieren", "art": "negative-addieren" },
+    { "id": "g-mul", "typ": "generator", "regel": "multiplizieren", "art": "negative-multiplizieren" },
+    { "id": "n1", "typ": "richtigfalsch", "regel": "multiplizieren", "aussage": "Minus mal Minus ergibt Plus.", "richtig": true, "erklaerung": "Richtig – zum Beispiel (−3) · (−4) = 12." },
+    { "id": "n2", "typ": "auswahl", "regel": "addieren", "frage": "Welche Zahl ist kleiner?", "optionen": ["−8", "−3"], "richtig": 0, "erklaerung": "−8 liegt auf dem Zahlenstrahl weiter links, ist also kleiner." },
+    { "id": "n3", "typ": "richtigfalsch", "regel": "addieren", "aussage": "−5 − 3 = −2", "richtig": false, "erklaerung": "Falsch – −5 − 3 = −8. Du gehst von −5 noch 3 weiter nach links." },
+    { "id": "n4", "typ": "auswahl", "regel": "multiplizieren", "frage": "Welches Vorzeichen hat (−2) · (−3) · (−1)?", "optionen": ["plus", "minus"], "richtig": 1, "erklaerung": "Drei Minuszeichen – ungerade Anzahl, also minus: −6." }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "mathe-prozentrechnung",
+  "fach": "Mathe",
+  "titel": "Prozentrechnung",
+  "klasse": 7,
+  "merkzettel": "## Die drei Größen\n- **Grundwert G:** das Ganze (100 %)\n- **Prozentsatz p:** wie viel Prozent\n- **Prozentwert W:** der Anteil in Euro, Stück …\n\n## Formeln\n- **W = G · p : 100** (Prozentwert)\n- **G = W · 100 : p** (Grundwert)\n- **p = W · 100 : G** (Prozentsatz)\n\n## Trick: über 1 %\n- 1 % von 240 € = 2,40 € → 15 % = 15 · 2,40 € = 36 €\n\n## Wichtige Werte\n- 50 % = 1/2 · 25 % = 1/4 · 10 % = 1/10 · 75 % = 3/4\n\n**Merkspruch:** Erst 1 %, dann den Rest.",
+  "regeln": [
+    {
+      "id": "prozentwert",
+      "titel": "Prozentwert",
+      "text": "Gesucht ist der Anteil: W = G · p : 100. Oder: erst 1 % ausrechnen, dann mal p.",
+      "beispiel": "15 % von 240 € = 240 · 15 : 100 = 36 €",
+      "merkspruch": "Erst 1 %, dann den Rest.",
+      "anders": "1 % ist immer ein Hundertstel: bei 240 € also 2,40 €. Für 15 % nimmst du das 15-mal."
+    },
+    {
+      "id": "grundwert",
+      "titel": "Grundwert",
+      "text": "Gesucht ist das Ganze (100 %): G = W · 100 : p.",
+      "beispiel": "20 % sind 30 € → 1 % = 1,50 € → 100 % = 150 €",
+      "merkspruch": "Von p % auf 1 %, dann mal 100.",
+      "anders": "Teile den Betrag durch die Prozentzahl – dann hast du 1 %. Mal 100 ergibt das Ganze."
+    },
+    {
+      "id": "prozentsatz",
+      "titel": "Prozentsatz",
+      "text": "Gesucht ist, wie viel Prozent es sind: p = W · 100 : G.",
+      "beispiel": "30 € von 120 € → 30 · 100 : 120 = 25 %",
+      "merkspruch": "Teil durch Ganzes, mal 100.",
+      "anders": "Rechne erst, welcher Bruchteil es ist (30 von 120 = 1/4), und mach daraus Prozent (1/4 = 25 %)."
+    }
+  ],
+  "aufgaben": [
+    { "id": "g-w", "typ": "generator", "regel": "prozentwert", "art": "prozentwert" },
+    { "id": "g-g", "typ": "generator", "regel": "grundwert", "art": "grundwert" },
+    { "id": "g-p", "typ": "generator", "regel": "prozentsatz", "art": "prozentsatz" },
+    { "id": "p1", "typ": "auswahl", "regel": "grundwert", "frage": "„20 % von 80 € sind 16 €.“ Was ist hier der Grundwert?", "optionen": ["80 €", "20 %", "16 €"], "richtig": 0, "erklaerung": "Der Grundwert ist das Ganze: 80 €. 20 % ist der Prozentsatz, 16 € der Prozentwert." },
+    { "id": "p2", "typ": "richtigfalsch", "regel": "prozentwert", "aussage": "50 % ist die Hälfte.", "richtig": true, "erklaerung": "Richtig – 50 % = 50/100 = 1/2." },
+    { "id": "p3", "typ": "auswahl", "regel": "prozentwert", "frage": "Wie viel sind 25 % als Bruch?", "optionen": ["1/4", "1/25", "2/5"], "richtig": 0, "erklaerung": "25 % = 25/100 = 1/4." },
+    { "id": "p4", "typ": "auswahl", "regel": "prozentwert", "frage": "Mit welcher Formel berechnest du den Prozentwert?", "optionen": ["W = G · p : 100", "W = G : p · 100", "W = p : G"], "richtig": 0, "erklaerung": "W = G · p : 100 – Grundwert mal Prozentsatz, geteilt durch 100." }
+  ]
+}

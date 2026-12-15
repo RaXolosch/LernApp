@@ -1,6 +1,7 @@
 // Prüft Modul-Dateien. Wird von der App (Modul-Lader) und vor jedem Build
-// (scripts/check-content.ts) benutzt. Nur `import type` hier, damit Node die
-// Datei direkt ausführen kann.
+// (scripts/check-content.ts) benutzt. Andere Dateien nur mit Endung „.ts“
+// importieren, damit Node die Datei direkt ausführen kann.
+import { GENERATOR_ARTEN } from './mathe/generatoren.ts';
 import type { Aufgabe, AufgabenTyp, Klassenarbeit, Modul, Regel } from './types';
 
 export const BEKANNTE_TYPEN: AufgabenTyp[] = [
@@ -11,6 +12,7 @@ export const BEKANNTE_TYPEN: AufgabenTyp[] = [
   'zuordnen',
   'ordnen',
   'karteikarte',
+  'generator',
 ];
 
 type Obj = Record<string, unknown>;
@@ -61,7 +63,7 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
       if (!istText(a.id)) f(`${wo}: Feld "id" fehlt.`);
       else if (aufgabenIds.has(a.id)) f(`${wo}: id kommt doppelt vor.`);
       else aufgabenIds.add(a.id);
-      if (a.typ !== 'karteikarte' && !istText(a.erklaerung)) f(`${wo}: Feld "erklaerung" fehlt.`);
+      if (a.typ !== 'karteikarte' && a.typ !== 'generator' && !istText(a.erklaerung)) f(`${wo}: Feld "erklaerung" fehlt.`);
       if (!istText(a.regel)) f(`${wo}: Feld "regel" fehlt.`);
       else if (!regelIds.has(a.regel)) f(`${wo}: Regel "${a.regel}" gibt es in "regeln" nicht.`);
 
@@ -121,6 +123,17 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
           if (!istText(a.vorne)) f(`${wo}: Feld "vorne" fehlt.`);
           if (!istText(a.hinten)) f(`${wo}: Feld "hinten" fehlt.`);
           if (a.sprache !== undefined && !istText(a.sprache)) f(`${wo}: "sprache" muss Text sein, z. B. "en-GB".`);
+          break;
+        case 'generator':
+          if (!(GENERATOR_ARTEN as readonly unknown[]).includes(a.art)) {
+            f(`${wo}: Unbekannte Generator-Art "${String(a.art)}". Bekannt: ${GENERATOR_ARTEN.join(', ')}.`);
+          }
+          if (a.nenner !== undefined) {
+            const n = a.nenner;
+            if (!Array.isArray(n) || n.length !== 2 || !n.every((x) => Number.isInteger(x)) || n[0] < 2 || n[1] > 100 || n[1] - n[0] < 2) {
+              f(`${wo}: "nenner" muss ein Bereich wie [2, 12] sein (ganze Zahlen ab 2, mindestens 3 Werte).`);
+            }
+          }
           break;
         case 'richtigfalsch':
           if (!istText(a.aussage)) f(`${wo}: Feld "aussage" fehlt.`);
