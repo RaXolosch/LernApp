@@ -1,17 +1,24 @@
+import { fachStil, fachVars } from '../lib/faecher';
 import type { Modul } from '../lib/types';
 
 type Props = { modul: Modul; onRunde: () => void; onMerkzettel: () => void; onZurueck: () => void };
 
 export function ModulSeite({ modul, onRunde, onMerkzettel, onZurueck }: Props) {
   return (
-    <main className="seite">
+    <main className="seite fach-thema" style={fachVars(modul.fach)}>
       <header className="kopf">
-        <button type="button" className="knopf klein" onClick={onZurueck}>
+        <button type="button" className="knopf klein leise" onClick={onZurueck}>
           ← Zurück
         </button>
-        <span className="fach-label">{modul.fach}</span>
       </header>
-      <h1>{modul.titel}</h1>
+
+      <section className="modul-hero">
+        <span className="modul-hero-icon">{fachStil(modul.fach).icon}</span>
+        <div>
+          <span className="modul-hero-fach">{modul.fach}</span>
+          <h1>{modul.titel}</h1>
+        </div>
+      </section>
 
       <div className="knopf-reihe">
         <button type="button" className="knopf haupt gross" onClick={onRunde}>

@@ -49,6 +49,7 @@ export function App() {
       <Start
         profil={profil}
         onModul={(modulId) => setAnsicht({ name: 'modul', modulId })}
+        onRunde={(modulId) => setAnsicht({ name: 'runde', modulId })}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);
           setProfil(null);

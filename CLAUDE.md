@@ -56,6 +56,8 @@ Phase für Phase arbeiten. Nach jeder Phase kurz zusammenfassen und fragen, ob e
 - UI-Texte auf Deutsch, kindgerecht, kurz. Lösungen erst nach der Antwort zeigen.
 - Tippflächen mindestens 48 px, große Schrift, iPad hoch und quer, Hell-/Dunkelmodus.
 - Feedback-Farben: grün = richtig, rot = falsch gesetzt, orange = hat gefehlt.
+- Jedes Fach hat Farbe + Symbol in `src/lib/faecher.ts` (unbekannte Fächer bekommen automatisch eine Ersatzfarbe). Bildschirme eines Moduls tragen `className="fach-thema"` + `style={fachVars(fach)}`, dann färbt `--akzent` alles passend.
+- Animationen kurz halten und `prefers-reduced-motion` respektieren. Systemschrift bleiben lassen (bewusste Entscheidung).
 - Keine echten Namen oder persönlichen Daten speichern (nur Spitzname + Avatar).
 - Vite `base` muss zum GitHub-Pages-Pfad passen (`/<repo-name>/`).
 - Vor jedem Commit: `npm run build` muss ohne Fehler durchlaufen (prüft auch alle Modul-JSONs).

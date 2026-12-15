@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Konfetti, Sterne } from '../components/Feier';
 import { db, type Profil } from '../lib/db';
+import { fachVars } from '../lib/faecher';
 import type { Aufgabe, Modul } from '../lib/types';
 import { AufgabeView } from '../tasks/AufgabeView';
 
@@ -14,22 +16,34 @@ function mischen<T>(liste: T[]): T[] {
   return a;
 }
 
+function sterneFuer(richtig: number, gesamt: number): number {
+  if (richtig === gesamt) return 3;
+  if (richtig / gesamt >= 0.7) return 2;
+  return richtig > 0 ? 1 : 0;
+}
+
+const LOB = ['Super!', 'Richtig!', 'Genau!', 'Stark!', 'Klasse!', 'Volltreffer!'];
+
 type Props = { modul: Modul; profil: Profil; onEnde: () => void; onMerkzettel: () => void };
 
 export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
   const [aufgaben, setAufgaben] = useState<Aufgabe[]>(() => mischen(modul.aufgaben).slice(0, RUNDEN_LAENGE));
   const [index, setIndex] = useState(0);
-  const [ergebnis, setErgebnis] = useState<boolean | null>(null);
-  const [richtigZahl, setRichtigZahl] = useState(0);
+  const [ergebnisse, setErgebnisse] = useState<boolean[]>([]);
   const [fertig, setFertig] = useState(false);
   const [runde, setRunde] = useState(0);
 
   const aufgabe = aufgaben[index];
+  const ergebnis: boolean | null = ergebnisse[index] ?? null;
   const regel = aufgabe && modul.regeln.find((r) => r.id === aufgabe.regel);
+  const richtigZahl = ergebnisse.filter(Boolean).length;
 
   const beantwortet = (richtig: boolean) => {
-    setErgebnis(richtig);
-    if (richtig) setRichtigZahl((z) => z + 1);
+    setErgebnisse((e) => {
+      const neu = [...e];
+      neu[index] = richtig;
+      return neu;
+    });
     void db.antworten.add({
       profilId: profil.id,
       modulId: modul.id,
@@ -42,30 +56,33 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
 
   const weiter = () => {
     if (index + 1 >= aufgaben.length) setFertig(true);
-    else {
-      setIndex(index + 1);
-      setErgebnis(null);
-    }
+    else setIndex(index + 1);
   };
 
   const nochmal = () => {
     setAufgaben(mischen(modul.aufgaben).slice(0, RUNDEN_LAENGE));
     setIndex(0);
-    setErgebnis(null);
-    setRichtigZahl(0);
+    setErgebnisse([]);
     setFertig(false);
     setRunde((r) => r + 1);
   };
 
   if (fertig) {
-    const alles = richtigZahl === aufgaben.length;
+    const sterne = sterneFuer(richtigZahl, aufgaben.length);
+    const text = ['Nicht aufgeben – beim nächsten Mal klappt es besser!', 'Guter Anfang! Übung macht den Meister.', 'Richtig gut – fast alles geschafft!', 'Fehlerfrei – stark!'][sterne];
     return (
-      <main className="seite schmal mitte">
-        <p className="gross-emoji">{alles ? '🏆' : richtigZahl >= aufgaben.length / 2 ? '👍' : '💪'}</p>
+      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(modul.fach)}>
+        {sterne === 3 && <Konfetti />}
+        <Sterne anzahl={sterne} />
         <h1>
           {richtigZahl} von {aufgaben.length} richtig
         </h1>
-        <p>{alles ? 'Fehlerfrei – stark!' : 'Gut gemacht! Übung macht den Meister.'}</p>
+        <p className="ergebnis-text">{text}</p>
+        <div className="punkte-reihe gross" aria-hidden="true">
+          {aufgaben.map((_, i) => (
+            <span key={i} className={'punkt ' + (ergebnisse[i] ? 'gut' : 'schlecht')} />
+          ))}
+        </div>
         <div className="knopf-reihe">
           <button type="button" className="knopf haupt gross" onClick={nochmal}>
             Noch eine Runde
@@ -79,24 +96,34 @@ export function Runde({ modul, profil, onEnde, onMerkzettel }: Props) {
   }
 
   return (
-    <main className="seite">
-      <header className="kopf">
-        <button type="button" className="knopf klein" onClick={onEnde}>
-          ✕ Beenden
+    <main className="seite fach-thema" style={fachVars(modul.fach)}>
+      <header className="kopf runde-kopf">
+        <button type="button" className="knopf klein leise" onClick={onEnde} aria-label="Runde beenden">
+          ✕
         </button>
-        <div className="fortschritt" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
-          <div className="fortschritt-balken" style={{ width: `${(index / aufgaben.length) * 100}%` }} />
+        <div className="punkte-reihe" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
+          {aufgaben.map((_, i) => {
+            let k = 'punkt';
+            if (ergebnisse[i] === true) k += ' gut';
+            else if (ergebnisse[i] === false) k += ' schlecht';
+            else if (i === index) k += ' aktuell';
+            return <span key={i} className={k} />;
+          })}
         </div>
         <span className="zaehler">
           {index + 1}/{aufgaben.length}
         </span>
       </header>
 
-      <AufgabeView key={`${runde}-${index}`} aufgabe={aufgabe} onAntwort={beantwortet} />
+      <div key={`${runde}-${index}`} className={'aufgabe-rahmen' + (ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}>
+        <AufgabeView aufgabe={aufgabe} onAntwort={beantwortet} />
+      </div>
 
       {ergebnis !== null && (
         <section className={'feedback ' + (ergebnis ? 'gut' : 'schlecht')} aria-live="polite">
-          <p className="feedback-titel">{ergebnis ? '✓ Richtig!' : '✗ Leider nicht'}</p>
+          <p className="feedback-titel">
+            {ergebnis ? `✓ ${LOB[(index + runde) % LOB.length]}` : '✗ Leider nicht'}
+          </p>
           <p>{aufgabe.erklaerung}</p>
           {!ergebnis && regel?.merkspruch && <p className="merkspruch">💡 {regel.merkspruch}</p>}
           <div className="knopf-reihe">

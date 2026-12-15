@@ -21,24 +21,31 @@ export function Komma({ aufgabe, onAntwort }: Props) {
 
   return (
     <div className="aufgabe">
-      <p className="anweisung">Tippe auf das Wort, hinter das ein Komma gehört.</p>
+      <p className="anweisung">Tippe auf das Wort, hinter das ein Komma gehört. Nochmal tippen nimmt es wieder weg.</p>
       <div className="komma-satz">
         {woerter.map((w, i) => {
           const letztes = i === woerter.length - 1;
           const ergebnis = geprueft ? bewerteLuecke(w.nachher, gesetzt[i]) : null;
-          return (
-            <span key={i} className="komma-wortgruppe">
-              <button
-                type="button"
-                className={'komma-wort' + (gesetzt[i] && !geprueft ? ' aktiv' : '')}
-                onClick={() => umschalten(i)}
-                disabled={geprueft || letztes}
-                aria-pressed={gesetzt[i]}
-              >
+          if (letztes) {
+            return (
+              <span key={i} className="komma-wort letztes">
                 {w.wort}
-              </button>
-              {!letztes && <KommaZeichen gesetzt={gesetzt[i]} ergebnis={ergebnis} />}
-            </span>
+              </span>
+            );
+          }
+          return (
+            <button
+              key={i}
+              type="button"
+              className={'komma-wort' + (gesetzt[i] && !geprueft ? ' aktiv' : '')}
+              onClick={() => umschalten(i)}
+              disabled={geprueft}
+              aria-pressed={gesetzt[i]}
+              aria-label={`${w.wort}${gesetzt[i] ? ', Komma gesetzt' : ''}`}
+            >
+              {w.wort}
+              <KommaZeichen gesetzt={gesetzt[i]} ergebnis={ergebnis} />
+            </button>
           );
         })}
       </div>
@@ -58,7 +65,9 @@ export function Komma({ aufgabe, onAntwort }: Props) {
 }
 
 function KommaZeichen({ gesetzt, ergebnis }: { gesetzt: boolean; ergebnis: ReturnType<typeof bewerteLuecke> | null }) {
-  if (ergebnis === null) return gesetzt ? <span className="komma gesetzt">,</span> : null;
+  if (ergebnis === null) {
+    return gesetzt ? <span className="komma gesetzt">,</span> : <span className="komma-luecke" aria-hidden="true" />;
+  }
   switch (ergebnis) {
     case 'richtig':
       return <span className="komma richtig">,</span>;
@@ -69,6 +78,6 @@ function KommaZeichen({ gesetzt, ergebnis }: { gesetzt: boolean; ergebnis: Retur
     case 'frei':
       return <span className="komma frei" title="darf, muss nicht">(,)</span>;
     default:
-      return null;
+      return <span className="komma-luecke leer" aria-hidden="true" />;
   }
 }
