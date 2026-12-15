@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react';
 import { Konfetti, Sterne } from '../components/Feier';
 import { Pause } from '../components/Pause';
 import { VorleseKnopf } from '../components/Vorlesen';
+import { findeModul } from '../lib/content';
 import { kartenFuerModul, speichereAntwort, type Karte, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { fokusAktivitaet, fokusLesen, gelernteMinuten, istPauseFaellig, pauseGemacht } from '../lib/fokus';
 import { naechsterZustand, waehleAufgaben, waehleFehlerheft } from '../lib/lernkartei';
 import { stufeAusFach } from '../lib/mathe/generatoren';
-import type { Aufgabe, Modul } from '../lib/types';
+import { tageBis } from '../lib/klassenarbeit';
+import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, planeTagesrunde, type PlanAufgabe } from '../lib/tagesplan';
+import type { Aufgabe, Klassenarbeit, Modul } from '../lib/types';
 import { AufgabeView } from '../tasks/AufgabeView';
 
 const RUNDEN_LAENGE = 10;
@@ -32,16 +35,24 @@ const LOB = ['Super!', 'Richtig!', 'Genau!', 'Stark!', 'Klasse!', 'Volltreffer!'
 
 export type RundenArt = 'normal' | 'fehlerheft';
 
-type Props = { modul: Modul; profil: Profil; art?: RundenArt; onEnde: () => void; onMerkzettel: () => void };
+/** Woher die Aufgaben kommen: ein Modul (normal/Fehlerheft) oder der Tagesplan einer Klassenarbeit. */
+export type RundenQuelle = { art: RundenArt; modul: Modul } | { art: 'tagesplan'; arbeit: Klassenarbeit };
 
-export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: Props) {
-  const [aufgaben, setAufgaben] = useState<Aufgabe[] | null>(null);
+type Props = { quelle: RundenQuelle; profil: Profil; onEnde: () => void; onMerkzettel: (modulId: string) => void };
+
+export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
+  const art = quelle.art;
+  const fach = quelle.art === 'tagesplan' ? quelle.arbeit.fach : quelle.modul.fach;
+  // Modul und Arbeit sind feste Objekte – daran hängt das Zusammenstellen, nicht am Quelle-Objekt selbst
+  const herkunft = quelle.art === 'tagesplan' ? quelle.arbeit : quelle.modul;
+  const [aufgaben, setAufgaben] = useState<PlanAufgabe[] | null>(null);
+  const [fokus, setFokus] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
   const [ergebnisse, setErgebnisse] = useState<boolean[]>([]);
   const [fertig, setFertig] = useState(false);
   const [runde, setRunde] = useState(0);
   const [anders, setAnders] = useState(false);
-  // Lernkartei-Stand während der Runde – daraus kommt die Stufe der Generator-Aufgaben
+  // Lernkartei-Stand während der Runde (Schlüssel "modulId/aufgabeId") – daraus kommt die Stufe der Generator-Aufgaben
   const [karten, setKarten] = useState<Map<string, Karte>>(new Map());
   const [pause, setPause] = useState(false);
   const [minuten, setMinuten] = useState(() => gelernteMinuten(fokusLesen(), Date.now()));
@@ -54,27 +65,40 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
   }, []);
 
   // Runde aus der Lernkartei zusammenstellen: fällige zuerst, dann neue Aufgaben.
-  // Im Fehlerheft nur Aufgaben, die zuletzt falsch waren.
+  // Im Fehlerheft nur Aufgaben, die zuletzt falsch waren. Tagesplan: Schwerpunkt auf schwachen Themen.
   useEffect(() => {
     let abbruch = false;
-    kartenFuerModul(profil.id, modul.id).then((karten) => {
+    const modulIds = quelle.art === 'tagesplan' ? quelle.arbeit.module : [quelle.modul.id];
+    Promise.all(modulIds.map((id) => kartenFuerModul(profil.id, id))).then((listen) => {
       if (abbruch) return;
-      setKarten(karten);
+      const alle = new Map<string, Karte>();
+      listen.forEach((m, i) => m.forEach((k, aufgabeId) => alle.set(kartenSchluessel(modulIds[i], aufgabeId), k)));
+      setKarten(alle);
       const jetzt = Date.now();
-      setAufgaben(
-        art === 'fehlerheft'
-          ? waehleFehlerheft(modul.aufgaben, karten, RUNDEN_LAENGE)
-          : auffuellen(waehleAufgaben(modul.aufgaben, karten, RUNDEN_LAENGE, jetzt), modul.aufgaben),
-      );
+      if (quelle.art === 'tagesplan') {
+        const module = quelle.arbeit.module.map((id) => findeModul(id)).filter((m): m is Modul => !!m);
+        setFokus(heutigerFokus(quelle.arbeit, module, alle, jetzt).map((t) => t.titel));
+        setAufgaben(planeTagesrunde(quelle.arbeit, module, alle, jetzt));
+        return;
+      }
+      const { modul } = quelle;
+      const auswahl =
+        quelle.art === 'fehlerheft'
+          ? waehleFehlerheft(modul.aufgaben, listen[0], RUNDEN_LAENGE)
+          : auffuellen(waehleAufgaben(modul.aufgaben, listen[0], RUNDEN_LAENGE, jetzt), modul.aufgaben);
+      setAufgaben(auswahl.map((aufgabe) => ({ modul, aufgabe })));
     });
     return () => {
       abbruch = true;
     };
-  }, [modul, profil.id, runde, art]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [art, herkunft, profil.id, runde]);
 
-  const aufgabe = aufgaben?.[index];
+  const aktuell = aufgaben?.[index];
+  const aufgabe = aktuell?.aufgabe;
   const ergebnis: boolean | null = ergebnisse[index] ?? null;
-  const regel = aufgabe && modul.regeln.find((r) => r.id === aufgabe.regel);
+  const regel = aktuell && aktuell.modul.regeln.find((r) => r.id === aktuell.aufgabe.regel);
+  const schluessel = aktuell ? kartenSchluessel(aktuell.modul.id, aktuell.aufgabe.id) : '';
   const richtigZahl = ergebnisse.filter(Boolean).length;
 
   const beantwortet = (richtig: boolean) => {
@@ -83,13 +107,14 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
       neu[index] = richtig;
       return neu;
     });
-    if (aufgabe) {
+    if (aktuell) {
+      const { modul, aufgabe } = aktuell;
       void speichereAntwort(profil.id, modul, aufgabe, richtig);
       const jetzt = Date.now();
       setKarten((alt) => {
-        const k = alt.get(aufgabe.id);
+        const k = alt.get(schluessel);
         const neu = new Map(alt);
-        neu.set(aufgabe.id, { ...(k ?? { profilId: profil.id, modulId: modul.id, aufgabeId: aufgabe.id, regelId: aufgabe.regel }), zuletzt: jetzt, ...naechsterZustand(k, richtig, jetzt) });
+        neu.set(schluessel, { ...(k ?? { profilId: profil.id, modulId: modul.id, aufgabeId: aufgabe.id, regelId: aufgabe.regel }), zuletzt: jetzt, ...naechsterZustand(k, richtig, jetzt) });
         return neu;
       });
     }
@@ -101,7 +126,10 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
     if (!aufgaben) return;
     // Pause erst zwischen zwei Aufgaben, nie mitten in einer
     if (istPauseFaellig(fokusLesen(), Date.now())) setPause(true);
-    if (index + 1 >= aufgaben.length) setFertig(true);
+    if (index + 1 >= aufgaben.length) {
+      if (quelle.art === 'tagesplan') markiereErledigt(profil.id, quelle.arbeit.id, Date.now());
+      setFertig(true);
+    }
     else {
       setIndex(index + 1);
       setAnders(false);
@@ -132,7 +160,7 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
 
   if (aufgaben && aufgaben.length === 0) {
     return (
-      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(modul.fach)}>
+      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(fach)}>
         <p className="leer-icon">📕✨</p>
         <h1>Dein Fehlerheft ist leer!</h1>
         <p className="ergebnis-text">Alle Fehler sind ausgebessert – stark!</p>
@@ -145,19 +173,24 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
     );
   }
 
-  if (!aufgaben || !aufgabe) return null;
+  if (!aufgaben || !aktuell || !aufgabe) return null;
 
   if (fertig) {
     const sterne = sterneFuer(richtigZahl, aufgaben.length);
     const text = ['Nicht aufgeben – beim nächsten Mal klappt es besser!', 'Guter Anfang! Übung macht den Meister.', 'Richtig gut – fast alles geschafft!', 'Fehlerfrei – stark!'][sterne];
     return (
-      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(modul.fach)}>
+      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(fach)}>
         {sterne === 3 && <Konfetti />}
         <Sterne anzahl={sterne} />
         <h1>
           {richtigZahl} von {aufgaben.length} richtig
         </h1>
         <p className="ergebnis-text">{text}</p>
+        {quelle.art === 'tagesplan' && (
+          <p className="tagesplan-geschafft">
+            📅 Tagesplan für heute geschafft! Die Arbeit ist {countdownText(tageBis(quelle.arbeit.datum, Date.now()))}.
+          </p>
+        )}
         <div className="punkte-reihe gross" aria-hidden="true">
           {aufgaben.map((_, i) => (
             <span key={i} className={'punkt ' + (ergebnisse[i] ? 'gut' : 'schlecht')} />
@@ -176,7 +209,7 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
   }
 
   return (
-    <main className="seite fach-thema" style={fachVars(modul.fach)}>
+    <main className="seite fach-thema" style={fachVars(fach)}>
       <header className="kopf runde-kopf">
         <button type="button" className="knopf klein leise" onClick={onEnde} aria-label="Runde beenden">
           ✕
@@ -199,9 +232,15 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
       </header>
 
       {art === 'fehlerheft' && <p className="runde-art">📕 Fehlerheft – Aufgaben, die zuletzt falsch waren</p>}
+      {quelle.art === 'tagesplan' && (
+        <p className="runde-art">
+          📅 Tagesplan · {quelle.arbeit.titel}
+          {fokus.length > 0 && <> · Heute vor allem: {fokus.join(', ')}</>}
+        </p>
+      )}
 
       <div key={`${runde}-${index}`} className={'aufgabe-rahmen' + (ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}>
-        <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(aufgabe.id)?.fach ?? 0)} onAntwort={beantwortet} />
+        <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(schluessel)?.fach ?? 0)} onAntwort={beantwortet} />
       </div>
 
       {ergebnis !== null && (
@@ -226,7 +265,7 @@ export function Runde({ modul, profil, art = 'normal', onEnde, onMerkzettel }: P
           )}
           <div className="knopf-reihe">
             {!ergebnis && (
-              <button type="button" className="knopf" onClick={onMerkzettel}>
+              <button type="button" className="knopf" onClick={() => onMerkzettel(aktuell.modul.id)}>
                 📄 Merkzettel
               </button>
             )}

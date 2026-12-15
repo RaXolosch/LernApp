@@ -15,6 +15,7 @@ type Ansicht =
   | { name: 'start' }
   | { name: 'modul'; modulId: string }
   | { name: 'runde'; modulId: string; art: RundenArt }
+  | { name: 'tagesplan'; arbeitId: string }
   | { name: 'blatt'; modulId: string }
   | { name: 'spickzettel'; arbeitId: string }
   | { name: 'probe'; quelle: 'modul' | 'arbeit'; id: string };
@@ -73,6 +74,16 @@ export function App() {
         onFehlerheft={probeModul ? () => setAnsicht({ name: 'runde', modulId: probeModul.id, art: 'fehlerheft' }) : undefined}
       />
     );
+  } else if (ansicht.name === 'tagesplan' && findeKlassenarbeit(ansicht.arbeitId)) {
+    inhalt = (
+      <Runde
+        key={`tagesplan-${ansicht.arbeitId}`}
+        quelle={{ art: 'tagesplan', arbeit: findeKlassenarbeit(ansicht.arbeitId)! }}
+        profil={profil}
+        onEnde={() => setAnsicht({ name: 'start' })}
+        onMerkzettel={setMerkzettel}
+      />
+    );
   } else if (arbeit) {
     inhalt = (
       <Spickzettel
@@ -82,13 +93,15 @@ export function App() {
         onZurueck={() => setAnsicht({ name: 'start' })}
       />
     );
-  } else if (ansicht.name === 'start' || ansicht.name === 'spickzettel' || ansicht.name === 'probe' || !modul) {
+  } else if (ansicht.name === 'start' || ansicht.name === 'spickzettel' || ansicht.name === 'probe' || ansicht.name === 'tagesplan' || !modul) {
     inhalt = (
       <Start
         profil={profil}
         onModul={(modulId) => setAnsicht({ name: 'modul', modulId })}
         onRunde={(modulId) => setAnsicht({ name: 'runde', modulId, art: 'normal' })}
         onSpickzettel={(arbeitId) => setAnsicht({ name: 'spickzettel', arbeitId })}
+        onTagesplan={(arbeitId) => setAnsicht({ name: 'tagesplan', arbeitId })}
+        onProbe={(arbeitId) => setAnsicht({ name: 'probe', quelle: 'arbeit', id: arbeitId })}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);
           setProfil(null);
@@ -114,11 +127,10 @@ export function App() {
     inhalt = (
       <Runde
         key={`${modul.id}-${ansicht.art}`}
-        modul={modul}
+        quelle={{ art: ansicht.art, modul }}
         profil={profil}
-        art={ansicht.art}
         onEnde={() => setAnsicht({ name: 'modul', modulId: modul.id })}
-        onMerkzettel={() => setMerkzettel(modul.id)}
+        onMerkzettel={setMerkzettel}
       />
     );
   }

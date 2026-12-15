@@ -5,13 +5,17 @@ import { alleKarten, type Karte, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { leseThemaWahl, setzeThemaWahl, THEMA_REIHE, THEMA_TEXT, type ThemaWahl } from '../lib/thema';
-import { spickzettelSichtbar, wannText } from '../lib/klassenarbeit';
+import { spickzettelSichtbar, tageBis, wannText } from '../lib/klassenarbeit';
+import { countdownSichtbar, heuteErledigt, heutigerFokus, kartenSchluessel, type KartenAlle } from '../lib/tagesplan';
+import type { Modul } from '../lib/types';
 
 type Props = {
   profil: Profil;
   onModul: (id: string) => void;
   onRunde: (id: string) => void;
   onSpickzettel: (arbeitId: string) => void;
+  onTagesplan: (arbeitId: string) => void;
+  onProbe: (arbeitId: string) => void;
   onProfilWechsel: () => void;
 };
 
@@ -23,8 +27,9 @@ function gruss(): string {
   return 'Guten Abend';
 }
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
+  const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
   const [zuletzt, setZuletzt] = useState<string | null>(null);
   const [thema, setThema] = useState<ThemaWahl>(leseThemaWahl);
 
@@ -47,6 +52,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onProfilWechsel
       const s: Record<string, ModulStatus> = {};
       for (const m of module) s[m.id] = modulStatus(m, proModul.get(m.id) ?? new Map(), jetzt);
       setStatus(s);
+      setKartenAlle(new Map(karten.map((k) => [kartenSchluessel(k.modulId, k.aufgabeId), k])));
       setZuletzt(letzte && findeModul(letzte.modulId) ? letzte.modulId : null);
     });
   }, [profil.id]);
@@ -56,6 +62,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onProfilWechsel
   const weiterFaellig = weiter ? (status[weiter.id]?.faellig ?? 0) : 0;
   const jetzt = Date.now();
   const spickzettel = klassenarbeiten.filter((a) => spickzettelSichtbar(a, jetzt));
+  const anstehend = klassenarbeiten.filter((a) => countdownSichtbar(a, jetzt));
 
   return (
     <main className="seite">
@@ -105,6 +112,55 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onProfilWechsel
           </span>
         </button>
       ))}
+
+      {anstehend.map((a) => {
+        const tage = tageBis(a.datum, jetzt);
+        const erledigt = heuteErledigt(profil.id, a.id, jetzt);
+        const module = a.module.map((id) => findeModul(id)).filter((m): m is Modul => !!m);
+        const fokus = kartenAlle ? heutigerFokus(a, module, kartenAlle, jetzt) : [];
+        const [j, m, t] = a.datum.split('-').map(Number);
+        const datum = new Date(j, m - 1, t).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+        return (
+          <section key={a.id} className="karte countdown-karte fach-thema" style={fachVars(a.fach)} aria-label={`${a.titel}, ${wannText(a, jetzt)}`}>
+            <div className="countdown-kopf">
+              <div className="countdown-tage" aria-hidden="true">
+                {tage <= 1 ? (
+                  <span className="countdown-wort">{tage === 0 ? 'Heute!' : 'Morgen!'}</span>
+                ) : (
+                  <>
+                    <span className="countdown-zahl">{tage}</span>
+                    <span className="countdown-einheit">Tage</span>
+                  </>
+                )}
+              </div>
+              <div className="countdown-text">
+                <span className="countdown-label">
+                  {fachStil(a.fach).icon} Klassenarbeit · {a.fach}
+                </span>
+                <h2>{a.titel}</h2>
+                <p>{datum}</p>
+              </div>
+            </div>
+            {erledigt ? (
+              <p className="countdown-plan geschafft">✓ Tagesplan für heute geschafft – super!</p>
+            ) : (
+              fokus.length > 0 && (
+                <p className="countdown-plan">
+                  <strong>Heute dran:</strong> {fokus.map((f) => f.titel).join(' und ')} + Wiederholung
+                </p>
+              )
+            )}
+            <div className="knopf-reihe">
+              <button type="button" className={'knopf' + (erledigt ? '' : ' haupt')} onClick={() => onTagesplan(a.id)}>
+                {erledigt ? 'Noch eine Runde' : '▶ Tagesplan starten'}
+              </button>
+              <button type="button" className={'knopf' + (erledigt && tage <= 3 ? ' haupt' : '')} onClick={() => onProbe(a.id)}>
+                📝 Probearbeit
+              </button>
+            </div>
+          </section>
+        );
+      })}
 
       {weiter && (
         <button

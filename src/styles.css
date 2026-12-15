@@ -646,3 +646,22 @@ button { font: inherit; color: inherit; }
 .spick-probe { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .spick-probe h2 { margin: 0; }
 .spick-probe p { margin: 0.2rem 0 0; color: var(--text-leise); }
+
+/* Countdown bis zur Klassenarbeit + Tagesplan */
+.countdown-karte { margin-bottom: 1rem; border-left: 6px solid var(--akzent); }
+.countdown-kopf { display: flex; align-items: center; gap: 1.1rem; }
+.countdown-tage {
+  flex: none; width: 5.2rem; height: 5.2rem; border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--akzent-hell); color: var(--akzent); text-align: center;
+}
+.countdown-zahl { font-size: 2.4rem; font-weight: 850; line-height: 1; }
+.countdown-einheit { font-size: 0.85rem; font-weight: 700; }
+.countdown-wort { font-size: 1.1rem; font-weight: 850; }
+.countdown-text { min-width: 0; }
+.countdown-label { font-size: 0.8rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; color: var(--akzent); }
+.countdown-text h2 { margin: 0.1rem 0 0; font-size: 1.25rem; }
+.countdown-text p { margin: 0.1rem 0 0; color: var(--text-leise); }
+.countdown-plan { margin: 0.9rem 0 0.2rem; }
+.countdown-plan.geschafft { color: var(--gruen); font-weight: 700; }
+.tagesplan-geschafft { font-weight: 700; color: var(--gruen); }

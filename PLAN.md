@@ -79,7 +79,12 @@ Neben Modulen mit festen Fragen gibt es Generator-Module: Die App erzeugt die Au
 ## Klassenarbeits-Modus und Probearbeit
 
 - Im Eltern-Bereich kommt eine Arbeit mit Datum, Fach und Modulen bzw. Regeln dazu.
-- Die App plant daraus jeden Tag eine Runde bis zum Termin, mit Fokus auf schwache Regeln. Auf dem Startbildschirm steht ein Countdown.
+- **Countdown** (umgesetzt): 14 Tage vor der Arbeit erscheint auf dem Startbildschirm eine Karte mit „noch 5 Tage“ (bzw. „Morgen!“/„Heute!“), Datum, „Heute dran: …“ und den Knöpfen Tagesplan und Probearbeit.
+- **Tagesplan** (umgesetzt, `src/lib/tagesplan.ts`): jeden Tag eine Runde mit 10 Aufgaben aus den Themen der Arbeit.
+  - 6 Aufgaben aus den 2 dringendsten Themen (jedes bekommt seinen Anteil), 4 zur Wiederholung aus den übrigen. Innerhalb gilt die Lernkartei (fällige zuerst, dann neue).
+  - Dringlichkeit eines Themas = Anteil der geübten Aufgaben im Fehlerheft + (1 − Sicherheit)/2 + Tage seit dem letzten Üben (max. 4)/8. So kommen schwache Themen fast täglich, die anderen wechseln sich ab.
+  - Nach der Runde steht „✓ Tagesplan für heute geschafft“ (gemerkt pro Gerät, Profil und Arbeit); weitere Runden sind möglich. Ab 3 Tagen vorher wird dann die Probearbeit hervorgehoben.
+  - Die Arbeit kommt weiter als JSON-Datei; Anlegen im Eltern-Bereich folgt in Phase 5.
 - **Probearbeit** (umgesetzt): jederzeit auf jeder Modulseite und beim Spickzettel einer Klassenarbeit („Generalprobe“).
   - 15 Aufgaben, reihum aus allen Themen (Regeln des Moduls bzw. Themen der Klassenarbeit), Rechenaufgaben auf mittlerer Stufe. Karteikarten kommen nicht vor (Selbstbewertung).
   - Wie eine echte Arbeit: keine Tipps, kein Merkzettel, nach jeder Antwort sofort weiter; ob es richtig war, gibt es erst am Ende.
