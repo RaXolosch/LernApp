@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { kartenFuerModul, setzeModulZurueck, type Profil } from '../lib/db';
+import { kartenFuerModul, letzteProbe, setzeModulZurueck, type ProbeErgebnis, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { STAND_TEXT } from '../lib/lernkartei';
@@ -11,17 +11,20 @@ type Props = {
   onRunde: () => void;
   onFehlerheft: () => void;
   onBlatt: () => void;
+  onProbe: () => void;
   onMerkzettel: () => void;
   onZurueck: () => void;
 };
 
-export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onMerkzettel, onZurueck }: Props) {
+export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onProbe, onMerkzettel, onZurueck }: Props) {
   const [status, setStatus] = useState<ModulStatus | null>(null);
   const [zuruecksetzen, setZuruecksetzen] = useState<'aus' | 'fragen' | 'erledigt'>('aus');
   const [neuLaden, setNeuLaden] = useState(0);
+  const [probe, setProbe] = useState<ProbeErgebnis | undefined>();
 
   useEffect(() => {
     kartenFuerModul(profil.id, modul.id).then((k) => setStatus(modulStatus(modul, k, Date.now())));
+    letzteProbe(profil.id, `modul:${modul.id}`).then(setProbe);
   }, [modul, profil.id, neuLaden]);
 
   const zuruecksetzenBestaetigt = async () => {
@@ -64,7 +67,16 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onBlatt, onMe
         <button type="button" className="knopf gross" onClick={onMerkzettel}>
           📄 Merkzettel
         </button>
+        <button type="button" className="knopf gross" onClick={onProbe}>
+          📝 Probearbeit
+        </button>
       </div>
+      {probe && (
+        <p className="probe-letzte">
+          Letzte Probearbeit: <strong>Note {probe.note}</strong> ({probe.richtig} von {probe.gesamt} richtig,{' '}
+          {new Date(probe.zeit).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })})
+        </p>
+      )}
 
       {status && status.fehler > 0 && (
         <section className="karte fehlerheft">

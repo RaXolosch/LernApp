@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
-import { antwortenFuerModule, type Profil } from '../lib/db';
+import { antwortenFuerModule, letzteProbe, type ProbeErgebnis, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { schwacheThemen, wannText, type ThemaFehler } from '../lib/klassenarbeit';
 import type { Klassenarbeit } from '../lib/types';
 
-type Props = { arbeit: Klassenarbeit; profil: Profil; onZurueck: () => void };
+type Props = { arbeit: Klassenarbeit; profil: Profil; onProbe: () => void; onZurueck: () => void };
 
-export function Spickzettel({ arbeit, profil, onZurueck }: Props) {
+export function Spickzettel({ arbeit, profil, onProbe, onZurueck }: Props) {
   const [schwach, setSchwach] = useState<ThemaFehler[] | null>(null);
+  const [probe, setProbe] = useState<ProbeErgebnis | undefined>();
 
   useEffect(() => {
     antwortenFuerModule(profil.id, arbeit.module).then((a) => setSchwach(schwacheThemen(arbeit, a)));
+    letzteProbe(profil.id, `arbeit:${arbeit.id}`).then(setProbe);
   }, [arbeit, profil.id]);
 
   return (
@@ -52,6 +54,20 @@ export function Spickzettel({ arbeit, profil, onZurueck }: Props) {
           )}
         </section>
       )}
+
+      <section className="karte spick-probe">
+        <div>
+          <h2>📝 Generalprobe</h2>
+          <p>
+            {probe
+              ? `Letzte Probearbeit: Note ${probe.note} (${probe.richtig} von ${probe.gesamt} richtig)`
+              : 'Teste dich mit einer Probearbeit – mit Note!'}
+          </p>
+        </div>
+        <button type="button" className="knopf haupt" onClick={onProbe}>
+          {probe ? 'Noch mal' : 'Probearbeit schreiben'}
+        </button>
+      </section>
 
       <div className="spick-themen">
         {arbeit.themen.map((t) => (

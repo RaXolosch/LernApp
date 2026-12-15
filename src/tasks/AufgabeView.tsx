@@ -1,6 +1,6 @@
 // Wählt die passende Komponente für den Aufgabentyp.
 // Neuer Aufgabentyp = neue Komponente hier + Eintrag in lib/types.ts und lib/validate.ts.
-import type { Stufe } from '../lib/mathe/generatoren';
+import type { ErzeugteAufgabe, Stufe } from '../lib/mathe/generatoren';
 import type { Aufgabe } from '../lib/types';
 import { Auswahl } from './Auswahl';
 import { Generator } from './Generator';
@@ -11,10 +11,10 @@ import { Ordnen } from './Ordnen';
 import { RichtigFalsch } from './RichtigFalsch';
 import { Zuordnen } from './Zuordnen';
 
-/** stufe: Schwierigkeit für Generator-Aufgaben (1–3) */
-type Props = { aufgabe: Aufgabe; stufe?: Stufe; onAntwort: (richtig: boolean) => void };
+/** stufe: Schwierigkeit für Generator-Aufgaben (1–3); vorgabe: schon gezogene Zahlen (Probearbeit) */
+type Props = { aufgabe: Aufgabe; stufe?: Stufe; vorgabe?: ErzeugteAufgabe; onAntwort: (richtig: boolean) => void };
 
-export function AufgabeView({ aufgabe, stufe, onAntwort }: Props) {
+export function AufgabeView({ aufgabe, stufe, vorgabe, onAntwort }: Props) {
   switch (aufgabe.typ) {
     case 'komma':
       return <Komma aufgabe={aufgabe} onAntwort={onAntwort} />;
@@ -31,6 +31,6 @@ export function AufgabeView({ aufgabe, stufe, onAntwort }: Props) {
     case 'karteikarte':
       return <Karteikarte aufgabe={aufgabe} onAntwort={onAntwort} />;
     case 'generator':
-      return <Generator aufgabe={aufgabe} stufe={stufe} onAntwort={onAntwort} />;
+      return <Generator aufgabe={aufgabe} stufe={stufe} vorgabe={vorgabe} onAntwort={onAntwort} />;
   }
 }

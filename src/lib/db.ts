@@ -29,10 +29,22 @@ export interface Karte extends KartenZustand {
   zuletzt: number;
 }
 
+/** Ergebnis einer Probearbeit. ziel = "modul:<id>" oder "arbeit:<id>". */
+export interface ProbeErgebnis {
+  id: number;
+  profilId: number;
+  ziel: string;
+  zeit: number;
+  richtig: number;
+  gesamt: number;
+  note: number;
+}
+
 export const db = new Dexie('lernapp') as Dexie & {
   profile: EntityTable<Profil, 'id'>;
   antworten: EntityTable<Antwort, 'id'>;
   karten: Table<Karte, [number, string, string]>;
+  probearbeiten: EntityTable<ProbeErgebnis, 'id'>;
 };
 
 db.version(1).stores({
@@ -64,6 +76,24 @@ db.version(2)
     }
     await tx.table('karten').bulkPut([...karten.values()]);
   });
+
+// Version 3: Ergebnisse der Probearbeiten
+db.version(3).stores({
+  profile: '++id, name',
+  antworten: '++id, profilId, [profilId+modulId], zeit',
+  karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  probearbeiten: '++id, profilId, [profilId+ziel]',
+});
+
+export async function speichereProbe(e: Omit<ProbeErgebnis, 'id'>) {
+  await db.probearbeiten.add(e as ProbeErgebnis);
+}
+
+/** Die letzte Probearbeit zu einem Ziel (Modul oder Klassenarbeit), falls es eine gibt. */
+export async function letzteProbe(profilId: number, ziel: string): Promise<ProbeErgebnis | undefined> {
+  const alle = await db.probearbeiten.where('[profilId+ziel]').equals([profilId, ziel]).sortBy('zeit');
+  return alle.at(-1);
+}
 
 /** Speichert eine Antwort und schiebt die Karte in der Lernkartei weiter. */
 export async function speichereAntwort(profilId: number, modul: Modul, aufgabe: Aufgabe, richtig: boolean) {
@@ -100,9 +130,10 @@ export async function kartenFuerModul(profilId: number, modulId: string): Promis
  * und Antworten (Statistik) dieses Moduls werden gelöscht. Andere Module bleiben.
  */
 export async function setzeModulZurueck(profilId: number, modulId: string) {
-  await db.transaction('rw', db.antworten, db.karten, async () => {
+  await db.transaction('rw', db.antworten, db.karten, db.probearbeiten, async () => {
     await db.karten.where('[profilId+modulId]').equals([profilId, modulId]).delete();
     await db.antworten.where('[profilId+modulId]').equals([profilId, modulId]).delete();
+    await db.probearbeiten.where('[profilId+ziel]').equals([profilId, `modul:${modulId}`]).delete();
   });
 }
 

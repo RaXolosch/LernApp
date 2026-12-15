@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { findeKlassenarbeit, findeModul } from './lib/content';
+import { findeKlassenarbeit, findeModul, module as alleModule } from './lib/content';
+import { gruppenAusArbeit, gruppenAusModul } from './lib/probearbeit';
 import { aktivesProfilId, db, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
 import { Merkzettel } from './screens/Merkzettel';
 import { ModulSeite } from './screens/ModulSeite';
+import { Probearbeit } from './screens/Probearbeit';
 import { ProfilWahl } from './screens/ProfilWahl';
 import { Runde, type RundenArt } from './screens/Runde';
 import { Spickzettel } from './screens/Spickzettel';
@@ -14,7 +16,8 @@ type Ansicht =
   | { name: 'modul'; modulId: string }
   | { name: 'runde'; modulId: string; art: RundenArt }
   | { name: 'blatt'; modulId: string }
-  | { name: 'spickzettel'; arbeitId: string };
+  | { name: 'spickzettel'; arbeitId: string }
+  | { name: 'probe'; quelle: 'modul' | 'arbeit'; id: string };
 
 export function App() {
   const [profil, setProfil] = useState<Profil | null | undefined>(undefined);
@@ -51,10 +54,35 @@ export function App() {
   const arbeit = ansicht.name === 'spickzettel' ? findeKlassenarbeit(ansicht.arbeitId) : undefined;
   const merkModul = merkzettel ? findeModul(merkzettel) : undefined;
 
+  const probeModul = ansicht.name === 'probe' && ansicht.quelle === 'modul' ? findeModul(ansicht.id) : undefined;
+  const probeArbeit = ansicht.name === 'probe' && ansicht.quelle === 'arbeit' ? findeKlassenarbeit(ansicht.id) : undefined;
+
   let inhalt;
-  if (arbeit) {
-    inhalt = <Spickzettel arbeit={arbeit} profil={profil} onZurueck={() => setAnsicht({ name: 'start' })} />;
-  } else if (ansicht.name === 'start' || ansicht.name === 'spickzettel' || !modul) {
+  if (ansicht.name === 'probe' && (probeModul || probeArbeit)) {
+    const zurueck = () =>
+      setAnsicht(probeModul ? { name: 'modul', modulId: probeModul.id } : { name: 'spickzettel', arbeitId: probeArbeit!.id });
+    inhalt = (
+      <Probearbeit
+        key={`${ansicht.quelle}-${ansicht.id}`}
+        titel={probeModul?.titel ?? probeArbeit!.titel}
+        fach={probeModul?.fach ?? probeArbeit!.fach}
+        gruppen={probeModul ? gruppenAusModul(probeModul) : gruppenAusArbeit(probeArbeit!, alleModule)}
+        ziel={`${ansicht.quelle}:${ansicht.id}`}
+        profil={profil}
+        onEnde={zurueck}
+        onFehlerheft={probeModul ? () => setAnsicht({ name: 'runde', modulId: probeModul.id, art: 'fehlerheft' }) : undefined}
+      />
+    );
+  } else if (arbeit) {
+    inhalt = (
+      <Spickzettel
+        arbeit={arbeit}
+        profil={profil}
+        onProbe={() => setAnsicht({ name: 'probe', quelle: 'arbeit', id: arbeit.id })}
+        onZurueck={() => setAnsicht({ name: 'start' })}
+      />
+    );
+  } else if (ansicht.name === 'start' || ansicht.name === 'spickzettel' || ansicht.name === 'probe' || !modul) {
     inhalt = (
       <Start
         profil={profil}
@@ -75,6 +103,7 @@ export function App() {
         onRunde={() => setAnsicht({ name: 'runde', modulId: modul.id, art: 'normal' })}
         onFehlerheft={() => setAnsicht({ name: 'runde', modulId: modul.id, art: 'fehlerheft' })}
         onBlatt={() => setAnsicht({ name: 'blatt', modulId: modul.id })}
+        onProbe={() => setAnsicht({ name: 'probe', quelle: 'modul', id: modul.id })}
         onMerkzettel={() => setMerkzettel(modul.id)}
         onZurueck={() => setAnsicht({ name: 'start' })}
       />

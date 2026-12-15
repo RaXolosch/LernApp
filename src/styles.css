@@ -600,3 +600,49 @@ button { font: inherit; color: inherit; }
 .zuruecksetzen-frage p { margin: 0; }
 .zuruecksetzen-ok { color: var(--gruen); font-weight: 650; margin: 0 0 0.5rem; }
 .knopf.gefahr { background: var(--rot); color: #fff; border-color: var(--rot); }
+
+/* Probearbeit */
+.punkt.erledigt { background: var(--akzent); opacity: 0.55; }
+.probe-start { text-align: center; }
+.probe-start .kopf { text-align: left; }
+.probe-icon { font-size: 3.5rem; margin: 0.5rem 0 0; }
+.probe-start h1 { margin: 0; }
+.probe-titel { margin: 0.2rem 0 1.2rem; color: var(--text-leise); font-size: 1.1rem; }
+.probe-regeln { text-align: left; list-style: none; padding: 1.1rem 1.4rem; margin: 0 auto 1rem; max-width: 32rem; }
+.probe-regeln li { padding: 0.35rem 0 0.35rem 1.8rem; position: relative; }
+.probe-regeln li::before { content: '✓'; position: absolute; left: 0.2rem; color: var(--akzent); font-weight: 800; }
+.probe-tipp { color: var(--text-leise); }
+.probe-los { min-width: 14rem; }
+.probe-letzte { margin: -0.4rem 0 1rem; color: var(--text-leise); }
+.probe-ende { text-align: center; padding-top: calc(2rem + env(safe-area-inset-top)); }
+.probe-ende h1 { margin: 0.8rem 0 0.1rem; }
+.note-kreis {
+  width: 9rem; height: 9rem; margin: 0 auto; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--akzent-hell); border: 5px solid var(--akzent); color: var(--text);
+}
+.note-kreis.note-1, .note-kreis.note-2 { background: var(--gruen-hell); border-color: var(--gruen); }
+.note-kreis.note-5, .note-kreis.note-6 { background: var(--orange-hell); border-color: var(--orange); }
+.note-wort { font-size: 1rem; font-weight: 650; color: var(--text-leise); }
+.note-zahl { font-size: 4rem; font-weight: 850; line-height: 1; }
+.probe-noten-text { font-size: 1.1rem; font-weight: 650; margin: 0.6rem 0 1.4rem; }
+.probe-themen { text-align: left; }
+.probe-themen h2 { margin-top: 0; }
+.probe-themen ul { list-style: none; margin: 0; padding: 0; }
+.probe-themen li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--rand); }
+.probe-themen li.wackelt { color: var(--orange); font-weight: 650; }
+.probe-themen li.sitzt .probe-thema-zahl { color: var(--gruen); }
+.probe-thema-zahl { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.probe-falsch { text-align: left; margin-top: 1.6rem; }
+.probe-falsch-karte { margin-bottom: 0.8rem; }
+.probe-falsch-karte p { margin: 0.2rem 0; }
+.probe-falsch-thema { font-size: 0.85rem; color: var(--text-leise); }
+.probe-falsch-frage { font-size: 1.05rem; }
+.probe-falsch-loesung { color: var(--gruen); }
+.probe-falsch-erklaerung { color: var(--text-leise); font-size: 0.95rem; }
+.probe-hinweis { color: var(--text-leise); }
+.probe-knoepfe { justify-content: center; margin-top: 1.2rem; }
+.probe-schluessel { margin-top: 1.6rem; font-size: 0.8rem; color: var(--text-leise); }
+.spick-probe { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.spick-probe h2 { margin: 0; }
+.spick-probe p { margin: 0.2rem 0 0; color: var(--text-leise); }

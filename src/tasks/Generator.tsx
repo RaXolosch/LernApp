@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import { gleich, leseAntwort, zahlText } from '../lib/mathe/bruch';
-import { erzeuge, ergebnisTeil, ergebnisText, type Stufe, type Teil } from '../lib/mathe/generatoren';
+import { erzeuge, ergebnisTeil, ergebnisText, type ErzeugteAufgabe, type Stufe, type Teil } from '../lib/mathe/generatoren';
 import type { GeneratorAufgabe } from '../lib/types';
 
-type Props = { aufgabe: GeneratorAufgabe; stufe?: Stufe; onAntwort: (richtig: boolean) => void };
+type Props = { aufgabe: GeneratorAufgabe; stufe?: Stufe; vorgabe?: ErzeugteAufgabe; onAntwort: (richtig: boolean) => void };
 
 /** Zeigt Text und Brüche (Zähler über Nenner). */
 export function Term({ teile }: { teile: Teil[] }) {
@@ -29,10 +29,10 @@ export function Term({ teile }: { teile: Teil[] }) {
 const PLATZHALTER = { bruch: 'z. B. 3/4', zahl: 'z. B. −12 oder 12,5', x: 'z. B. 7' };
 const TASTEN = ['−', '/', ','];
 
-export function Generator({ aufgabe, stufe: stufeStart = 1, onAntwort }: Props) {
+export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }: Props) {
   // Stufe beim Erzeugen festhalten – sie ändert sich nach der Antwort schon für die nächste Aufgabe
   const [stufe] = useState(stufeStart);
-  const [g] = useState(() => erzeuge(aufgabe, stufe));
+  const [g] = useState(() => vorgabe ?? erzeuge(aufgabe, stufe));
   const [eingabe, setEingabe] = useState('');
   const [ergebnis, setErgebnis] = useState<{ richtig: boolean; ungekuerzt: boolean } | null>(null);
   const [warnung, setWarnung] = useState('');

@@ -80,7 +80,12 @@ Neben Modulen mit festen Fragen gibt es Generator-Module: Die App erzeugt die Au
 
 - Im Eltern-Bereich kommt eine Arbeit mit Datum, Fach und Modulen bzw. Regeln dazu.
 - Die App plant daraus jeden Tag eine Runde bis zum Termin, mit Fokus auf schwache Regeln. Auf dem Startbildschirm steht ein Countdown.
-- In den letzten 2 Tagen gibt es eine **Probearbeit** mit Zeitlimit, Punkten und Note nach einstellbarem Notenschlüssel.
+- **Probearbeit** (umgesetzt): jederzeit auf jeder Modulseite und beim Spickzettel einer Klassenarbeit („Generalprobe“).
+  - 15 Aufgaben, reihum aus allen Themen (Regeln des Moduls bzw. Themen der Klassenarbeit), Rechenaufgaben auf mittlerer Stufe. Karteikarten kommen nicht vor (Selbstbewertung).
+  - Wie eine echte Arbeit: keine Tipps, kein Merkzettel, nach jeder Antwort sofort weiter; ob es richtig war, gibt es erst am Ende.
+  - Ergebnis: Note, Prozent, Zeit, „Das wackelt noch“ pro Thema (unter 75 %), alle falschen Aufgaben mit Lösung. Fehler landen im Fehlerheft.
+  - Notenschlüssel (gerundete Prozent): 1 ab 92, 2 ab 81, 3 ab 67, 4 ab 50, 5 ab 30, sonst 6. Die letzte Note wird gespeichert und auf Modulseite/Spickzettel angezeigt.
+  - Noch offen: Zeitlimit und eigener Notenschlüssel der Lehrkraft (einstellbar im Eltern-Bereich, Phase 5).
 
 ### Spickzettel
 

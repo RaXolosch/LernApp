@@ -1,0 +1,264 @@
+import { useEffect, useRef, useState } from 'react';
+import { Konfetti } from '../components/Feier';
+import { speichereAntwort, speichereProbe, type Profil } from '../lib/db';
+import { fachVars } from '../lib/faecher';
+import { fokusAktivitaet } from '../lib/fokus';
+import { ergebnisText, teileText } from '../lib/mathe/generatoren';
+import {
+  NOTEN_SCHLUESSEL,
+  NOTEN_TEXT,
+  PROBE_STUFE,
+  noteFuer,
+  prozentFuer,
+  themenErgebnis,
+  waehleProbe,
+  wackelt,
+  type ProbeAufgabe,
+  type ProbeGruppe,
+} from '../lib/probearbeit';
+import { AufgabeView } from '../tasks/AufgabeView';
+
+type Props = {
+  titel: string;
+  fach: string;
+  gruppen: ProbeGruppe[];
+  /** "modul:<id>" oder "arbeit:<id>" – unter diesem Namen wird die Note gespeichert */
+  ziel: string;
+  profil: Profil;
+  onEnde: () => void;
+  /** Nur bei einem einzelnen Modul: direkt die Fehler üben */
+  onFehlerheft?: () => void;
+};
+
+/** Frage und Lösung für die Rückschau am Ende – ohne Mischen, damit es eindeutig ist. */
+function rueckschau({ aufgabe: a, erzeugt }: ProbeAufgabe): { frage: string; loesung: string } {
+  switch (a.typ) {
+    case 'komma':
+      return { frage: 'Kommas setzen: ' + a.satz.replace(/\(,\)/g, '').replace(/,/g, ''), loesung: a.satz };
+    case 'auswahl':
+      return { frage: a.frage, loesung: a.optionen[a.richtig] };
+    case 'richtigfalsch':
+      return { frage: a.aussage, loesung: a.richtig ? 'richtig' : 'falsch' };
+    case 'luecke':
+      return { frage: a.frage, loesung: a.loesungen[0] };
+    case 'zuordnen':
+      return { frage: a.frage, loesung: a.paare.map(([l, r]) => `${l} → ${r}`).join(' · ') };
+    case 'ordnen':
+      return { frage: a.frage, loesung: a.teile.join(' ') };
+    case 'karteikarte':
+      return { frage: a.vorne, loesung: a.hinten };
+    case 'generator':
+      return erzeugt ? { frage: teileText(erzeugt.frage), loesung: ergebnisText(erzeugt) } : { frage: 'Rechenaufgabe', loesung: '' };
+  }
+}
+
+export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehlerheft }: Props) {
+  const [versuch, setVersuch] = useState(0);
+  // Einmal zusammenstellen und festhalten – sonst würde jedes Neuzeichnen neu mischen
+  const [aufgaben, setAufgaben] = useState<ProbeAufgabe[]>(() => waehleProbe(gruppen));
+  const [phase, setPhase] = useState<'start' | 'laeuft' | 'ende'>('start');
+  const [index, setIndex] = useState(0);
+  const [ergebnisse, setErgebnisse] = useState<boolean[]>([]);
+  const start = useRef(0);
+  const [minuten, setMinuten] = useState(0);
+  const [abbrechen, setAbbrechen] = useState(false);
+
+  const richtig = ergebnisse.filter(Boolean).length;
+  const note = noteFuer(richtig, aufgaben.length);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [phase]);
+
+  const beantwortet = (ok: boolean) => {
+    const p = aufgaben[index];
+    void speichereAntwort(profil.id, p.modul, p.aufgabe, ok);
+    fokusAktivitaet();
+    const neu = [...ergebnisse, ok];
+    setErgebnisse(neu);
+    // Sofort weiter – das Ergebnis gibt es erst am Ende, wie in einer echten Arbeit
+    if (index + 1 < aufgaben.length) {
+      setIndex(index + 1);
+      return;
+    }
+    const r = neu.filter(Boolean).length;
+    setMinuten(Math.max(1, Math.round((Date.now() - start.current) / 60_000)));
+    void speichereProbe({ profilId: profil.id, ziel, zeit: Date.now(), richtig: r, gesamt: aufgaben.length, note: noteFuer(r, aufgaben.length) });
+    setPhase('ende');
+  };
+
+  const nochmal = () => {
+    setVersuch((v) => v + 1);
+    setAufgaben(waehleProbe(gruppen));
+    setIndex(0);
+    setErgebnisse([]);
+    setPhase('start');
+  };
+
+  if (aufgaben.length === 0) {
+    return (
+      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(fach)}>
+        <h1>Hier gibt es noch keine Aufgaben für eine Probearbeit.</h1>
+        <button type="button" className="knopf haupt gross" onClick={onEnde}>
+          Zurück
+        </button>
+      </main>
+    );
+  }
+
+  if (phase === 'start') {
+    const themen = new Set(aufgaben.map((a) => a.gruppe)).size;
+    return (
+      <main className="seite schmal fach-thema probe-start" style={fachVars(fach)}>
+        <header className="kopf">
+          <button type="button" className="knopf klein leise" onClick={onEnde}>
+            ← Zurück
+          </button>
+        </header>
+        <p className="probe-icon" aria-hidden="true">📝</p>
+        <h1>Probearbeit</h1>
+        <p className="probe-titel">{titel}</p>
+        <ul className="karte probe-regeln">
+          <li>
+            <strong>{aufgaben.length} Aufgaben</strong> aus {themen} {themen === 1 ? 'Thema' : 'Themen'}
+          </li>
+          <li>Wie eine echte Arbeit: keine Tipps, kein Merkzettel</li>
+          <li>Ob es richtig war, siehst du erst am Ende</li>
+          <li>Am Ende gibt es eine Note 🎓</li>
+        </ul>
+        <p className="probe-tipp">Nimm dir Zeit und lies jede Aufgabe genau. Du kannst nichts kaputt machen!</p>
+        <button
+          type="button"
+          className="knopf haupt gross probe-los"
+          onClick={() => {
+            start.current = Date.now();
+            setPhase('laeuft');
+          }}
+        >
+          Los geht's
+        </button>
+      </main>
+    );
+  }
+
+  if (phase === 'laeuft') {
+    const p = aufgaben[index];
+    return (
+      <main className="seite fach-thema" style={fachVars(fach)}>
+        <header className="kopf runde-kopf">
+          <button type="button" className="knopf klein leise" onClick={() => setAbbrechen(true)} aria-label="Probearbeit abbrechen">
+            ✕
+          </button>
+          <div className="punkte-reihe" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
+            {aufgaben.map((_, i) => (
+              <span key={i} className={'punkt' + (i < index ? ' erledigt' : i === index ? ' aktuell' : '')} />
+            ))}
+          </div>
+          <span className="zaehler">
+            {index + 1}/{aufgaben.length}
+          </span>
+        </header>
+        <p className="runde-art">📝 Probearbeit · {p.gruppe}</p>
+
+        {abbrechen ? (
+          <section className="karte zuruecksetzen-frage" role="alertdialog" aria-label="Probearbeit abbrechen?">
+            <p>
+              <strong>Probearbeit abbrechen?</strong> Dann gibt es keine Note. Deine Antworten bis hier zählen trotzdem
+              fürs Üben.
+            </p>
+            <div className="knopf-reihe">
+              <button type="button" className="knopf gefahr" onClick={onEnde}>
+                Ja, abbrechen
+              </button>
+              <button type="button" className="knopf haupt" onClick={() => setAbbrechen(false)} autoFocus>
+                Weiterschreiben
+              </button>
+            </div>
+          </section>
+        ) : (
+          <div key={`${versuch}-${index}`} className="aufgabe-rahmen">
+            <AufgabeView aufgabe={p.aufgabe} stufe={PROBE_STUFE} vorgabe={p.erzeugt} onAntwort={beantwortet} />
+          </div>
+        )}
+      </main>
+    );
+  }
+
+  const themen = themenErgebnis(aufgaben, ergebnisse);
+  const falsch = aufgaben.map((p, i) => ({ p, i })).filter(({ i }) => !ergebnisse[i]);
+  const wackelig = themen.filter(wackelt);
+
+  return (
+    <main className="seite schmal fach-thema probe-ende" style={fachVars(fach)}>
+      {note <= 2 && <Konfetti />}
+      <div className={`note-kreis note-${note}`} aria-label={`Note ${note}`}>
+        <span className="note-wort">Note</span>
+        <span className="note-zahl">{note}</span>
+      </div>
+      <h1>
+        {richtig} von {aufgaben.length} richtig
+      </h1>
+      <p className="ergebnis-text">
+        {prozentFuer(richtig, aufgaben.length)} % · in {minuten} {minuten === 1 ? 'Minute' : 'Minuten'}
+      </p>
+      <p className="probe-noten-text">{NOTEN_TEXT[note]}</p>
+
+      <section className="karte probe-themen">
+        <h2>{wackelig.length > 0 ? '🎯 Das wackelt noch' : '✅ Alle Themen sitzen'}</h2>
+        <ul>
+          {themen.map((t) => (
+            <li key={t.titel} className={wackelt(t) ? 'wackelt' : 'sitzt'}>
+              <span>{t.titel}</span>
+              <span className="probe-thema-zahl">
+                {t.richtig}/{t.gesamt} {wackelt(t) ? '⚠️' : '✓'}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {falsch.length > 0 && (
+        <section className="probe-falsch">
+          <h2>Das wäre richtig gewesen</h2>
+          {falsch.map(({ p, i }) => {
+            const r = rueckschau(p);
+            return (
+              <article key={i} className="karte probe-falsch-karte">
+                <p className="probe-falsch-thema">
+                  Aufgabe {i + 1} · {p.gruppe}
+                </p>
+                <p className="probe-falsch-frage">{r.frage}</p>
+                {r.loesung && (
+                  <p className="probe-falsch-loesung">
+                    ✓ <strong>{r.loesung}</strong>
+                  </p>
+                )}
+                {p.aufgabe.erklaerung && <p className="probe-falsch-erklaerung">{p.aufgabe.erklaerung}</p>}
+              </article>
+            );
+          })}
+          <p className="probe-hinweis">Alle falschen Aufgaben stehen jetzt auch im 📕 Fehlerheft.</p>
+        </section>
+      )}
+
+      <div className="knopf-reihe probe-knoepfe">
+        {onFehlerheft && falsch.length > 0 && (
+          <button type="button" className="knopf haupt gross" onClick={onFehlerheft}>
+            📕 Fehler üben
+          </button>
+        )}
+        <button type="button" className={'knopf gross' + (onFehlerheft && falsch.length > 0 ? '' : ' haupt')} onClick={nochmal}>
+          Neue Probearbeit
+        </button>
+        <button type="button" className="knopf gross" onClick={onEnde}>
+          Fertig
+        </button>
+      </div>
+
+      <p className="probe-schluessel">
+        Notenschlüssel: {NOTEN_SCHLUESSEL.slice(0, 5).map(([ab, n]) => `${n} ab ${ab} %`).join(' · ')} · darunter 6. Deine
+        Lehrkraft rechnet vielleicht etwas anders.
+      </p>
+    </main>
+  );
+}
