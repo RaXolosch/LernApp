@@ -13,7 +13,7 @@ import { useLernzeit } from '../lib/useLernzeit';
 import { tagesziel } from '../lib/belohnung';
 import { tagIso } from '../lib/lernzeit';
 import { erzeuge, stufeAusFach } from '../lib/mathe/generatoren';
-import { loesungText, tippsMoeglich, tippText, wertung, type TippStufe } from '../lib/tipps';
+import { loesungText, tippBereitIn, tippsMoeglich, tippText, tippWarten, wertung, type TippStufe } from '../lib/tipps';
 import { tageBis } from '../lib/klassenarbeit';
 import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, planeTagesrunde, planeThemenrunde, type PlanAufgabe } from '../lib/tagesplan';
 import type { Aufgabe, Klassenarbeit, Modul, SpickThema } from '../lib/types';
@@ -67,6 +67,10 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   // Tipp-Stufe der aktuellen Aufgabe und genutzte Hilfe pro Aufgabe der Runde
   const [tipp, setTipp] = useState<TippStufe>(0);
   const [hilfen, setHilfen] = useState<TippStufe[]>([]);
+  // Wartezeit bis zum nächsten Tipp: gezählt ab Beginn der Aufgabe bzw. ab dem letzten Tipp
+  const [warte] = useState(tippWarten);
+  const [tippSeit, setTippSeit] = useState(() => Date.now());
+  const [uhr, setUhr] = useState(() => Date.now());
   // Lernkartei-Stand während der Runde (Schlüssel "modulId/aufgabeId") – daraus kommt die Stufe der Generator-Aufgaben
   const [karten, setKarten] = useState<Map<string, Karte>>(new Map());
   const [pause, setPause] = useState(false);
@@ -132,6 +136,23 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [aufgabe, runde, index, aufgaben?.length],
   );
+  useEffect(() => {
+    setTippSeit(Date.now());
+    setUhr(Date.now());
+  }, [runde, index, aufgaben?.length]);
+  const tippIn = tippBereitIn(tippSeit, tipp, uhr, warte);
+  const ergebnisDa = ergebnisse[index] !== undefined;
+  useEffect(() => {
+    if (tippIn <= 0 || ergebnisDa) return;
+    const t = setInterval(() => setUhr(Date.now()), 500);
+    return () => clearInterval(t);
+  }, [tippIn, ergebnisDa]);
+  const naechsteStufe = (stufe: TippStufe) => {
+    setTipp(stufe);
+    setTippSeit(Date.now());
+    setUhr(Date.now());
+  };
+
   const hinweise = aufgabe && tippsMoeglich(aufgabe) ? [tippText(aufgabe, regel, 1, erzeugt), tippText(aufgabe, regel, 2, erzeugt)].filter((t): t is string => !!t) : [];
 
   const beantwortet = (richtig: boolean, hilfe: TippStufe = tipp) => {
@@ -359,20 +380,23 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
       {ergebnis === null && (
         <div className="ueberspringen-zeile">
           {hinweise.length > 0 && tipp < hinweise.length && (
-            <button type="button" className="knopf klein tipp-knopf" onClick={() => setTipp((tipp + 1) as TippStufe)}>
+            <button type="button" className="knopf klein tipp-knopf" disabled={tippIn > 0} onClick={() => naechsteStufe((tipp + 1) as TippStufe)}>
               💡 {tipp === 0 ? 'Tipp' : 'Noch ein Tipp'}
+              {tippIn > 0 && <span className="tipp-countdown"> in {tippIn} s</span>}
             </button>
           )}
           {aufgabe.typ !== 'karteikarte' && tipp > 0 && tipp >= hinweise.length && (
             <button
               type="button"
               className="knopf klein tipp-knopf"
+              disabled={tippIn > 0}
               onClick={() => {
                 setTipp(3);
                 beantwortet(false, 3);
               }}
             >
               👀 Lösung zeigen
+              {tippIn > 0 && <span className="tipp-countdown"> in {tippIn} s</span>}
             </button>
           )}
           <button type="button" className="knopf klein leise" onClick={ueberspringen}>

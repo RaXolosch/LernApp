@@ -85,3 +85,28 @@ export function loesungText(a: Aufgabe, erzeugt?: ErzeugteAufgabe): string {
       return erzeugt ? `${ergebnisText(erzeugt)}\n\nRechenweg:\n${erzeugt.rechenweg.map(teileText).join('\n')}` : '';
   }
 }
+
+// ---------- Wartezeit ----------
+// Erst selbst nachdenken: Der erste Tipp kommt nach `warte` Sekunden, jede weitere Stufe nach der Hälfte davon.
+
+export const TIPP_WARTEN_AUSWAHL = [0, 10, 20, 30];
+export const TIPP_WARTEN_STANDARD = 20;
+
+/** Sekunden, bis die nächste Stufe angetippt werden kann (0 = jetzt). `seit` = Beginn der Aufgabe bzw. letzter Tipp. */
+export function tippBereitIn(seit: number, stufe: TippStufe, jetzt: number, warte: number): number {
+  const noetig = stufe === 0 ? warte : Math.ceil(warte / 2);
+  return Math.max(0, Math.ceil((seit + noetig * 1000 - jetzt) / 1000));
+}
+
+const WARTEN_KEY = 'lernapp.tippWarten';
+
+/** Eingestellte Wartezeit in Sekunden (pro Gerät, im Eltern-Bereich). */
+export function tippWarten(): number {
+  const v = typeof localStorage === 'undefined' ? null : localStorage.getItem(WARTEN_KEY);
+  const n = v === null ? NaN : Number(v);
+  return TIPP_WARTEN_AUSWAHL.includes(n) ? n : TIPP_WARTEN_STANDARD;
+}
+
+export function setzeTippWarten(n: number) {
+  localStorage.setItem(WARTEN_KEY, String(n));
+}

@@ -969,3 +969,5 @@ button { font: inherit; color: inherit; }
 .punkt.halb { background: var(--orange); }
 .feedback.halb { border-color: var(--orange); background: var(--orange-hell); }
 .feedback.halb .feedback-titel { color: var(--orange); }
+.tipp-knopf:disabled { opacity: 0.6; cursor: default; }
+.tipp-countdown { font-variant-numeric: tabular-nums; font-weight: 500; }

@@ -43,7 +43,7 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
   - `ordnen`: `frage`, `teile` (richtige Reihenfolge), optional `alternativen` (weitere richtige Reihenfolgen, Groß/klein egal).
   - `karteikarte`: `vorne`, `hinten`, optional `sprache` (z. B. "en-GB" fürs Vorlesen); `erklaerung` hier optional.
   - `generator`: `art` (eine aus `GENERATOR_ARTEN` in `src/lib/mathe/generatoren.ts`), optional `nenner` [min, max] für Brüche; `erklaerung` hier optional (es gibt den Rechenweg). Zu kurze Runden werden mit Generator-Aufgaben aufgefüllt, die Stufe 1–3 folgt dem Lernkartei-Fach. Neue Rechenart = Code-Änderung in `generatoren.ts`.
-- Jede Aufgabe außer `karteikarte` kann `tipps` haben: 1–2 Texte (Tipp 1 = Hinweis, Tipp 2 = halbe Lösung, je ≤ 200 Zeichen). Fehlt das Feld, erzeugt `src/lib/tipps.ts` die Tipps aus Regel und Aufgabe. Mit Tipp zählt eine Antwort halb, mit „Lösung zeigen“ gar nicht.
+- Jede Aufgabe außer `karteikarte` kann `tipps` haben: 1–2 Texte (Tipp 1 = Hinweis, Tipp 2 = halbe Lösung, je ≤ 200 Zeichen). Fehlt das Feld, erzeugt `src/lib/tipps.ts` die Tipps aus Regel und Aufgabe. Mit Tipp zählt eine Antwort halb, mit „Lösung zeigen“ gar nicht. Der erste Tipp kommt erst nach einer Wartezeit (Standard 20 s, im Eltern-Bereich: sofort/10/20/30 s, localStorage `lernapp.tippWarten`), jede weitere Stufe nach der Hälfte.
 - Musik: `auswahl`, `richtigfalsch` und `luecke` können `noten` haben: `{ "schluessel": "violin"|"bass", "noten": ["c1", "fis1", "b", "G"] }` (deutsche Tonnamen, 1–10 Noten) – die App zeichnet dann ein Notensystem über die Frage (`src/components/Notenzeile.tsx`, Logik in `src/lib/noten.ts`).
 - Beispiel im Detail: PLAN.md → „Modul-Format“.
 

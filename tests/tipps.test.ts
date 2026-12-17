@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { naechsterZustand } from '../src/lib/lernkartei.ts';
 import { erzeuge } from '../src/lib/mathe/generatoren.ts';
-import { loesungText, tippsMoeglich, tippText, wertung } from '../src/lib/tipps.ts';
+import { loesungText, tippBereitIn, tippsMoeglich, tippText, tippWarten, wertung } from '../src/lib/tipps.ts';
 import type { Aufgabe, Regel } from '../src/lib/types.ts';
 import { pruefeModul } from '../src/lib/validate.ts';
 
@@ -68,4 +68,14 @@ test('Modul-Prüfung: tipps muss 1–2 Texte sein', () => {
   assert.equal(pruefeModul(modul(['Tipp']), 't.json').fehler.length, 0);
   assert.ok(pruefeModul(modul([]), 't.json').fehler.some((f) => f.includes('tipps')));
   assert.ok(pruefeModul(modul(['a', 'b', 'c']), 't.json').fehler.some((f) => f.includes('tipps')));
+});
+
+test('Wartezeit: erster Tipp nach 20 s, weitere Stufen nach 10 s, 0 = sofort', () => {
+  assert.equal(tippBereitIn(0, 0, 0, 20), 20);
+  assert.equal(tippBereitIn(0, 0, 8_500, 20), 12);
+  assert.equal(tippBereitIn(0, 0, 20_000, 20), 0);
+  assert.equal(tippBereitIn(30_000, 1, 31_000, 20), 9);
+  assert.equal(tippBereitIn(30_000, 2, 40_000, 20), 0);
+  assert.equal(tippBereitIn(0, 0, 0, 0), 0);
+  assert.equal(tippWarten(), 20); // ohne Einstellung (in Node gibt es keinen localStorage)
 });

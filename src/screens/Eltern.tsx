@@ -28,6 +28,7 @@ import {
 import { letzteTage, prozent, quoteProFach, schwierigeRegeln } from '../lib/elternstatistik';
 import { fachStil, fachVars } from '../lib/faecher';
 import { FOKUS_AUSWAHL, fokusMinuten, setzeFokusMinuten } from '../lib/fokus';
+import { setzeTippWarten, TIPP_WARTEN_AUSWAHL, tippWarten } from '../lib/tipps';
 import { datumLang } from '../lib/kalender';
 import { dauerText, tagIso, zeitFuerModule, type LernEintrag } from '../lib/lernzeit';
 import { serieBis, tagesziel, zeitProTag, zielTage } from '../lib/belohnung';
@@ -290,6 +291,7 @@ function ElternInhalt({ startProfil, onSicherung, onPinAendern }: { startProfil:
 
       <h2>⚙️ Einstellungen</h2>
       <FokusEinstellung />
+      <TippEinstellung />
       {d && <ModulZuruecksetzen key={p.id} p={p} antworten={d.antworten} onFertig={() => setNeuLaden((n) => n + 1)} />}
       <section className="karte">
         <h3>Sicherheit und Daten</h3>
@@ -490,6 +492,34 @@ function FokusEinstellung() {
             }}
           >
             {n === 0 ? 'Aus' : `${n} Min`}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function TippEinstellung() {
+  const [s, setS] = useState(tippWarten());
+  return (
+    <section className="karte">
+      <h3>💡 Tipps</h3>
+      <p className="feld-hinweis">
+        Erst selbst nachdenken: So lange muss eine Aufgabe offen sein, bevor es den ersten Tipp gibt. Jeder weitere Tipp und die Lösung kommen nach der Hälfte der Zeit. Gilt für dieses Gerät.
+      </p>
+      <div className="knopf-reihe" role="group" aria-label="Wartezeit bis zum ersten Tipp">
+        {TIPP_WARTEN_AUSWAHL.map((n) => (
+          <button
+            key={n}
+            type="button"
+            className={'knopf' + (s === n ? ' haupt' : '')}
+            aria-pressed={s === n}
+            onClick={() => {
+              setzeTippWarten(n);
+              setS(n);
+            }}
+          >
+            {n === 0 ? 'Sofort' : `${n} s`}
           </button>
         ))}
       </div>
