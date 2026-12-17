@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FOKUS, fokusMinuten } from '../lib/fokus';
+import { Icon } from './Icon';
 
 const TIPPS = [
   'Steh auf und streck dich einmal ganz lang.',
@@ -25,22 +26,25 @@ export function Pause({ onFertig }: Props) {
   const sek = String(rest % 60).padStart(2, '0');
 
   return (
-    <main className="seite schmal mitte pause">
+    <main className="seite c-seite schmal mitte pause">
       <div className="pause-kreis" aria-hidden="true">
-        🧘
+        <Icon name="uhr" groesse={30} />
       </div>
-      <h1>Zeit für eine Pause!</h1>
+      <span className="c-label">Fokus-Pause</span>
+      <h1 className="c-seiten-titel">Zeit für eine Pause!</h1>
       <p className="pause-text">
         Du hast {fokusMinuten()} Minuten konzentriert gelernt. Dein Kopf braucht jetzt kurz frische Luft.
       </p>
-      <p className="pause-tipp">💡 {tipp}</p>
+      <p className="c-hinweis-zeile pause-tipp">
+        <Icon name="tipp" className="c-icon-akzent" /> {tipp}
+      </p>
       {rest > 0 ? (
         <p className="pause-uhr" aria-live="off">
           {min}:{sek}
         </p>
       ) : (
-        <button type="button" className="knopf haupt gross" onClick={onFertig} autoFocus>
-          Weiter lernen →
+        <button type="button" className="knopf haupt c-fuss-haupt" onClick={onFertig} autoFocus>
+          Weiter lernen <Icon name="zurueck" className="c-gespiegelt" />
         </button>
       )}
     </main>
