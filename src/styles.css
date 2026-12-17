@@ -1446,3 +1446,82 @@ button { font: inherit; color: inherit; }
 .c-probe-frage { font-size: 16px; white-space: pre-line; }
 .c-probe-aufgabe .c-antwort-liste { font-size: 15px; }
 .c-probe-liste .c-hinweis-zeile { margin-top: 10px; }
+
+/* Formularfelder (überall) */
+.feld { font-weight: 500; }
+.feld-label { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.feld select, .feld input, .eingabe {
+  min-height: 48px; border-radius: var(--radius-md) !important; border: 1px solid var(--border-strong) !important;
+  background: var(--surface-2) !important; color: var(--text); font-family: var(--font-sans);
+}
+.feld select:focus, .feld input:focus, .eingabe:focus { outline: none; border-color: var(--accent) !important; box-shadow: var(--glow-accent); }
+.haken input { accent-color: var(--accent); }
+.c-formular { gap: 4px; }
+.c-formular .feld:last-child { margin-bottom: 0; }
+.kalender-themen { display: flex; flex-direction: column; gap: 12px; }
+.kalender-modul { gap: 4px; }
+.c-ohne-rand { margin: 0; }
+
+/* Kalender (Vorlage 10) */
+.c-monat-wahl { display: flex; align-items: center; gap: 12px; margin-left: 24px; }
+.c-monat-name { margin: 0; min-width: 160px; text-align: center; font-family: var(--font-display); font-size: 20px; }
+.c-gespiegelt { transform: scaleX(-1); }
+.c-kalender-spalten { display: flex; gap: 20px; align-items: flex-start; }
+.c-kalender-links { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.c-kalender-raster { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.c-wochentag { padding: 0 2px 4px; }
+.c-tag {
+  position: relative; min-height: 104px; padding: 8px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text);
+  font: inherit; text-align: left; cursor: pointer; transition: border-color 160ms, background 160ms, transform 120ms var(--kurve);
+}
+.c-tag:hover { border-color: var(--border-strong); }
+.c-tag:active { transform: scale(0.97); }
+.c-tag.vorbei .c-tag-zahl:not(.heute) { color: var(--text-muted); }
+.c-tag.gewaehlt { border-color: var(--accent); background: var(--surface-2); }
+.c-tag-zahl { font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 22px; padding: 0 2px; }
+.c-tag-zahl.heute { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); padding: 0 7px; }
+.c-tag-arbeit { display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--akzent); max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.c-tag-arbeit .c-quadrat { width: 7px; height: 7px; }
+.c-tag-arbeit.vorbei { color: var(--text-muted); font-weight: 500; }
+.c-tag-arbeit.vorbei .c-quadrat { background: var(--border-strong); }
+.c-tag-gelernt { position: absolute; left: 8px; bottom: 8px; width: 18px; height: 3px; background: var(--accent); opacity: 0.75; }
+.c-kalender-legende { display: flex; gap: 18px; flex-wrap: wrap; margin: 0; }
+.c-kalender-legende > span { display: inline-flex; align-items: center; gap: 6px; }
+.c-strich { display: inline-block; width: 18px; height: 3px; background: var(--accent); opacity: 0.75; }
+.c-kalender-rechts { width: 340px; flex: none; display: flex; flex-direction: column; gap: 14px; }
+.c-tag-karte.kommt {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%), var(--surface);
+}
+.c-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.c-chip { padding: 3px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 13px; line-height: 18px; }
+.c-akzent-rand { border-color: var(--accent) !important; color: var(--accent-strong); }
+:root[data-theme='hell'] .c-akzent-rand { color: var(--accent); }
+.c-noten-wahl { display: flex; gap: 6px; flex-wrap: wrap; }
+.c-note-knopf { width: 48px; padding: 0; font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.c-note-knopf.an { border-color: var(--accent); color: var(--accent); box-shadow: var(--glow-accent); }
+.c-liste-karte { gap: 4px; padding: 16px 20px; }
+.c-liste-karte > .c-label { margin-bottom: 4px; }
+.c-liste-zeile {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 0; width: 100%;
+  background: none; border: 0; border-top: 1px solid var(--border); color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.c-liste-zeile:hover { color: var(--akzent); }
+.c-liste-text { display: flex; flex-direction: column; }
+.c-geschrieben { border-top: 1px solid var(--border); padding: 6px 0; display: flex; flex-direction: column; gap: 6px; }
+.c-liste-zeile-statisch { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.c-link { background: none; border: 0; padding: 0; min-height: 44px; color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+.c-link:hover { color: var(--accent); }
+
+@media (max-width: 1000px) {
+  .c-kalender-spalten { flex-direction: column; align-items: stretch; }
+  .c-kalender-rechts { width: auto; }
+  .c-monat-wahl { margin-left: 0; order: 3; flex-basis: 100%; justify-content: center; }
+  .c-tag { min-height: 84px; }
+}
+@media (max-width: 640px) {
+  .c-tag { min-height: 60px; padding: 5px; }
+  .c-tag-arbeit { font-size: 0; gap: 0; }
+  .c-tag-arbeit .c-quadrat { width: 8px; height: 8px; }
+}
