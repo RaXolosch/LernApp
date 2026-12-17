@@ -1643,3 +1643,13 @@ button { font: inherit; color: inherit; }
 .noten-kreis.note-1, .noten-kreis.note-2 { border-color: var(--success); color: var(--success); }
 .noten-kreis.note-5, .noten-kreis.note-6 { border-color: var(--warning); color: var(--warning); }
 @media (max-width: 700px) { .c-stat-kacheln.drei { grid-template-columns: 1fr; } }
+
+/* Merkzettel, Datensicherung, Übungsblatt im Design C */
+.merkzettel { margin-top: 0; }
+.sicherung .c-karte { margin-bottom: 0; }
+.sicherung-status { flex-direction: row; align-items: center; gap: 10px; margin: 0; }
+.sicherung-status.gut { border-left: 3px solid var(--success); }
+.sicherung-status.achtung { border-left: 3px solid var(--warning); }
+.sicherung-warnung { color: var(--warning); display: flex; align-items: center; gap: 6px; }
+.sicherung-datei { align-self: flex-start; gap: 8px; }
+.c-fuss-haupt.c-links { align-self: flex-start; }

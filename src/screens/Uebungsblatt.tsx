@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Icon } from '../components/Icon';
 import { Notenzeile } from '../components/Notenzeile';
+import { SeitenKopf } from '../components/SeitenKopf';
 import { sichtbar } from '../lib/ausgeblendet';
 import { BUCHSTABEN, blattEintrag, type BlattEintrag } from '../lib/blatt';
 import { kartenFuerModul, type Profil } from '../lib/db';
-import { fachStil, fachVars } from '../lib/faecher';
+import { fachVars } from '../lib/faecher';
 import { waehleFehlerheft } from '../lib/lernkartei';
 import type { Modul } from '../lib/types';
 
@@ -24,25 +26,22 @@ export function Uebungsblatt({ modul, profil, onZurueck }: Props) {
 
   return (
     <main className="seite blatt fach-thema" style={fachVars(modul.fach)}>
-      <header className="kopf nicht-drucken">
-        <button type="button" className="knopf klein leise" onClick={onZurueck}>
-          ← Zurück
-        </button>
+      <SeitenKopf className="nicht-drucken" label="Aus dem Fehlerheft" titel="Übungsblatt" onZurueck={onZurueck}>
         <button type="button" className="knopf haupt" onClick={() => window.print()} disabled={eintraege.length === 0}>
-          🖨 Drucken
+          <Icon name="speichern" /> Drucken
         </button>
-      </header>
+      </SeitenKopf>
 
       <section className="blatt-kopf">
         <p className="blatt-fach">
-          {fachStil(modul.fach).icon} {modul.fach} · Übungsblatt aus dem Fehlerheft
+          {modul.fach} · Übungsblatt aus dem Fehlerheft
         </p>
         <h1>{modul.titel}</h1>
         <p className="blatt-datum">Datum: ______________</p>
       </section>
 
       {eintraege.length === 0 ? (
-        <p className="karte">📕✨ Im Fehlerheft ist gerade nichts – es gibt nichts zu drucken.</p>
+        <p className="c-karte c-muted nicht-drucken">Im Fehlerheft ist gerade nichts – es gibt nichts zu drucken.</p>
       ) : (
         <>
           <ol className="blatt-liste">

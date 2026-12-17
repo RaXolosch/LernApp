@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from '../components/Icon';
+import { SeitenKopf } from '../components/SeitenKopf';
 import { erstelleSicherung, letzteSicherung, merkeSicherung, sicherungsTabellen, speicherDauerhaft, spieleSicherungEin } from '../lib/db';
 import { datumLang, heuteIso } from '../lib/kalender';
 import { VERSION } from '../lib/neuigkeiten';
@@ -70,7 +72,7 @@ export function Datensicherung({ onZurueck }: Props) {
       }
       merkeSicherung(s.erstellt);
       setLetzte(s.erstellt);
-      setMeldung(`✓ Gesichert als „${name}“.`);
+      setMeldung(`Gesichert als „${name}“.`);
     } catch {
       setMeldung('Das Sichern hat nicht geklappt. Bitte noch einmal versuchen.');
     } finally {
@@ -106,49 +108,45 @@ export function Datensicherung({ onZurueck }: Props) {
   };
 
   return (
-    <main className="seite schmal sicherung">
-      <header className="kopf">
-        <button type="button" className="knopf klein leise" onClick={onZurueck}>
-          ← Zurück
-        </button>
-      </header>
-      <h1>💾 Datensicherung</h1>
-      <p className="feld-hinweis">
+    <main className="seite c-seite schmal sicherung">
+      <SeitenKopf label="Alles sicher" titel="Datensicherung" onZurueck={onZurueck} />
+      <p className="c-text-muted-14 c-ohne-rand">
         Alles, was hier gelernt wird, ist nur auf diesem Gerät gespeichert. Mit einer Sicherung geht nichts verloren – auch nicht bei
         einem neuen iPad.
       </p>
 
-      <p className={'karte sicherung-status ' + (dauerhaft ? 'gut' : 'achtung')}>
-        {dauerhaft === true && '✓ Dieses Gerät behält die Daten dauerhaft.'}
+      <p className={'c-karte c-hinweis-zeile sicherung-status ' + (dauerhaft ? 'gut' : 'achtung')}>
+        <Icon name={dauerhaft ? 'haken' : 'warnung'} />
+        {dauerhaft === true && 'Dieses Gerät behält die Daten dauerhaft.'}
         {dauerhaft === false &&
-          '⚠ Das Gerät könnte die Daten bei Platzmangel löschen. Tipp: Die App über „Teilen → Zum Home-Bildschirm“ installieren und regelmäßig sichern.'}
-        {dauerhaft === null && 'ℹ Ob das Gerät die Daten dauerhaft behält, lässt sich hier nicht prüfen. Regelmäßig sichern!'}
+          'Das Gerät könnte die Daten bei Platzmangel löschen. Tipp: Die App über „Teilen → Zum Home-Bildschirm“ installieren und regelmäßig sichern.'}
+        {dauerhaft === null && 'Ob das Gerät die Daten dauerhaft behält, lässt sich hier nicht prüfen. Regelmäßig sichern!'}
       </p>
 
-      <section className="karte">
-        <h2>Sicherung speichern</h2>
-        <p>
+      <section className="c-karte">
+        <span className="c-label">Sicherung speichern</span>
+        <p className="c-ohne-rand">
           Letzte Sicherung: <strong>{letzte ? datumText(letzte) : 'noch nie'}</strong>
         </p>
         {aktuell && <InhaltListe inhalt={inhaltVon(aktuell)} />}
-        <button type="button" className="knopf haupt gross" onClick={speichern} disabled={arbeitet}>
-          💾 Sicherung speichern
+        <button type="button" className="knopf haupt c-fuss-haupt c-links" onClick={speichern} disabled={arbeitet}>
+          <Icon name="speichern" /> Sicherung speichern
         </button>
         {meldung && (
           <p className="sicherung-meldung" role="status">
             {meldung}
           </p>
         )}
-        <p className="feld-hinweis">
+        <p className="c-label-text c-ohne-rand">
           Am iPad im Teilen-Menü „In Dateien sichern“ wählen, am besten in <strong>iCloud Drive</strong>. Einmal pro Woche reicht.
         </p>
       </section>
 
-      <section className="karte">
-        <h2>Sicherung wiederherstellen</h2>
-        <p className="feld-hinweis">Zum Beispiel auf einem neuen iPad: die gespeicherte Datei auswählen.</p>
-        <label className="knopf gross sicherung-datei">
-          📂 Sicherungsdatei auswählen
+      <section className="c-karte">
+        <span className="c-label">Sicherung wiederherstellen</span>
+        <p className="c-label-text c-ohne-rand">Zum Beispiel auf einem neuen iPad: die gespeicherte Datei auswählen.</p>
+        <label className="c-neben sicherung-datei">
+          <Icon name="spickzettel" className="c-icon-akzent" /> Sicherungsdatei auswählen
           <input ref={datei} type="file" accept="application/json,.json" onChange={(e) => einlesen(e.target.files?.[0])} />
         </label>
         {fehler && (
@@ -163,13 +161,13 @@ export function Datensicherung({ onZurueck }: Props) {
             </p>
             <InhaltListe inhalt={inhaltVon(gelesen)} />
             <p className="sicherung-warnung">
-              ⚠ Alles, was jetzt auf diesem Gerät gespeichert ist, wird dabei <strong>ersetzt</strong>.
+              <Icon name="warnung" groesse={18} /> Alles, was jetzt auf diesem Gerät gespeichert ist, wird dabei <strong>ersetzt</strong>.
             </p>
             <div className="knopf-reihe">
               <button type="button" className="knopf gefahr" onClick={wiederherstellen} disabled={arbeitet}>
                 Ja, wiederherstellen
               </button>
-              <button type="button" className="knopf" onClick={() => setGelesen(null)}>
+              <button type="button" className="c-neben" onClick={() => setGelesen(null)}>
                 Abbrechen
               </button>
             </div>
