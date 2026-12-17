@@ -1,0 +1,211 @@
+{
+  "id": "spanisch-primeros-pasos-6",
+  "fach": "Spanisch",
+  "titel": "Primeros pasos: ser, tener, Artikel",
+  "klasse": 6,
+  "merkzettel": "# Primeros pasos\nDie ersten Bausteine: sein, haben, der/die/das und sich vorstellen.\n\n## ser (sein)\nyo soy, tú eres, él/ella es, nosotros somos, vosotros sois, ellos/ellas son. Mit ser sagt man, wer man ist und woher man kommt.\n\n**Beispiel:** Soy de Alemania. – Somos amigos.\n\n## tener (haben)\ntengo, tienes, tiene, tenemos, tenéis, tienen. Das Alter sagt man mit tener: Tengo once años.\n\n**Beispiel:** ¿Cuántos años tienes? – Tengo doce años.\n\n**Merkspruch:** Im Spanischen „hat“ man sein Alter.\n\n## Artikel\nBestimmter Artikel: el (männlich), la (weiblich), los (männlich Plural), las (weiblich Plural). Unbestimmter Artikel: un, una.\n\n**Beispiel:** el libro, la chica, los libros, las chicas – un perro, una casa\n\n## Sich vorstellen\nMe llamo … (Ich heiße …). ¿Cómo te llamas? (Wie heißt du?) Vivo en … (Ich wohne in …). Fragen und Ausrufe beginnen mit einem umgedrehten Zeichen: ¿ … ? und ¡ … !\n\n**Beispiel:** ¡Hola! Me llamo Lisa. Vivo en Madrid.",
+  "regeln": [
+    {
+      "id": "ser",
+      "titel": "ser (sein)",
+      "text": "yo soy, tú eres, él/ella es, nosotros somos, vosotros sois, ellos/ellas son. Mit ser sagt man, wer man ist und woher man kommt.",
+      "beispiel": "Soy de Alemania. – Somos amigos."
+    },
+    {
+      "id": "tener",
+      "titel": "tener (haben)",
+      "text": "tengo, tienes, tiene, tenemos, tenéis, tienen. Das Alter sagt man mit tener: Tengo once años.",
+      "beispiel": "¿Cuántos años tienes? – Tengo doce años.",
+      "merkspruch": "Im Spanischen „hat“ man sein Alter."
+    },
+    {
+      "id": "articulo",
+      "titel": "Artikel",
+      "text": "Bestimmter Artikel: el (männlich), la (weiblich), los (männlich Plural), las (weiblich Plural). Unbestimmter Artikel: un, una.",
+      "beispiel": "el libro, la chica, los libros, las chicas – un perro, una casa"
+    },
+    {
+      "id": "presentarse",
+      "titel": "Sich vorstellen",
+      "text": "Me llamo … (Ich heiße …). ¿Cómo te llamas? (Wie heißt du?) Vivo en … (Ich wohne in …). Fragen und Ausrufe beginnen mit einem umgedrehten Zeichen: ¿ … ? und ¡ … !",
+      "beispiel": "¡Hola! Me llamo Lisa. Vivo en Madrid."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "s1",
+      "typ": "luecke",
+      "regel": "ser",
+      "frage": "Yo ___ (ser) de Alemania.",
+      "loesungen": [
+        "soy"
+      ],
+      "erklaerung": "yo → soy."
+    },
+    {
+      "id": "s2",
+      "typ": "luecke",
+      "regel": "ser",
+      "frage": "Nosotros ___ (ser) amigos.",
+      "loesungen": [
+        "somos"
+      ],
+      "erklaerung": "nosotros → somos."
+    },
+    {
+      "id": "s3",
+      "typ": "zuordnen",
+      "regel": "ser",
+      "frage": "Verbinde die Formen von „ser“.",
+      "paare": [
+        [
+          "yo",
+          "soy"
+        ],
+        [
+          "tú",
+          "eres"
+        ],
+        [
+          "él / ella",
+          "es"
+        ],
+        [
+          "nosotros",
+          "somos"
+        ],
+        [
+          "vosotros",
+          "sois"
+        ],
+        [
+          "ellos",
+          "son"
+        ]
+      ],
+      "erklaerung": "ser ist unregelmäßig – am besten auswendig lernen."
+    },
+    {
+      "id": "t1",
+      "typ": "luecke",
+      "regel": "tener",
+      "frage": "¿Cuántos años ___ (tener) tú?",
+      "loesungen": [
+        "tienes"
+      ],
+      "erklaerung": "tú → tienes."
+    },
+    {
+      "id": "t2",
+      "typ": "auswahl",
+      "regel": "tener",
+      "frage": "Wie sagst du „Ich bin zwölf Jahre alt“?",
+      "optionen": [
+        "Tengo doce años.",
+        "Soy doce años.",
+        "Estoy doce años.",
+        "Tengo doce."
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Alter sagt man mit tener: Tengo doce años."
+    },
+    {
+      "id": "t3",
+      "typ": "luecke",
+      "regel": "tener",
+      "frage": "Ella ___ (tener) un perro.",
+      "loesungen": [
+        "tiene"
+      ],
+      "erklaerung": "ella → tiene."
+    },
+    {
+      "id": "a1",
+      "typ": "auswahl",
+      "regel": "articulo",
+      "frage": "Welcher Artikel passt? ___ chica (das Mädchen)",
+      "optionen": [
+        "la",
+        "el",
+        "los",
+        "un"
+      ],
+      "richtig": 0,
+      "erklaerung": "chica ist weiblich → la chica."
+    },
+    {
+      "id": "a2",
+      "typ": "auswahl",
+      "regel": "articulo",
+      "frage": "Welcher Artikel passt? ___ libros (die Bücher)",
+      "optionen": [
+        "los",
+        "las",
+        "el",
+        "la"
+      ],
+      "richtig": 0,
+      "erklaerung": "libro ist männlich, Plural → los libros."
+    },
+    {
+      "id": "a3",
+      "typ": "luecke",
+      "regel": "articulo",
+      "frage": "Unbestimmter Artikel: ___ casa (ein Haus)",
+      "loesungen": [
+        "una"
+      ],
+      "erklaerung": "casa ist weiblich → una casa."
+    },
+    {
+      "id": "a4",
+      "typ": "richtigfalsch",
+      "regel": "articulo",
+      "aussage": "„el“ ist der Artikel für männliche Nomen im Singular.",
+      "richtig": true,
+      "erklaerung": "el libro, el perro."
+    },
+    {
+      "id": "p1",
+      "typ": "auswahl",
+      "regel": "presentarse",
+      "frage": "Was bedeutet „¿Cómo te llamas?“",
+      "optionen": [
+        "Wie heißt du?",
+        "Woher kommst du?",
+        "Wie alt bist du?",
+        "Wo wohnst du?"
+      ],
+      "richtig": 0,
+      "erklaerung": "llamarse = heißen."
+    },
+    {
+      "id": "p2",
+      "typ": "richtigfalsch",
+      "regel": "presentarse",
+      "aussage": "Im Spanischen steht am Anfang einer Frage ein umgedrehtes Fragezeichen „¿“.",
+      "richtig": true,
+      "erklaerung": "¿Cómo te llamas? – vorne ¿, hinten ?."
+    },
+    {
+      "id": "p3",
+      "typ": "ordnen",
+      "regel": "presentarse",
+      "frage": "Bilde den Satz „Ich heiße Lisa.“",
+      "teile": [
+        "Me",
+        "llamo",
+        "Lisa."
+      ],
+      "erklaerung": "Me llamo Lisa."
+    },
+    {
+      "id": "p4",
+      "typ": "karteikarte",
+      "regel": "presentarse",
+      "vorne": "¡Hola! ¿Qué tal?",
+      "hinten": "Hallo! Wie geht's?",
+      "sprache": "es-ES"
+    }
+  ]
+}

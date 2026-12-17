@@ -1,0 +1,226 @@
+{
+  "id": "erdkunde-orientierung-6",
+  "fach": "Erdkunde",
+  "titel": "Orientierung: Kompass, Karte, Gradnetz",
+  "klasse": 6,
+  "merkzettel": "# Orientierung\nMit Himmelsrichtungen, Maßstab und Gradnetz findest du jeden Ort – auf der Karte und draußen.\n\n## Himmelsrichtungen\nDie vier Haupthimmelsrichtungen sind Norden, Osten, Süden, Westen. Die Kompassnadel zeigt nach Norden. Die Sonne geht im Osten auf, steht mittags im Süden und geht im Westen unter.\n\n**Beispiel:** Zwischen Norden und Osten liegt Nordosten.\n\n**Merkspruch:** Nie Ohne Seife Waschen (im Uhrzeigersinn).\n\n## Maßstab\nDer Maßstab sagt, wie stark eine Karte verkleinert ist. 1 : 100 000 heißt: 1 cm auf der Karte sind 100 000 cm = 1 km in Wirklichkeit. Je kleiner die Zahl hinter dem Doppelpunkt, desto genauer die Karte.\n\n**Beispiel:** 1 : 50 000 → 2 cm auf der Karte = 1 km\n\n**Merkspruch:** Bei km: fünf Nullen streichen.\n\n## Karten lesen\nDie Legende erklärt die Zeichen und Farben einer Karte. Physische Karten zeigen die Höhen: Grün = Tiefland, Gelb/Braun = Bergland und Gebirge, Blau = Wasser. Thematische Karten zeigen ein bestimmtes Thema, z. B. Klima oder Bevölkerung.\n\n**Beispiel:** Braune Fläche auf der Karte = hohes Gebirge\n\n## Gradnetz der Erde\nBreitenkreise laufen parallel zum Äquator (0°) und werden bis 90° nach Norden und Süden gezählt. Längenhalbkreise (Meridiane) laufen von Pol zu Pol. Der Nullmeridian geht durch Greenwich (London); gezählt wird bis 180° nach Osten und Westen.\n\n**Beispiel:** Berlin liegt bei etwa 52° N und 13° O.",
+  "regeln": [
+    {
+      "id": "richtung",
+      "titel": "Himmelsrichtungen",
+      "text": "Die vier Haupthimmelsrichtungen sind Norden, Osten, Süden, Westen. Die Kompassnadel zeigt nach Norden. Die Sonne geht im Osten auf, steht mittags im Süden und geht im Westen unter.",
+      "beispiel": "Zwischen Norden und Osten liegt Nordosten.",
+      "merkspruch": "Nie Ohne Seife Waschen (im Uhrzeigersinn)."
+    },
+    {
+      "id": "massstab",
+      "titel": "Maßstab",
+      "text": "Der Maßstab sagt, wie stark eine Karte verkleinert ist. 1 : 100 000 heißt: 1 cm auf der Karte sind 100 000 cm = 1 km in Wirklichkeit. Je kleiner die Zahl hinter dem Doppelpunkt, desto genauer die Karte.",
+      "beispiel": "1 : 50 000 → 2 cm auf der Karte = 1 km",
+      "merkspruch": "Bei km: fünf Nullen streichen."
+    },
+    {
+      "id": "karte",
+      "titel": "Karten lesen",
+      "text": "Die Legende erklärt die Zeichen und Farben einer Karte. Physische Karten zeigen die Höhen: Grün = Tiefland, Gelb/Braun = Bergland und Gebirge, Blau = Wasser. Thematische Karten zeigen ein bestimmtes Thema, z. B. Klima oder Bevölkerung.",
+      "beispiel": "Braune Fläche auf der Karte = hohes Gebirge"
+    },
+    {
+      "id": "gradnetz",
+      "titel": "Gradnetz der Erde",
+      "text": "Breitenkreise laufen parallel zum Äquator (0°) und werden bis 90° nach Norden und Süden gezählt. Längenhalbkreise (Meridiane) laufen von Pol zu Pol. Der Nullmeridian geht durch Greenwich (London); gezählt wird bis 180° nach Osten und Westen.",
+      "beispiel": "Berlin liegt bei etwa 52° N und 13° O."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "h1",
+      "typ": "ordnen",
+      "regel": "richtung",
+      "frage": "Ordne die Himmelsrichtungen im Uhrzeigersinn, beginnend mit Norden.",
+      "teile": [
+        "Norden",
+        "Osten",
+        "Süden",
+        "Westen"
+      ],
+      "erklaerung": "Nie Ohne Seife Waschen."
+    },
+    {
+      "id": "h2",
+      "typ": "auswahl",
+      "regel": "richtung",
+      "frage": "Wo geht die Sonne auf?",
+      "optionen": [
+        "im Osten",
+        "im Westen",
+        "im Norden",
+        "im Süden"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Osten geht sie auf, im Westen unter."
+    },
+    {
+      "id": "h3",
+      "typ": "auswahl",
+      "regel": "richtung",
+      "frage": "Wo steht die Sonne bei uns mittags?",
+      "optionen": [
+        "im Süden",
+        "im Norden",
+        "im Osten",
+        "im Westen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mittags steht die Sonne bei uns im Süden."
+    },
+    {
+      "id": "h4",
+      "typ": "luecke",
+      "regel": "richtung",
+      "frage": "Zwischen Norden und Osten liegt ___.",
+      "loesungen": [
+        "Nordosten",
+        "NO"
+      ],
+      "erklaerung": "Nord + Ost = Nordosten."
+    },
+    {
+      "id": "h5",
+      "typ": "richtigfalsch",
+      "regel": "richtung",
+      "aussage": "Die Kompassnadel zeigt immer nach Süden.",
+      "richtig": false,
+      "erklaerung": "Die (meist rote) Nadelspitze zeigt nach Norden."
+    },
+    {
+      "id": "s1",
+      "typ": "luecke",
+      "regel": "massstab",
+      "frage": "Maßstab 1 : 100 000. Wie viele Kilometer sind 1 cm auf der Karte in Wirklichkeit?",
+      "loesungen": [
+        "1",
+        "1 km"
+      ],
+      "erklaerung": "100 000 cm = 1 000 m = 1 km."
+    },
+    {
+      "id": "s2",
+      "typ": "luecke",
+      "regel": "massstab",
+      "frage": "Maßstab 1 : 50 000. Wie viele Kilometer sind 4 cm auf der Karte?",
+      "loesungen": [
+        "2",
+        "2 km"
+      ],
+      "erklaerung": "4 · 50 000 cm = 200 000 cm = 2 km."
+    },
+    {
+      "id": "s3",
+      "typ": "auswahl",
+      "regel": "massstab",
+      "frage": "Welche Karte zeigt mehr Einzelheiten?",
+      "optionen": [
+        "1 : 25 000",
+        "1 : 1 000 000"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kleine Zahl hinter dem Doppelpunkt = weniger verkleinert = mehr Einzelheiten."
+    },
+    {
+      "id": "k1",
+      "typ": "auswahl",
+      "regel": "karte",
+      "frage": "Was bedeutet auf einer physischen Karte die Farbe Braun?",
+      "optionen": [
+        "Gebirge, hoch gelegenes Land",
+        "Tiefland",
+        "Wasser",
+        "Wald"
+      ],
+      "richtig": 0,
+      "erklaerung": "Je höher, desto dunkler braun."
+    },
+    {
+      "id": "k2",
+      "typ": "luecke",
+      "regel": "karte",
+      "frage": "Wie heißt die Zeichenerklärung einer Karte?",
+      "loesungen": [
+        "Legende",
+        "die Legende"
+      ],
+      "erklaerung": "In der Legende stehen alle Zeichen und Farben."
+    },
+    {
+      "id": "k3",
+      "typ": "richtigfalsch",
+      "regel": "karte",
+      "aussage": "Eine thematische Karte zeigt ein bestimmtes Thema, zum Beispiel Klima oder Bevölkerung.",
+      "richtig": true,
+      "erklaerung": "Physische Karten zeigen Höhen, thematische Karten ein Thema."
+    },
+    {
+      "id": "g1",
+      "typ": "auswahl",
+      "regel": "gradnetz",
+      "frage": "Wie heißt der Breitenkreis mit 0°?",
+      "optionen": [
+        "Äquator",
+        "Nullmeridian",
+        "Wendekreis",
+        "Polarkreis"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Äquator teilt die Erde in Nord- und Südhalbkugel."
+    },
+    {
+      "id": "g2",
+      "typ": "luecke",
+      "regel": "gradnetz",
+      "frage": "Durch welchen Ort verläuft der Nullmeridian?",
+      "loesungen": [
+        "Greenwich",
+        "London",
+        "London-Greenwich"
+      ],
+      "erklaerung": "Durch die Sternwarte von Greenwich in London."
+    },
+    {
+      "id": "g3",
+      "typ": "richtigfalsch",
+      "regel": "gradnetz",
+      "aussage": "Breitenkreise verlaufen parallel zum Äquator.",
+      "richtig": true,
+      "erklaerung": "Deshalb heißen sie auch Parallelkreise."
+    },
+    {
+      "id": "g4",
+      "typ": "auswahl",
+      "regel": "gradnetz",
+      "frage": "Bis zu wie viel Grad zählt man vom Nullmeridian nach Osten und nach Westen?",
+      "optionen": [
+        "180°",
+        "90°",
+        "360°",
+        "100°"
+      ],
+      "richtig": 0,
+      "erklaerung": "Je 180° nach Osten und Westen – zusammen 360°."
+    },
+    {
+      "id": "g5",
+      "typ": "auswahl",
+      "regel": "gradnetz",
+      "frage": "Welche geographische Breite hat der Nordpol?",
+      "optionen": [
+        "90° N",
+        "0°",
+        "180° N",
+        "45° N"
+      ],
+      "richtig": 0,
+      "erklaerung": "Vom Äquator (0°) bis zum Pol sind es 90°."
+    }
+  ]
+}

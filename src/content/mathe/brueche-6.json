@@ -1,0 +1,210 @@
+{
+  "id": "mathe-brueche-6",
+  "fach": "Mathe",
+  "titel": "Brüche: kürzen, erweitern, vergleichen",
+  "klasse": 6,
+  "merkzettel": "# Brüche\nBrüche beschreiben Teile von einem Ganzen – zum Beispiel Pizzastücke oder Teile einer Stunde.\n\n## Brüche als Anteile\nEin Bruch beschreibt einen Anteil. Der Nenner (unten) sagt, in wie viele gleich große Teile das Ganze geteilt wird. Der Zähler (oben) sagt, wie viele Teile genommen werden.\n\n**Beispiel:** 3/4: in 4 Teile geteilt, 3 davon genommen\n\n**Merkspruch:** Zähler zählt, Nenner nennt.\n\n## Erweitern und Kürzen\nErweitern: Zähler und Nenner mit derselben Zahl malnehmen. Kürzen: Zähler und Nenner durch dieselbe Zahl teilen. Der Wert des Bruchs bleibt dabei gleich.\n\n**Beispiel:** 2/3 = 4/6 (mit 2 erweitert), 6/8 = 3/4 (durch 2 gekürzt)\n\n## Brüche vergleichen\nBei gleichem Nenner ist der Bruch mit dem größeren Zähler größer. Bei verschiedenen Nennern macht man die Brüche zuerst gleichnamig (gleicher Nenner).\n\n**Beispiel:** 3/4 und 2/3 → 9/12 und 8/12 → 3/4 ist größer\n\n## Brüche addieren und subtrahieren\nNur gleichnamige Brüche kann man direkt addieren oder subtrahieren: Zähler rechnen, Nenner bleibt. Sonst vorher auf einen gemeinsamen Nenner erweitern.\n\n**Beispiel:** 1/2 + 1/4 = 2/4 + 1/4 = 3/4\n\n**Merkspruch:** Nenner bleibt, Zähler rechnet.",
+  "regeln": [
+    {
+      "id": "anteil",
+      "titel": "Brüche als Anteile",
+      "text": "Ein Bruch beschreibt einen Anteil. Der Nenner (unten) sagt, in wie viele gleich große Teile das Ganze geteilt wird. Der Zähler (oben) sagt, wie viele Teile genommen werden.",
+      "beispiel": "3/4: in 4 Teile geteilt, 3 davon genommen",
+      "merkspruch": "Zähler zählt, Nenner nennt."
+    },
+    {
+      "id": "erweitern",
+      "titel": "Erweitern und Kürzen",
+      "text": "Erweitern: Zähler und Nenner mit derselben Zahl malnehmen. Kürzen: Zähler und Nenner durch dieselbe Zahl teilen. Der Wert des Bruchs bleibt dabei gleich.",
+      "beispiel": "2/3 = 4/6 (mit 2 erweitert), 6/8 = 3/4 (durch 2 gekürzt)"
+    },
+    {
+      "id": "vergleichen",
+      "titel": "Brüche vergleichen",
+      "text": "Bei gleichem Nenner ist der Bruch mit dem größeren Zähler größer. Bei verschiedenen Nennern macht man die Brüche zuerst gleichnamig (gleicher Nenner).",
+      "beispiel": "3/4 und 2/3 → 9/12 und 8/12 → 3/4 ist größer"
+    },
+    {
+      "id": "addieren",
+      "titel": "Brüche addieren und subtrahieren",
+      "text": "Nur gleichnamige Brüche kann man direkt addieren oder subtrahieren: Zähler rechnen, Nenner bleibt. Sonst vorher auf einen gemeinsamen Nenner erweitern.",
+      "beispiel": "1/2 + 1/4 = 2/4 + 1/4 = 3/4",
+      "merkspruch": "Nenner bleibt, Zähler rechnet."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "b1",
+      "typ": "auswahl",
+      "regel": "anteil",
+      "frage": "Eine Pizza ist in 8 gleiche Stücke geteilt. Du isst 3. Welcher Anteil ist das?",
+      "optionen": [
+        "3/8",
+        "8/3",
+        "3/5",
+        "5/8"
+      ],
+      "richtig": 0,
+      "erklaerung": "8 Teile insgesamt (Nenner), 3 davon gegessen (Zähler): 3/8."
+    },
+    {
+      "id": "b2",
+      "typ": "luecke",
+      "regel": "anteil",
+      "frage": "Wie viele Minuten sind eine Viertelstunde (1/4 Stunde)?",
+      "loesungen": [
+        "15",
+        "15 min",
+        "15 Minuten"
+      ],
+      "erklaerung": "60 Minuten : 4 = 15 Minuten."
+    },
+    {
+      "id": "b3",
+      "typ": "richtigfalsch",
+      "regel": "anteil",
+      "aussage": "Bei 2/5 ist die 5 der Zähler.",
+      "richtig": false,
+      "erklaerung": "Oben steht der Zähler, unten der Nenner. Die 5 ist der Nenner."
+    },
+    {
+      "id": "b4",
+      "typ": "luecke",
+      "regel": "erweitern",
+      "frage": "Erweitere 2/3 mit 4. Wie heißt der neue Nenner?",
+      "loesungen": [
+        "12"
+      ],
+      "erklaerung": "2/3 = (2·4)/(3·4) = 8/12. Der Nenner ist 12."
+    },
+    {
+      "id": "b5",
+      "typ": "luecke",
+      "regel": "erweitern",
+      "frage": "Kürze 12/18 so weit wie möglich. Wie heißt der Zähler?",
+      "loesungen": [
+        "2"
+      ],
+      "erklaerung": "12/18 durch 6 gekürzt ergibt 2/3."
+    },
+    {
+      "id": "b6",
+      "typ": "auswahl",
+      "regel": "erweitern",
+      "frage": "Welcher Bruch hat denselben Wert wie 3/4?",
+      "optionen": [
+        "6/8",
+        "4/5",
+        "3/8",
+        "6/4"
+      ],
+      "richtig": 0,
+      "erklaerung": "3/4 mit 2 erweitert: 6/8."
+    },
+    {
+      "id": "b7",
+      "typ": "richtigfalsch",
+      "regel": "erweitern",
+      "aussage": "Beim Kürzen wird der Bruch kleiner.",
+      "richtig": false,
+      "erklaerung": "Der Wert bleibt gleich – nur die Zahlen werden kleiner."
+    },
+    {
+      "id": "b8",
+      "typ": "luecke",
+      "regel": "erweitern",
+      "frage": "Mit welcher Zahl wurde gekürzt? 15/20 = 3/4",
+      "loesungen": [
+        "5"
+      ],
+      "erklaerung": "15 : 5 = 3 und 20 : 5 = 4."
+    },
+    {
+      "id": "b9",
+      "typ": "auswahl",
+      "regel": "vergleichen",
+      "frage": "Welcher Bruch ist größer?",
+      "optionen": [
+        "3/5",
+        "2/5"
+      ],
+      "richtig": 0,
+      "erklaerung": "Gleicher Nenner: der größere Zähler gewinnt."
+    },
+    {
+      "id": "b10",
+      "typ": "auswahl",
+      "regel": "vergleichen",
+      "frage": "Welcher Bruch ist am größten?",
+      "optionen": [
+        "1/2",
+        "2/3",
+        "3/5",
+        "5/12"
+      ],
+      "richtig": 1,
+      "erklaerung": "Mit Nenner 60: 30/60, 40/60, 36/60, 25/60. Also 2/3."
+    },
+    {
+      "id": "b11",
+      "typ": "ordnen",
+      "regel": "vergleichen",
+      "frage": "Ordne die Brüche von klein nach groß.",
+      "teile": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "3/4"
+      ],
+      "erklaerung": "Bei gleichem Zähler ist der Bruch mit dem kleineren Nenner größer: 1/4 < 1/3 < 1/2. Und 3/4 ist mehr als 1/2."
+    },
+    {
+      "id": "b12",
+      "typ": "richtigfalsch",
+      "regel": "vergleichen",
+      "aussage": "1/8 ist größer als 1/6, weil 8 größer als 6 ist.",
+      "richtig": false,
+      "erklaerung": "Je mehr Teile, desto kleiner jedes Stück: 1/8 ist kleiner als 1/6."
+    },
+    {
+      "id": "b13",
+      "typ": "luecke",
+      "regel": "addieren",
+      "frage": "Berechne: 2/7 + 3/7",
+      "loesungen": [
+        "5/7"
+      ],
+      "erklaerung": "Gleicher Nenner: 2 + 3 = 5, der Nenner 7 bleibt."
+    },
+    {
+      "id": "b14",
+      "typ": "luecke",
+      "regel": "addieren",
+      "frage": "Berechne: 1/2 + 1/4",
+      "loesungen": [
+        "3/4"
+      ],
+      "erklaerung": "1/2 = 2/4, also 2/4 + 1/4 = 3/4."
+    },
+    {
+      "id": "g1",
+      "typ": "generator",
+      "regel": "addieren",
+      "art": "brueche-addieren",
+      "nenner": [
+        2,
+        12
+      ]
+    },
+    {
+      "id": "g2",
+      "typ": "generator",
+      "regel": "addieren",
+      "art": "brueche-addieren",
+      "nenner": [
+        2,
+        10
+      ]
+    }
+  ]
+}

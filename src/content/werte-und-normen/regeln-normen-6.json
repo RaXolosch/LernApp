@@ -1,0 +1,188 @@
+{
+  "id": "werte-und-normen-regeln-6",
+  "fach": "Werte und Normen",
+  "titel": "Werte, Normen und Rituale",
+  "klasse": 6,
+  "merkzettel": "# Werte, Normen und Rituale\nWarum gibt es Regeln – und was steckt dahinter?\n\n## Werte\nWerte sind Dinge oder Ideen, die Menschen wichtig sind und nach denen sie sich richten – zum Beispiel Ehrlichkeit, Freundschaft, Gerechtigkeit oder Respekt.\n\n**Beispiel:** Ehrlichkeit ist mir wichtig.\n\n## Normen\nNormen sind Regeln, die sagen, wie man sich verhalten soll. Sie folgen oft aus Werten. Es gibt geschriebene Normen (Gesetze, Schulordnung) und ungeschriebene (grüßen, Danke sagen).\n\n**Beispiel:** Wert: Ehrlichkeit → Norm: Du sollst nicht lügen.\n\n**Merkspruch:** Der Wert sagt, was wichtig ist – die Norm sagt, was man tun soll.\n\n## Wozu Regeln?\nRegeln sorgen für Ordnung, Sicherheit und Fairness. Wer gegen eine Regel verstößt, muss mit einer Folge rechnen (Sanktion). Gute Regeln können auch gemeinsam aufgestellt werden, zum Beispiel als Klassenregeln.\n\n**Beispiel:** Ampelregeln schützen alle im Straßenverkehr.\n\n## Rituale\nRituale sind Handlungen, die immer wieder auf die gleiche Weise ablaufen. Sie geben Halt und stärken die Gemeinschaft.\n\n**Beispiel:** Kerzen auf dem Geburtstagskuchen, Begrüßung am Morgen, Feste im Jahr",
+  "regeln": [
+    {
+      "id": "wert",
+      "titel": "Werte",
+      "text": "Werte sind Dinge oder Ideen, die Menschen wichtig sind und nach denen sie sich richten – zum Beispiel Ehrlichkeit, Freundschaft, Gerechtigkeit oder Respekt.",
+      "beispiel": "Ehrlichkeit ist mir wichtig."
+    },
+    {
+      "id": "norm",
+      "titel": "Normen",
+      "text": "Normen sind Regeln, die sagen, wie man sich verhalten soll. Sie folgen oft aus Werten. Es gibt geschriebene Normen (Gesetze, Schulordnung) und ungeschriebene (grüßen, Danke sagen).",
+      "beispiel": "Wert: Ehrlichkeit → Norm: Du sollst nicht lügen.",
+      "merkspruch": "Der Wert sagt, was wichtig ist – die Norm sagt, was man tun soll."
+    },
+    {
+      "id": "sinn",
+      "titel": "Wozu Regeln?",
+      "text": "Regeln sorgen für Ordnung, Sicherheit und Fairness. Wer gegen eine Regel verstößt, muss mit einer Folge rechnen (Sanktion). Gute Regeln können auch gemeinsam aufgestellt werden, zum Beispiel als Klassenregeln.",
+      "beispiel": "Ampelregeln schützen alle im Straßenverkehr."
+    },
+    {
+      "id": "ritual",
+      "titel": "Rituale",
+      "text": "Rituale sind Handlungen, die immer wieder auf die gleiche Weise ablaufen. Sie geben Halt und stärken die Gemeinschaft.",
+      "beispiel": "Kerzen auf dem Geburtstagskuchen, Begrüßung am Morgen, Feste im Jahr"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "w1",
+      "typ": "auswahl",
+      "regel": "wert",
+      "frage": "Was davon ist ein Wert?",
+      "optionen": [
+        "Ehrlichkeit",
+        "die Hausordnung",
+        "„Bei Rot bleibst du stehen.“",
+        "das Schulgesetz"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ehrlichkeit ist etwas, das Menschen wichtig ist. Die anderen sind Regeln (Normen)."
+    },
+    {
+      "id": "w2",
+      "typ": "richtigfalsch",
+      "regel": "wert",
+      "aussage": "Werte und Normen sind genau dasselbe.",
+      "richtig": false,
+      "erklaerung": "Ein Wert ist, was wichtig ist. Eine Norm ist die Regel, die daraus folgt."
+    },
+    {
+      "id": "n1",
+      "typ": "auswahl",
+      "regel": "norm",
+      "frage": "Welche Regel ist ungeschrieben?",
+      "optionen": [
+        "Man grüßt, wenn man einen Raum betritt.",
+        "die Straßenverkehrsordnung",
+        "die Schulordnung",
+        "das Grundgesetz"
+      ],
+      "richtig": 0,
+      "erklaerung": "Grüßen steht in keinem Gesetz – trotzdem halten sich fast alle daran."
+    },
+    {
+      "id": "n2",
+      "typ": "richtigfalsch",
+      "regel": "norm",
+      "aussage": "Gesetze sind geschriebene Normen.",
+      "richtig": true,
+      "erklaerung": "Gesetze sind aufgeschrieben und gelten für alle."
+    },
+    {
+      "id": "n3",
+      "typ": "zuordnen",
+      "regel": "norm",
+      "frage": "Welcher Wert steckt hinter der Regel?",
+      "paare": [
+        [
+          "Nicht abschreiben",
+          "Ehrlichkeit"
+        ],
+        [
+          "Andere ausreden lassen",
+          "Respekt"
+        ],
+        [
+          "Für alle gelten dieselben Spielregeln",
+          "Gerechtigkeit"
+        ],
+        [
+          "Im Bus Platz für Ältere machen",
+          "Rücksicht"
+        ]
+      ],
+      "erklaerung": "Hinter fast jeder Regel steckt ein Wert."
+    },
+    {
+      "id": "n4",
+      "typ": "auswahl",
+      "regel": "norm",
+      "frage": "Welcher Satz ist eine Norm?",
+      "optionen": [
+        "Du sollst nicht lügen.",
+        "Ehrlichkeit ist mir wichtig.",
+        "Freundschaft",
+        "Ich mag Pizza."
+      ],
+      "richtig": 0,
+      "erklaerung": "Eine Norm sagt, was man tun oder lassen soll."
+    },
+    {
+      "id": "s1",
+      "typ": "auswahl",
+      "regel": "sinn",
+      "frage": "Wozu sind Regeln vor allem da?",
+      "optionen": [
+        "Sie sorgen für Ordnung und schützen alle.",
+        "Damit Erwachsene bestimmen können.",
+        "Damit es Strafen gibt.",
+        "Sie haben keinen Sinn."
+      ],
+      "richtig": 0,
+      "erklaerung": "Regeln machen das Zusammenleben sicherer und fairer."
+    },
+    {
+      "id": "s2",
+      "typ": "luecke",
+      "regel": "sinn",
+      "frage": "Eine Folge oder Strafe, wenn jemand gegen eine Regel verstößt, nennt man ___.",
+      "loesungen": [
+        "Sanktion",
+        "eine Sanktion"
+      ],
+      "erklaerung": "Sanktionen sollen dafür sorgen, dass Regeln eingehalten werden."
+    },
+    {
+      "id": "s3",
+      "typ": "richtigfalsch",
+      "regel": "sinn",
+      "aussage": "Eine Klasse kann auch gemeinsam eigene Regeln aufstellen.",
+      "richtig": true,
+      "erklaerung": "Regeln, die man selbst mitbestimmt hat, hält man oft besser ein."
+    },
+    {
+      "id": "r1",
+      "typ": "auswahl",
+      "regel": "ritual",
+      "frage": "Was ist ein Ritual?",
+      "optionen": [
+        "eine Handlung, die immer wieder gleich abläuft",
+        "eine einmalige Überraschung",
+        "ein Gesetz",
+        "ein Streit"
+      ],
+      "richtig": 0,
+      "erklaerung": "Rituale wiederholen sich in fester Form."
+    },
+    {
+      "id": "r2",
+      "typ": "auswahl",
+      "regel": "ritual",
+      "frage": "Welches Beispiel ist ein Ritual?",
+      "optionen": [
+        "jedes Jahr die Kerzen auf dem Geburtstagskuchen auspusten",
+        "einmal den Bus verpassen",
+        "ein neues Handy kaufen",
+        "eine Mathearbeit schreiben"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das passiert jedes Jahr auf die gleiche Weise."
+    },
+    {
+      "id": "r3",
+      "typ": "richtigfalsch",
+      "regel": "ritual",
+      "aussage": "Rituale können Menschen Halt und das Gefühl von Gemeinschaft geben.",
+      "richtig": true,
+      "erklaerung": "Sie geben dem Tag oder dem Jahr eine feste Ordnung."
+    }
+  ]
+}

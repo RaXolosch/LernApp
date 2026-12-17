@@ -1,0 +1,252 @@
+{
+  "id": "deutsch-wortarten-6",
+  "fach": "Deutsch",
+  "titel": "Wortarten",
+  "klasse": 6,
+  "merkzettel": "# Wortarten\nJedes Wort gehört zu einer Wortart. Wer die Wortarten kennt, schreibt richtig groß und klein und versteht Sätze besser.\n\n## Nomen und Artikel\nNomen bezeichnen Lebewesen, Dinge, Gefühle und Gedanken. Sie werden großgeschrieben und haben einen Artikel: bestimmt (der, die, das) oder unbestimmt (ein, eine).\n\n**Beispiel:** der Hund, die Freude, ein Gedanke\n\n**Merkspruch:** Kannst du „der“, „die“ oder „das“ davorsetzen, ist es ein Nomen.\n\n## Verben\nVerben sagen, was jemand tut oder was geschieht. Die Grundform (Infinitiv) endet auf -en oder -n. Im Satz wird das Verb an die Person angepasst (konjugiert).\n\n**Beispiel:** laufen → ich laufe, du läufst, er läuft\n\n**Merkspruch:** Kannst du „ich …“ oder „wir …“ davorsetzen, ist es ein Verb.\n\n## Adjektive\nAdjektive beschreiben, wie etwas ist. Die meisten lassen sich steigern: Grundstufe (Positiv), Vergleichsstufe (Komparativ), Höchststufe (Superlativ).\n\n**Beispiel:** schnell – schneller – am schnellsten\n\n**Merkspruch:** Passt „sehr“ davor, ist es meist ein Adjektiv.\n\n## Pronomen\nPronomen stehen für ein Nomen oder begleiten es. Personalpronomen: ich, du, er, sie, es, wir, ihr, sie. Possessivpronomen zeigen, wem etwas gehört: mein, dein, sein, ihr, unser, euer.\n\n**Beispiel:** Lena spielt. → Sie spielt. – Das ist mein Rad.\n\n## Präpositionen und Konjunktionen\nPräpositionen zeigen ein Verhältnis an, oft den Ort oder die Zeit (auf, unter, neben, vor, nach, wegen). Konjunktionen verbinden Wörter oder Sätze (und, oder, aber, weil, dass, wenn).\n\n**Beispiel:** Die Katze sitzt auf dem Dach, weil sie Vögel sieht.",
+  "regeln": [
+    {
+      "id": "nomen",
+      "titel": "Nomen und Artikel",
+      "text": "Nomen bezeichnen Lebewesen, Dinge, Gefühle und Gedanken. Sie werden großgeschrieben und haben einen Artikel: bestimmt (der, die, das) oder unbestimmt (ein, eine).",
+      "beispiel": "der Hund, die Freude, ein Gedanke",
+      "merkspruch": "Kannst du „der“, „die“ oder „das“ davorsetzen, ist es ein Nomen."
+    },
+    {
+      "id": "verb",
+      "titel": "Verben",
+      "text": "Verben sagen, was jemand tut oder was geschieht. Die Grundform (Infinitiv) endet auf -en oder -n. Im Satz wird das Verb an die Person angepasst (konjugiert).",
+      "beispiel": "laufen → ich laufe, du läufst, er läuft",
+      "merkspruch": "Kannst du „ich …“ oder „wir …“ davorsetzen, ist es ein Verb."
+    },
+    {
+      "id": "adjektiv",
+      "titel": "Adjektive",
+      "text": "Adjektive beschreiben, wie etwas ist. Die meisten lassen sich steigern: Grundstufe (Positiv), Vergleichsstufe (Komparativ), Höchststufe (Superlativ).",
+      "beispiel": "schnell – schneller – am schnellsten",
+      "merkspruch": "Passt „sehr“ davor, ist es meist ein Adjektiv."
+    },
+    {
+      "id": "pronomen",
+      "titel": "Pronomen",
+      "text": "Pronomen stehen für ein Nomen oder begleiten es. Personalpronomen: ich, du, er, sie, es, wir, ihr, sie. Possessivpronomen zeigen, wem etwas gehört: mein, dein, sein, ihr, unser, euer.",
+      "beispiel": "Lena spielt. → Sie spielt. – Das ist mein Rad."
+    },
+    {
+      "id": "partikel",
+      "titel": "Präpositionen und Konjunktionen",
+      "text": "Präpositionen zeigen ein Verhältnis an, oft den Ort oder die Zeit (auf, unter, neben, vor, nach, wegen). Konjunktionen verbinden Wörter oder Sätze (und, oder, aber, weil, dass, wenn).",
+      "beispiel": "Die Katze sitzt auf dem Dach, weil sie Vögel sieht."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "n1",
+      "typ": "auswahl",
+      "regel": "nomen",
+      "frage": "Welches Wort ist ein Nomen?",
+      "optionen": [
+        "schnell",
+        "Freude",
+        "laufen",
+        "unter"
+      ],
+      "richtig": 1,
+      "erklaerung": "„die Freude“ – ein Gefühl. Gefühle sind auch Nomen."
+    },
+    {
+      "id": "n2",
+      "typ": "richtigfalsch",
+      "regel": "nomen",
+      "aussage": "Gefühle wie „Angst“ sind keine Nomen, weil man sie nicht anfassen kann.",
+      "richtig": false,
+      "erklaerung": "Auch Gefühle und Gedanken sind Nomen: die Angst, die Idee."
+    },
+    {
+      "id": "n3",
+      "typ": "luecke",
+      "regel": "nomen",
+      "frage": "Welcher bestimmte Artikel gehört zu „Fenster“?",
+      "loesungen": [
+        "das"
+      ],
+      "erklaerung": "Es heißt „das Fenster“."
+    },
+    {
+      "id": "v1",
+      "typ": "auswahl",
+      "regel": "verb",
+      "frage": "Welches Wort ist ein Verb?",
+      "optionen": [
+        "Haus",
+        "grün",
+        "schwimmen",
+        "mit"
+      ],
+      "richtig": 2,
+      "erklaerung": "„wir schwimmen“ – man kann ein Personalpronomen davorsetzen."
+    },
+    {
+      "id": "v2",
+      "typ": "luecke",
+      "regel": "verb",
+      "frage": "Setze die richtige Form ein: Du (lesen) ___ gern Comics.",
+      "loesungen": [
+        "liest"
+      ],
+      "erklaerung": "lesen → du liest. Das e wird zu ie."
+    },
+    {
+      "id": "v3",
+      "typ": "luecke",
+      "regel": "verb",
+      "frage": "Wie heißt der Infinitiv (die Grundform) von „er ging“?",
+      "loesungen": [
+        "gehen"
+      ],
+      "erklaerung": "„ging“ ist die Vergangenheit von „gehen“."
+    },
+    {
+      "id": "a1",
+      "typ": "zuordnen",
+      "regel": "adjektiv",
+      "frage": "Ordne jedem Adjektiv seinen Komparativ (Vergleichsstufe) zu.",
+      "paare": [
+        [
+          "gut",
+          "besser"
+        ],
+        [
+          "viel",
+          "mehr"
+        ],
+        [
+          "hoch",
+          "höher"
+        ],
+        [
+          "groß",
+          "größer"
+        ]
+      ],
+      "erklaerung": "Manche Adjektive werden unregelmäßig gesteigert: gut – besser – am besten, viel – mehr – am meisten."
+    },
+    {
+      "id": "a2",
+      "typ": "luecke",
+      "regel": "adjektiv",
+      "frage": "Setze den Superlativ von „kurz“ ein: Heute ist der ___ Tag des Jahres.",
+      "loesungen": [
+        "kürzeste"
+      ],
+      "erklaerung": "kurz – kürzer – am kürzesten. Vor einem Nomen: der kürzeste Tag."
+    },
+    {
+      "id": "a3",
+      "typ": "auswahl",
+      "regel": "adjektiv",
+      "frage": "In welchem Satz steht ein Adjektiv?",
+      "optionen": [
+        "Der Ball rollt.",
+        "Der rote Ball rollt.",
+        "Er rollt den Ball.",
+        "Der Ball rollt weg."
+      ],
+      "richtig": 1,
+      "erklaerung": "„rot“ beschreibt, wie der Ball ist."
+    },
+    {
+      "id": "p1",
+      "typ": "auswahl",
+      "regel": "pronomen",
+      "frage": "Welches Wort ist ein Possessivpronomen?",
+      "optionen": [
+        "er",
+        "unser",
+        "wir",
+        "ihnen"
+      ],
+      "richtig": 1,
+      "erklaerung": "„unser“ zeigt, wem etwas gehört: unser Haus."
+    },
+    {
+      "id": "p2",
+      "typ": "luecke",
+      "regel": "pronomen",
+      "frage": "Ersetze das Nomen durch ein Pronomen: Lena spielt Fußball. → ___ spielt Fußball.",
+      "loesungen": [
+        "sie"
+      ],
+      "erklaerung": "Lena → sie (Personalpronomen)."
+    },
+    {
+      "id": "p3",
+      "typ": "richtigfalsch",
+      "regel": "pronomen",
+      "aussage": "„mein“, „dein“ und „sein“ zeigen, wem etwas gehört.",
+      "richtig": true,
+      "erklaerung": "Das sind Possessivpronomen."
+    },
+    {
+      "id": "k1",
+      "typ": "auswahl",
+      "regel": "partikel",
+      "frage": "Welches Wort ist eine Präposition?",
+      "optionen": [
+        "auf",
+        "und",
+        "weil",
+        "schön"
+      ],
+      "richtig": 0,
+      "erklaerung": "„auf“ zeigt den Ort: auf dem Tisch."
+    },
+    {
+      "id": "k2",
+      "typ": "auswahl",
+      "regel": "partikel",
+      "frage": "Welche Konjunktion passt? Ich bleibe drinnen, ___ es regnet.",
+      "optionen": [
+        "weil",
+        "auf",
+        "unter",
+        "sehr"
+      ],
+      "richtig": 0,
+      "erklaerung": "„weil“ verbindet die beiden Sätze und nennt den Grund."
+    },
+    {
+      "id": "k3",
+      "typ": "zuordnen",
+      "regel": "partikel",
+      "frage": "Ordne jedes Wort seiner Wortart zu.",
+      "paare": [
+        [
+          "Tisch",
+          "Nomen"
+        ],
+        [
+          "springen",
+          "Verb"
+        ],
+        [
+          "leise",
+          "Adjektiv"
+        ],
+        [
+          "wir",
+          "Pronomen"
+        ],
+        [
+          "neben",
+          "Präposition"
+        ],
+        [
+          "aber",
+          "Konjunktion"
+        ]
+      ],
+      "erklaerung": "Tipp: Artikel-Probe, ich-Probe, sehr-Probe."
+    }
+  ]
+}

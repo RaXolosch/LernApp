@@ -1,0 +1,217 @@
+{
+  "id": "religion-kirchenjahr-6",
+  "fach": "Religion",
+  "titel": "Feste im Kirchenjahr",
+  "klasse": 6,
+  "merkzettel": "# Das Kirchenjahr\nDas Kirchenjahr erzählt jedes Jahr das Leben Jesu nach – von der Geburt bis Pfingsten.\n\n## Beginn des Kirchenjahres\nDas Kirchenjahr beginnt mit dem 1. Advent. „Advent“ heißt Ankunft: In den vier Wochen vor Weihnachten bereiten sich Christen auf die Ankunft Jesu vor.\n\n**Beispiel:** Vier Adventssonntage, jede Woche eine Kerze mehr.\n\n## Weihnachtszeit\nAn Weihnachten (24./25. Dezember) feiern Christen die Geburt Jesu. Am 6. Januar (Epiphanias, Dreikönigstag) erinnern sie an die Weisen aus dem Morgenland.\n\n**Beispiel:** Die Sterndeuter folgen dem Stern nach Betlehem.\n\n## Passionszeit und Ostern\nDie Fastenzeit beginnt am Aschermittwoch und dauert 40 Tage. Am Palmsonntag zieht Jesus in Jerusalem ein, am Karfreitag stirbt er am Kreuz, an Ostern feiern Christen seine Auferstehung. Ostern ist am ersten Sonntag nach dem ersten Frühlingsvollmond – jedes Jahr an einem anderen Datum.\n\n**Beispiel:** Gründonnerstag: letztes Abendmahl – Karfreitag: Kreuzigung – Ostersonntag: Auferstehung\n\n## Himmelfahrt und Pfingsten\nChristi Himmelfahrt ist 40 Tage nach Ostern (immer an einem Donnerstag): Jesus kehrt zu Gott zurück. Pfingsten ist 50 Tage nach Ostern: Gott sendet den Heiligen Geist. Pfingsten gilt als Geburtstag der Kirche.\n\n**Beispiel:** Pentekoste = griechisch „der fünfzigste Tag“",
+  "regeln": [
+    {
+      "id": "beginn",
+      "titel": "Beginn des Kirchenjahres",
+      "text": "Das Kirchenjahr beginnt mit dem 1. Advent. „Advent“ heißt Ankunft: In den vier Wochen vor Weihnachten bereiten sich Christen auf die Ankunft Jesu vor.",
+      "beispiel": "Vier Adventssonntage, jede Woche eine Kerze mehr."
+    },
+    {
+      "id": "weihnachten",
+      "titel": "Weihnachtszeit",
+      "text": "An Weihnachten (24./25. Dezember) feiern Christen die Geburt Jesu. Am 6. Januar (Epiphanias, Dreikönigstag) erinnern sie an die Weisen aus dem Morgenland.",
+      "beispiel": "Die Sterndeuter folgen dem Stern nach Betlehem."
+    },
+    {
+      "id": "ostern",
+      "titel": "Passionszeit und Ostern",
+      "text": "Die Fastenzeit beginnt am Aschermittwoch und dauert 40 Tage. Am Palmsonntag zieht Jesus in Jerusalem ein, am Karfreitag stirbt er am Kreuz, an Ostern feiern Christen seine Auferstehung. Ostern ist am ersten Sonntag nach dem ersten Frühlingsvollmond – jedes Jahr an einem anderen Datum.",
+      "beispiel": "Gründonnerstag: letztes Abendmahl – Karfreitag: Kreuzigung – Ostersonntag: Auferstehung"
+    },
+    {
+      "id": "pfingsten",
+      "titel": "Himmelfahrt und Pfingsten",
+      "text": "Christi Himmelfahrt ist 40 Tage nach Ostern (immer an einem Donnerstag): Jesus kehrt zu Gott zurück. Pfingsten ist 50 Tage nach Ostern: Gott sendet den Heiligen Geist. Pfingsten gilt als Geburtstag der Kirche.",
+      "beispiel": "Pentekoste = griechisch „der fünfzigste Tag“"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "b1",
+      "typ": "auswahl",
+      "regel": "beginn",
+      "frage": "Womit beginnt das Kirchenjahr?",
+      "optionen": [
+        "mit dem 1. Advent",
+        "am 1. Januar",
+        "mit Ostern",
+        "mit Pfingsten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Kirchenjahr startet schon vier Sonntage vor Weihnachten."
+    },
+    {
+      "id": "b2",
+      "typ": "luecke",
+      "regel": "beginn",
+      "frage": "Das Wort „Advent“ bedeutet übersetzt ___.",
+      "loesungen": [
+        "Ankunft",
+        "die Ankunft"
+      ],
+      "erklaerung": "Vom lateinischen „adventus“ = Ankunft."
+    },
+    {
+      "id": "b3",
+      "typ": "luecke",
+      "regel": "beginn",
+      "frage": "Wie viele Adventssonntage gibt es?",
+      "loesungen": [
+        "4",
+        "vier"
+      ],
+      "erklaerung": "Darum hat der Adventskranz vier Kerzen."
+    },
+    {
+      "id": "w1",
+      "typ": "auswahl",
+      "regel": "weihnachten",
+      "frage": "Was feiern Christen an Weihnachten?",
+      "optionen": [
+        "die Geburt Jesu",
+        "die Auferstehung Jesu",
+        "die Sendung des Heiligen Geistes",
+        "den Einzug in Jerusalem"
+      ],
+      "richtig": 0,
+      "erklaerung": "Weihnachten = Geburt Jesu in Betlehem."
+    },
+    {
+      "id": "w2",
+      "typ": "richtigfalsch",
+      "regel": "weihnachten",
+      "aussage": "Am 6. Januar wird an die Weisen aus dem Morgenland (Heilige Drei Könige) erinnert.",
+      "richtig": true,
+      "erklaerung": "Dieser Tag heißt Epiphanias oder Dreikönigstag."
+    },
+    {
+      "id": "o1",
+      "typ": "ordnen",
+      "regel": "ostern",
+      "frage": "Ordne die Feste in der Reihenfolge des Kirchenjahres.",
+      "teile": [
+        "1. Advent",
+        "Weihnachten",
+        "Aschermittwoch",
+        "Karfreitag",
+        "Ostern",
+        "Pfingsten"
+      ],
+      "erklaerung": "Von der Vorbereitung auf die Geburt bis zur Sendung des Heiligen Geistes."
+    },
+    {
+      "id": "o2",
+      "typ": "zuordnen",
+      "regel": "ostern",
+      "frage": "Ordne jedem Fest seine Bedeutung zu.",
+      "paare": [
+        [
+          "Weihnachten",
+          "Geburt Jesu"
+        ],
+        [
+          "Karfreitag",
+          "Tod Jesu am Kreuz"
+        ],
+        [
+          "Ostern",
+          "Auferstehung Jesu"
+        ],
+        [
+          "Christi Himmelfahrt",
+          "Jesus kehrt zu Gott zurück"
+        ],
+        [
+          "Pfingsten",
+          "Sendung des Heiligen Geistes"
+        ]
+      ],
+      "erklaerung": "Die Feste erzählen das Leben Jesu der Reihe nach."
+    },
+    {
+      "id": "o3",
+      "typ": "luecke",
+      "regel": "ostern",
+      "frage": "Wie viele Tage dauert die Fastenzeit?",
+      "loesungen": [
+        "40",
+        "vierzig"
+      ],
+      "erklaerung": "Wie die 40 Tage, die Jesus in der Wüste fastete. (Die Sonntage werden nicht mitgezählt.)"
+    },
+    {
+      "id": "o4",
+      "typ": "auswahl",
+      "regel": "ostern",
+      "frage": "Mit welchem Tag beginnt die Fastenzeit?",
+      "optionen": [
+        "Aschermittwoch",
+        "Gründonnerstag",
+        "Palmsonntag",
+        "Rosenmontag"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am Aschermittwoch endet der Karneval, die Fastenzeit beginnt."
+    },
+    {
+      "id": "o5",
+      "typ": "richtigfalsch",
+      "regel": "ostern",
+      "aussage": "Ostern ist jedes Jahr am gleichen Datum.",
+      "richtig": false,
+      "erklaerung": "Ostern ist am ersten Sonntag nach dem ersten Frühlingsvollmond – das Datum wechselt."
+    },
+    {
+      "id": "o6",
+      "typ": "auswahl",
+      "regel": "ostern",
+      "frage": "Welcher Tag erinnert an den Einzug Jesu in Jerusalem?",
+      "optionen": [
+        "Palmsonntag",
+        "Pfingsten",
+        "Erntedank",
+        "Reformationstag"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Menschen jubelten Jesus mit Palmzweigen zu."
+    },
+    {
+      "id": "p1",
+      "typ": "luecke",
+      "regel": "pfingsten",
+      "frage": "Pfingsten feiert man ___ Tage nach Ostern.",
+      "loesungen": [
+        "50",
+        "fünfzig"
+      ],
+      "erklaerung": "Pentekoste heißt „der fünfzigste Tag“."
+    },
+    {
+      "id": "p2",
+      "typ": "richtigfalsch",
+      "regel": "pfingsten",
+      "aussage": "Pfingsten gilt als „Geburtstag der Kirche“.",
+      "richtig": true,
+      "erklaerung": "Nach der Sendung des Heiligen Geistes begannen die Jünger zu predigen – die erste Gemeinde entstand."
+    },
+    {
+      "id": "p3",
+      "typ": "auswahl",
+      "regel": "pfingsten",
+      "frage": "An welchem Wochentag ist Christi Himmelfahrt?",
+      "optionen": [
+        "Donnerstag",
+        "Sonntag",
+        "Freitag",
+        "Montag"
+      ],
+      "richtig": 0,
+      "erklaerung": "40 Tage nach Ostersonntag fällt immer auf einen Donnerstag."
+    }
+  ]
+}

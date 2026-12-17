@@ -1,0 +1,246 @@
+{
+  "id": "biologie-wirbeltiere-6",
+  "fach": "Biologie",
+  "titel": "Wirbeltiere",
+  "klasse": 6,
+  "merkzettel": "# Wirbeltiere\nFische, Amphibien, Reptilien, Vögel und Säugetiere – woran erkennt man sie?\n\n## Die fünf Wirbeltierklassen\nWirbeltiere haben eine Wirbelsäule und ein Innenskelett aus Knochen. Es gibt fünf Klassen: Fische, Amphibien (Lurche), Reptilien (Kriechtiere), Vögel und Säugetiere.\n\n**Beispiel:** Forelle, Frosch, Eidechse, Amsel, Hund\n\n**Merkspruch:** Fische Amphibien Reptilien Vögel Säuger – „Fünf Arten reisen viel sicher“.\n\n## Haut und Atmung\nFische: Schuppen mit Schleim, Kiemen. Amphibien: feuchte, nackte Haut; Larven atmen mit Kiemen, erwachsene Tiere mit Lunge und Haut. Reptilien: trockene Hornschuppen, Lunge. Vögel: Federn, Lunge. Säugetiere: Haare/Fell, Lunge.\n\n**Beispiel:** Kaulquappe: Kiemen – Frosch: Lunge und Haut\n\n## Gleichwarm und wechselwarm\nVögel und Säugetiere sind gleichwarm: Ihr Körper hält die Temperatur selbst gleich. Fische, Amphibien und Reptilien sind wechselwarm: Ihre Körpertemperatur richtet sich nach der Umgebung. Im Winter fallen sie in Kältestarre.\n\n**Beispiel:** Eidechse in Kältestarre, Igel im Winterschlaf\n\n## Fortpflanzung\nFische und Amphibien legen viele Eier ohne Schale ins Wasser (Laich). Reptilien und Vögel legen Eier mit Schale an Land. Säugetiere bringen ihre Jungen lebend zur Welt und säugen sie mit Milch.\n\n**Beispiel:** Frosch: Laich im Teich – Huhn: Ei mit Kalkschale – Katze: lebende Junge",
+  "regeln": [
+    {
+      "id": "klassen",
+      "titel": "Die fünf Wirbeltierklassen",
+      "text": "Wirbeltiere haben eine Wirbelsäule und ein Innenskelett aus Knochen. Es gibt fünf Klassen: Fische, Amphibien (Lurche), Reptilien (Kriechtiere), Vögel und Säugetiere.",
+      "beispiel": "Forelle, Frosch, Eidechse, Amsel, Hund",
+      "merkspruch": "Fische Amphibien Reptilien Vögel Säuger – „Fünf Arten reisen viel sicher“."
+    },
+    {
+      "id": "merkmale",
+      "titel": "Haut und Atmung",
+      "text": "Fische: Schuppen mit Schleim, Kiemen. Amphibien: feuchte, nackte Haut; Larven atmen mit Kiemen, erwachsene Tiere mit Lunge und Haut. Reptilien: trockene Hornschuppen, Lunge. Vögel: Federn, Lunge. Säugetiere: Haare/Fell, Lunge.",
+      "beispiel": "Kaulquappe: Kiemen – Frosch: Lunge und Haut"
+    },
+    {
+      "id": "temperatur",
+      "titel": "Gleichwarm und wechselwarm",
+      "text": "Vögel und Säugetiere sind gleichwarm: Ihr Körper hält die Temperatur selbst gleich. Fische, Amphibien und Reptilien sind wechselwarm: Ihre Körpertemperatur richtet sich nach der Umgebung. Im Winter fallen sie in Kältestarre.",
+      "beispiel": "Eidechse in Kältestarre, Igel im Winterschlaf"
+    },
+    {
+      "id": "fortpflanzung",
+      "titel": "Fortpflanzung",
+      "text": "Fische und Amphibien legen viele Eier ohne Schale ins Wasser (Laich). Reptilien und Vögel legen Eier mit Schale an Land. Säugetiere bringen ihre Jungen lebend zur Welt und säugen sie mit Milch.",
+      "beispiel": "Frosch: Laich im Teich – Huhn: Ei mit Kalkschale – Katze: lebende Junge"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "w1",
+      "typ": "auswahl",
+      "regel": "klassen",
+      "frage": "Welches Tier ist KEIN Wirbeltier?",
+      "optionen": [
+        "Frosch",
+        "Regenwurm",
+        "Hai",
+        "Taube"
+      ],
+      "richtig": 1,
+      "erklaerung": "Der Regenwurm hat keine Wirbelsäule – er ist ein wirbelloses Tier."
+    },
+    {
+      "id": "w2",
+      "typ": "zuordnen",
+      "regel": "klassen",
+      "frage": "Ordne jedes Tier seiner Wirbeltierklasse zu.",
+      "paare": [
+        [
+          "Forelle",
+          "Fisch"
+        ],
+        [
+          "Molch",
+          "Amphibium"
+        ],
+        [
+          "Eidechse",
+          "Reptil"
+        ],
+        [
+          "Pinguin",
+          "Vogel"
+        ],
+        [
+          "Fledermaus",
+          "Säugetier"
+        ]
+      ],
+      "erklaerung": "Pinguine haben Federn und sind Vögel, Fledermäuse säugen ihre Jungen und sind Säugetiere."
+    },
+    {
+      "id": "w3",
+      "typ": "richtigfalsch",
+      "regel": "klassen",
+      "aussage": "Der Wal ist ein Fisch, weil er im Wasser lebt.",
+      "richtig": false,
+      "erklaerung": "Wale atmen mit Lungen und säugen ihre Jungen – sie sind Säugetiere."
+    },
+    {
+      "id": "w4",
+      "typ": "luecke",
+      "regel": "klassen",
+      "frage": "Wie viele Klassen von Wirbeltieren gibt es?",
+      "loesungen": [
+        "5",
+        "fünf"
+      ],
+      "erklaerung": "Fische, Amphibien, Reptilien, Vögel, Säugetiere."
+    },
+    {
+      "id": "m1",
+      "typ": "auswahl",
+      "regel": "merkmale",
+      "frage": "Welche Körperbedeckung haben Reptilien?",
+      "optionen": [
+        "Federn",
+        "trockene Hornschuppen",
+        "feuchte, nackte Haut",
+        "Haare"
+      ],
+      "richtig": 1,
+      "erklaerung": "Reptilien wie Eidechsen haben trockene Hornschuppen."
+    },
+    {
+      "id": "m2",
+      "typ": "auswahl",
+      "regel": "merkmale",
+      "frage": "Womit atmet eine Kaulquappe?",
+      "optionen": [
+        "mit Kiemen",
+        "mit Lungen",
+        "nur über die Haut",
+        "gar nicht"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Larve lebt im Wasser und atmet mit Kiemen. Erst der Frosch hat Lungen."
+    },
+    {
+      "id": "m3",
+      "typ": "zuordnen",
+      "regel": "merkmale",
+      "frage": "Ordne jeder Klasse ihre Körperbedeckung zu.",
+      "paare": [
+        [
+          "Fische",
+          "Schuppen mit Schleim"
+        ],
+        [
+          "Amphibien",
+          "feuchte, nackte Haut"
+        ],
+        [
+          "Reptilien",
+          "trockene Hornschuppen"
+        ],
+        [
+          "Vögel",
+          "Federn"
+        ],
+        [
+          "Säugetiere",
+          "Haare oder Fell"
+        ]
+      ],
+      "erklaerung": "Die Haut verrät viel über die Lebensweise."
+    },
+    {
+      "id": "m4",
+      "typ": "auswahl",
+      "regel": "merkmale",
+      "frage": "Welche Wirbeltiere atmen ihr ganzes Leben lang mit Kiemen?",
+      "optionen": [
+        "Fische",
+        "Amphibien",
+        "Reptilien",
+        "Wale"
+      ],
+      "richtig": 0,
+      "erklaerung": "Nur Fische. Amphibien haben Kiemen nur als Larve."
+    },
+    {
+      "id": "t1",
+      "typ": "richtigfalsch",
+      "regel": "temperatur",
+      "aussage": "Vögel sind gleichwarm.",
+      "richtig": true,
+      "erklaerung": "Vögel und Säugetiere halten ihre Körpertemperatur selbst gleich."
+    },
+    {
+      "id": "t2",
+      "typ": "auswahl",
+      "regel": "temperatur",
+      "frage": "Warum fallen Eidechsen im Winter in Kältestarre?",
+      "optionen": [
+        "Sie sind wechselwarm – ihre Körpertemperatur sinkt mit der Umgebung.",
+        "Sie sind gleichwarm.",
+        "Sie haben keine Knochen.",
+        "Sie halten Winterschlaf wie der Igel."
+      ],
+      "richtig": 0,
+      "erklaerung": "Wechselwarme Tiere werden bei Kälte starr. Der Igel ist gleichwarm und hält Winterschlaf."
+    },
+    {
+      "id": "t3",
+      "typ": "richtigfalsch",
+      "regel": "temperatur",
+      "aussage": "Ein Frosch kann seine Körpertemperatur selbst gleich halten.",
+      "richtig": false,
+      "erklaerung": "Frösche sind Amphibien und damit wechselwarm."
+    },
+    {
+      "id": "f1",
+      "typ": "auswahl",
+      "regel": "fortpflanzung",
+      "frage": "Welche Tiere legen Eier mit einer festen Kalkschale?",
+      "optionen": [
+        "Vögel",
+        "Fische",
+        "Amphibien",
+        "Säugetiere"
+      ],
+      "richtig": 0,
+      "erklaerung": "Vogeleier haben eine Kalkschale. Reptilieneier haben eine ledrige Schale."
+    },
+    {
+      "id": "f2",
+      "typ": "richtigfalsch",
+      "regel": "fortpflanzung",
+      "aussage": "Alle Säugetiere säugen ihre Jungen mit Milch.",
+      "richtig": true,
+      "erklaerung": "Daher kommt der Name Säugetier."
+    },
+    {
+      "id": "f3",
+      "typ": "luecke",
+      "regel": "fortpflanzung",
+      "frage": "Wie nennt man die Eier von Fröschen und Fischen?",
+      "loesungen": [
+        "Laich",
+        "der Laich"
+      ],
+      "erklaerung": "Laich wird ins Wasser gelegt und hat keine Schale."
+    },
+    {
+      "id": "f4",
+      "typ": "auswahl",
+      "regel": "fortpflanzung",
+      "frage": "Wo legen Amphibien ihre Eier ab?",
+      "optionen": [
+        "im Wasser",
+        "in Nestern auf Bäumen",
+        "im trockenen Sand",
+        "Sie legen keine Eier."
+      ],
+      "richtig": 0,
+      "erklaerung": "Amphibien-Eier brauchen Wasser, sonst trocknen sie aus."
+    }
+  ]
+}

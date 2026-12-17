@@ -1,0 +1,247 @@
+{
+  "id": "latein-erste-schritte-6",
+  "fach": "Latein",
+  "titel": "Erste Schritte: esse, Verben, a-/o-Deklination",
+  "klasse": 6,
+  "merkzettel": "# Erste Schritte in Latein\nIm Lateinischen verraten die Endungen fast alles: wer etwas tut und wen es trifft.\n\n## esse (sein)\nsum (ich bin), es (du bist), est (er/sie/es ist), sumus (wir sind), estis (ihr seid), sunt (sie sind).\n\n**Beispiel:** Marcus amicus est. – Marcus ist ein Freund.\n\n## Verben im Präsens\nDie Endung zeigt die Person: -o (ich), -s (du), -t (er/sie/es), -mus (wir), -tis (ihr), -nt (sie). Ein eigenes Wort für „ich“ oder „du“ braucht man meist nicht.\n\n**Beispiel:** voco, vocas, vocat, vocamus, vocatis, vocant (rufen)\n\n**Merkspruch:** o – s – t – mus – tis – nt\n\n## a-Deklination\nNomen der a-Deklination sind meist weiblich. Nominativ Singular -a, Akkusativ Singular -am, Nominativ Plural -ae, Akkusativ Plural -as.\n\n**Beispiel:** puella – puellam – puellae – puellas (Mädchen)\n\n## o-Deklination\nNomen auf -us sind meist männlich: Nominativ Singular -us, Akkusativ Singular -um, Nominativ Plural -i, Akkusativ Plural -os. Neutra auf -um haben im Nominativ und Akkusativ Plural -a.\n\n**Beispiel:** amicus – amicum – amici – amicos; templum – templa\n\n## Wer tut was?\nDas Subjekt steht im Nominativ (Wer?), das Objekt im Akkusativ (Wen?). Die Endungen zeigen, wer wen – nicht die Reihenfolge. Das Prädikat steht oft am Ende.\n\n**Beispiel:** Puellam amicus vocat. – Der Freund ruft das Mädchen.",
+  "regeln": [
+    {
+      "id": "esse",
+      "titel": "esse (sein)",
+      "text": "sum (ich bin), es (du bist), est (er/sie/es ist), sumus (wir sind), estis (ihr seid), sunt (sie sind).",
+      "beispiel": "Marcus amicus est. – Marcus ist ein Freund."
+    },
+    {
+      "id": "verb",
+      "titel": "Verben im Präsens",
+      "text": "Die Endung zeigt die Person: -o (ich), -s (du), -t (er/sie/es), -mus (wir), -tis (ihr), -nt (sie). Ein eigenes Wort für „ich“ oder „du“ braucht man meist nicht.",
+      "beispiel": "voco, vocas, vocat, vocamus, vocatis, vocant (rufen)",
+      "merkspruch": "o – s – t – mus – tis – nt"
+    },
+    {
+      "id": "adekl",
+      "titel": "a-Deklination",
+      "text": "Nomen der a-Deklination sind meist weiblich. Nominativ Singular -a, Akkusativ Singular -am, Nominativ Plural -ae, Akkusativ Plural -as.",
+      "beispiel": "puella – puellam – puellae – puellas (Mädchen)"
+    },
+    {
+      "id": "odekl",
+      "titel": "o-Deklination",
+      "text": "Nomen auf -us sind meist männlich: Nominativ Singular -us, Akkusativ Singular -um, Nominativ Plural -i, Akkusativ Plural -os. Neutra auf -um haben im Nominativ und Akkusativ Plural -a.",
+      "beispiel": "amicus – amicum – amici – amicos; templum – templa"
+    },
+    {
+      "id": "kasus",
+      "titel": "Wer tut was?",
+      "text": "Das Subjekt steht im Nominativ (Wer?), das Objekt im Akkusativ (Wen?). Die Endungen zeigen, wer wen – nicht die Reihenfolge. Das Prädikat steht oft am Ende.",
+      "beispiel": "Puellam amicus vocat. – Der Freund ruft das Mädchen."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "e1",
+      "typ": "luecke",
+      "regel": "esse",
+      "frage": "Übersetze ins Lateinische: „ich bin“",
+      "loesungen": [
+        "sum"
+      ],
+      "erklaerung": "sum = ich bin."
+    },
+    {
+      "id": "e2",
+      "typ": "luecke",
+      "regel": "esse",
+      "frage": "Übersetze ins Lateinische: „sie sind“",
+      "loesungen": [
+        "sunt"
+      ],
+      "erklaerung": "sunt = sie sind."
+    },
+    {
+      "id": "e3",
+      "typ": "zuordnen",
+      "regel": "esse",
+      "frage": "Verbinde die Formen von „esse“ mit der Übersetzung.",
+      "paare": [
+        [
+          "sum",
+          "ich bin"
+        ],
+        [
+          "es",
+          "du bist"
+        ],
+        [
+          "est",
+          "er/sie/es ist"
+        ],
+        [
+          "sumus",
+          "wir sind"
+        ],
+        [
+          "estis",
+          "ihr seid"
+        ],
+        [
+          "sunt",
+          "sie sind"
+        ]
+      ],
+      "erklaerung": "esse ist unregelmäßig – auswendig lernen lohnt sich."
+    },
+    {
+      "id": "v1",
+      "typ": "auswahl",
+      "regel": "verb",
+      "frage": "Was bedeutet „vocamus“?",
+      "optionen": [
+        "wir rufen",
+        "ihr ruft",
+        "sie rufen",
+        "ich rufe"
+      ],
+      "richtig": 0,
+      "erklaerung": "Endung -mus = wir."
+    },
+    {
+      "id": "v2",
+      "typ": "luecke",
+      "regel": "verb",
+      "frage": "Welche Endung zeigt die 3. Person Plural (sie)?",
+      "loesungen": [
+        "-nt",
+        "nt"
+      ],
+      "erklaerung": "vocant = sie rufen."
+    },
+    {
+      "id": "v3",
+      "typ": "richtigfalsch",
+      "regel": "verb",
+      "aussage": "Im Lateinischen braucht man meist kein eigenes Wort für „ich“ oder „du“ – die Endung zeigt die Person.",
+      "richtig": true,
+      "erklaerung": "voco heißt schon „ich rufe“."
+    },
+    {
+      "id": "a1",
+      "typ": "auswahl",
+      "regel": "adekl",
+      "frage": "Welche Form ist der Akkusativ Singular von „amica“ (Freundin)?",
+      "optionen": [
+        "amicam",
+        "amicae",
+        "amicas",
+        "amica"
+      ],
+      "richtig": 0,
+      "erklaerung": "a-Deklination: Akkusativ Singular auf -am."
+    },
+    {
+      "id": "a2",
+      "typ": "luecke",
+      "regel": "adekl",
+      "frage": "Wie heißt der Nominativ Plural von „puella“ (Mädchen)?",
+      "loesungen": [
+        "puellae"
+      ],
+      "erklaerung": "Nominativ Plural der a-Deklination: -ae."
+    },
+    {
+      "id": "o1",
+      "typ": "auswahl",
+      "regel": "odekl",
+      "frage": "Welche Form ist der Nominativ Plural von „amicus“?",
+      "optionen": [
+        "amici",
+        "amicos",
+        "amicum",
+        "amicus"
+      ],
+      "richtig": 0,
+      "erklaerung": "o-Deklination: Nominativ Plural auf -i."
+    },
+    {
+      "id": "o2",
+      "typ": "luecke",
+      "regel": "odekl",
+      "frage": "Wie heißt der Akkusativ Singular von „servus“ (Sklave)?",
+      "loesungen": [
+        "servum"
+      ],
+      "erklaerung": "Akkusativ Singular der o-Deklination: -um."
+    },
+    {
+      "id": "o3",
+      "typ": "zuordnen",
+      "regel": "odekl",
+      "frage": "Ordne die Formen von „dominus“ (Herr) zu.",
+      "paare": [
+        [
+          "Nominativ Singular",
+          "dominus"
+        ],
+        [
+          "Akkusativ Singular",
+          "dominum"
+        ],
+        [
+          "Nominativ Plural",
+          "domini"
+        ],
+        [
+          "Akkusativ Plural",
+          "dominos"
+        ]
+      ],
+      "erklaerung": "-us, -um, -i, -os."
+    },
+    {
+      "id": "o4",
+      "typ": "luecke",
+      "regel": "odekl",
+      "frage": "Wie heißt der Nominativ Plural von „templum“ (Tempel)?",
+      "loesungen": [
+        "templa"
+      ],
+      "erklaerung": "Neutra auf -um haben im Plural -a."
+    },
+    {
+      "id": "k1",
+      "typ": "auswahl",
+      "regel": "kasus",
+      "frage": "Übersetze: „Amicus puellam vocat.“",
+      "optionen": [
+        "Der Freund ruft das Mädchen.",
+        "Das Mädchen ruft den Freund.",
+        "Die Freunde rufen das Mädchen.",
+        "Der Freund ruft die Mädchen."
+      ],
+      "richtig": 0,
+      "erklaerung": "amicus = Nominativ (wer?), puellam = Akkusativ Singular (wen?)."
+    },
+    {
+      "id": "k2",
+      "typ": "auswahl",
+      "regel": "kasus",
+      "frage": "Woran erkennst du in „Puellam servus videt“, wer wen sieht?",
+      "optionen": [
+        "an den Endungen: servus ist Nominativ, puellam Akkusativ",
+        "an der Reihenfolge der Wörter",
+        "an den Großbuchstaben",
+        "gar nicht"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Sklave sieht das Mädchen – auch wenn puellam vorne steht."
+    },
+    {
+      "id": "k3",
+      "typ": "richtigfalsch",
+      "regel": "kasus",
+      "aussage": "Das Subjekt steht im Akkusativ.",
+      "richtig": false,
+      "erklaerung": "Das Subjekt steht im Nominativ, das Objekt im Akkusativ."
+    }
+  ]
+}

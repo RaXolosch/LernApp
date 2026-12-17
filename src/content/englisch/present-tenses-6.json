@@ -1,0 +1,228 @@
+{
+  "id": "englisch-present-tenses-6",
+  "fach": "Englisch",
+  "titel": "Simple present & present progressive",
+  "klasse": 6,
+  "merkzettel": "# Simple present & present progressive\nImmer wieder (simple present) oder gerade jetzt (present progressive)? Achte auf die Signalwörter!\n\n## Simple present\nDas simple present benutzt du für Gewohnheiten und Dinge, die regelmäßig passieren. Bei he/she/it kommt ein -s ans Verb. Verneinung: don't / doesn't + Grundform.\n\n**Beispiel:** She plays tennis every Monday. He doesn't like fish.\n\n**Merkspruch:** He, she, it – das -s muss mit!\n\n## Present progressive\nDas present progressive benutzt du für Dinge, die gerade jetzt passieren: am/is/are + Verb mit -ing. Signalwörter: now, at the moment, Look!, Listen!\n\n**Beispiel:** Look! The dog is running.\n\n## Fragen bilden\nSimple present: Do/Does + Subjekt + Grundform. Bei he/she/it: Does – das Verb bekommt dann kein -s. Present progressive: Am/Is/Are + Subjekt + -ing.\n\n**Beispiel:** Does she live in London? – Are you listening?\n\n## -ing richtig schreiben\nStummes -e fällt weg (make → making). Nach kurzem betontem Vokal wird der letzte Mitlaut verdoppelt (swim → swimming). -ie wird zu -y (lie → lying).\n\n**Beispiel:** write → writing, sit → sitting",
+  "regeln": [
+    {
+      "id": "simple",
+      "titel": "Simple present",
+      "text": "Das simple present benutzt du für Gewohnheiten und Dinge, die regelmäßig passieren. Bei he/she/it kommt ein -s ans Verb. Verneinung: don't / doesn't + Grundform.",
+      "beispiel": "She plays tennis every Monday. He doesn't like fish.",
+      "merkspruch": "He, she, it – das -s muss mit!"
+    },
+    {
+      "id": "progressive",
+      "titel": "Present progressive",
+      "text": "Das present progressive benutzt du für Dinge, die gerade jetzt passieren: am/is/are + Verb mit -ing. Signalwörter: now, at the moment, Look!, Listen!",
+      "beispiel": "Look! The dog is running."
+    },
+    {
+      "id": "fragen",
+      "titel": "Fragen bilden",
+      "text": "Simple present: Do/Does + Subjekt + Grundform. Bei he/she/it: Does – das Verb bekommt dann kein -s. Present progressive: Am/Is/Are + Subjekt + -ing.",
+      "beispiel": "Does she live in London? – Are you listening?"
+    },
+    {
+      "id": "ing",
+      "titel": "-ing richtig schreiben",
+      "text": "Stummes -e fällt weg (make → making). Nach kurzem betontem Vokal wird der letzte Mitlaut verdoppelt (swim → swimming). -ie wird zu -y (lie → lying).",
+      "beispiel": "write → writing, sit → sitting"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "s1",
+      "typ": "luecke",
+      "regel": "simple",
+      "frage": "My sister ___ (play) tennis every Monday.",
+      "loesungen": [
+        "plays"
+      ],
+      "erklaerung": "every Monday = regelmäßig → simple present. she → -s: plays."
+    },
+    {
+      "id": "s2",
+      "typ": "luecke",
+      "regel": "simple",
+      "frage": "He ___ (go) to school by bus.",
+      "loesungen": [
+        "goes"
+      ],
+      "erklaerung": "go → goes (bei he/she/it nach o: -es)."
+    },
+    {
+      "id": "s3",
+      "typ": "luecke",
+      "regel": "simple",
+      "frage": "Tom ___ (not like) fish.",
+      "loesungen": [
+        "doesn't like",
+        "does not like"
+      ],
+      "erklaerung": "Tom = he → doesn't + Grundform: doesn't like."
+    },
+    {
+      "id": "s4",
+      "typ": "auswahl",
+      "regel": "simple",
+      "frage": "Which word is a signal word for the simple present?",
+      "optionen": [
+        "now",
+        "usually",
+        "at the moment",
+        "Look!"
+      ],
+      "richtig": 1,
+      "erklaerung": "„usually“ (normalerweise) zeigt eine Gewohnheit."
+    },
+    {
+      "id": "p1",
+      "typ": "luecke",
+      "regel": "progressive",
+      "frage": "Look! The dog ___ (run) after the cat.",
+      "loesungen": [
+        "is running",
+        "'s running"
+      ],
+      "erklaerung": "Look! = gerade jetzt → is + running."
+    },
+    {
+      "id": "p2",
+      "typ": "luecke",
+      "regel": "progressive",
+      "frage": "Psst! The baby ___ (sleep) right now.",
+      "loesungen": [
+        "is sleeping",
+        "'s sleeping"
+      ],
+      "erklaerung": "right now → present progressive: is sleeping."
+    },
+    {
+      "id": "p3",
+      "typ": "auswahl",
+      "regel": "progressive",
+      "frage": "Which sentence is correct?",
+      "optionen": [
+        "I am reading a book now.",
+        "I reading a book now.",
+        "I am read a book now.",
+        "I reads a book now."
+      ],
+      "richtig": 0,
+      "erklaerung": "am + reading – beide Teile müssen da sein."
+    },
+    {
+      "id": "p4",
+      "typ": "richtigfalsch",
+      "regel": "progressive",
+      "aussage": "In the sentence „We are watching TV at the moment.“ the present progressive is correct.",
+      "richtig": true,
+      "erklaerung": "at the moment → present progressive: are watching."
+    },
+    {
+      "id": "m1",
+      "typ": "auswahl",
+      "regel": "simple",
+      "frage": "Every morning she ___ breakfast at 7.",
+      "optionen": [
+        "has",
+        "is having"
+      ],
+      "richtig": 0,
+      "erklaerung": "Every morning = Gewohnheit → simple present."
+    },
+    {
+      "id": "m2",
+      "typ": "auswahl",
+      "regel": "progressive",
+      "frage": "Be quiet! Dad ___ on the phone.",
+      "optionen": [
+        "talks",
+        "is talking"
+      ],
+      "richtig": 1,
+      "erklaerung": "Be quiet! – es passiert gerade jetzt."
+    },
+    {
+      "id": "f1",
+      "typ": "luecke",
+      "regel": "fragen",
+      "frage": "___ your brother play the guitar?",
+      "loesungen": [
+        "Does"
+      ],
+      "erklaerung": "your brother = he → Does. Das Verb bleibt in der Grundform: play."
+    },
+    {
+      "id": "f2",
+      "typ": "luecke",
+      "regel": "fragen",
+      "frage": "___ you listening to me?",
+      "loesungen": [
+        "Are"
+      ],
+      "erklaerung": "listening = -ing-Form → Are you …?"
+    },
+    {
+      "id": "f3",
+      "typ": "ordnen",
+      "regel": "fragen",
+      "frage": "Put the words in the right order.",
+      "teile": [
+        "Does",
+        "she",
+        "live",
+        "in",
+        "London?"
+      ],
+      "erklaerung": "Does + she + Grundform live + Rest."
+    },
+    {
+      "id": "i1",
+      "typ": "luecke",
+      "regel": "ing",
+      "frage": "Write the -ing form of „swim“.",
+      "loesungen": [
+        "swimming"
+      ],
+      "erklaerung": "Kurzer Vokal vor m → m verdoppeln: swimming."
+    },
+    {
+      "id": "i2",
+      "typ": "luecke",
+      "regel": "ing",
+      "frage": "Write the -ing form of „write“.",
+      "loesungen": [
+        "writing"
+      ],
+      "erklaerung": "Stummes -e fällt weg: writing."
+    },
+    {
+      "id": "i3",
+      "typ": "zuordnen",
+      "regel": "ing",
+      "frage": "Match the verbs and their -ing forms.",
+      "paare": [
+        [
+          "make",
+          "making"
+        ],
+        [
+          "sit",
+          "sitting"
+        ],
+        [
+          "lie",
+          "lying"
+        ],
+        [
+          "play",
+          "playing"
+        ]
+      ],
+      "erklaerung": "make: -e fällt weg; sit: t verdoppeln; lie: ie → y; play: einfach -ing."
+    }
+  ]
+}

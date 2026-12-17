@@ -318,6 +318,13 @@ Jedes Fach bekommt einen Grundstock an Fragen und Aufgaben, der den Stoff der 7.
 - [ ] Nebenfächer nach Bedarf
 - [ ] `scripts/check-content.ts` erweitern: Mindestanzahl Aufgaben pro Thema prüfen
 
+**Klasse 6, Gymnasium Niedersachsen (Probemodule, 17.12.2026):** je ein Modul mit 12–16 Aufgaben zu einem Kernthema aus dem Kerncurriculum (`material/kerncurriculum-niedersachsen/`): Deutsch (Wortarten), Mathe (Brüche), Englisch (simple present / present progressive), Biologie (Wirbeltiere), Erdkunde (Orientierung), Geschichte (Rom), Religion (Kirchenjahr), Werte und Normen, Kunst (Farbenlehre), Französisch, Spanisch, Latein (erste Schritte). Musik gab es schon.
+
+- [ ] Rückmeldung vom Kind der 6. Klasse abwarten: passen Themen und Schwierigkeit?
+- [ ] Zweite Fremdsprache klären (Französisch, Spanisch oder Latein) und dort nach dem Schulbuch weitermachen
+- [ ] Module auf 30–50 Aufgaben ausbauen
+- [ ] Filter nach Bundesland/Schulform: Im Moment sieht jedes Profil der Klasse 6 diese Module, egal welches Bundesland
+
 ## 16. Fotofunktion: Lernzettel fotografieren → Aufgaben
 
 **Idee:** Das Kind fotografiert am iPad oder Handy selbst Arbeitsblätter, Hefteinträge oder Buchseiten. Daraus macht die App sofort ein Lern-Modul mit Merkzettel, Regeln, Übungsaufgaben und Probearbeit, und hängt es an die passende Klassenarbeit.

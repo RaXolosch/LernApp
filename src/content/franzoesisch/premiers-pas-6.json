@@ -1,0 +1,223 @@
+{
+  "id": "franzoesisch-premiers-pas-6",
+  "fach": "Französisch",
+  "titel": "Premiers pas: être, avoir, Artikel",
+  "klasse": 6,
+  "merkzettel": "# Premiers pas\nDie ersten Bausteine: sein, haben, der/die/das und sich vorstellen. Akzente (é, è, ê, à) gehören zum Wort – auf dem iPad den Buchstaben lange drücken.\n\n## être (sein)\nje suis, tu es, il/elle/on est, nous sommes, vous êtes, ils/elles sont.\n\n**Beispiel:** Je suis en sixième. – Nous sommes amis.\n\n## avoir (haben)\nj'ai, tu as, il/elle/on a, nous avons, vous avez, ils/elles ont. Das Alter sagt man mit avoir: J'ai onze ans.\n\n**Beispiel:** Tu as un frère ? – J'ai onze ans.\n\n**Merkspruch:** Im Französischen „hat“ man sein Alter.\n\n## Artikel\nBestimmter Artikel: le (männlich), la (weiblich), l' (vor Vokal oder stummem h), les (Plural). Unbestimmter Artikel: un (männlich), une (weiblich), des (Plural).\n\n**Beispiel:** le livre, la maison, l'école, les amis – un garçon, une fille\n\n## Sich vorstellen\nJe m'appelle … (Ich heiße …). J'habite à … (Ich wohne in …). Comment tu t'appelles ? (Wie heißt du?) Ça va ? (Wie geht's?)\n\n**Beispiel:** Salut ! Je m'appelle Paul. J'habite à Paris.",
+  "regeln": [
+    {
+      "id": "etre",
+      "titel": "être (sein)",
+      "text": "je suis, tu es, il/elle/on est, nous sommes, vous êtes, ils/elles sont.",
+      "beispiel": "Je suis en sixième. – Nous sommes amis."
+    },
+    {
+      "id": "avoir",
+      "titel": "avoir (haben)",
+      "text": "j'ai, tu as, il/elle/on a, nous avons, vous avez, ils/elles ont. Das Alter sagt man mit avoir: J'ai onze ans.",
+      "beispiel": "Tu as un frère ? – J'ai onze ans.",
+      "merkspruch": "Im Französischen „hat“ man sein Alter."
+    },
+    {
+      "id": "artikel",
+      "titel": "Artikel",
+      "text": "Bestimmter Artikel: le (männlich), la (weiblich), l' (vor Vokal oder stummem h), les (Plural). Unbestimmter Artikel: un (männlich), une (weiblich), des (Plural).",
+      "beispiel": "le livre, la maison, l'école, les amis – un garçon, une fille"
+    },
+    {
+      "id": "vorstellen",
+      "titel": "Sich vorstellen",
+      "text": "Je m'appelle … (Ich heiße …). J'habite à … (Ich wohne in …). Comment tu t'appelles ? (Wie heißt du?) Ça va ? (Wie geht's?)",
+      "beispiel": "Salut ! Je m'appelle Paul. J'habite à Paris."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "e1",
+      "typ": "luecke",
+      "regel": "etre",
+      "frage": "Je ___ (être) en sixième.",
+      "loesungen": [
+        "suis"
+      ],
+      "erklaerung": "je → suis."
+    },
+    {
+      "id": "e2",
+      "typ": "luecke",
+      "regel": "etre",
+      "frage": "Nous ___ (être) amis.",
+      "loesungen": [
+        "sommes"
+      ],
+      "erklaerung": "nous → sommes."
+    },
+    {
+      "id": "e3",
+      "typ": "zuordnen",
+      "regel": "etre",
+      "frage": "Verbinde die Formen von „être“.",
+      "paare": [
+        [
+          "je",
+          "suis"
+        ],
+        [
+          "tu",
+          "es"
+        ],
+        [
+          "il",
+          "est"
+        ],
+        [
+          "nous",
+          "sommes"
+        ],
+        [
+          "vous",
+          "êtes"
+        ],
+        [
+          "ils",
+          "sont"
+        ]
+      ],
+      "erklaerung": "être ist unregelmäßig – am besten auswendig lernen."
+    },
+    {
+      "id": "a1",
+      "typ": "luecke",
+      "regel": "avoir",
+      "frage": "Tu ___ (avoir) un frère ?",
+      "loesungen": [
+        "as"
+      ],
+      "erklaerung": "tu → as."
+    },
+    {
+      "id": "a2",
+      "typ": "luecke",
+      "regel": "avoir",
+      "frage": "Ils ___ (avoir) un chien.",
+      "loesungen": [
+        "ont"
+      ],
+      "erklaerung": "ils → ont."
+    },
+    {
+      "id": "a3",
+      "typ": "auswahl",
+      "regel": "avoir",
+      "frage": "Wie sagst du „Ich bin elf Jahre alt“?",
+      "optionen": [
+        "J'ai onze ans.",
+        "Je suis onze ans.",
+        "J'ai onze.",
+        "Je suis onze années."
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Alter sagt man mit avoir: J'ai onze ans."
+    },
+    {
+      "id": "a4",
+      "typ": "richtigfalsch",
+      "regel": "avoir",
+      "aussage": "„nous avons“ heißt „wir haben“.",
+      "richtig": true,
+      "erklaerung": "nous avons = wir haben."
+    },
+    {
+      "id": "r1",
+      "typ": "auswahl",
+      "regel": "artikel",
+      "frage": "Welcher Artikel passt? ___ école (die Schule)",
+      "optionen": [
+        "l'",
+        "le",
+        "la",
+        "les"
+      ],
+      "richtig": 0,
+      "erklaerung": "école beginnt mit einem Vokal → l'école."
+    },
+    {
+      "id": "r2",
+      "typ": "auswahl",
+      "regel": "artikel",
+      "frage": "Welcher Artikel passt? ___ maison (das Haus, im Französischen weiblich)",
+      "optionen": [
+        "la",
+        "le",
+        "l'",
+        "un"
+      ],
+      "richtig": 0,
+      "erklaerung": "maison ist weiblich → la maison."
+    },
+    {
+      "id": "r3",
+      "typ": "luecke",
+      "regel": "artikel",
+      "frage": "Unbestimmter Artikel: ___ garçon (ein Junge)",
+      "loesungen": [
+        "un"
+      ],
+      "erklaerung": "garçon ist männlich → un garçon."
+    },
+    {
+      "id": "r4",
+      "typ": "luecke",
+      "regel": "artikel",
+      "frage": "Plural: ___ amis (die Freunde)",
+      "loesungen": [
+        "les"
+      ],
+      "erklaerung": "Im Plural immer les."
+    },
+    {
+      "id": "v1",
+      "typ": "auswahl",
+      "regel": "vorstellen",
+      "frage": "Was bedeutet „Comment tu t'appelles ?“",
+      "optionen": [
+        "Wie heißt du?",
+        "Wie alt bist du?",
+        "Wo wohnst du?",
+        "Wie geht es dir?"
+      ],
+      "richtig": 0,
+      "erklaerung": "s'appeler = heißen."
+    },
+    {
+      "id": "v2",
+      "typ": "ordnen",
+      "regel": "vorstellen",
+      "frage": "Bilde den Satz „Ich heiße Paul.“",
+      "teile": [
+        "Je",
+        "m'appelle",
+        "Paul."
+      ],
+      "erklaerung": "Je m'appelle Paul."
+    },
+    {
+      "id": "v3",
+      "typ": "luecke",
+      "regel": "vorstellen",
+      "frage": "J'habite ___ Paris. (in)",
+      "loesungen": [
+        "à"
+      ],
+      "erklaerung": "Vor Städten steht à (mit Akzent!)."
+    },
+    {
+      "id": "v4",
+      "typ": "karteikarte",
+      "regel": "vorstellen",
+      "vorne": "Salut ! Ça va ?",
+      "hinten": "Hallo! Wie geht's?",
+      "sprache": "fr-FR"
+    }
+  ]
+}

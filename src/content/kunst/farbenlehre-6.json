@@ -1,0 +1,207 @@
+{
+  "id": "kunst-farbenlehre-6",
+  "fach": "Kunst",
+  "titel": "Farbenlehre und Farbkreis",
+  "klasse": 6,
+  "merkzettel": "# Farbenlehre\nDer Farbkreis zeigt, wie Farben zusammenhängen und wie man sie mischt.\n\n## Grundfarben\nDie drei Grundfarben (Primärfarben) sind Gelb, Rot und Blau. Man kann sie nicht aus anderen Farben mischen.\n\n**Beispiel:** Gelb, Rot, Blau\n\n## Mischfarben\nAus zwei Grundfarben entstehen die Sekundärfarben: Gelb + Rot = Orange, Gelb + Blau = Grün, Rot + Blau = Violett.\n\n**Beispiel:** Gelb + Blau = Grün\n\n## Komplementärfarben\nKomplementärfarben liegen sich im Farbkreis gegenüber: Rot – Grün, Blau – Orange, Gelb – Violett. Nebeneinander leuchten sie besonders stark. Miteinander gemischt werden sie trüb grau-braun.\n\n**Beispiel:** Rote Erdbeeren auf grünen Blättern\n\n**Merkspruch:** Gegenüber im Kreis – Partner fürs Leuchten.\n\n## Warm, kalt, hell, dunkel\nGelb, Orange und Rot wirken warm, Blau, Blaugrün und Blauviolett wirken kalt. Mit Weiß wird eine Farbe heller, mit Schwarz dunkler.\n\n**Beispiel:** Sonnenuntergang: warme Farben – Winterlandschaft: kalte Farben",
+  "regeln": [
+    {
+      "id": "grund",
+      "titel": "Grundfarben",
+      "text": "Die drei Grundfarben (Primärfarben) sind Gelb, Rot und Blau. Man kann sie nicht aus anderen Farben mischen.",
+      "beispiel": "Gelb, Rot, Blau"
+    },
+    {
+      "id": "misch",
+      "titel": "Mischfarben",
+      "text": "Aus zwei Grundfarben entstehen die Sekundärfarben: Gelb + Rot = Orange, Gelb + Blau = Grün, Rot + Blau = Violett.",
+      "beispiel": "Gelb + Blau = Grün"
+    },
+    {
+      "id": "komplementaer",
+      "titel": "Komplementärfarben",
+      "text": "Komplementärfarben liegen sich im Farbkreis gegenüber: Rot – Grün, Blau – Orange, Gelb – Violett. Nebeneinander leuchten sie besonders stark. Miteinander gemischt werden sie trüb grau-braun.",
+      "beispiel": "Rote Erdbeeren auf grünen Blättern",
+      "merkspruch": "Gegenüber im Kreis – Partner fürs Leuchten."
+    },
+    {
+      "id": "wirkung",
+      "titel": "Warm, kalt, hell, dunkel",
+      "text": "Gelb, Orange und Rot wirken warm, Blau, Blaugrün und Blauviolett wirken kalt. Mit Weiß wird eine Farbe heller, mit Schwarz dunkler.",
+      "beispiel": "Sonnenuntergang: warme Farben – Winterlandschaft: kalte Farben"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "g1",
+      "typ": "auswahl",
+      "regel": "grund",
+      "frage": "Welche Farbe ist KEINE Grundfarbe?",
+      "optionen": [
+        "Grün",
+        "Gelb",
+        "Rot",
+        "Blau"
+      ],
+      "richtig": 0,
+      "erklaerung": "Grün ist eine Mischfarbe aus Gelb und Blau."
+    },
+    {
+      "id": "g2",
+      "typ": "richtigfalsch",
+      "regel": "grund",
+      "aussage": "Grundfarben kann man aus anderen Farben mischen.",
+      "richtig": false,
+      "erklaerung": "Grundfarben lassen sich nicht mischen – aus ihnen entstehen alle anderen."
+    },
+    {
+      "id": "m1",
+      "typ": "zuordnen",
+      "regel": "misch",
+      "frage": "Welche Mischfarbe entsteht?",
+      "paare": [
+        [
+          "Gelb + Rot",
+          "Orange"
+        ],
+        [
+          "Gelb + Blau",
+          "Grün"
+        ],
+        [
+          "Rot + Blau",
+          "Violett"
+        ]
+      ],
+      "erklaerung": "Das sind die drei Sekundärfarben."
+    },
+    {
+      "id": "m2",
+      "typ": "luecke",
+      "regel": "misch",
+      "frage": "Gelb und Blau ergeben ___.",
+      "loesungen": [
+        "Grün"
+      ],
+      "erklaerung": "Gelb + Blau = Grün."
+    },
+    {
+      "id": "m3",
+      "typ": "auswahl",
+      "regel": "misch",
+      "frage": "Wie nennt man Orange, Grün und Violett?",
+      "optionen": [
+        "Sekundärfarben",
+        "Primärfarben",
+        "Komplementärfarben",
+        "Pastellfarben"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sekundär = an zweiter Stelle, sie entstehen aus zwei Grundfarben."
+    },
+    {
+      "id": "k1",
+      "typ": "zuordnen",
+      "regel": "komplementaer",
+      "frage": "Ordne jeder Farbe ihre Komplementärfarbe zu.",
+      "paare": [
+        [
+          "Rot",
+          "Grün"
+        ],
+        [
+          "Blau",
+          "Orange"
+        ],
+        [
+          "Gelb",
+          "Violett"
+        ]
+      ],
+      "erklaerung": "Die Komplementärfarbe ist immer die Mischung der beiden anderen Grundfarben."
+    },
+    {
+      "id": "k2",
+      "typ": "richtigfalsch",
+      "regel": "komplementaer",
+      "aussage": "Komplementärfarben liegen im Farbkreis direkt nebeneinander.",
+      "richtig": false,
+      "erklaerung": "Sie liegen sich genau gegenüber."
+    },
+    {
+      "id": "k3",
+      "typ": "auswahl",
+      "regel": "komplementaer",
+      "frage": "Was passiert, wenn man Komplementärfarben nebeneinander malt?",
+      "optionen": [
+        "Sie leuchten stärker.",
+        "Sie werden grau.",
+        "Sie verschwinden.",
+        "Nichts."
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie verstärken sich gegenseitig (Komplementärkontrast)."
+    },
+    {
+      "id": "k4",
+      "typ": "auswahl",
+      "regel": "komplementaer",
+      "frage": "Was entsteht, wenn man zwei Komplementärfarben miteinander mischt?",
+      "optionen": [
+        "ein trübes Grau oder Braun",
+        "ein leuchtendes Gelb",
+        "Weiß",
+        "eine Grundfarbe"
+      ],
+      "richtig": 0,
+      "erklaerung": "Gemischt heben sie sich auf – es wird trüb."
+    },
+    {
+      "id": "h1",
+      "typ": "auswahl",
+      "regel": "wirkung",
+      "frage": "Welche Farbe wirkt kalt?",
+      "optionen": [
+        "Blau",
+        "Orange",
+        "Rot",
+        "Gelb"
+      ],
+      "richtig": 0,
+      "erklaerung": "Blau erinnert an Wasser und Eis."
+    },
+    {
+      "id": "h2",
+      "typ": "richtigfalsch",
+      "regel": "wirkung",
+      "aussage": "Mit Weiß macht man eine Farbe heller.",
+      "richtig": true,
+      "erklaerung": "Aufhellen mit Weiß, abdunkeln mit Schwarz."
+    },
+    {
+      "id": "h3",
+      "typ": "luecke",
+      "regel": "wirkung",
+      "frage": "Womit dunkelt man eine Farbe ab?",
+      "loesungen": [
+        "Schwarz",
+        "mit Schwarz"
+      ],
+      "erklaerung": "Schon wenig Schwarz macht eine Farbe deutlich dunkler."
+    },
+    {
+      "id": "h4",
+      "typ": "auswahl",
+      "regel": "wirkung",
+      "frage": "Mit welchen Farben malst du einen warmen Sonnenuntergang am besten?",
+      "optionen": [
+        "Gelb, Orange, Rot",
+        "Blau, Türkis, Grau",
+        "Grün, Blau, Violett",
+        "nur Schwarz und Weiß"
+      ],
+      "richtig": 0,
+      "erklaerung": "Gelb, Orange und Rot sind warme Farben."
+    }
+  ]
+}

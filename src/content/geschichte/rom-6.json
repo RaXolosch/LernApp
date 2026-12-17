@@ -1,0 +1,208 @@
+{
+  "id": "geschichte-rom-6",
+  "fach": "Geschichte",
+  "titel": "Das Römische Reich",
+  "klasse": 6,
+  "merkzettel": "# Das Römische Reich\nVon einer kleinen Stadt am Tiber zum Weltreich rund ums Mittelmeer.\n\n## Gründung Roms\nNach der Sage gründete Romulus die Stadt Rom im Jahr 753 v. Chr. Zuerst herrschten Könige. 509 v. Chr. vertrieben die Römer ihren letzten König und gründeten die Republik.\n\n**Beispiel:** Romulus und Remus wurden von einer Wölfin gesäugt.\n\n**Merkspruch:** 7-5-3, Rom schlüpft aus dem Ei.\n\n## Die Römische Republik\n„Res publica“ heißt „die öffentliche Sache“. Zwei Konsuln regierten jeweils ein Jahr lang. Der Senat beriet sie. Die Bürger waren Patrizier (reiche Adelsfamilien) oder Plebejer (Bauern, Handwerker, Händler).\n\n**Beispiel:** Zwei Konsuln, ein Jahr – damit niemand zu mächtig wird.\n\n## Die römische familia\nZur familia gehörten alle, die in einem Haushalt lebten: Eltern, Kinder, Verwandte und Sklaven. Der pater familias (Familienvater) hatte die Macht über alle.\n\n**Beispiel:** Der pater familias bestimmte auch, wen seine Kinder heiraten.\n\n## Kaiserzeit und Weltreich\nAugustus wurde 27 v. Chr. der erste Kaiser. Das Reich umfasste alle Länder rund ums Mittelmeer („mare nostrum“). Viele eroberte Völker übernahmen römische Sprache und Kultur (Romanisierung). Christen wurden zuerst verfolgt, 380 n. Chr. wurde das Christentum Staatsreligion.\n\n**Beispiel:** Latein wurde in weiten Teilen Europas gesprochen.",
+  "regeln": [
+    {
+      "id": "gruendung",
+      "titel": "Gründung Roms",
+      "text": "Nach der Sage gründete Romulus die Stadt Rom im Jahr 753 v. Chr. Zuerst herrschten Könige. 509 v. Chr. vertrieben die Römer ihren letzten König und gründeten die Republik.",
+      "beispiel": "Romulus und Remus wurden von einer Wölfin gesäugt.",
+      "merkspruch": "7-5-3, Rom schlüpft aus dem Ei."
+    },
+    {
+      "id": "republik",
+      "titel": "Die Römische Republik",
+      "text": "„Res publica“ heißt „die öffentliche Sache“. Zwei Konsuln regierten jeweils ein Jahr lang. Der Senat beriet sie. Die Bürger waren Patrizier (reiche Adelsfamilien) oder Plebejer (Bauern, Handwerker, Händler).",
+      "beispiel": "Zwei Konsuln, ein Jahr – damit niemand zu mächtig wird."
+    },
+    {
+      "id": "familia",
+      "titel": "Die römische familia",
+      "text": "Zur familia gehörten alle, die in einem Haushalt lebten: Eltern, Kinder, Verwandte und Sklaven. Der pater familias (Familienvater) hatte die Macht über alle.",
+      "beispiel": "Der pater familias bestimmte auch, wen seine Kinder heiraten."
+    },
+    {
+      "id": "kaiser",
+      "titel": "Kaiserzeit und Weltreich",
+      "text": "Augustus wurde 27 v. Chr. der erste Kaiser. Das Reich umfasste alle Länder rund ums Mittelmeer („mare nostrum“). Viele eroberte Völker übernahmen römische Sprache und Kultur (Romanisierung). Christen wurden zuerst verfolgt, 380 n. Chr. wurde das Christentum Staatsreligion.",
+      "beispiel": "Latein wurde in weiten Teilen Europas gesprochen."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "r1",
+      "typ": "luecke",
+      "regel": "gruendung",
+      "frage": "Nach der Sage wurde Rom im Jahr ___ v. Chr. gegründet.",
+      "loesungen": [
+        "753"
+      ],
+      "erklaerung": "753 v. Chr. – „7-5-3, Rom schlüpft aus dem Ei“."
+    },
+    {
+      "id": "r2",
+      "typ": "auswahl",
+      "regel": "gruendung",
+      "frage": "Wer gründete der Sage nach Rom?",
+      "optionen": [
+        "Romulus",
+        "Caesar",
+        "Augustus",
+        "Hannibal"
+      ],
+      "richtig": 0,
+      "erklaerung": "Romulus gab der Stadt ihren Namen."
+    },
+    {
+      "id": "r3",
+      "typ": "richtigfalsch",
+      "regel": "gruendung",
+      "aussage": "Romulus und Remus wurden der Sage nach von einer Wölfin gesäugt.",
+      "richtig": true,
+      "erklaerung": "Die Wölfin ist bis heute ein Wahrzeichen Roms."
+    },
+    {
+      "id": "p1",
+      "typ": "auswahl",
+      "regel": "republik",
+      "frage": "Was bedeutet „res publica“?",
+      "optionen": [
+        "die öffentliche Sache",
+        "der König",
+        "das Reich der Götter",
+        "die Stadtmauer"
+      ],
+      "richtig": 0,
+      "erklaerung": "Daraus kommt unser Wort „Republik“."
+    },
+    {
+      "id": "p2",
+      "typ": "luecke",
+      "regel": "republik",
+      "frage": "Wie viele Konsuln regierten gleichzeitig?",
+      "loesungen": [
+        "2",
+        "zwei"
+      ],
+      "erklaerung": "Zwei Konsuln konnten sich gegenseitig kontrollieren."
+    },
+    {
+      "id": "p3",
+      "typ": "richtigfalsch",
+      "regel": "republik",
+      "aussage": "Ein Konsul blieb sein ganzes Leben lang im Amt.",
+      "richtig": false,
+      "erklaerung": "Konsuln wurden nur für ein Jahr gewählt."
+    },
+    {
+      "id": "p4",
+      "typ": "zuordnen",
+      "regel": "republik",
+      "frage": "Ordne die Begriffe zu.",
+      "paare": [
+        [
+          "Patrizier",
+          "reiche, alte Adelsfamilien"
+        ],
+        [
+          "Plebejer",
+          "Bauern, Handwerker, Händler"
+        ],
+        [
+          "Senat",
+          "Rat erfahrener Männer"
+        ],
+        [
+          "Konsuln",
+          "die zwei höchsten Beamten"
+        ]
+      ],
+      "erklaerung": "Diese Gruppen bestimmten das Leben in der Republik."
+    },
+    {
+      "id": "f1",
+      "typ": "auswahl",
+      "regel": "familia",
+      "frage": "Wer hatte in der römischen familia die Macht?",
+      "optionen": [
+        "der pater familias",
+        "die älteste Tochter",
+        "der Senat",
+        "die Sklaven"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Familienvater bestimmte über alle im Haus."
+    },
+    {
+      "id": "f2",
+      "typ": "richtigfalsch",
+      "regel": "familia",
+      "aussage": "Zur familia gehörten auch die Sklaven des Haushalts.",
+      "richtig": true,
+      "erklaerung": "familia meinte alle, die im Haus lebten."
+    },
+    {
+      "id": "k1",
+      "typ": "auswahl",
+      "regel": "kaiser",
+      "frage": "Wer war der erste römische Kaiser?",
+      "optionen": [
+        "Augustus",
+        "Caesar",
+        "Nero",
+        "Romulus"
+      ],
+      "richtig": 0,
+      "erklaerung": "Caesar war Diktator, aber nicht Kaiser. Erster Kaiser wurde sein Adoptivsohn Augustus."
+    },
+    {
+      "id": "k2",
+      "typ": "luecke",
+      "regel": "kaiser",
+      "frage": "Die Römer nannten es „mare nostrum“ (unser Meer). Wie heißt dieses Meer heute?",
+      "loesungen": [
+        "Mittelmeer",
+        "das Mittelmeer"
+      ],
+      "erklaerung": "Das ganze Mittelmeer war von römischem Gebiet umgeben."
+    },
+    {
+      "id": "k3",
+      "typ": "auswahl",
+      "regel": "kaiser",
+      "frage": "Was bedeutet „Romanisierung“?",
+      "optionen": [
+        "Eroberte Völker übernahmen römische Sprache, Kultur und Lebensweise.",
+        "Rom wurde neu aufgebaut.",
+        "Die Römer zogen aus Rom weg.",
+        "Die Römer lernten Griechisch."
+      ],
+      "richtig": 0,
+      "erklaerung": "Darum stammen Sprachen wie Französisch und Spanisch vom Latein ab."
+    },
+    {
+      "id": "k4",
+      "typ": "richtigfalsch",
+      "regel": "kaiser",
+      "aussage": "Christen wurden im Römischen Reich anfangs verfolgt.",
+      "richtig": true,
+      "erklaerung": "Erst 380 n. Chr. wurde das Christentum Staatsreligion."
+    },
+    {
+      "id": "k5",
+      "typ": "ordnen",
+      "regel": "kaiser",
+      "frage": "Ordne die Ereignisse zeitlich.",
+      "teile": [
+        "Gründung Roms (Sage)",
+        "Beginn der Republik",
+        "Augustus wird erster Kaiser",
+        "Christentum wird Staatsreligion"
+      ],
+      "erklaerung": "753 v. Chr. – 509 v. Chr. – 27 v. Chr. – 380 n. Chr."
+    }
+  ]
+}
