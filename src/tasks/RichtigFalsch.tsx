@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Icon } from '../components/Icon';
 import { Notenzeile } from '../components/Notenzeile';
 import type { RichtigFalschAufgabe } from '../lib/types';
 
@@ -26,10 +27,10 @@ export function RichtigFalsch({ aufgabe, onAntwort }: Props) {
       <p className="frage">{aufgabe.aussage}</p>
       <div className="optionen zwei">
         <button type="button" className={klasse(true)} onClick={() => waehlen(true)} disabled={gewaehlt !== null}>
-          ✓ Richtig
+          <Icon name="haken" /> Richtig
         </button>
         <button type="button" className={klasse(false)} onClick={() => waehlen(false)} disabled={gewaehlt !== null}>
-          ✗ Falsch
+          <Icon name="kreuz" /> Falsch
         </button>
       </div>
     </div>

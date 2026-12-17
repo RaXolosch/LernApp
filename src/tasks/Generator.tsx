@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Icon } from '../components/Icon';
 import { gleich, leseAntwort, zahlText } from '../lib/mathe/bruch';
 import { erzeuge, ergebnisTeil, ergebnisText, type ErzeugteAufgabe, type Stufe, type Teil } from '../lib/mathe/generatoren';
 import type { GeneratorAufgabe } from '../lib/types';
@@ -62,9 +63,10 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
     <div className="aufgabe generator">
       <p className="anweisung">
         {g.anweisung}
-        <span className="stufe" title="Schwierigkeit – steigt, wenn es gut läuft">
-          {'★'.repeat(stufe)}
-          {'☆'.repeat(3 - stufe)}
+        <span className="stufe" title="Schwierigkeit – steigt, wenn es gut läuft" aria-label={`Stufe ${stufe} von 3`}>
+          {[1, 2, 3].map((n) => (
+            <span key={n} className={n <= stufe ? 'an' : ''} />
+          ))}
         </span>
       </p>
       <p className="rechnung">
@@ -114,7 +116,7 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
       {warnung && <p className="generator-warnung">{warnung}</p>}
 
       {ergebnis?.ungekuerzt && (
-        <p className="luecke-loesung">
+        <p className="generator-gekuerzt">
           Stimmt! Noch schöner gekürzt: <strong>{zahlText(g.ergebnis, true)}</strong>
         </p>
       )}
@@ -127,12 +129,12 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
       {ergebnis && (
         <div className="rechenweg">
           {!wegOffen ? (
-            <button type="button" className="knopf klein" onClick={() => setWegOffen(true)}>
-              🧮 Rechenweg ansehen
+            <button type="button" className="c-neben" onClick={() => setWegOffen(true)}>
+              <Icon name="auge" className="c-icon-akzent" /> Rechenweg ansehen
             </button>
           ) : (
             <>
-              <p className="rechenweg-titel">🧮 So rechnest du:</p>
+              <p className="c-label">So rechnest du</p>
               <ol>
                 {g.rechenweg.map((zeile, i) => (
                   <li key={i}>

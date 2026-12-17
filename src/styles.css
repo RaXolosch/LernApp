@@ -1689,3 +1689,58 @@ button { font: inherit; color: inherit; }
 .knopf.vorlesen .icon { color: var(--accent); }
 .knopf.vorlesen.aktiv { background: var(--surface); border-color: var(--accent); color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .pause-kreis { animation: none; } }
+
+/* Aufgaben-Bausteine im Design C: Karteikarte, Richtig/Falsch, Rechnen, Komma, Zuordnen, Ordnen */
+.optionen.zwei .option { display: inline-flex; gap: 8px; }
+.optionen.zwei .option .icon { flex: none; }
+.karteikarte {
+  border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface-2); box-shadow: none;
+}
+.karteikarte-vorne { font-family: var(--font-display); font-size: 28px; line-height: 36px; }
+.karteikarte-hinten { border-top: 1px dashed var(--border-strong); font-size: 22px; color: var(--accent); font-weight: 600; }
+.karteikarte-dreh { align-self: flex-start; display: inline-flex; gap: 8px; }
+.stufe { display: inline-flex; gap: 4px; }
+.stufe > span { width: 18px; height: 6px; background: var(--track); }
+.stufe > span.an { background: var(--accent); }
+.rechnung { font-family: var(--font-display); }
+.rechen-taste { font-family: var(--font-display); border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); }
+.generator-warnung { color: var(--warning); font-weight: 500; }
+.generator-gekuerzt { margin: 12px 0 0; color: var(--success); }
+.rechenweg { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.rechenweg .c-neben { display: inline-flex; gap: 8px; }
+.rechenweg ol { font-family: var(--font-display); }
+.komma-satz { background: var(--surface-2); box-shadow: none; border: 1px solid var(--border); border-radius: var(--radius-lg); font-size: 24px; }
+.komma-wort { border-radius: var(--radius-sm); border-width: 1px; }
+.komma-wort.aktiv { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+@media (hover: hover) { .komma-wort:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 10%, transparent); } }
+.komma-wort:not(:disabled):active { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.komma-luecke { border-radius: 0; background: var(--border-strong); }
+.komma.gesetzt { color: var(--accent); }
+.komma.richtig { color: var(--success); }
+.komma.falsch { color: var(--danger); }
+.zuordnen-feld {
+  border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface-2); box-shadow: none; color: var(--text);
+}
+.zuordnen-feld:hover:not(:disabled) { border-color: var(--border-strong); }
+.zuordnen-feld.gewaehlt { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); box-shadow: var(--glow-accent); }
+.zuordnen-feld.richtig { border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--surface)); }
+.zuordnen-feld.falsch { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+.zuordnen-nr {
+  width: 28px; height: 28px; border-radius: var(--radius-sm); font-family: var(--font-display); font-size: 14px;
+  color: var(--on-accent); background: var(--accent);
+}
+.zuordnen-nr.leer { border: 1px dashed var(--border-strong); background: transparent; }
+.ordnen-antwort { border-radius: var(--radius-lg); border: 1px dashed var(--border-strong); background: var(--bg); }
+.ordnen-antwort.richtig { border: 1px solid var(--success); background: color-mix(in srgb, var(--success) 10%, var(--surface)); }
+.ordnen-antwort.falsch { border: 1px solid var(--danger); background: color-mix(in srgb, var(--danger) 8%, var(--surface)); }
+.ordnen-platzhalter { color: var(--text-muted); font-style: normal; }
+.ordnen-teil {
+  border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); box-shadow: none; color: var(--text);
+}
+.ordnen-antwort .ordnen-teil { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.loesung-liste li.markiert strong { color: var(--danger); }
+@media (prefers-reduced-motion: reduce) {
+  .ordnen-teil, .komma.gesetzt, .karteikarte.umgedreht, .karteikarte-hinten { animation: none; }
+}
+.profil-karte .avatar { line-height: 1.15; }
+.karteikarte-dreh { align-items: center; justify-content: center; }
