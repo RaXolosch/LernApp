@@ -1356,3 +1356,45 @@ button { font: inherit; color: inherit; }
   .c-tipp-karte, .c-feedback { animation: none; }
   .c-runde-segmente > span { transition: none; }
 }
+
+/* =========================================================================
+   Design C – gemeinsame Seiten-Grundlage für die übrigen Seiten
+   ========================================================================= */
+.c-seite {
+  max-width: 1200px; min-height: 100dvh;
+  padding: calc(24px + env(safe-area-inset-top)) calc(36px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(36px + env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 18px; font-size: var(--fs-text); line-height: 22px;
+  animation: c-einblenden 200ms var(--kurve) both;
+}
+.c-seite.schmal { max-width: 760px; }
+.c-seiten-kopf { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.c-seiten-kopf .c-kopf-text { flex: 1; min-width: 0; }
+.c-seiten-titel { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 700; }
+.c-kopf-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+.c-kopf-knoepfe .knopf { min-height: 46px; }
+.c-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.c-karte h2, .c-karte h3 { margin: 0; }
+@media (max-width: 1000px) {
+  .c-seite { padding-left: calc(24px + env(safe-area-inset-left)); padding-right: calc(24px + env(safe-area-inset-right)); }
+}
+@media (max-width: 640px) {
+  .c-seite { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+  .c-seiten-titel { font-size: 24px; line-height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .c-seite { animation: none; } }
+
+/* Spickzettel (Vorlage 08) */
+.c-spick-thema { padding: 20px 22px; gap: 12px; }
+.c-spick-titel { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 19px; line-height: 24px; font-weight: 700; }
+.c-spick-titel::before { content: ''; width: 4px; align-self: stretch; background: var(--akzent); flex: none; }
+.c-spick-liste { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; }
+.c-spick-liste li::marker { color: var(--text-muted); }
+.c-spick-liste .c-label { margin-right: 6px; }
+.c-spick-falle { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-md); font-size: 14px; }
+.c-spick-falle .icon { color: var(--warning); flex: none; margin-top: 1px; }
+.c-spick-thema > .c-neben { margin-top: auto; width: 100%; }
+.c-achtung { flex-direction: row; align-items: flex-start; gap: 12px; padding: 14px 18px; background: var(--surface-2); }
+.c-achtung > .icon { color: var(--warning); flex: none; margin-top: 2px; }
+.c-achtung ul { margin: 4px 0 0; padding-left: 1.1em; }
+.c-achtung p { margin: 0; }
+.c-fehler-zahl { color: var(--danger); font-family: var(--font-display); font-weight: 700; margin-left: 6px; }
