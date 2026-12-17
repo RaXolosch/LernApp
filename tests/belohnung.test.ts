@@ -111,3 +111,9 @@ test('Abzeichen: neue werden einmal gezeigt', () => {
 test('Abzeichen-Ids sind eindeutig', () => {
   assert.equal(new Set(ABZEICHEN.map((a) => a.id)).size, ABZEICHEN.length);
 });
+
+test('Abzeichen für den Abend-Check (5 und 20 Abende am Stück)', () => {
+  assert.deepEqual(Object.keys(aktualisiereAbzeichen({}, { ...leer, besteAbendSerie: 4 }, 1)), []);
+  assert.deepEqual(Object.keys(aktualisiereAbzeichen({}, { ...leer, besteAbendSerie: 5 }, 1)), ['abend-5']);
+  assert.deepEqual(Object.keys(aktualisiereAbzeichen({}, { ...leer, besteAbendSerie: 20 }, 1)), ['abend-5', 'abend-20']);
+});

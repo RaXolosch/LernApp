@@ -17,6 +17,7 @@ import { countdownSichtbar, heuteErledigt, heutigerFokus, kartenSchluessel, type
 import { leseThemaWahl, setzeThemaWahl, THEMA_REIHE, THEMA_TEXT, type ThemaWahl } from '../lib/thema';
 import type { Klassenarbeit, Modul } from '../lib/types';
 import { useBelohnung } from '../lib/useBelohnung';
+import { AbendCheck } from '../components/AbendCheck';
 
 type Props = {
   profil: Profil;
@@ -74,7 +75,8 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
   const [neu, setNeu] = useState(ungeseheneNeuigkeit);
   const [alleNeuigkeiten, setAlleNeuigkeiten] = useState(false);
   const [offenesFach, setOffenesFach] = useState<string | null>(null);
-  const { belohnung, gesehen } = useBelohnung(profil);
+  const [belohnungNeu, setBelohnungNeu] = useState(0);
+  const { belohnung, gesehen } = useBelohnung(profil, belohnungNeu);
 
   const themaWechseln = () => {
     const naechstes = THEMA_REIHE[(THEMA_REIHE.indexOf(thema) + 1) % THEMA_REIHE.length];
@@ -213,6 +215,8 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
       )}
 
       {belohnung && belohnung.neue.length > 0 && <NeueAbzeichen neue={belohnung.neue} onOk={gesehen} onAnsehen={onAbzeichen} />}
+
+      <AbendCheck profil={profil} jetzt={jetzt} onProfilAendern={onProfilAendern} onFertig={() => setBelohnungNeu((n) => n + 1)} />
 
       {/* Stundenplan: heute und Vorschläge für den nächsten Schultag */}
       <section className="c-streifen" aria-label="Stundenplan">

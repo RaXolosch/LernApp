@@ -7,6 +7,8 @@ import {
   alleAntworten,
   arbeitenVon,
   db,
+  erledigteAbende,
+  ersterAbend,
   lernzeitEintraege,
   probearbeitenVon,
   setzeModulZurueck,
@@ -33,6 +35,7 @@ import { setzeTippWarten, TIPP_WARTEN_AUSWAHL, tippWarten } from '../lib/tipps';
 import { datumLang } from '../lib/kalender';
 import { dauerText, tagIso, zeitFuerModule, type LernEintrag } from '../lib/lernzeit';
 import { serieBis, tagesziel, zeitProTag, zielTage } from '../lib/belohnung';
+import { abendSerie, letzteSchulabende } from '../lib/abendcheck';
 import type { Klassenarbeit } from '../lib/types';
 
 type Props = { profil: Profil; onSicherung: () => void; onZurueck: () => void };
@@ -252,6 +255,8 @@ type Daten = {
   antworten: Antwort[];
   arbeiten: Klassenarbeit[];
   probe: ProbeErgebnis[];
+  abende: Set<string>;
+  ersterAbend?: string;
 };
 
 function ElternInhalt({ startProfil, onSicherung, onPinAendern }: { startProfil: Profil; onSicherung: () => void; onPinAendern: () => void }) {
@@ -267,8 +272,8 @@ function ElternInhalt({ startProfil, onSicherung, onPinAendern }: { startProfil:
 
   useEffect(() => {
     let aktiv = true;
-    Promise.all([lernzeitEintraege(p.id), alleAntworten(p.id), arbeitenVon(p.id), probearbeitenVon(p.id)]).then(([eintraege, antworten, arbeiten, probe]) => {
-      if (aktiv) setDaten({ profilId: p.id, eintraege, antworten, arbeiten, probe });
+    Promise.all([lernzeitEintraege(p.id), alleAntworten(p.id), arbeitenVon(p.id), probearbeitenVon(p.id), erledigteAbende(p.id), ersterAbend(p.id)]).then(([eintraege, antworten, arbeiten, probe, abende, erster]) => {
+      if (aktiv) setDaten({ profilId: p.id, eintraege, antworten, arbeiten, probe, abende, ersterAbend: erster });
     });
     return () => {
       aktiv = false;
@@ -445,6 +450,8 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
         )}
       </section>
 
+      <AbendUebersicht p={p} abende={d.abende} erster={d.ersterAbend} heute={heute} />
+
       <section className="c-karte">
         <span className="c-label">Klassenarbeiten</span>
         {kommend.length === 0 && benotet.length === 0 && <p className="feld-hinweis">Noch keine Arbeiten im Kalender eingetragen.</p>}
@@ -485,6 +492,42 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
       </section>
       </div>
     </>
+  );
+}
+
+/** Abend-Check: Serie und die Schulabende der letzten 14 Tage. */
+function AbendUebersicht({ p, abende, erster, heute }: { p: Profil; abende: Set<string>; erster?: string; heute: string }) {
+  const liste = letzteSchulabende(abende, p.stundenplan, heute, 14, erster ?? heute);
+  const serie = abendSerie(abende, p.stundenplan, heute).laenge;
+  const gemacht = liste.filter((a) => a.erledigt).length;
+  return (
+    <section className="c-karte">
+      <span className="c-label">Abend-Check</span>
+      {!p.stundenplan ? (
+        <p className="feld-hinweis">Erscheint erst, wenn ein Stundenplan eingetragen ist.</p>
+      ) : liste.length === 0 ? (
+        <p className="feld-hinweis">Noch keine Abende. Der Check erscheint ab 16 Uhr vor jedem Schultag auf der Startseite.</p>
+      ) : (
+        <>
+          <p className="c-ohne-rand">
+            <strong>
+              {gemacht} von {liste.length}
+            </strong>{' '}
+            Schulabenden in den letzten 14 Tagen erledigt · Serie: <strong>{serie}</strong> {serie === 1 ? 'Abend' : 'Abende'}
+          </p>
+          <ul className="abend-eltern" aria-label="Schulabende der letzten 14 Tage">
+            {liste.map((a) => (
+              <li key={a.datum} className={a.erledigt ? 'ja' : 'nein'} title={datumLang(a.datum)}>
+                <span aria-hidden="true">{a.erledigt ? <Icon name="haken" groesse={16} /> : <Icon name="kreuz" groesse={16} />}</span>
+                <span className="abend-eltern-tag">{Number(a.datum.slice(8))}.</span>
+                <span className="sr-only">{datumLang(a.datum)}: {a.erledigt ? 'erledigt' : 'nicht gemacht'}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="feld-hinweis">Erscheint ab 16 Uhr vor jedem Schultag. Ein verpasster Abend pro Woche lässt die Serie nicht reißen.</p>
+        </>
+      )}
+    </section>
   );
 }
 

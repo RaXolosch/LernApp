@@ -23,7 +23,7 @@ Stand 17.12.2026. ✅ erledigt · ◐ teilweise · ⏳ offen. Diese Datei und da
 8. ✅ **Stundenplan in der App** (Abschnitt 17, Unterpunkt)
 9. ⏳ **Schulportal-Sync** (Abschnitt 19)
 10. ◐ **Fotofunktion: Lernzettel fotografieren → Aufgaben** (Abschnitt 16) – App-Teil fertig (Fotos aufnehmen und weitergeben, Modul-Datei einlesen mit Vorschau); offen: wie aus den Fotos automatisch ein Modul wird
-11. ⏳ **Organisation und Heftführung üben** (Abschnitt 23) – Umfang wird noch gemeinsam ausgearbeitet
+11. ◐ **Organisation und Heftführung üben** (Abschnitt 23) – Abend-Check fertig, als Nächstes Lernplan
 
 **Phase C – Design**
 
@@ -480,7 +480,8 @@ Ziel: Das Kind lernt, sich selbst zu organisieren und Hefte und Texte sauber zu 
 **Organisation**
 
 - [ ] Lernplan selbst bauen: vor einer Klassenarbeit plant er seine Lerntage im Kalender; die App prüft, ob der Plan realistisch ist (gut verteilt, nicht alles am letzten Abend) und gibt Verbesserungstipps
-- [ ] Abend-Check: aus dem Stundenplan jeden Abend „Was brauchst du morgen?“ (Bücher, Hefte, Sportzeug, Hausaufgaben) zum Abhaken; zählt fürs Tagesziel
+- [x] Abend-Check: ab 16 Uhr vor jedem Schultag „Was brauchst du morgen?“ zum Abhaken (allgemeine Punkte, Sachen pro Fach mit eigener Packliste, „für die Arbeit gelernt“). Eigene Serie (ein verpasster Abend pro Woche erlaubt), Abzeichen „Ranzen-Profi“ (5 Abende) und „Immer bereit“ (20), Übersicht im Eltern-Bereich (`src/lib/abendcheck.ts`, `src/components/AbendCheck.tsx`, Tabelle `abendChecks`)
+- [ ] Abend-Check auf dem iPad testen; offen: In den Ferien reißt die Serie (später vielleicht Ferien eintragen)
 - [ ] Hausaufgaben-Planer: Aufgaben mit Fälligkeit eintragen, große Aufgaben (z. B. Referat) in kleine Schritte zerlegen, nach dringend/wichtig sortieren
 - [ ] Sortier-Übungen „Was machst du zuerst?“ mit Begründung
 

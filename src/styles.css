@@ -1767,3 +1767,29 @@ button { font: inherit; color: inherit; }
 .c-karte.kalender-foto-frage { display: flex; flex-direction: row; align-items: center; gap: 12px; flex-wrap: wrap; }
 .kalender-foto-frage p { flex: 1 1 260px; }
 .kalender-foto-frage .knopf-reihe { margin-top: 0; }
+
+/* Abend-Check auf der Startseite */
+.abend-check { gap: 10px; }
+.abend-check.fertig { border-color: var(--success); }
+.abend-kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.abend-serie { display: inline-flex; align-items: center; gap: 6px; }
+.abend-titel { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.abend-ok { color: var(--success); }
+.abend-arbeit { margin: 0; }
+.abend-gruppen { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 20px; }
+.abend-gruppe { display: flex; flex-direction: column; }
+.abend-fach { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; margin-bottom: 2px; }
+.abend-punkt { min-height: 44px; }
+.abend-punkt input:checked + span { color: var(--text-muted, var(--text)); text-decoration: line-through; }
+.abend-sachen { list-style: none; margin: 0; padding: 0; }
+.abend-sachen li { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-bottom: 1px solid var(--border); }
+.abend-neu { display: flex; gap: 8px; margin-top: 6px; }
+.abend-neu .eingabe { flex: 1; min-width: 0; min-height: 44px; }
+@media (prefers-reduced-motion: no-preference) { .abend-check.fertig { transition: border-color 0.2s var(--kurve); } }
+.abend-eltern { list-style: none; margin: 0.5rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.abend-eltern li { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 36px; padding: 6px 4px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
+.abend-eltern li.ja { color: var(--success); border-color: var(--success); }
+.abend-eltern li.nein { color: var(--text-muted); }
+.abend-eltern-tag { color: var(--text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.abend-gruppen > p { grid-column: 1 / -1; }

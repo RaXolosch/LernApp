@@ -1,7 +1,8 @@
 // React-Hook: Tagesziel, Serie und Abzeichen eines Profils laden. Neu erreichte Abzeichen werden gleich gespeichert.
 import { useCallback, useEffect, useState } from 'react';
 import { alleArbeiten, module } from './content';
-import { alleKarten, leseAbzeichen, lernzeitEintraege, probeNoten, speichereAbzeichen, type Karte, type Profil } from './db';
+import { besteAbendSerie } from './abendcheck';
+import { alleKarten, erledigteAbende, leseAbzeichen, lernzeitEintraege, probeNoten, speichereAbzeichen, type Karte, type Profil } from './db';
 import { modulStatus } from './fortschritt';
 import { tagIso, wochenTage } from './lernzeit';
 import {
@@ -31,13 +32,14 @@ export type Belohnung = {
   neue: Abzeichen[];
 };
 
-export function useBelohnung(profil: Profil) {
+/** `neuLaden`: hochzählen, wenn sich etwas geändert hat, das nicht im Profil steht (z. B. Abend-Check fertig). */
+export function useBelohnung(profil: Profil, neuLaden = 0) {
   const [b, setB] = useState<Belohnung | null>(null);
 
   useEffect(() => {
     let aktiv = true;
     (async () => {
-      const [eintraege, karten, noten] = await Promise.all([lernzeitEintraege(profil.id), alleKarten(profil.id), probeNoten(profil.id)]);
+      const [eintraege, karten, noten, abende] = await Promise.all([lernzeitEintraege(profil.id), alleKarten(profil.id), probeNoten(profil.id), erledigteAbende(profil.id)]);
       const jetzt = Date.now();
       const heute = tagIso(jetzt);
       const ziel = tagesziel(profil, heute);
@@ -64,7 +66,7 @@ export function useBelohnung(profil: Profil) {
       const alt = leseAbzeichen(profil.id);
       const stand = aktualisiereAbzeichen(
         alt,
-        { regeln, module: lernstaende, probeNoten: noten, arbeitsNoten, besteSerie: beste, zielTage: tage.size },
+        { regeln, module: lernstaende, probeNoten: noten, arbeitsNoten, besteSerie: beste, zielTage: tage.size, besteAbendSerie: besteAbendSerie(abende, profil.stundenplan) },
         jetzt,
       );
       if (Object.keys(stand).length !== Object.keys(alt).length) speichereAbzeichen(profil.id, stand);
@@ -83,7 +85,7 @@ export function useBelohnung(profil: Profil) {
     return () => {
       aktiv = false;
     };
-  }, [profil]);
+  }, [profil, neuLaden]);
 
   /** Neue Abzeichen als gesehen markieren. */
   const gesehen = useCallback(() => {

@@ -57,6 +57,8 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
 
 **Stundenplan** (`src/lib/stundenplan.ts`, Seite `src/screens/Stundenplan.tsx`): pro Profil im Feld `stundenplan` (5 Listen Mo–Fr, nur Fachnamen, keine Zeiten/Räume/Lehrkräfte). Die Startseite zeigt den nächsten Schultag mit einem Übungsvorschlag pro Fach. Den echten Stundenplan nie ins Git.
 
+**Abend-Check** (`src/lib/abendcheck.ts`, Karte `src/components/AbendCheck.tsx`): ab 16 Uhr vor jedem Schultag laut Stundenplan eine Liste zum Abhaken (allgemeine Punkte, Sachen pro Fach aus `profil.packliste` oder Vorschlag, „für die Arbeit gelernt“). Pro Profil und Abend in Dexie (Tabelle `abendChecks`, wird beim ersten Erscheinen angelegt). Eigene Serie mit einem freien Abend pro Woche, Abzeichen `abend-5`/`abend-20`, Übersicht im Eltern-Bereich.
+
 **Eltern-Bereich** (`src/screens/Eltern.tsx`, Knopf „🔒 Eltern“ auf der Startseite): 4-stellige PIN pro Gerät, nur als Hash (`src/lib/elternpin.ts`, localStorage `lernapp.elternSchutz`), Ersatz-Code beim Anlegen, 60 s Sperre nach 5 Fehlversuchen. Übersicht pro Kind (`src/lib/elternstatistik.ts`), Fokus-Timer (`lernapp.fokusMinuten`, 0 = aus) und „Modul zurücksetzen“ – das gibt es nur noch hier, nicht mehr auf der Modulseite. Profil löschen fragt ebenfalls die PIN ab (`PinAbfrage` in `src/components/PinFeld.tsx`), sofern eine festgelegt ist.
 
 ## Phasen

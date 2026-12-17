@@ -11,6 +11,7 @@ import type { Notenbild } from './noten';
 import { baueSicherung, type Sicherung } from './sicherung';
 import type { AbzeichenStand, ZielAenderung } from './belohnung';
 import type { Stundenplan } from './stundenplan';
+import type { Packliste } from './abendcheck';
 
 export interface Profil extends SchulAngaben {
   id: number;
@@ -21,6 +22,8 @@ export interface Profil extends SchulAngaben {
   tageszielVerlauf?: ZielAenderung[];
   /** Fächer pro Wochentag (Mo–Fr), nur auf dem Gerät */
   stundenplan?: Stundenplan;
+  /** Was pro Fach eingepackt wird (Abend-Check); fehlt ein Fach, gelten die Vorschläge */
+  packliste?: Packliste;
 }
 
 export interface Antwort {
@@ -103,9 +106,20 @@ export const db = new Dexie('lernapp') as Dexie & {
   lernzeit: EntityTable<LernZeile, 'id'>;
   noten: Table<ArbeitsNote, [number, string]>;
   eigeneModule: Table<EigenesModul, [number, string]>;
+  abendChecks: Table<AbendCheck, [number, string]>;
 };
 
 /** Eigenes Modul eines Profils – z. B. aus einem Lernzettel-Foto erstellt und als Datei eingelesen. Nie im Git. */
+/** Abend-Check eines Abends (datum = der Abend, JJJJ-MM-TT). */
+export interface AbendCheck {
+  profilId: number;
+  datum: string;
+  /** ids der abgehakten Punkte */
+  abgehakt: string[];
+  /** Wann alles abgehakt war (fehlt = noch nicht fertig) */
+  fertig?: number;
+}
+
 export interface EigenesModul {
   profilId: number;
   modulId: string;
@@ -213,6 +227,39 @@ db.version(8).stores({
   noten: '[profilId+arbeitId], profilId',
   eigeneModule: '[profilId+modulId], profilId',
 });
+
+// Version 9: Abend-Check pro Profil und Abend
+db.version(9).stores({
+  profile: '++id, name',
+  antworten: '++id, profilId, [profilId+modulId], zeit',
+  karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  probearbeiten: '++id, profilId, [profilId+ziel]',
+  ausgeblendet: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  arbeiten: 'id, profilId',
+  lernzeit: 'id, profilId, [profilId+modulId], [profilId+datum]',
+  noten: '[profilId+arbeitId], profilId',
+  eigeneModule: '[profilId+modulId], profilId',
+  abendChecks: '[profilId+datum], profilId',
+});
+
+/** Alle Abend-Checks eines Profils. */
+export async function abendChecksVon(profilId: number): Promise<AbendCheck[]> {
+  return db.abendChecks.where('profilId').equals(profilId).toArray();
+}
+
+/** Der erste Abend, an dem der Abend-Check erschienen ist (fehlt = noch nie). */
+export async function ersterAbend(profilId: number): Promise<string | undefined> {
+  return (await abendChecksVon(profilId)).map((c) => c.datum).sort()[0];
+}
+
+/** Abende, an denen der Abend-Check fertig war. */
+export async function erledigteAbende(profilId: number): Promise<Set<string>> {
+  return new Set((await abendChecksVon(profilId)).filter((c) => c.fertig).map((c) => c.datum));
+}
+
+export async function speichereAbendCheck(c: AbendCheck) {
+  await db.abendChecks.put(c);
+}
 
 /** Lädt die eigenen Module eines Profils in den Speicher. */
 export async function ladeEigeneModule(profilId: number) {

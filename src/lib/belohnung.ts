@@ -110,6 +110,8 @@ export type AbzeichenDaten = {
   arbeitsNoten: number[];
   besteSerie: number;
   zielTage: number;
+  /** Längste Serie erledigter Abend-Checks */
+  besteAbendSerie?: number;
 };
 
 export type Abzeichen = {
@@ -139,6 +141,8 @@ export const ABZEICHEN: Abzeichen[] = [
   { id: 'serie-14', icon: '🚀', titel: 'Zwei Wochen dran', text: 'Schaff dein Tagesziel 14 Tage in Folge.', erreicht: (d) => d.besteSerie >= 14 },
   { id: 'serie-30', icon: '🌟', titel: 'Ein ganzer Monat', text: 'Schaff dein Tagesziel 30 Tage in Folge.', erreicht: (d) => d.besteSerie >= 30 },
   { id: 'ziel-10', icon: '🎯', titel: '10 Tagesziele', text: 'Schaff dein Tagesziel an 10 Tagen.', erreicht: (d) => d.zielTage >= 10 },
+  { id: 'abend-5', icon: '🎒', titel: 'Ranzen-Profi', text: 'Mach den Abend-Check an 5 Schulabenden in Folge.', erreicht: (d) => (d.besteAbendSerie ?? 0) >= 5 },
+  { id: 'abend-20', icon: '🧭', titel: 'Immer bereit', text: 'Mach den Abend-Check an 20 Schulabenden in Folge.', erreicht: (d) => (d.besteAbendSerie ?? 0) >= 20 },
   { id: 'ziel-50', icon: '💎', titel: '50 Tagesziele', text: 'Schaff dein Tagesziel an 50 Tagen.', erreicht: (d) => d.zielTage >= 50 },
 ];
 
