@@ -1744,3 +1744,8 @@ button { font: inherit; color: inherit; }
 }
 .profil-karte .avatar { line-height: 1.15; }
 .karteikarte-dreh { align-items: center; justify-content: center; }
+.c-fuss-haupt.c-links { margin-left: 0; }
+@media (max-width: 1000px) {
+  .c-seiten-kopf .c-kopf-text { flex: 1 1 calc(100% - 80px); }
+  .c-seiten-kopf .c-kopf-knoepfe { flex: 1 1 100%; margin-left: 0; }
+}
