@@ -16,6 +16,7 @@ export const NEUIGKEITEN: Neuigkeit[] = [
       'Zahlen im Lückentext werden großzügiger bewertet: 0,5 und 1/2 gelten beide.',
       'Neu: 🎓 Noten – trag die Note ein, sobald die Arbeit zurück ist. Mit Durchschnitt pro Fach.',
       'Geschriebene Arbeiten verschwinden ab 13 Uhr von der Startseite.',
+      '💾 Datensicherung (ganz unten): Sichere deinen Lernstand, damit nie etwas verloren geht.',
     ],
   },
   {

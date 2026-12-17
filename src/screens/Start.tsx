@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Ring } from '../components/Ring';
 import { sichtbar } from '../lib/ausgeblendet';
 import { alleArbeiten, findeModul, modulFehler, module, nachFach } from '../lib/content';
-import { alleKarten, type Karte, type Profil } from '../lib/db';
+import { alleKarten, letzteSicherung, type Karte, type Profil } from '../lib/db';
+import { sicherungFaellig } from '../lib/sicherung';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { leseThemaWahl, setzeThemaWahl, THEMA_REIHE, THEMA_TEXT, type ThemaWahl } from '../lib/thema';
@@ -22,6 +23,7 @@ type Props = {
   onKalender: () => void;
   onStatistik: () => void;
   onNoten: () => void;
+  onSicherung: () => void;
   onProfilWechsel: () => void;
 };
 
@@ -33,7 +35,7 @@ function gruss(): string {
   return 'Guten Abend';
 }
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onSicherung, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
   const [zuletzt, setZuletzt] = useState<string | null>(null);
@@ -261,6 +263,10 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
       })}
 
       <footer className="app-fuss">
+        <button type="button" className="knopf klein leise" onClick={onSicherung}>
+          💾 Datensicherung
+          {sicherungFaellig(letzteSicherung(), jetzt) && <span className="sicherung-hinweis"> · {letzteSicherung() ? 'mal wieder sichern' : 'noch nie gesichert'}</span>}
+        </button>
         <button type="button" className="knopf klein leise" aria-expanded={alleNeuigkeiten} onClick={() => setAlleNeuigkeiten(!alleNeuigkeiten)}>
           Version {VERSION} · Was ist neu?
         </button>

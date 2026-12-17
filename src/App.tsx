@@ -12,6 +12,7 @@ import { Spickzettel } from './screens/Spickzettel';
 import { Start } from './screens/Start';
 import { Statistik } from './screens/Statistik';
 import { Noten } from './screens/Noten';
+import { Datensicherung } from './screens/Datensicherung';
 import { Uebungsblatt } from './screens/Uebungsblatt';
 
 type Ansicht =
@@ -19,6 +20,7 @@ type Ansicht =
   | { name: 'kalender' }
   | { name: 'statistik' }
   | { name: 'noten' }
+  | { name: 'sicherung' }
   | { name: 'modul'; modulId: string }
   | { name: 'runde'; modulId: string; art: RundenArt; regel?: string }
   | { name: 'tagesplan'; arbeitId: string }
@@ -32,6 +34,8 @@ export function App() {
   const [ansicht, setAnsicht] = useState<Ansicht>({ name: 'start' });
   // Merkzettel liegt als Ebene darüber, damit eine laufende Runde erhalten bleibt.
   const [merkzettel, setMerkzettel] = useState<string | null>(null);
+  // Datensicherung ohne Profil (z. B. auf einem neuen Gerät wiederherstellen)
+  const [sicherungOhneProfil, setSicherungOhneProfil] = useState(false);
 
   useEffect(() => {
     speicherSichern();
@@ -51,8 +55,10 @@ export function App() {
   if (profil === undefined) return null;
 
   if (profil === null) {
+    if (sicherungOhneProfil) return <Datensicherung onZurueck={() => setSicherungOhneProfil(false)} />;
     return (
       <ProfilWahl
+        onSicherung={() => setSicherungOhneProfil(true)}
         onGewaehlt={async (p) => {
           await ladeProfilDaten(p.id);
           setzeAktivesProfil(p.id);
@@ -71,7 +77,9 @@ export function App() {
   const probeArbeit = ansicht.name === 'probe' && ansicht.quelle === 'arbeit' ? findeKlassenarbeit(ansicht.id) : undefined;
 
   let inhalt;
-  if (ansicht.name === 'noten') {
+  if (ansicht.name === 'sicherung') {
+    inhalt = <Datensicherung onZurueck={() => setAnsicht({ name: 'start' })} />;
+  } else if (ansicht.name === 'noten') {
     inhalt = <Noten profil={profil} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'statistik') {
     inhalt = <Statistik profil={profil} onZurueck={() => setAnsicht({ name: 'start' })} />;
@@ -142,6 +150,7 @@ export function App() {
         onKalender={() => setAnsicht({ name: 'kalender' })}
         onStatistik={() => setAnsicht({ name: 'statistik' })}
         onNoten={() => setAnsicht({ name: 'noten' })}
+        onSicherung={() => setAnsicht({ name: 'sicherung' })}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);
           setProfil(null);

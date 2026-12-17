@@ -3,9 +3,9 @@ import { db, type Profil } from '../lib/db';
 
 const AVATARE = ['🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🐲', '🚀', '⚽', '🎮', '🎸'];
 
-type Props = { onGewaehlt: (p: Profil) => void };
+type Props = { onGewaehlt: (p: Profil) => void; onSicherung: () => void };
 
-export function ProfilWahl({ onGewaehlt }: Props) {
+export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
   const [profile, setProfile] = useState<Profil[] | null>(null);
   const [neu, setNeu] = useState(false);
   const [name, setName] = useState('');
@@ -90,6 +90,11 @@ export function ProfilWahl({ onGewaehlt }: Props) {
           </div>
         </form>
       )}
+      <p className="profil-sicherung">
+        <button type="button" className="knopf klein leise" onClick={onSicherung}>
+          💾 Sicherung wiederherstellen
+        </button>
+      </p>
     </main>
   );
 }

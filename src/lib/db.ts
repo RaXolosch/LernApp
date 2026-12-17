@@ -6,6 +6,7 @@ import { setzeEigeneArbeiten, setzeNoten } from './content';
 import type { LernEintrag } from './lernzeit';
 import type { Aufgabe, Klassenarbeit, Modul } from './types';
 import type { Notenbild } from './noten';
+import { baueSicherung, type Sicherung } from './sicherung';
 
 export interface Profil {
   id: number;
@@ -345,4 +346,62 @@ export function setzeAktivesProfil(id: number | null) {
 /** Bittet den Browser, die Daten nicht automatisch zu löschen. */
 export function speicherSichern() {
   navigator.storage?.persist?.().catch(() => {});
+}
+
+// ---------- Datensicherung ----------
+
+const LETZTE_SICHERUNG = 'lernapp.letzteSicherung';
+
+/** Alles auf diesem Gerät: alle Tabellen und alle Einstellungen "lernapp.…". */
+export async function erstelleSicherung(version: string): Promise<Sicherung> {
+  const tabellen: Record<string, Record<string, unknown>[]> = {};
+  for (const t of db.tables) tabellen[t.name] = (await t.toArray()) as Record<string, unknown>[];
+  const einstellungen: Record<string, string> = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k?.startsWith('lernapp.') && k !== LETZTE_SICHERUNG) einstellungen[k] = localStorage.getItem(k) ?? '';
+  }
+  return baueSicherung(tabellen, einstellungen, version, Date.now());
+}
+
+export const sicherungsTabellen = () => db.tables.map((t) => t.name);
+
+/** Ersetzt ALLES auf diesem Gerät durch die Sicherung. Danach die Seite neu laden. */
+export async function spieleSicherungEin(s: Sicherung) {
+  await db.transaction('rw', db.tables, async () => {
+    for (const t of db.tables) {
+      await t.clear();
+      const zeilen = s.tabellen[t.name];
+      if (zeilen?.length) await t.bulkPut(zeilen);
+    }
+  });
+  const alt: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k?.startsWith('lernapp.') && k !== LETZTE_SICHERUNG) alt.push(k);
+  }
+  for (const k of alt) localStorage.removeItem(k);
+  for (const [k, v] of Object.entries(s.einstellungen)) localStorage.setItem(k, v);
+  // Aktives Profil nur behalten, wenn es in der Sicherung vorkommt
+  const aktiv = aktivesProfilId();
+  if (aktiv !== null && !s.tabellen.profile?.some((p) => p.id === aktiv)) setzeAktivesProfil(null);
+}
+
+export function letzteSicherung(): number | null {
+  const v = localStorage.getItem(LETZTE_SICHERUNG);
+  return v ? Number(v) : null;
+}
+
+export function merkeSicherung(zeit: number) {
+  localStorage.setItem(LETZTE_SICHERUNG, String(zeit));
+}
+
+/** Hat der Browser zugesagt, die Daten nicht von sich aus zu löschen? (null = unbekannt) */
+export async function speicherDauerhaft(): Promise<boolean | null> {
+  try {
+    if (!navigator.storage?.persisted) return null;
+    return (await navigator.storage.persisted()) || ((await navigator.storage.persist?.()) ?? false);
+  } catch {
+    return null;
+  }
 }

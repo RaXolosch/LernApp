@@ -830,3 +830,20 @@ button { font: inherit; color: inherit; }
 }
 .noten-kreis.note-1, .noten-kreis.note-2 { border-color: var(--gruen); }
 .noten-kreis.note-5, .noten-kreis.note-6 { border-color: var(--orange); }
+
+/* Datensicherung */
+.sicherung-status.gut { border-left: 6px solid var(--gruen); }
+.sicherung-status.achtung { border-left: 6px solid var(--orange); }
+.sicherung h2 { margin-top: 0; }
+.sicherung .karte { margin-bottom: 1rem; }
+.sicherung-inhalt { margin: 0.4rem 0 1rem; padding-left: 1.2rem; }
+.sicherung-inhalt li { margin: 0.2rem 0; }
+.sicherung-meldung { font-weight: 650; }
+.sicherung-fehler { color: var(--rot); font-weight: 650; }
+.sicherung-warnung { color: var(--orange); }
+.sicherung-datei { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.sicherung-datei input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sicherung-frage { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rand); }
+.sicherung-hinweis { color: var(--orange); }
+.profil-sicherung { margin-top: 2rem; text-align: center; }
+.app-fuss { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
