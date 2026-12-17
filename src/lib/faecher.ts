@@ -1,4 +1,4 @@
-// Farbe und Symbol pro Fach. Ein neues Fach in einem Modul bekommt automatisch
+// Farbe und Symbol pro Fach. Die Farben entsprechen den fach-*-Tokens (src/styles/tokens.css). Ein neues Fach in einem Modul bekommt automatisch
 // eine Farbe aus der Ersatz-Palette; für ein eigenes Symbol hier eintragen.
 import type { CSSProperties } from 'react';
 
@@ -8,7 +8,7 @@ const FAECHER: Record<string, FachStil> = {
   deutsch: { icon: '📘', hell: '#2f6fdf', dunkel: '#7ea6ff' },
   mathe: { icon: '📐', hell: '#14905a', dunkel: '#5fd59a' },
   englisch: { icon: '🇬🇧', hell: '#d6453d', dunkel: '#ff8a80' },
-  spanisch: { icon: '🇪🇸', hell: '#7b4fd6', dunkel: '#b79cff' },
+  spanisch: { icon: '🇪🇸', hell: '#b45309', dunkel: '#ffab5c' },
   geschichte: { icon: '🏛️', hell: '#a8770f', dunkel: '#f0c15a' },
   erdkunde: { icon: '🌍', hell: '#0f8a8a', dunkel: '#5fd3d3' },
   biologie: { icon: '🌱', hell: '#4c8f1d', dunkel: '#9bd96a' },
@@ -18,7 +18,7 @@ const FAECHER: Record<string, FachStil> = {
   musik: { icon: '🎵', hell: '#c23c8f', dunkel: '#ff8fd0' },
   kunst: { icon: '🎨', hell: '#d0531f', dunkel: '#ff9c6e' },
   religion: { icon: '🕊️', hell: '#5a6b8c', dunkel: '#a9b8d6' },
-  powi: { icon: '⚖️', hell: '#3d7a9c', dunkel: '#86c2e3' },
+  powi: { icon: '⚖️', hell: '#0f6f99', dunkel: '#8fd3ff' },
   arbeitslehre: { icon: '🔧', hell: '#6b7a2a', dunkel: '#bccb6a' },
   sport: { icon: '🏃', hell: '#c2410c', dunkel: '#fb923c' },
   franzoesisch: { icon: '🇫🇷', hell: '#2563a8', dunkel: '#7fb2ec' },

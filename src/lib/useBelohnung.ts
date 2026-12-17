@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { alleArbeiten, module } from './content';
 import { alleKarten, leseAbzeichen, lernzeitEintraege, probeNoten, speichereAbzeichen, type Karte, type Profil } from './db';
 import { modulStatus } from './fortschritt';
-import { tagIso } from './lernzeit';
+import { tagIso, wochenTage } from './lernzeit';
 import {
   aktualisiereAbzeichen,
   alleGesehen,
@@ -22,6 +22,8 @@ export type Belohnung = {
   /** Tagesziel in Minuten */
   ziel: number;
   heuteMs: number;
+  /** Lernzeit Montag bis Sonntag dieser Woche */
+  woche: { datum: string; ms: number }[];
   serie: Serie;
   besteSerie: number;
   zielTage: number;
@@ -70,6 +72,7 @@ export function useBelohnung(profil: Profil) {
       setB({
         ziel,
         heuteMs: proTag.get(heute) ?? 0,
+        woche: wochenTage(jetzt).map((datum) => ({ datum, ms: proTag.get(datum) ?? 0 })),
         serie: serieBis(tage, heute),
         besteSerie: beste,
         zielTage: tage.size,

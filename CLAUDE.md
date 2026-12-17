@@ -71,10 +71,11 @@ Phase für Phase arbeiten. Nach jeder Phase kurz zusammenfassen und fragen, ob e
 ## Weitere Regeln
 
 - UI-Texte auf Deutsch, kindgerecht, kurz. Lösungen erst nach der Antwort zeigen.
-- Tippflächen mindestens 48 px, große Schrift, iPad hoch und quer, Hell-/Dunkelmodus. Farben hängen an `:root[data-theme='dunkel']` (gesetzt von `src/lib/thema.ts` und dem Skript in `index.html`), nicht an `prefers-color-scheme`.
+- Tippflächen mindestens 44 px (besser 48), große Schrift, iPad hoch und quer, Hell-/Dunkelmodus.
+- **Design C – Dunkel & Gaming** (Vorlagen in `docs/design/`, nur lokal, nicht im Git): alle Farben, Schriften, Abstände als Variablen in `src/styles/tokens.css` – keine eigenen Hex-Werte. Dunkel ist Standard, Hell über `data-theme='hell'` (Schalter in `src/lib/thema.ts` + Skript in `index.html`), nicht `prefers-color-scheme`. Orange nur für den einen Hauptknopf, Countdown, aktive Zustände und Icons der Button-Leiste. Karten flach mit 1-px-Rand, Ecken höchstens 8 px. Icons: `src/components/Icon.tsx` (Lucide-Stil), keine Emojis in neuen Oberflächen. Umgebaute Seiten nutzen `c-*`-Klassen; ältere Seiten bekommen die Farben über die alten Variablennamen (`--karte`, `--rand` …) in `styles.css`.
 - Feedback-Farben: grün = richtig, rot = falsch gesetzt, orange = hat gefehlt.
 - Jedes Fach hat Farbe + Symbol in `src/lib/faecher.ts` (unbekannte Fächer bekommen automatisch eine Ersatzfarbe). Bildschirme eines Moduls tragen `className="fach-thema"` + `style={fachVars(fach)}`, dann färbt `--akzent` alles passend.
-- Animationen kurz halten und `prefers-reduced-motion` respektieren. Systemschrift bleiben lassen (bewusste Entscheidung).
+- Animationen kurz halten (Kurve `--kurve`) und `prefers-reduced-motion` respektieren. Schriften: Oxanium (Titel, Zahlen, Knöpfe) und Inter (Text), lokal über `@fontsource` in `main.tsx`.
 - Keine echten Namen oder persönlichen Daten speichern (nur Spitzname + Avatar; dazu grob Klasse, Schulform, Bundesland – keine Schule, kein Ort).
 - Vite `base` muss zum GitHub-Pages-Pfad passen (`/<repo-name>/`).
 - Vor jedem Commit: `npm run build` muss ohne Fehler durchlaufen (prüft alle Modul-JSONs und führt die Tests unter `tests/` aus). Neue Logik bekommt einen Test.

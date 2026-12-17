@@ -1,0 +1,98 @@
+/* Design-System „Lern-App C – Dunkel & Gaming“ (docs/design/design-system/tokens.json).
+   Dunkel ist der Standard; Hell über data-theme="hell" (Schalter in src/lib/thema.ts).
+   Neue Seiten nutzen nur diese Variablen – keine eigenen Hex-Werte. */
+
+:root,
+:root[data-theme='dunkel'] {
+  color-scheme: dark;
+  --bg: #111318;
+  --surface: #1c2029;
+  --surface-2: #242935;
+  --border: #2c323e;
+  --border-strong: #4a5160;
+  --text: #e8eaf0;
+  --text-muted: #a3aab8;
+  --accent: #f28c28;
+  --accent-strong: #ffb060;
+  --on-accent: #1a0f04;
+  --success: #4ade80;
+  --danger: #ff6b6b;
+  --warning: #facc15;
+  /* leere Segmente/Balken */
+  --track: #3a404d;
+
+  --fach-deutsch: #7ea6ff;
+  --fach-mathe: #5fd59a;
+  --fach-englisch: #ff8a80;
+  --fach-spanisch: #ffab5c;
+  --fach-biologie: #9bd96a;
+  --fach-religion: #a9b8d6;
+  --fach-musik: #ff8fd0;
+  --fach-kunst: #ff9c6e;
+  --fach-powi: #8fd3ff;
+
+  --glow-accent: 0 0 0 3px rgba(242, 140, 40, 0.35), 0 0 18px rgba(242, 140, 40, 0.35);
+  --glow-success: 0 0 0 3px rgba(74, 222, 128, 0.35), 0 0 18px rgba(74, 222, 128, 0.3);
+  --lift: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --schein-arbeit: 0 0 24px rgba(242, 140, 40, 0.18);
+}
+
+:root[data-theme='hell'] {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #eef0f3;
+  --border: #d9dde3;
+  --border-strong: #a9b0bc;
+  --text: #151820;
+  --text-muted: #555c6b;
+  --accent: #c25e00;
+  --accent-strong: #9a4a00;
+  --on-accent: #ffffff;
+  --success: #15803d;
+  --danger: #c0262d;
+  --warning: #a16207;
+  --track: #d9dde3;
+
+  --fach-deutsch: #2f6fdf;
+  --fach-mathe: #14905a;
+  --fach-englisch: #d6453d;
+  --fach-spanisch: #b45309;
+  --fach-biologie: #4c8f1d;
+  --fach-religion: #5a6b8c;
+  --fach-musik: #c23c8f;
+  --fach-kunst: #d0531f;
+  --fach-powi: #0f6f99;
+
+  --glow-accent: 0 0 0 3px rgba(194, 94, 0, 0.3), 0 0 14px rgba(194, 94, 0, 0.25);
+  --glow-success: 0 0 0 3px rgba(21, 128, 61, 0.3), 0 0 14px rgba(21, 128, 61, 0.2);
+  --lift: 0 8px 24px rgba(20, 24, 32, 0.14);
+  --schein-arbeit: 0 0 20px rgba(194, 94, 0, 0.12);
+}
+
+:root {
+  /* Schrift */
+  --font-display: Oxanium, 'Segoe UI', system-ui, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  --fs-zahl-gross: 72px;
+  --fs-titel: 34px;
+  --fs-ueberschrift: 20px;
+  --fs-button: 16px;
+  --fs-text: 15px;
+  --fs-label: 13px;
+  --fs-klein: 12px;
+
+  /* Abstände, Ecken */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Bewegung */
+  --kurve: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

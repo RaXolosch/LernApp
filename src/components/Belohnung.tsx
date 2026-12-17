@@ -1,47 +1,50 @@
-// Tagesziel- und Serien-Karte für die Startseite, Hinweis auf neue Abzeichen.
+// Tagesziel-Karte für die Startseite (Design C) und Hinweis auf neue Abzeichen.
 import type { Abzeichen } from '../lib/belohnung';
+import { WOCHENTAGE } from '../lib/kalender';
+import { dauerText } from '../lib/lernzeit';
 import type { Belohnung } from '../lib/useBelohnung';
 
 const minuten = (ms: number) => Math.floor(ms / 60_000);
 
-export function TageszielKarte({ b, onAbzeichen }: { b: Belohnung; onAbzeichen: () => void }) {
-  const heute = minuten(b.heuteMs);
-  const geschafft = b.heuteMs >= b.ziel * 60_000;
+export function TageszielKarte({ b, heute, onAbzeichen }: { b: Belohnung; heute: string; onAbzeichen: () => void }) {
+  const min = minuten(b.heuteMs);
   const anteil = Math.min(1, b.heuteMs / (b.ziel * 60_000));
+  const segmente = Math.round(anteil * 4);
   const serie = b.serie.laenge;
+  const max = Math.max(...b.woche.map((t) => t.ms), 1);
   return (
-    <section className="karte tagesziel-karte" aria-label="Tagesziel und Serie">
-      <div className="tagesziel-teil">
-        <span className="tagesziel-label">🎯 Tagesziel</span>
-        <div
-          className={'tagesziel-balken' + (geschafft ? ' voll' : '')}
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={b.ziel}
-          aria-valuenow={Math.min(heute, b.ziel)}
-          aria-label={`${heute} von ${b.ziel} Minuten`}
-        >
-          <span style={{ width: `${anteil * 100}%` }} />
-        </div>
-        <span className="tagesziel-text">
-          {geschafft ? `Geschafft! ${heute} Min heute 🎉` : `${heute} von ${b.ziel} Min · noch ${b.ziel - heute} Min`}
-        </span>
-      </div>
-      <button type="button" className="serie-teil" onClick={onAbzeichen} aria-label={`Serie: ${serie} Tage. Abzeichen ansehen`}>
-        <span className={'serie-flamme' + (serie > 0 ? ' an' : '')} aria-hidden="true">
-          🔥
-        </span>
-        <span className="serie-zahl">{serie}</span>
-        <span className="serie-text">{serie === 1 ? 'Tag' : 'Tage'} Serie</span>
-      </button>
-    </section>
+    <button type="button" className="c-karte c-tagesziel" onClick={onAbzeichen} aria-label={`Tagesziel: ${min} von ${b.ziel} Minuten, Serie ${serie} Tage. Abzeichen ansehen`}>
+      <span className="c-label">Tagesziel</span>
+      <span className="c-ziel-zeile">
+        <span className="c-zahl">{min}</span>
+        <span className="c-muted">von {b.ziel} Min.</span>
+        {anteil >= 1 && <span className="c-geschafft">geschafft</span>}
+      </span>
+      <span className="c-segmente vier" aria-hidden="true">
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} className={i < segmente ? 'an' : ''} />
+        ))}
+      </span>
+      <span className="c-serie-zeile">
+        <span className="c-serie-zahl">{serie}</span>
+        <span>{serie === 1 ? 'Tag' : 'Tage'} Serie</span>
+        {serie > 0 && <span className="c-klein c-rechts">{b.serie.freierTagVerbraucht ? 'freier Tag genutzt' : '1 freier Tag übrig'}</span>}
+      </span>
+      <span className="c-woche" aria-hidden="true">
+        {b.woche.map((t, i) => (
+          <span key={t.datum} className="c-woche-tag" title={`${WOCHENTAGE[i]}: ${t.ms ? dauerText(t.ms) : '–'}`}>
+            <span className={'c-woche-balken' + (t.datum === heute ? ' heute' : '')} style={{ height: t.ms > 0 ? `${Math.max(8, (t.ms / max) * 100)}%` : '4%' }} />
+          </span>
+        ))}
+      </span>
+    </button>
   );
 }
 
 export function NeueAbzeichen({ neue, onOk, onAnsehen }: { neue: Abzeichen[]; onOk: () => void; onAnsehen: () => void }) {
   return (
-    <section className="karte neuigkeit abzeichen-neu" aria-label="Neues Abzeichen">
-      <h2>🏅 {neue.length === 1 ? 'Neues Abzeichen!' : `${neue.length} neue Abzeichen!`}</h2>
+    <section className="c-karte c-hinweis" aria-label="Neues Abzeichen">
+      <span className="c-label c-akzent">{neue.length === 1 ? 'Neues Abzeichen' : `${neue.length} neue Abzeichen`}</span>
       <ul className="abzeichen-neu-liste">
         {neue.map((a) => (
           <li key={a.id}>
@@ -51,14 +54,14 @@ export function NeueAbzeichen({ neue, onOk, onAnsehen }: { neue: Abzeichen[]; on
             <span>
               <strong>{a.titel}</strong>
               <br />
-              <span className="feld-hinweis">{a.text}</span>
+              <span className="c-muted">{a.text}</span>
             </span>
           </li>
         ))}
       </ul>
-      <div className="knopf-reihe">
+      <div className="c-knoepfe">
         <button type="button" className="knopf haupt" onClick={onOk}>
-          Super 👍
+          Super
         </button>
         <button
           type="button"

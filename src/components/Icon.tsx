@@ -1,0 +1,97 @@
+// Linien-Icons im Stil von Lucide (Strich 1,8, 24er-Raster), wie in docs/design/vorlagen.
+// Neues Icon: Pfade hier ergänzen. Farbe kommt über currentColor.
+import type { ReactNode } from 'react';
+
+const PFADE: Record<string, ReactNode> = {
+  kalender: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="1" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
+  statistik: <path d="M5 20V11M11 20V5M17 20v-6M3 20h18" />,
+  spickzettel: (
+    <>
+      <path d="M6 3h9l4 4v14H6z" />
+      <path d="M14 3v5h5M9 13h7M9 17h5" />
+    </>
+  ),
+  kamera: (
+    <>
+      <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </>
+  ),
+  sonne: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  ),
+  mond: <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />,
+  automatisch: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" />
+    </>
+  ),
+  schloss: (
+    <>
+      <rect x="5" y="11" width="14" height="10" rx="1" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </>
+  ),
+  noten: (
+    <>
+      <path d="M2 9l10-5 10 5-10 5z" />
+      <path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6" />
+    </>
+  ),
+  abzeichen: (
+    <>
+      <circle cx="12" cy="9" r="6" />
+      <path d="M8.5 13.9L7 22l5-3 5 3-1.5-8.1" />
+    </>
+  ),
+  profile: (
+    <>
+      <circle cx="9" cy="8" r="4" />
+      <path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4.2a4 4 0 0 1 0 7.6M22 21v-1a6 6 0 0 0-4-5.6" />
+    </>
+  ),
+  speichern: (
+    <>
+      <path d="M5 3h11l3 3v15H5z" />
+      <path d="M8 3v5h7V3M8 21v-7h8v7" />
+    </>
+  ),
+  play: <path d="M7 4l13 8-13 8z" />,
+  pfeil: <path d="M5 12h14M13 6l6 6-6 6" />,
+  stundenplan: (
+    <>
+      <rect x="3" y="4" width="18" height="17" rx="1" />
+      <path d="M3 9h18M9 9v12M15 9v12" />
+    </>
+  ),
+};
+
+export type IconName = keyof typeof PFADE;
+
+export function Icon({ name, groesse = 20, className }: { name: IconName; groesse?: number; className?: string }) {
+  return (
+    <svg
+      className={'icon' + (className ? ' ' + className : '')}
+      width={groesse}
+      height={groesse}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {PFADE[name]}
+    </svg>
+  );
+}

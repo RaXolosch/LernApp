@@ -1,4 +1,4 @@
-// Hell/Dunkel: "auto" folgt dem iPad, "hell"/"dunkel" gelten nur für diese App.
+// Hell/Dunkel: Standard ist Dunkel (Design C). "auto" folgt dem iPad, "hell"/"dunkel" gelten nur für diese App.
 // Die Wahl wird pro Gerät gespeichert. index.html setzt sie schon vor dem ersten Zeichnen.
 export type ThemaWahl = 'auto' | 'hell' | 'dunkel';
 
@@ -7,7 +7,7 @@ const dunkelAbfrage = () => window.matchMedia('(prefers-color-scheme: dark)');
 
 export function leseThemaWahl(): ThemaWahl {
   const v = localStorage.getItem(KEY);
-  return v === 'hell' || v === 'dunkel' ? v : 'auto';
+  return v === 'hell' || v === 'auto' ? v : 'dunkel';
 }
 
 function anwenden(wahl: ThemaWahl) {
@@ -16,7 +16,7 @@ function anwenden(wahl: ThemaWahl) {
 }
 
 export function setzeThemaWahl(wahl: ThemaWahl) {
-  if (wahl === 'auto') localStorage.removeItem(KEY);
+  if (wahl === 'dunkel') localStorage.removeItem(KEY);
   else localStorage.setItem(KEY, wahl);
   anwenden(wahl);
 }
@@ -29,7 +29,7 @@ export function starteThema() {
   });
 }
 
-export const THEMA_REIHE: ThemaWahl[] = ['auto', 'hell', 'dunkel'];
+export const THEMA_REIHE: ThemaWahl[] = ['dunkel', 'hell', 'auto'];
 export const THEMA_TEXT: Record<ThemaWahl, { icon: string; text: string }> = {
   auto: { icon: '🌓', text: 'Automatisch' },
   hell: { icon: '☀️', text: 'Hell' },
