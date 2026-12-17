@@ -14,6 +14,7 @@ export const NEUIGKEITEN: Neuigkeit[] = [
       '🎯 Tagesziel: Wie viele Minuten willst du jeden Tag üben? Die Startseite zeigt, wie weit du heute bist.',
       '🔥 Serie: Jeder Tag mit geschafftem Tagesziel zählt. Einen Tag pro Woche darfst du aussetzen.',
       '🏅 Abzeichen für echtes Können – zum Beispiel wenn Regeln sitzen oder die Probearbeit richtig gut war.',
+      '🎒 Stundenplan: Trag ein, welche Fächer du wann hast – die Startseite zeigt dann, was du für den nächsten Schultag üben kannst.',
       '🔒 Neu für Eltern: der Eltern-Bereich mit PIN – Lernzeit, Trefferquote, schwierige Regeln, Fokus-Timer und „Modul zurücksetzen“. Profile löschen geht nur noch mit der PIN.',
     ],
   },

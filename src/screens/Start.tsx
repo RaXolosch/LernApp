@@ -14,6 +14,7 @@ import type { Modul } from '../lib/types';
 import { NEUIGKEITEN, VERSION, neuigkeitGesehen, ungeseheneNeuigkeit } from '../lib/neuigkeiten';
 import { useBelohnung } from '../lib/useBelohnung';
 import { NeueAbzeichen, TageszielKarte } from '../components/Belohnung';
+import { naechsterSchultag, vorschlagFuerFach } from '../lib/stundenplan';
 
 
 type Props = {
@@ -28,6 +29,7 @@ type Props = {
   onNoten: () => void;
   onAbzeichen: () => void;
   onEltern: () => void;
+  onStundenplan: () => void;
   onSicherung: () => void;
   onProfilAendern: (p: Profil) => void;
   onProfilWechsel: () => void;
@@ -41,7 +43,7 @@ function gruss(): string {
   return 'Guten Abend';
 }
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onEltern, onSicherung, onProfilAendern, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onEltern, onStundenplan, onSicherung, onProfilAendern, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
   const [zuletzt, setZuletzt] = useState<string | null>(null);
@@ -81,6 +83,8 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
   const klassenarbeiten = alleArbeiten();
   const spickzettel = klassenarbeiten.filter((a) => spickzettelSichtbar(a, jetzt));
   const anstehend = klassenarbeiten.filter((a) => countdownSichtbar(a, jetzt));
+  const schultag = naechsterSchultag(profil.stundenplan, jetzt);
+  const eigeneModule = faecher.flatMap(([, liste]) => liste);
   const notenFehlen = klassenarbeiten.filter((a) => noteFehlt(a, jetzt)).length;
 
   return (
@@ -170,6 +174,59 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
       {belohnung && belohnung.neue.length > 0 && <NeueAbzeichen neue={belohnung.neue} onOk={gesehen} onAnsehen={onAbzeichen} />}
 
       {belohnung && <TageszielKarte b={belohnung} onAbzeichen={onAbzeichen} />}
+
+      {schultag ? (
+        <section className="karte morgen-karte" aria-label={`${schultag.wann} hast du`}>
+          <div className="morgen-kopf">
+            <h2>🎒 {schultag.wann} hast du</h2>
+            <button type="button" className="knopf klein leise" onClick={onStundenplan}>
+              Stundenplan ändern
+            </button>
+          </div>
+          <ul className="morgen-faecher">
+            {schultag.faecher.map((f) => (
+              <li key={f} className="morgen-fach fach-thema" style={fachVars(f)}>
+                {fachStil(f).icon} {f}
+              </li>
+            ))}
+          </ul>
+          <div className="morgen-vorschlaege">
+            {schultag.faecher.map((f) => {
+              const m = vorschlagFuerFach(f, eigeneModule, status);
+              if (!m) return null;
+              const st = status[m.id];
+              const info =
+                st && st.faellig > 0
+                  ? `${st.faellig} ${st.faellig === 1 ? 'Aufgabe' : 'Aufgaben'} zum Wiederholen`
+                  : st?.lernstand == null
+                    ? 'Neues Thema'
+                    : `${Math.round(st.lernstand * 100)} % geschafft`;
+              return (
+                <button key={f} type="button" className="morgen-vorschlag fach-thema" style={fachVars(m.fach)} onClick={() => onRunde(m.id)}>
+                  <span aria-hidden="true">{fachStil(m.fach).icon}</span>
+                  <span className="vorschlag-text">
+                    <strong>{m.titel}</strong>
+                    <span className="vorschlag-info">{info}</span>
+                  </span>
+                  <span className="vorschlag-play" aria-hidden="true">
+                    ▶
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : (
+        <section className="karte morgen-karte">
+          <div className="morgen-kopf">
+            <h2>🎒 Stundenplan</h2>
+            <button type="button" className="knopf klein" onClick={onStundenplan}>
+              Eintragen
+            </button>
+          </div>
+          <p className="feld-hinweis">Trag deinen Stundenplan ein – dann zeige ich dir, was du für den nächsten Schultag üben kannst.</p>
+        </section>
+      )}
 
       {spickzettel.map((a) => (
         <button

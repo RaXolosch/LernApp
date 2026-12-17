@@ -9,6 +9,7 @@ import type { Aufgabe, Klassenarbeit, Modul } from './types';
 import type { Notenbild } from './noten';
 import { baueSicherung, type Sicherung } from './sicherung';
 import type { AbzeichenStand, ZielAenderung } from './belohnung';
+import type { Stundenplan } from './stundenplan';
 
 export interface Profil extends SchulAngaben {
   id: number;
@@ -17,6 +18,8 @@ export interface Profil extends SchulAngaben {
   erstellt: number;
   /** Tagesziel in Minuten aktiver Lernzeit, mit Datum ab wann (fehlt = Standard) */
   tageszielVerlauf?: ZielAenderung[];
+  /** Fächer pro Wochentag (Mo–Fr), nur auf dem Gerät */
+  stundenplan?: Stundenplan;
 }
 
 export interface Antwort {

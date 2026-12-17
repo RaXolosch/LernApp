@@ -350,6 +350,7 @@ Ideen aus dem Entwurf:
 
 - [x] Variante auswählen: **C – Dunkel & Gaming** (dunkler Grund, Orange als Akzent, Schrift Oxanium für Überschriften, Inter für Text; Entscheidung 17.12.2026)
 - [ ] Design-System übernehmen: Claude-Artefakt „Lern-App Design-System (C – Dunkel)“ (https://claude.ai/artifact/Cs8cwwB5oo6P8nfvdWvCLR) – Farben Dunkel/Hell, Schrift Oxanium + Inter, Buttons mit Zuständen, Verlauf/Leuchten-Regeln, Animationen, App-Icon. Tokens als CSS-Variablen in `src/styles/tokens.css`, Fachfarben in `src/lib/faecher.ts` darauf umstellen
+- [ ] Vorlagen für die anderen Seiten im selben Artefakt: „C – Übungsrunde mit Tipp“, „C – Übungsrunde: falsche Antwort“, „C – Runde geschafft“, „C – Kalender“, „C – Statistik“, „C – Modulseite“, „C – Spickzettel“, „C – Probearbeit“, „C – Eltern-PIN“, „C – Eltern-Bereich“, „C – Startseite hell“ (Hell-Variante), „C – Startseite hochkant“ (iPad hochkant)
 - [ ] Vorlage für die Startseite: Artboard „C verfeinert (gewählt)“ im Artefakt „Lern-App – Startseite Entwürfe“; App-Icon aus dem Artboard „App-Icon“ als PNG 180/192/512 px
-- [ ] Stundenplan in der App (pro Profil, ohne Schul- und Lehrkraft-Namen)
+- [x] Stundenplan in der App (pro Profil, ohne Schul- und Lehrkraft-Namen) – Karte „Morgen hast du …“ mit Übungsvorschlägen
 - [ ] Startseite nach Entwurf umbauen (iPad hoch und quer, Hell/Dunkel)

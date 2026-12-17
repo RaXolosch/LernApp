@@ -52,6 +52,8 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
 
 **Belohnung (schlanke Version)** – Logik in `src/lib/belohnung.ts`, Laden in `useBelohnung.ts`: Tagesziel = Minuten aktiver Lernzeit (pro Profil `tageszielVerlauf`, ein neues Ziel gilt erst ab dem Tag der Änderung), Serie mit einem freien Tag pro Woche, Abzeichen nur für Können (Regeln „sitzt“, Themen ≥ 90 %, Probearbeit-/Klassenarbeitsnoten, Serie). Erreichte Abzeichen bleiben (localStorage `lernapp.abzeichen.<profilId>`, ist in der Sicherung). Keine Münzen, kein Shop, keine echten Belohnungen.
 
+**Stundenplan** (`src/lib/stundenplan.ts`, Seite `src/screens/Stundenplan.tsx`): pro Profil im Feld `stundenplan` (5 Listen Mo–Fr, nur Fachnamen, keine Zeiten/Räume/Lehrkräfte). Die Startseite zeigt den nächsten Schultag mit einem Übungsvorschlag pro Fach. Den echten Stundenplan nie ins Git.
+
 **Eltern-Bereich** (`src/screens/Eltern.tsx`, Knopf „🔒 Eltern“ auf der Startseite): 4-stellige PIN pro Gerät, nur als Hash (`src/lib/elternpin.ts`, localStorage `lernapp.elternSchutz`), Ersatz-Code beim Anlegen, 60 s Sperre nach 5 Fehlversuchen. Übersicht pro Kind (`src/lib/elternstatistik.ts`), Fokus-Timer (`lernapp.fokusMinuten`, 0 = aus) und „Modul zurücksetzen“ – das gibt es nur noch hier, nicht mehr auf der Modulseite. Profil löschen fragt ebenfalls die PIN ab (`PinAbfrage` in `src/components/PinFeld.tsx`), sofern eine festgelegt ist.
 
 ## Phasen

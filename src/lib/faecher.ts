@@ -20,6 +20,10 @@ const FAECHER: Record<string, FachStil> = {
   religion: { icon: '🕊️', hell: '#5a6b8c', dunkel: '#a9b8d6' },
   powi: { icon: '⚖️', hell: '#3d7a9c', dunkel: '#86c2e3' },
   arbeitslehre: { icon: '🔧', hell: '#6b7a2a', dunkel: '#bccb6a' },
+  sport: { icon: '🏃', hell: '#c2410c', dunkel: '#fb923c' },
+  franzoesisch: { icon: '🇫🇷', hell: '#2563a8', dunkel: '#7fb2ec' },
+  latein: { icon: '🏺', hell: '#8a5a2b', dunkel: '#d9a46c' },
+  sachunterricht: { icon: '🔬', hell: '#0f766e', dunkel: '#5eead4' },
 };
 const ALIAS: Record<string, string> = {
   mathematik: 'mathe',
@@ -40,6 +44,11 @@ const ERSATZ: Omit<FachStil, 'icon'>[] = [
   { hell: '#0f8a8a', dunkel: '#5fd3d3' },
   { hell: '#b8327a', dunkel: '#ff8cc6' },
 ];
+
+/** Vergleichsschlüssel: "Mathematik" und "Mathe" sind dasselbe Fach. */
+export function fachSchluessel(fach: string): string {
+  return schluessel(fach);
+}
 
 function schluessel(fach: string): string {
   const s = fach
