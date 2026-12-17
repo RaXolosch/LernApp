@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import type { ProbeZeile } from '../lib/db';
 import { NOTEN_SCHLUESSEL, NOTEN_TEXT, prozentFuer, wackelt, type ThemaErgebnis } from '../lib/probearbeit';
 import { Konfetti } from './Feier';
+import { Icon } from './Icon';
 import { Notenzeile } from './Notenzeile';
 
 type Props = {
@@ -43,89 +44,104 @@ export function ProbeAuswertung({ note, zeilen, minuten, uebersprungen = 0, datu
   return (
     <>
       {feiern && note <= 2 && <Konfetti />}
-      {datum && <p className="probe-datum">{datum}</p>}
-      <div className={`note-kreis note-${note}`} aria-label={`Note ${note}`}>
-        <span className="note-wort">Note</span>
-        <span className="note-zahl">{note}</span>
+      <div className="c-ergebnis-oben">
+        <section className="c-karte c-geschafft-karte" aria-label={`Note ${note}`}>
+          <span className="c-label c-akzent">{datum ?? 'Deine Note'}</span>
+          <span className="c-ergebnis-zeile">
+            <span className="c-ergebnis-zahl">{note}</span>
+            <span className="c-muted">
+              {richtig} von {zeilen.length} richtig · {prozentFuer(richtig, zeilen.length)} %
+              {minuten ? ` · in ${minuten} ${minuten === 1 ? 'Minute' : 'Minuten'}` : ''}
+            </span>
+          </span>
+          <span className="c-runde-segmente" aria-hidden="true">
+            {zeilen.map((z, i) => (
+              <span key={i} className={z.richtig ? 'gut' : 'schlecht'} />
+            ))}
+          </span>
+          <span className="c-text-muted-14">{NOTEN_TEXT[note]}</span>
+          {uebersprungen > 0 && (
+            <span className="c-label-text">
+              {uebersprungen === 1 ? '1 Aufgabe' : `${uebersprungen} Aufgaben`} übersprungen („Hatten wir noch nicht“) – zählt nicht zur Note.
+            </span>
+          )}
+        </section>
+
+        <section className="c-karte c-probe-themen" aria-label="Themen">
+          <span className="c-label">{wackelig.length > 0 ? 'Das wackelt noch' : 'Alle Themen sitzen'}</span>
+          {themen.map((t) => {
+            const w = t.richtig / t.gesamt;
+            return (
+              <div key={t.titel} className="c-probe-thema">
+                <span className="c-zeile-zwischen">
+                  <span>{t.titel}</span>
+                  <span className={'c-regel-zahl ' + (wackelt(t) ? 'c-falsch-farbe' : 'c-richtig-farbe')}>
+                    {t.richtig}/{t.gesamt}
+                  </span>
+                </span>
+                <span className="c-balken" aria-hidden="true">
+                  <span style={{ width: `${w * 100}%`, background: wackelt(t) ? 'var(--danger)' : 'var(--success)' }} />
+                </span>
+              </div>
+            );
+          })}
+        </section>
       </div>
-      <h1>
-        {richtig} von {zeilen.length} richtig
-      </h1>
-      <p className="ergebnis-text">
-        {prozentFuer(richtig, zeilen.length)} %
-        {minuten ? ` · in ${minuten} ${minuten === 1 ? 'Minute' : 'Minuten'}` : ''}
-      </p>
-      <p className="probe-noten-text">{NOTEN_TEXT[note]}</p>
-      {uebersprungen > 0 && (
-        <p className="probe-hinweis">
-          ⏭ {uebersprungen === 1 ? '1 Aufgabe' : `${uebersprungen} Aufgaben`} übersprungen („Hatten wir noch nicht“) – zählt nicht zur Note.
-        </p>
-      )}
 
-      <section className="karte probe-themen">
-        <h2>{wackelig.length > 0 ? '🎯 Das wackelt noch' : '✅ Alle Themen sitzen'}</h2>
-        <ul>
-          {themen.map((t) => (
-            <li key={t.titel} className={wackelt(t) ? 'wackelt' : 'sitzt'}>
-              <span>{t.titel}</span>
-              <span className="probe-thema-zahl">
-                {t.richtig}/{t.gesamt} {wackelt(t) ? '⚠️' : '✓'}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="probe-falsch">
-        <div className="probe-liste-kopf">
-          <h2>Alle Aufgaben</h2>
-          <div className="probe-filter" role="group" aria-label="Welche Aufgaben anzeigen?">
-            <button type="button" className={'knopf klein' + (nurFehler ? ' leise' : ' haupt')} aria-pressed={!nurFehler} onClick={() => setNurFehler(false)}>
+      <section className="c-karte c-probe-liste" aria-label="Alle Aufgaben">
+        <div className="c-zeile-zwischen">
+          <span className="c-label">Alle Aufgaben</span>
+          <div className="c-umschalter" role="group" aria-label="Welche Aufgaben anzeigen?">
+            <button type="button" className={nurFehler ? '' : 'an'} aria-pressed={!nurFehler} onClick={() => setNurFehler(false)}>
               Alle ({zeilen.length})
             </button>
-            <button
-              type="button"
-              className={'knopf klein' + (nurFehler ? ' haupt' : ' leise')}
-              aria-pressed={nurFehler}
-              onClick={() => setNurFehler(true)}
-              disabled={fehler === 0}
-            >
+            <button type="button" className={nurFehler ? 'an' : ''} aria-pressed={nurFehler} onClick={() => setNurFehler(true)} disabled={fehler === 0}>
               Nur Fehler ({fehler})
             </button>
           </div>
         </div>
-        {liste.length === 0 && <p className="probe-hinweis">Keine Fehler – alles richtig! 🎉</p>}
+        {liste.length === 0 && <p className="c-erfolg-zeile">Keine Fehler – alles richtig!</p>}
         {liste.map(({ z, i }) => (
-          <article key={i} className={'karte probe-falsch-karte ' + (z.richtig ? 'ist-richtig' : 'ist-falsch')}>
-            <p className="probe-falsch-thema">
-              <span className="probe-zeichen" aria-label={z.richtig ? 'richtig' : 'falsch'}>
-                {z.richtig ? '✓' : '✗'}
-              </span>{' '}
-              Aufgabe {i + 1} · {z.gruppe}
-            </p>
-            {z.noten && <Notenzeile bild={z.noten} klein />}
-            <p className="probe-falsch-frage">{z.frage}</p>
-            {z.antwort && (
-              <p className={z.richtig ? 'probe-falsch-loesung' : 'probe-falsch-deine'}>
-                <span className="probe-falsch-label">Deine Antwort:</span> {z.richtig ? '✓' : '✗'} <strong>{z.antwort}</strong>
-              </p>
-            )}
-            {!z.richtig && z.loesung && (
-              <p className="probe-falsch-loesung">
-                <span className="probe-falsch-label">Richtig wäre:</span> ✓ <strong>{z.loesung}</strong>
-              </p>
-            )}
-            {!z.richtig && z.erklaerung && <p className="probe-falsch-erklaerung">{z.erklaerung}</p>}
+          <article key={i} className={'c-probe-aufgabe ' + (z.richtig ? 'ist-richtig' : 'ist-falsch')}>
+            <span className="c-probe-zeichen" aria-label={z.richtig ? 'richtig' : 'falsch'}>
+              <Icon name={z.richtig ? 'haken' : 'kreuz'} groesse={18} />
+            </span>
+            <div className="c-probe-aufgabe-text">
+              <span className="c-label-text">
+                Aufgabe {i + 1} · {z.gruppe}
+              </span>
+              {z.noten && <Notenzeile bild={z.noten} klein />}
+              <p className="c-probe-frage">{z.frage}</p>
+              <dl className="c-antwort-liste">
+                {z.antwort && (
+                  <>
+                    <dt>Deine Antwort</dt>
+                    <dd className={z.richtig ? 'c-richtig-text' : 'c-falsch-text'}>{z.antwort}</dd>
+                  </>
+                )}
+                {!z.richtig && z.loesung && (
+                  <>
+                    <dt>Richtig wäre</dt>
+                    <dd className="c-richtig-text c-loesung">{z.loesung}</dd>
+                  </>
+                )}
+              </dl>
+              {!z.richtig && z.erklaerung && <p className="c-text-muted-14">{z.erklaerung}</p>}
+            </div>
           </article>
         ))}
-        {fehler > 0 && fehlerHinweis && <p className="probe-hinweis">{fehlerHinweis}</p>}
+        {fehler > 0 && fehlerHinweis && (
+          <p className="c-hinweis-zeile c-streifen">
+            <Icon name="nochmal" groesse={18} className="c-icon-akzent" />
+            {fehlerHinweis}
+          </p>
+        )}
       </section>
 
       {children}
 
-      <p className="probe-schluessel">
-        Notenschlüssel: {NOTEN_SCHLUESSEL.slice(0, 5).map(([ab, n]) => `${n} ab ${ab} %`).join(' · ')} · darunter 6. Deine
-        Lehrkraft rechnet vielleicht etwas anders.
+      <p className="c-klein c-muted">
+        Notenschlüssel: {NOTEN_SCHLUESSEL.slice(0, 5).map(([ab, n]) => `${n} ab ${ab} %`).join(' · ')} · darunter 6. Deine Lehrkraft rechnet vielleicht etwas anders.
       </p>
     </>
   );

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from '../components/Icon';
 import { ProbeAuswertung } from '../components/ProbeAuswertung';
 import {
   antwortenFuerModule,
@@ -25,6 +26,7 @@ import {
 } from '../lib/probearbeit';
 import { AufgabeView } from '../tasks/AufgabeView';
 import { useLernzeit } from '../lib/useLernzeit';
+import { uhrText } from '../lib/lernzeit';
 
 type Props = {
   titel: string;
@@ -99,6 +101,14 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, [phase]);
+
+  // Uhr: Zeit seit dem Start der Probearbeit (nur Anzeige)
+  const [uhr, setUhr] = useState(() => Date.now());
+  useEffect(() => {
+    if (phase !== 'laeuft') return;
+    const t = setInterval(() => setUhr(Date.now()), 1000);
+    return () => clearInterval(t);
   }, [phase]);
 
   const beantwortet = (ok: boolean, antwort?: string) => {
@@ -177,11 +187,16 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
 
   if (aufgaben.length === 0) {
     return (
-      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(fach)}>
-        <h1>Hier gibt es noch keine Aufgaben für eine Probearbeit.</h1>
-        <button type="button" className="knopf haupt gross" onClick={onEnde}>
-          Zurück
-        </button>
+      <main className="seite c-seite schmal fach-thema" style={fachVars(fach)}>
+        <section className="c-karte c-leer-karte">
+          <span className="c-label c-akzent">Probearbeit</span>
+          <h1 className="c-ueberschrift-gross">Hier gibt es noch keine Aufgaben für eine Probearbeit.</h1>
+          <div className="c-knoepfe">
+            <button type="button" className="knopf haupt" onClick={onEnde}>
+              Zurück
+            </button>
+          </div>
+        </section>
       </main>
     );
   }
@@ -189,11 +204,15 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   if (alteAnsicht?.zeilen) {
     const d = new Date(alteAnsicht.zeit);
     return (
-      <main className="seite schmal fach-thema probe-ende" style={fachVars(fach)}>
-        <header className="kopf">
-          <button type="button" className="knopf klein leise" onClick={() => setAlteAnsicht(null)}>
-            ← Zurück
+      <main className="seite c-seite fach-thema" style={fachVars(fach)}>
+        <header className="c-seiten-kopf">
+          <button type="button" className="c-neben c-icon-knopf" onClick={() => setAlteAnsicht(null)} aria-label="Zurück">
+            <Icon name="zurueck" />
           </button>
+          <div className="c-kopf-text">
+            <span className="c-label c-akzent">Probearbeit · {titel}</span>
+            <h1 className="c-seiten-titel">Frühere Probearbeit</h1>
+          </div>
         </header>
         <ProbeAuswertung
           note={alteAnsicht.note}
@@ -208,62 +227,63 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
 
   if (phase === 'start') {
     const themen = new Set(aufgaben.map((a) => a.gruppe)).size;
+    const vorrat = vorratReicht(gruppen);
     return (
-      <main className="seite schmal fach-thema probe-start" style={fachVars(fach)}>
-        <header className="kopf">
-          <button type="button" className="knopf klein leise" onClick={onEnde}>
-            ← Zurück
+      <main className="seite c-seite fach-thema" style={fachVars(fach)}>
+        <header className="c-seiten-kopf">
+          <button type="button" className="c-neben c-icon-knopf" onClick={onEnde} aria-label="Zurück">
+            <Icon name="zurueck" />
           </button>
+          <div className="c-kopf-text">
+            <span className="c-label c-akzent">Probearbeit · wie in der Schule</span>
+            <h1 className="c-seiten-titel">{titel}</h1>
+          </div>
         </header>
-        <p className="probe-icon" aria-hidden="true">📝</p>
-        <h1>Probearbeit</h1>
-        <p className="probe-titel">{titel}</p>
-        <ul className="karte probe-regeln">
-          <li>
-            <strong>{aufgaben.length} Aufgaben</strong> aus {themen} {themen === 1 ? 'Thema' : 'Themen'}
-          </li>
-          <li>Wie eine echte Arbeit: keine Tipps, kein Merkzettel</li>
-          <li>Ob es richtig war, siehst du erst am Ende</li>
-          <li>Am Ende gibt es eine Note 🎓</li>
-        </ul>
-        {!vorratReicht(gruppen).reicht && (
-          <p className="probe-hinweis">
-            ℹ️ Für dieses Thema gibt es erst {vorratReicht(gruppen).feste} Aufgaben – Probearbeiten können sich deshalb ähneln.
-          </p>
-        )}
-        <p className="probe-tipp">Nimm dir Zeit und lies jede Aufgabe genau. Du kannst nichts kaputt machen!</p>
-        <button
-          type="button"
-          className="knopf haupt gross probe-los"
-          onClick={() => {
-            start.current = Date.now();
-            setPhase('laeuft');
-          }}
-        >
-          Los geht's
-        </button>
 
-        {frueher.length > 0 && (
-          <section className="probe-frueher">
-            <h2>📜 Frühere Probearbeiten</h2>
-            <ul>
-              {frueher.map((p) => (
-                <li key={p.id}>
-                  <button type="button" className="karte probe-frueher-eintrag" onClick={() => setAlteAnsicht(p)}>
-                    <span className={`probe-frueher-note note-${p.note}`}>{p.note}</span>
-                    <span className="probe-frueher-text">
-                      <strong>{datumLang(heuteIso(p.zeit))}</strong>
-                      <span>
-                        {p.richtig} von {p.gesamt} richtig
-                      </span>
-                    </span>
-                    <span aria-hidden="true">›</span>
-                  </button>
-                </li>
-              ))}
+        <div className="c-probe-start">
+          <section className="c-karte c-probe-regeln">
+            <span className="c-label">So läuft es</span>
+            <ul className="c-spick-liste">
+              <li>
+                <strong>{aufgaben.length} Aufgaben</strong> aus {themen} {themen === 1 ? 'Thema' : 'Themen'}
+              </li>
+              <li>Wie eine echte Arbeit: keine Tipps, kein Merkzettel</li>
+              <li>Ob es richtig war, siehst du erst am Ende</li>
+              <li>Am Ende gibt es eine Note</li>
             </ul>
+            {!vorrat.reicht && <p className="c-label-text">Für dieses Thema gibt es erst {vorrat.feste} Aufgaben – Probearbeiten können sich deshalb ähneln.</p>}
+            <p className="c-text-muted-14">Nimm dir Zeit und lies jede Aufgabe genau. Du kannst nichts kaputt machen!</p>
+            <button
+              type="button"
+              className="knopf haupt c-fuss-haupt"
+              onClick={() => {
+                start.current = Date.now();
+                setUhr(Date.now());
+                setPhase('laeuft');
+              }}
+            >
+              Los geht's
+            </button>
           </section>
-        )}
+
+          {frueher.length > 0 && (
+            <section className="c-karte c-probe-frueher" aria-label="Frühere Probearbeiten">
+              <span className="c-label">Frühere Probearbeiten</span>
+              {frueher.map((p) => (
+                <button key={p.id} type="button" className="c-modul" onClick={() => setAlteAnsicht(p)}>
+                  <span className={`c-note-klein note-${p.note}`}>{p.note}</span>
+                  <span className="c-modul-text">
+                    <span className="c-modul-titel">{datumLang(heuteIso(p.zeit))}</span>
+                    <span className="c-label-text">
+                      {p.richtig} von {p.gesamt} richtig
+                    </span>
+                  </span>
+                  <Icon name="pfeil" groesse={18} className="c-muted" />
+                </button>
+              ))}
+            </section>
+          )}
+        </div>
       </main>
     );
   }
@@ -271,29 +291,32 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   if (phase === 'laeuft') {
     const p = aufgaben[index];
     return (
-      <main className="seite fach-thema" style={fachVars(fach)}>
-        <header className="kopf runde-kopf">
-          <button type="button" className="knopf klein leise" onClick={() => setAbbrechen(true)} aria-label="Probearbeit abbrechen">
-            ✕
-          </button>
-          <div className="punkte-reihe" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
-            {aufgaben.map((_, i) => (
-              <span key={i} className={'punkt' + (i < index ? ' erledigt' : i === index ? ' aktuell' : '')} />
-            ))}
+      <main className="seite c-runde fach-thema" style={fachVars(fach)}>
+        <header className="c-runde-kopf">
+          <div className="c-kopf-text c-probe-name">
+            <span className="c-label c-akzent">Probearbeit · wie in der Schule</span>
+            <h1 className="c-seiten-titel">{titel}</h1>
           </div>
-          <span className="zaehler">
-            {index + 1}/{aufgaben.length}
+          <span className="c-uhr c-probe-uhr" aria-label={`Bisher ${uhrText(uhr - start.current)}`}>
+            <Icon name="uhr" groesse={18} className="c-icon-akzent" />
+            {uhrText(uhr - start.current)}
           </span>
         </header>
-        <p className="runde-art">📝 Probearbeit · {p.gruppe}</p>
+        <div className="c-probe-nummern" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
+          {aufgaben.map((_, i) => (
+            <span key={i} className={'c-probe-nummer' + (i < index ? ' fertig' : i === index ? ' aktuell' : '')} aria-hidden="true">
+              {i + 1}
+            </span>
+          ))}
+          <span className="c-label-text">{index} beantwortet</span>
+        </div>
 
         {abbrechen ? (
-          <section className="karte zuruecksetzen-frage" role="alertdialog" aria-label="Probearbeit abbrechen?">
+          <section className="c-karte c-hinweis" role="alertdialog" aria-label="Probearbeit abbrechen?">
             <p>
-              <strong>Probearbeit abbrechen?</strong> Dann gibt es keine Note. Deine Antworten bis hier zählen trotzdem
-              fürs Üben.
+              <strong>Probearbeit abbrechen?</strong> Dann gibt es keine Note. Deine Antworten bis hier zählen trotzdem fürs Üben.
             </p>
-            <div className="knopf-reihe">
+            <div className="c-knoepfe">
               <button type="button" className="knopf gefahr" onClick={onEnde}>
                 Ja, abbrechen
               </button>
@@ -303,16 +326,27 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
             </div>
           </section>
         ) : (
-          <div key={`${versuch}-${index}-${aufgaben.length}`} className="aufgabe-rahmen">
-            <AufgabeView aufgabe={p.aufgabe} stufe={PROBE_STUFE} vorgabe={p.erzeugt} onAntwort={beantwortet} />
-          </div>
+          <section className="c-karte c-aufgabe-karte">
+            <span className="c-label">
+              Aufgabe {index + 1} · {p.gruppe}
+            </span>
+            <div key={`${versuch}-${index}-${aufgaben.length}`} className="aufgabe-rahmen">
+              <AufgabeView aufgabe={p.aufgabe} stufe={PROBE_STUFE} vorgabe={p.erzeugt} onAntwort={beantwortet} />
+            </div>
+            <p className="c-klein c-muted c-probe-fuss">In der Probearbeit gibt es keine Tipps und keine Lösungen – die Auswertung kommt nach der Abgabe.</p>
+          </section>
         )}
         {!abbrechen && (
-          <div className="ueberspringen-zeile">
-            <button type="button" className="knopf klein leise" onClick={ueberspringen}>
-              ⏭ Hatten wir noch nicht
-            </button>
-          </div>
+          <footer className="c-runde-fuss">
+            <span className="c-fuss-links">
+              <button type="button" className="c-leise" onClick={() => setAbbrechen(true)}>
+                Abbrechen
+              </button>
+              <button type="button" className="c-leise" onClick={ueberspringen}>
+                Hatten wir noch nicht
+              </button>
+            </span>
+          </footer>
         )}
       </main>
     );
@@ -322,28 +356,40 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   const fehler = auswertung.gesamt - auswertung.richtig;
 
   return (
-    <main className="seite schmal fach-thema probe-ende" style={fachVars(fach)}>
+    <main className="seite c-seite fach-thema" style={fachVars(fach)}>
+      <header className="c-kopf-text">
+        <span className="c-label c-akzent">Probearbeit · {titel}</span>
+        <h1 className="c-seiten-titel">Abgegeben</h1>
+      </header>
       <ProbeAuswertung
         note={auswertung.note}
         zeilen={auswertung.zeilen}
         minuten={auswertung.minuten}
         uebersprungen={auswertung.uebersprungen}
         feiern
-        fehlerHinweis="Alle falschen Aufgaben stehen jetzt auch im 📕 Fehlerheft."
+        fehlerHinweis="Alle falschen Aufgaben stehen jetzt auch im Fehlerheft."
       >
-        <div className="knopf-reihe probe-knoepfe">
-          {onFehlerheft && fehler > 0 && (
-            <button type="button" className="knopf haupt gross" onClick={onFehlerheft}>
-              📕 Fehler üben
+        <footer className="c-runde-fuss">
+          <span className="c-fuss-links">
+            <button type="button" className="c-neben" onClick={onEnde}>
+              Fertig
+            </button>
+            {onFehlerheft && fehler > 0 && (
+              <button type="button" className="c-neben" onClick={nochmal}>
+                Neue Probearbeit
+              </button>
+            )}
+          </span>
+          {onFehlerheft && fehler > 0 ? (
+            <button type="button" className="knopf haupt c-fuss-haupt" onClick={onFehlerheft}>
+              Fehler üben
+            </button>
+          ) : (
+            <button type="button" className="knopf haupt c-fuss-haupt" onClick={nochmal}>
+              Neue Probearbeit
             </button>
           )}
-          <button type="button" className={'knopf gross' + (onFehlerheft && fehler > 0 ? '' : ' haupt')} onClick={nochmal}>
-            Neue Probearbeit
-          </button>
-          <button type="button" className="knopf gross" onClick={onEnde}>
-            Fertig
-          </button>
-        </div>
+        </footer>
       </ProbeAuswertung>
     </main>
   );
