@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { anzahlAusgeblendet, sichtbar } from '../lib/ausgeblendet';
-import { blendeEin, kartenFuerModul, letzteProbe, setzeModulZurueck, type ProbeErgebnis, type Profil } from '../lib/db';
+import { blendeEin, kartenFuerModul, letzteProbe, type ProbeErgebnis, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { STAND_TEXT } from '../lib/lernkartei';
@@ -21,7 +21,6 @@ type Props = {
 
 export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBlatt, onProbe, onMerkzettel, onZurueck }: Props) {
   const [status, setStatus] = useState<ModulStatus | null>(null);
-  const [zuruecksetzen, setZuruecksetzen] = useState<'aus' | 'fragen' | 'erledigt'>('aus');
   const [neuLaden, setNeuLaden] = useState(0);
   const [probe, setProbe] = useState<ProbeErgebnis | undefined>();
 
@@ -30,20 +29,11 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
     letzteProbe(profil.id, `modul:${modul.id}`).then(setProbe);
   }, [modul, profil.id, neuLaden]);
 
-  const zuruecksetzenBestaetigt = async () => {
-    await setzeModulZurueck(profil.id, modul.id);
-    setZuruecksetzen('erledigt');
-    setNeuLaden((n) => n + 1);
-  };
-
   const versteckt = anzahlAusgeblendet(modul);
   const einblenden = async () => {
     await blendeEin(profil.id, modul.id);
     setNeuLaden((n) => n + 1);
   };
-
-  // Nur anbieten, wenn es überhaupt etwas zurückzusetzen gibt
-  const schonGeuebt = status !== null && status.lernstand !== null;
 
   let hinweis = '';
   if (status) {
@@ -142,30 +132,6 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
         })}
       </div>
 
-      <section className="zuruecksetzen">
-        {zuruecksetzen === 'erledigt' && <p className="zuruecksetzen-ok">✓ Zurückgesetzt – das Modul fängt wieder bei null an.</p>}
-        {zuruecksetzen !== 'fragen' && schonGeuebt && (
-          <button type="button" className="knopf klein leise" onClick={() => setZuruecksetzen('fragen')}>
-            ↺ Modul zurücksetzen
-          </button>
-        )}
-        {zuruecksetzen === 'fragen' && (
-          <div className="karte zuruecksetzen-frage" role="alertdialog" aria-label="Modul zurücksetzen?">
-            <p>
-              <strong>Wirklich alles löschen?</strong> Fortschritt, Fehlerheft und Statistik von „{modul.titel}“ fangen
-              wieder bei null an. Das kann man nicht rückgängig machen.
-            </p>
-            <div className="knopf-reihe">
-              <button type="button" className="knopf gefahr" onClick={zuruecksetzenBestaetigt}>
-                Ja, zurücksetzen
-              </button>
-              <button type="button" className="knopf" onClick={() => setZuruecksetzen('aus')} autoFocus>
-                Abbrechen
-              </button>
-            </div>
-          </div>
-        )}
-      </section>
     </main>
   );
 }

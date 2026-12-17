@@ -384,6 +384,26 @@ export async function setzeModulZurueck(profilId: number, modulId: string) {
   });
 }
 
+/** Alle Antworten eines Profils (Eltern-Bereich). */
+export async function alleAntworten(profilId: number): Promise<Antwort[]> {
+  return db.antworten.where('profilId').equals(profilId).toArray();
+}
+
+/** Klassenarbeiten eines beliebigen Profils mit Note – ohne den Speicher des aktiven Profils zu ändern (Eltern-Bereich). */
+export async function arbeitenVon(profilId: number): Promise<Klassenarbeit[]> {
+  const [eigene, noten] = await Promise.all([db.arbeiten.where('profilId').equals(profilId).toArray(), db.noten.where('profilId').equals(profilId).toArray()]);
+  const ausDateien = noten.flatMap((n) => {
+    const a = klassenarbeiten.find((k) => k.id === n.arbeitId);
+    return a ? [{ ...a, note: n.note }] : [];
+  });
+  return [...ausDateien, ...eigene.map(({ profilId: _, ...a }) => ({ ...a, eigen: true }))].sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
+/** Alle Probearbeiten eines Profils, neueste zuerst. */
+export async function probearbeitenVon(profilId: number): Promise<ProbeErgebnis[]> {
+  return (await db.probearbeiten.where('profilId').equals(profilId).toArray()).sort((a, b) => b.zeit - a.zeit);
+}
+
 /** Alle Antworten eines Profils in den angegebenen Modulen (für Statistiken). */
 export async function antwortenFuerModule(profilId: number, modulIds: string[]): Promise<Antwort[]> {
   return db.antworten

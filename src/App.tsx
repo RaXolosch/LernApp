@@ -17,6 +17,7 @@ import { Noten } from './screens/Noten';
 import { Datensicherung } from './screens/Datensicherung';
 import { Uebungsblatt } from './screens/Uebungsblatt';
 import { AbzeichenSeite } from './screens/Abzeichen';
+import { Eltern } from './screens/Eltern';
 
 type Ansicht =
   | { name: 'start' }
@@ -24,6 +25,7 @@ type Ansicht =
   | { name: 'statistik' }
   | { name: 'noten' }
   | { name: 'abzeichen' }
+  | { name: 'eltern' }
   | { name: 'sicherung' }
   | { name: 'modul'; modulId: string }
   | { name: 'runde'; modulId: string; art: RundenArt; regel?: string }
@@ -104,6 +106,8 @@ export function App() {
   let inhalt;
   if (ansicht.name === 'sicherung') {
     inhalt = <Datensicherung onZurueck={() => setAnsicht({ name: 'start' })} />;
+  } else if (ansicht.name === 'eltern') {
+    inhalt = <Eltern profil={profil} onSicherung={() => setAnsicht({ name: 'sicherung' })} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'abzeichen') {
     inhalt = <AbzeichenSeite profil={profil} onProfilAendern={profilAendern} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'noten') {
@@ -178,6 +182,7 @@ export function App() {
         onStatistik={() => setAnsicht({ name: 'statistik' })}
         onNoten={() => setAnsicht({ name: 'noten' })}
         onAbzeichen={() => setAnsicht({ name: 'abzeichen' })}
+        onEltern={() => setAnsicht({ name: 'eltern' })}
         onSicherung={() => setAnsicht({ name: 'sicherung' })}
         onProfilAendern={profilAendern}
         onProfilWechsel={() => {

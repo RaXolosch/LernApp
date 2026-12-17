@@ -165,7 +165,7 @@ Datei: `src/stats/timer.ts` (Timer, Inaktivität, Sichtbarkeit) und `src/stats/s
 - [x] Sitzungs-Log speichern (Export/Import kommt mit dem Backup im Eltern-Bereich)
 - [x] Live-Anzeige im Modul
 - [x] Statistik-Seite: pro Modul, Wochenbalken, Ø Zeit pro Aufgabe
-- [ ] Gleiche Zahlen im Eltern-Bereich
+- [x] Gleiche Zahlen im Eltern-Bereich (Lernzeit 14 Tage, Trefferquote pro Fach, schwierige Regeln)
 
 ## 12. Probearbeiten: jedes Mal anders
 
@@ -349,5 +349,7 @@ Ideen aus dem Entwurf:
 - Fächer als Kacheln mit Anzahl Module und Fortschrittsbalken, dazu Kachel „Lernzettel fotografieren“
 
 - [x] Variante auswählen: **C – Dunkel & Gaming** (dunkler Grund, Orange als Akzent, Schrift Oxanium für Überschriften, Inter für Text; Entscheidung 17.12.2026)
+- [ ] Design-System übernehmen: Claude-Artefakt „Lern-App Design-System (C – Dunkel)“ (https://claude.ai/artifact/Cs8cwwB5oo6P8nfvdWvCLR) – Farben Dunkel/Hell, Schrift Oxanium + Inter, Buttons mit Zuständen, Verlauf/Leuchten-Regeln, Animationen, App-Icon. Tokens als CSS-Variablen in `src/styles/tokens.css`, Fachfarben in `src/lib/faecher.ts` darauf umstellen
+- [ ] Vorlage für die Startseite: Artboard „C verfeinert (gewählt)“ im Artefakt „Lern-App – Startseite Entwürfe“; App-Icon aus dem Artboard „App-Icon“ als PNG 180/192/512 px
 - [ ] Stundenplan in der App (pro Profil, ohne Schul- und Lehrkraft-Namen)
 - [ ] Startseite nach Entwurf umbauen (iPad hoch und quer, Hell/Dunkel)

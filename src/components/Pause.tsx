@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FOKUS } from '../lib/fokus';
+import { FOKUS, fokusMinuten } from '../lib/fokus';
 
 const TIPPS = [
   'Steh auf und streck dich einmal ganz lang.',
@@ -31,7 +31,7 @@ export function Pause({ onFertig }: Props) {
       </div>
       <h1>Zeit für eine Pause!</h1>
       <p className="pause-text">
-        Du hast {FOKUS.lernMinuten} Minuten konzentriert gelernt. Dein Kopf braucht jetzt kurz frische Luft.
+        Du hast {fokusMinuten()} Minuten konzentriert gelernt. Dein Kopf braucht jetzt kurz frische Luft.
       </p>
       <p className="pause-tipp">💡 {tipp}</p>
       {rest > 0 ? (
