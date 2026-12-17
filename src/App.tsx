@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { findeKlassenarbeit, findeModul, module as alleModule } from './lib/content';
 import { gruppenAusArbeit, gruppenAusModul } from './lib/probearbeit';
-import { aktivesProfilId, db, ladeProfilDaten, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
+import { aendereProfil, aktivesProfilId, db, ladeProfilDaten, ordneDateiArbeitenZu, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
+import { angabenVollstaendig, schuljahr } from './lib/profil';
+import { ProfilFormular } from './components/ProfilFormular';
 import { Kalender } from './screens/Kalender';
 import { Merkzettel } from './screens/Merkzettel';
 import { ModulSeite } from './screens/ModulSeite';
@@ -39,13 +41,13 @@ export function App() {
 
   useEffect(() => {
     speicherSichern();
-    const id = aktivesProfilId();
-    if (id === null) setProfil(null);
-    else
-      db.profile.get(id).then(async (p) => {
-        if (p) await ladeProfilDaten(p.id);
-        setProfil(p ?? null);
-      });
+    (async () => {
+      await ordneDateiArbeitenZu();
+      const id = aktivesProfilId();
+      const p = id === null ? undefined : await db.profile.get(id);
+      if (p) await ladeProfilDaten(p.id);
+      setProfil(p ?? null);
+    })();
   }, []);
 
   useEffect(() => {
@@ -66,6 +68,27 @@ export function App() {
           setAnsicht({ name: 'start' });
         }}
       />
+    );
+  }
+
+  const profilAendern = async (p: Profil) => {
+    await aendereProfil(p);
+    await ladeProfilDaten(p.id);
+    setProfil(p);
+  };
+
+  // Ältere Profile: Klasse, Schulform und Bundesland einmal nachfragen
+  if (!angabenVollstaendig(profil)) {
+    return (
+      <main className="seite schmal">
+        <ProfilFormular
+          titel={`Hallo ${profil.avatar} ${profil.name}! Kurze Frage:`}
+          hinweis="In welche Klasse gehst du? Dann zeigt die App nur deine Themen."
+          start={profil}
+          knopf="Fertig"
+          onSpeichern={(w) => profilAendern({ ...profil, ...w, schuljahr: schuljahr(Date.now()) })}
+        />
+      </main>
     );
   }
 
@@ -151,6 +174,7 @@ export function App() {
         onStatistik={() => setAnsicht({ name: 'statistik' })}
         onNoten={() => setAnsicht({ name: 'noten' })}
         onSicherung={() => setAnsicht({ name: 'sicherung' })}
+        onProfilAendern={profilAendern}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);
           setProfil(null);

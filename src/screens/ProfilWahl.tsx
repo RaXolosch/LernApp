@@ -1,32 +1,51 @@
 import { useEffect, useState } from 'react';
-import { db, type Profil } from '../lib/db';
-
-const AVATARE = ['🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🐲', '🚀', '⚽', '🎮', '🎸'];
+import { ProfilFormular } from '../components/ProfilFormular';
+import { aendereProfil, db, loescheProfil, type Profil } from '../lib/db';
+import { schuljahr } from '../lib/profil';
 
 type Props = { onGewaehlt: (p: Profil) => void; onSicherung: () => void };
 
 export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
   const [profile, setProfile] = useState<Profil[] | null>(null);
   const [neu, setNeu] = useState(false);
-  const [name, setName] = useState('');
-  const [avatar, setAvatar] = useState(AVATARE[0]);
+  const [bearbeiten, setBearbeiten] = useState<Profil | null>(null);
 
-  useEffect(() => {
+  const laden = () =>
     db.profile.toArray().then((p) => {
       setProfile(p);
       if (p.length === 0) setNeu(true);
     });
+
+  useEffect(() => {
+    void laden();
   }, []);
 
-  const anlegen = async () => {
-    const spitzname = name.trim();
-    if (!spitzname) return;
-    const id = await db.profile.add({ name: spitzname, avatar, erstellt: Date.now() });
-    const p = await db.profile.get(id);
-    if (p) onGewaehlt(p);
-  };
-
   if (profile === null) return null;
+
+  if (bearbeiten) {
+    return (
+      <main className="seite schmal">
+        <ProfilFormular
+          key={bearbeiten.id}
+          titel={`${bearbeiten.avatar} ${bearbeiten.name} bearbeiten`}
+          start={bearbeiten}
+          knopf="Speichern"
+          onSpeichern={async (w) => {
+            const klasseNeu = w.klasse !== bearbeiten.klasse;
+            await aendereProfil({ ...bearbeiten, ...w, schuljahr: klasseNeu ? schuljahr(Date.now()) : bearbeiten.schuljahr });
+            setBearbeiten(null);
+            await laden();
+          }}
+          onAbbrechen={() => setBearbeiten(null)}
+          onLoeschen={async () => {
+            await loescheProfil(bearbeiten.id);
+            setBearbeiten(null);
+            await laden();
+          }}
+        />
+      </main>
+    );
+  }
 
   return (
     <main className="seite schmal">
@@ -35,10 +54,16 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
         <>
           <div className="profil-liste">
             {profile.map((p) => (
-              <button key={p.id} type="button" className="profil-karte" onClick={() => onGewaehlt(p)}>
-                <span className="avatar">{p.avatar}</span>
-                <span>{p.name}</span>
-              </button>
+              <div key={p.id} className="profil-eintrag">
+                <button type="button" className="profil-karte" onClick={() => onGewaehlt(p)}>
+                  <span className="avatar">{p.avatar}</span>
+                  <span>{p.name}</span>
+                  {p.klasse !== undefined && <span className="profil-klasse">Klasse {p.klasse}</span>}
+                </button>
+                <button type="button" className="knopf klein leise profil-bearbeiten" aria-label={`${p.name} bearbeiten`} onClick={() => setBearbeiten(p)}>
+                  ⚙️ Bearbeiten
+                </button>
+              </div>
             ))}
           </div>
           <button type="button" className="knopf" onClick={() => setNeu(true)}>
@@ -47,48 +72,17 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
         </>
       )}
       {neu && (
-        <form
-          className="karte"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void anlegen();
+        <ProfilFormular
+          titel="Neues Profil"
+          hinweis="Die Klasse bestimmt, welche Themen du siehst."
+          knopf="Los geht's"
+          onSpeichern={async (w) => {
+            const id = await db.profile.add({ ...w, erstellt: Date.now(), schuljahr: schuljahr(Date.now()) } as Profil);
+            const p = await db.profile.get(id);
+            if (p) onGewaehlt(p);
           }}
-        >
-          <label className="feld">
-            <span>Spitzname</span>
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={20}
-              autoComplete="off"
-              placeholder="z. B. Blitz"
-            />
-          </label>
-          <p className="hinweis">Bitte keinen echten Namen – ein Spitzname reicht.</p>
-          <div className="avatar-wahl">
-            {AVATARE.map((a) => (
-              <button
-                key={a}
-                type="button"
-                className={'avatar-knopf' + (a === avatar ? ' aktiv' : '')}
-                onClick={() => setAvatar(a)}
-                aria-pressed={a === avatar}
-              >
-                {a}
-              </button>
-            ))}
-          </div>
-          <div className="knopf-reihe">
-            {profile.length > 0 && (
-              <button type="button" className="knopf" onClick={() => setNeu(false)}>
-                Abbrechen
-              </button>
-            )}
-            <button type="submit" className="knopf haupt" disabled={!name.trim()}>
-              Los geht's
-            </button>
-          </div>
-        </form>
+          onAbbrechen={profile.length > 0 ? () => setNeu(false) : undefined}
+        />
       )}
       <p className="profil-sicherung">
         <button type="button" className="knopf klein leise" onClick={onSicherung}>

@@ -4,6 +4,7 @@ import { sichtbar } from '../lib/ausgeblendet';
 import { alleArbeiten, findeModul, modulFehler, module, nachFach } from '../lib/content';
 import { alleKarten, letzteSicherung, type Karte, type Profil } from '../lib/db';
 import { sicherungFaellig } from '../lib/sicherung';
+import { neuesSchuljahr, schuljahr } from '../lib/profil';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { leseThemaWahl, setzeThemaWahl, THEMA_REIHE, THEMA_TEXT, type ThemaWahl } from '../lib/thema';
@@ -24,6 +25,7 @@ type Props = {
   onStatistik: () => void;
   onNoten: () => void;
   onSicherung: () => void;
+  onProfilAendern: (p: Profil) => void;
   onProfilWechsel: () => void;
 };
 
@@ -35,7 +37,7 @@ function gruss(): string {
   return 'Guten Abend';
 }
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onSicherung, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onSicherung, onProfilAendern, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
   const [zuletzt, setZuletzt] = useState<string | null>(null);
@@ -114,6 +116,24 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           </button>
         </div>
       </header>
+
+      {neuesSchuljahr(profil, jetzt) && (
+        <section className="karte neuigkeit" aria-label="Neues Schuljahr">
+          <h2>🎒 Neues Schuljahr!</h2>
+          <p>
+            Bist du jetzt in <strong>Klasse {profil.klasse! + 1}</strong>?
+            {profil.schulform === 'Grundschule' && profil.klasse! >= 4 && ' Wenn du die Schule gewechselt hast: Unter „Profil wechseln → ⚙️ Bearbeiten“ kannst du die Schulform ändern.'}
+          </p>
+          <div className="knopf-reihe">
+            <button type="button" className="knopf haupt" onClick={() => onProfilAendern({ ...profil, klasse: profil.klasse! + 1, schuljahr: schuljahr(jetzt) })}>
+              Ja, Klasse {profil.klasse! + 1}
+            </button>
+            <button type="button" className="knopf" onClick={() => onProfilAendern({ ...profil, schuljahr: schuljahr(jetzt) })}>
+              Nein, noch Klasse {profil.klasse}
+            </button>
+          </div>
+        </section>
+      )}
 
       {neu && (
         <section className="karte neuigkeit" aria-label={`Neu in Version ${neu.version}`}>
@@ -232,7 +252,11 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
         </button>
       )}
 
-      {faecher.length === 0 && <p>Noch keine Module da.</p>}
+      {faecher.length === 0 && (
+        <p className="karte">
+          Für Klasse {profil.klasse} gibt es noch keine Themen – die kommen bald!
+        </p>
+      )}
 
       {faecher.map(([fach, liste]) => {
         const stil = fachStil(fach);

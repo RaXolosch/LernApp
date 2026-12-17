@@ -15,6 +15,7 @@ import { tageBis } from '../lib/klassenarbeit';
 import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, planeTagesrunde, planeThemenrunde, type PlanAufgabe } from '../lib/tagesplan';
 import type { Aufgabe, Klassenarbeit, Modul, SpickThema } from '../lib/types';
 import { AufgabeView } from '../tasks/AufgabeView';
+import { useEnterTaste } from '../components/useEnterTaste';
 
 const RUNDEN_LAENGE = 10;
 
@@ -48,6 +49,7 @@ export type RundenQuelle =
 type Props = { quelle: RundenQuelle; profil: Profil; onEnde: () => void; onMerkzettel: (modulId: string) => void };
 
 export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
+  useEnterTaste();
   const art = quelle.art;
   const fach = 'arbeit' in quelle ? quelle.arbeit.fach : quelle.modul.fach;
   // Modul und Arbeit sind feste Objekte – daran hängt das Zusammenstellen, nicht am Quelle-Objekt selbst

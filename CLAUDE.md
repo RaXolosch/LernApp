@@ -46,7 +46,9 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
 - Musik: `auswahl`, `richtigfalsch` und `luecke` können `noten` haben: `{ "schluessel": "violin"|"bass", "noten": ["c1", "fis1", "b", "G"] }` (deutsche Tonnamen, 1–10 Noten) – die App zeichnet dann ein Notensystem über die Frage (`src/components/Notenzeile.tsx`, Logik in `src/lib/noten.ts`).
 - Beispiel im Detail: PLAN.md → „Modul-Format“.
 
-**Klassenarbeiten** liegen als `material/klassenarbeiten/<name>.json` (nur diese JSON-Dateien kommen ins Git, die `.md`-Übungstests dort nicht): `id`, `fach`, `titel`, `datum` (JJJJ-MM-TT), `module` (Modul-ids), `themen[]` mit `titel`, `regel`, `beispiel`, `falle` (je höchstens 120 Zeichen) und `regeln` (Regel-ids aus diesen Modulen, für die Fehler-Statistik). Daraus entsteht der Spickzettel, siehe PLAN.md. Zusätzlich kann man Arbeiten in der App im **Kalender** eintragen (pro Profil in Dexie, Tabelle `arbeiten`; Themen = angehakte Modul-Regeln). `alleArbeiten()` in `src/lib/content.ts` führt beide Quellen zusammen.
+**Klassenarbeiten** trägt jedes Kind selbst im **Kalender** ein (pro Profil in Dexie, Tabelle `arbeiten`; Themen = angehakte Modul-Regeln). Die älteren Dateien `material/klassenarbeiten/<name>.json` sieht nur noch ein Profil, dem sie zugeordnet sind (Tabelle `noten`, einmalig über `ordneDateiArbeitenZu()` in db.ts) – keine neuen mehr anlegen. Format der Dateien (nur diese JSON-Dateien kommen ins Git, die `.md`-Übungstests dort nicht): `id`, `fach`, `titel`, `datum` (JJJJ-MM-TT), `module` (Modul-ids), `themen[]` mit `titel`, `regel`, `beispiel`, `falle` (je höchstens 120 Zeichen) und `regeln` (Regel-ids aus diesen Modulen, für die Fehler-Statistik). Daraus entsteht der Spickzettel, siehe PLAN.md. `alleArbeiten()` in `src/lib/content.ts` führt beide Quellen zusammen.
+
+**Profile** haben Spitzname, Avatar, Klasse, Schulform und Bundesland (`src/lib/profil.ts`). Jedes Profil sieht nur Module mit seiner `klasse` (`sichtbareModule()` in content.ts). Schulform und Bundesland werden erfasst, filtern aber noch nichts.
 
 ## Phasen
 
@@ -66,7 +68,7 @@ Phase für Phase arbeiten. Nach jeder Phase kurz zusammenfassen und fragen, ob e
 - Feedback-Farben: grün = richtig, rot = falsch gesetzt, orange = hat gefehlt.
 - Jedes Fach hat Farbe + Symbol in `src/lib/faecher.ts` (unbekannte Fächer bekommen automatisch eine Ersatzfarbe). Bildschirme eines Moduls tragen `className="fach-thema"` + `style={fachVars(fach)}`, dann färbt `--akzent` alles passend.
 - Animationen kurz halten und `prefers-reduced-motion` respektieren. Systemschrift bleiben lassen (bewusste Entscheidung).
-- Keine echten Namen oder persönlichen Daten speichern (nur Spitzname + Avatar).
+- Keine echten Namen oder persönlichen Daten speichern (nur Spitzname + Avatar; dazu grob Klasse, Schulform, Bundesland – keine Schule, kein Ort).
 - Vite `base` muss zum GitHub-Pages-Pfad passen (`/<repo-name>/`).
 - Vor jedem Commit: `npm run build` muss ohne Fehler durchlaufen (prüft alle Modul-JSONs und führt die Tests unter `tests/` aus). Neue Logik bekommt einen Test.
 - Ablauf von der Änderung bis aufs iPad (Zweige `entwicklung` → `main`, Test auf dem iPad über WLAN, Versionsnummer und „Was ist neu“ in `src/lib/neuigkeiten.ts`): siehe [docs/ABLAUF.md](docs/ABLAUF.md).

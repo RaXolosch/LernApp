@@ -2,6 +2,7 @@
 // und jede Klassenarbeit unter material/klassenarbeiten/.
 import { pruefeAlle, pruefeKlassenarbeiten } from './validate';
 import type { Klassenarbeit, Modul } from './types';
+import { moduleFuerKlasse } from './profil';
 
 const dateien = import.meta.glob('../content/**/*.json', { eager: true, import: 'default' });
 
@@ -23,7 +24,8 @@ if (arbeitErgebnis.fehler.length > 0) {
 }
 
 export const module: Modul[] = ergebnis.module;
-/** Klassenarbeiten aus den JSON-Dateien (für alle Profile gleich) */
+/** Klassenarbeiten aus den JSON-Dateien. Neue Arbeiten trägt jedes Kind im Kalender ein; diese hier
+ *  sieht nur ein Profil, dem sie zugeordnet sind (Tabelle noten, siehe ordneDateiArbeitenZu in db.ts). */
 export const klassenarbeiten: Klassenarbeit[] = arbeitErgebnis.arbeiten;
 
 // Im Kalender eingetragene Arbeiten des aktiven Profils (geladen aus der Datenbank, siehe db.ts)
@@ -33,15 +35,26 @@ export function setzeEigeneArbeiten(liste: Klassenarbeit[]) {
   eigeneArbeiten = liste;
 }
 
-/** Noten des aktiven Profils für Arbeiten aus Dateien (arbeitId → Note). */
-let notenDateiArbeiten = new Map<string, number>();
-export function setzeNoten(noten: Map<string, number>) {
+/** Datei-Arbeiten, die zum aktiven Profil gehören (arbeitId → Note, falls schon eingetragen). */
+let notenDateiArbeiten = new Map<string, number | undefined>();
+export function setzeNoten(noten: Map<string, number | undefined>) {
   notenDateiArbeiten = noten;
 }
 
-/** Alle Klassenarbeiten: JSON-Dateien und Kalender, nach Datum sortiert. */
+/** Klasse des aktiven Profils – bestimmt, welcher Stoff angezeigt wird. */
+let aktiveKlasse: number | null = null;
+export function setzeKlasse(klasse: number | null) {
+  aktiveKlasse = klasse;
+}
+
+/** Module für die Klasse des aktiven Profils. */
+export function sichtbareModule(): Modul[] {
+  return moduleFuerKlasse(module, aktiveKlasse);
+}
+
+/** Alle Klassenarbeiten des aktiven Profils: zugeordnete JSON-Dateien und Kalender, nach Datum sortiert. */
 export function alleArbeiten(): Klassenarbeit[] {
-  const ausDateien = klassenarbeiten.map((a) => (notenDateiArbeiten.has(a.id) ? { ...a, note: notenDateiArbeiten.get(a.id) } : a));
+  const ausDateien = klassenarbeiten.filter((a) => notenDateiArbeiten.has(a.id)).map((a) => ({ ...a, note: notenDateiArbeiten.get(a.id) }));
   return [...ausDateien, ...eigeneArbeiten].sort((a, b) => a.datum.localeCompare(b.datum));
 }
 export const modulFehler: string[] = [...ergebnis.fehler, ...arbeitErgebnis.fehler];
@@ -56,6 +69,6 @@ export function findeModul(id: string): Modul | undefined {
 
 export function nachFach(): [string, Modul[]][] {
   const map = new Map<string, Modul[]>();
-  for (const m of module) map.set(m.fach, [...(map.get(m.fach) ?? []), m]);
+  for (const m of sichtbareModule()) map.set(m.fach, [...(map.get(m.fach) ?? []), m]);
   return [...map.entries()];
 }

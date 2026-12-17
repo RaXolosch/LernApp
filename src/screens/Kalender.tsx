@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { alleArbeiten, module as alleModule, nachFach } from '../lib/content';
+import { alleArbeiten, module as alleModule, nachFach, sichtbareModule } from '../lib/content';
 import { lerntage, loescheArbeit, speichereArbeit, speichereNote, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { MONATE, WOCHENTAGE, datumLang, heuteIso, monatsRaster, regelnDerArbeit, themenAusRegeln } from '../lib/kalender';
@@ -61,7 +61,7 @@ export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
   };
 
   if (formular) {
-    const fachModule = alleModule.filter((m) => m.fach === formular.fach);
+    const fachModule = sichtbareModule().filter((m) => m.fach === formular.fach);
     const umschalten = (schluessel: string[], an: boolean) => {
       const neu = new Set(formular.regeln);
       for (const s of schluessel) if (an) neu.add(s);

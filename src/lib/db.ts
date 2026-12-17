@@ -2,13 +2,14 @@
 import { Dexie, type EntityTable, type Table } from 'dexie';
 import { merkeAusgeblendet, setzeAusgeblendet, vergissAusgeblendet } from './ausgeblendet';
 import { naechsterZustand, type KartenZustand } from './lernkartei';
-import { setzeEigeneArbeiten, setzeNoten } from './content';
+import { klassenarbeiten, setzeEigeneArbeiten, setzeKlasse, setzeNoten } from './content';
+import type { SchulAngaben } from './profil';
 import type { LernEintrag } from './lernzeit';
 import type { Aufgabe, Klassenarbeit, Modul } from './types';
 import type { Notenbild } from './noten';
 import { baueSicherung, type Sicherung } from './sicherung';
 
-export interface Profil {
+export interface Profil extends SchulAngaben {
   id: number;
   name: string;
   avatar: string;
@@ -94,11 +95,12 @@ export const db = new Dexie('lernapp') as Dexie & {
   noten: Table<ArbeitsNote, [number, string]>;
 };
 
-/** Note für eine Klassenarbeit aus einer Datei (bei Kalender-Arbeiten steht die Note in der Arbeit selbst). */
+/** Klassenarbeit aus einer Datei, die zu einem Profil gehört – mit Note, sobald eingetragen.
+ *  (Bei Kalender-Arbeiten steht die Note in der Arbeit selbst.) */
 export interface ArbeitsNote {
   profilId: number;
   arbeitId: string;
-  note: number;
+  note?: number;
 }
 
 db.version(1).stores({
@@ -187,11 +189,50 @@ export async function ladeNoten(profilId: number) {
   setzeNoten(new Map(liste.map((n) => [n.arbeitId, n.note])));
 }
 
-/** Note setzen (oder mit undefined löschen) – für Arbeiten aus Dateien. */
+/** Note setzen (oder mit undefined löschen) – für Arbeiten aus Dateien. Die Arbeit bleibt dem Profil zugeordnet. */
 export async function speichereNote(profilId: number, arbeitId: string, note: number | undefined) {
-  if (note === undefined) await db.noten.delete([profilId, arbeitId]);
-  else await db.noten.put({ profilId, arbeitId, note });
+  await db.noten.put(note === undefined ? { profilId, arbeitId } : { profilId, arbeitId, note });
   await ladeNoten(profilId);
+}
+
+const ZUGEORDNET = 'lernapp.arbeitenZugeordnet';
+
+/** Einmalig beim Umstieg: Früher sah jedes Profil alle Arbeiten aus Dateien. Jetzt behält ein Profil nur die,
+ *  mit denen es schon gelernt hat (Antworten in ihren Modulen, Probearbeit oder Note). */
+export async function ordneDateiArbeitenZu() {
+  if (localStorage.getItem(ZUGEORDNET)) return;
+  const profile = await db.profile.toArray();
+  for (const p of profile)
+    for (const a of klassenarbeiten) {
+      if (await db.noten.get([p.id, a.id])) continue;
+      const geuebt =
+        (await db.probearbeiten.where('[profilId+ziel]').equals([p.id, `arbeit:${a.id}`]).count()) > 0 ||
+        (a.module.length > 0 && (await db.antworten.where('[profilId+modulId]').anyOf(a.module.map((m) => [p.id, m])).count()) > 0);
+      if (geuebt) await db.noten.put({ profilId: p.id, arbeitId: a.id });
+    }
+  localStorage.setItem(ZUGEORDNET, '1');
+}
+
+/** Profil-Angaben ändern (Name, Avatar, Klasse …). */
+export async function aendereProfil(p: Profil) {
+  await db.profile.put(p);
+}
+
+/** Löscht ein Profil mit allem, was dazugehört. */
+export async function loescheProfil(profilId: number) {
+  await db.transaction('rw', db.tables, async () => {
+    for (const t of db.tables) {
+      if (t.name === 'profile') await t.delete(profilId);
+      else await t.where('profilId').equals(profilId).delete();
+    }
+  });
+  const weg: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k?.startsWith(`lernapp.tagesplan.${profilId}.`)) weg.push(k);
+  }
+  for (const k of weg) localStorage.removeItem(k);
+  if (aktivesProfilId() === profilId) setzeAktivesProfil(null);
 }
 
 export async function speichereLernzeit(zeile: LernZeile) {
@@ -225,6 +266,7 @@ export async function loescheArbeit(profilId: number, id: string) {
 
 /** Alles, was ein Profil vor dem ersten Anzeigen braucht. */
 export async function ladeProfilDaten(profilId: number) {
+  setzeKlasse((await db.profile.get(profilId))?.klasse ?? null);
   await Promise.all([ladeAusgeblendet(profilId), ladeArbeiten(profilId), ladeNoten(profilId)]);
 }
 
