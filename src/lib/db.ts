@@ -2,7 +2,8 @@
 import { Dexie, type EntityTable, type Table } from 'dexie';
 import { merkeAusgeblendet, setzeAusgeblendet, vergissAusgeblendet } from './ausgeblendet';
 import { naechsterZustand, type KartenZustand } from './lernkartei';
-import { klassenarbeiten, setzeEigeneArbeiten, setzeKlasse, setzeNoten } from './content';
+import { klassenarbeiten, module as alleModule, setzeEigeneArbeiten, setzeEigeneModule, setzeKlasse, setzeNoten } from './content';
+import { themenAusRegeln } from './kalender';
 import type { SchulAngaben } from './profil';
 import type { LernEintrag } from './lernzeit';
 import type { Aufgabe, Klassenarbeit, Modul } from './types';
@@ -101,7 +102,16 @@ export const db = new Dexie('lernapp') as Dexie & {
   arbeiten: EntityTable<EigeneArbeit, 'id'>;
   lernzeit: EntityTable<LernZeile, 'id'>;
   noten: Table<ArbeitsNote, [number, string]>;
+  eigeneModule: Table<EigenesModul, [number, string]>;
 };
+
+/** Eigenes Modul eines Profils – z. B. aus einem Lernzettel-Foto erstellt und als Datei eingelesen. Nie im Git. */
+export interface EigenesModul {
+  profilId: number;
+  modulId: string;
+  modul: Modul;
+  erstellt: number;
+}
 
 /** Klassenarbeit aus einer Datei, die zu einem Profil gehört – mit Note, sobald eingetragen.
  *  (Bei Kalender-Arbeiten steht die Note in der Arbeit selbst.) */
@@ -190,6 +200,61 @@ db.version(7).stores({
   lernzeit: 'id, profilId, [profilId+modulId], [profilId+datum]',
   noten: '[profilId+arbeitId], profilId',
 });
+
+// Version 8: eigene Module pro Profil (Fotofunktion)
+db.version(8).stores({
+  profile: '++id, name',
+  antworten: '++id, profilId, [profilId+modulId], zeit',
+  karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  probearbeiten: '++id, profilId, [profilId+ziel]',
+  ausgeblendet: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  arbeiten: 'id, profilId',
+  lernzeit: 'id, profilId, [profilId+modulId], [profilId+datum]',
+  noten: '[profilId+arbeitId], profilId',
+  eigeneModule: '[profilId+modulId], profilId',
+});
+
+/** Lädt die eigenen Module eines Profils in den Speicher. */
+export async function ladeEigeneModule(profilId: number) {
+  const liste = await db.eigeneModule.where('profilId').equals(profilId).toArray();
+  setzeEigeneModule(liste.map((e) => e.modul));
+}
+
+/** Eigene Module eines Profils, neueste zuerst. */
+export async function eigeneModuleVon(profilId: number): Promise<EigenesModul[]> {
+  return (await db.eigeneModule.where('profilId').equals(profilId).toArray()).sort((a, b) => b.erstellt - a.erstellt);
+}
+
+/** Speichert ein eigenes Modul. Mit arbeitId wird es zusätzlich mit allen Regeln an diese Kalender-Arbeit gehängt. */
+export async function speichereEigenesModul(profilId: number, modul: Modul, arbeitId?: string) {
+  const { eigen: _, ...rein } = modul;
+  await db.eigeneModule.put({ profilId, modulId: rein.id, modul: rein, erstellt: Date.now() });
+  await ladeEigeneModule(profilId);
+  if (!arbeitId) return;
+  const arbeit = await db.arbeiten.get(arbeitId);
+  if (!arbeit || arbeit.profilId !== profilId || arbeit.module.includes(rein.id)) return;
+  const neu = themenAusRegeln([rein], new Set(rein.regeln.map((r) => `${rein.id}/${r.id}`)));
+  await db.arbeiten.put({ ...arbeit, module: [...arbeit.module, rein.id], themen: [...arbeit.themen, ...neu] });
+  await ladeArbeiten(profilId);
+}
+
+/** Löscht ein eigenes Modul samt Lernstand und nimmt es aus den Kalender-Arbeiten wieder heraus. */
+export async function loescheEigenesModul(profilId: number, modulId: string) {
+  const weg = (await db.eigeneModule.get([profilId, modulId]))?.modul;
+  await setzeModulZurueck(profilId, modulId);
+  await db.ausgeblendet.where('[profilId+modulId]').equals([profilId, modulId]).delete();
+  await db.eigeneModule.delete([profilId, modulId]);
+  for (const a of await db.arbeiten.where('profilId').equals(profilId).toArray()) {
+    if (!a.module.includes(modulId)) continue;
+    const rest = a.module.filter((m) => m !== modulId);
+    // Themen dieses Moduls herausnehmen – außer die Regel gehört auch zu einem anderen Modul der Arbeit
+    const nochDa = new Set(alleModule.filter((m) => rest.includes(m.id)).flatMap((m) => m.regeln.map((r) => r.id)));
+    const wegRegeln = new Set(weg?.regeln.map((r) => r.id) ?? []);
+    const themen = a.themen.filter((t) => !t.regeln.every((r) => wegRegeln.has(r) && !nochDa.has(r)));
+    await db.arbeiten.put({ ...a, module: rest, themen });
+  }
+  await Promise.all([ladeEigeneModule(profilId), ladeArbeiten(profilId)]);
+}
 
 /** Lädt die Noten der Datei-Arbeiten eines Profils in den Speicher. */
 export async function ladeNoten(profilId: number) {
@@ -295,7 +360,7 @@ export async function loescheArbeit(profilId: number, id: string) {
 /** Alles, was ein Profil vor dem ersten Anzeigen braucht. */
 export async function ladeProfilDaten(profilId: number) {
   setzeKlasse((await db.profile.get(profilId))?.klasse ?? null);
-  await Promise.all([ladeAusgeblendet(profilId), ladeArbeiten(profilId), ladeNoten(profilId)]);
+  await Promise.all([ladeAusgeblendet(profilId), ladeArbeiten(profilId), ladeNoten(profilId), ladeEigeneModule(profilId)]);
 }
 
 /** Tage (JJJJ-MM-TT), an denen das Profil geübt hat – für die Punkte im Kalender. */

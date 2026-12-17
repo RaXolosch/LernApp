@@ -96,6 +96,8 @@ export type Modul = {
   merkzettel: string;
   regeln: Regel[];
   aufgaben: Aufgabe[];
+  /** Nur eigene Module eines Profils (eingelesen, z. B. aus einem Lernzettel-Foto erstellt) */
+  eigen?: boolean;
 };
 
 /** Ein Thema auf dem Spickzettel – kurze Stichpunkte, keine langen Texte. */

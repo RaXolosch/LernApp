@@ -7,13 +7,13 @@ import { tageBis } from '../lib/klassenarbeit';
 import { MONATE, WOCHENTAGE, datumLang, heuteIso, monatsRaster, regelnDerArbeit, themenAusRegeln } from '../lib/kalender';
 import type { Klassenarbeit } from '../lib/types';
 
-type Props = { profil: Profil; onSpickzettel: (arbeitId: string) => void; onZurueck: () => void };
+type Props = { profil: Profil; onSpickzettel: (arbeitId: string) => void; onFoto: (arbeitId: string) => void; onZurueck: () => void };
 
 type Formular = { id?: string; fach: string; titel: string; datum: string; regeln: Set<string>; note?: number };
 
 const NOTEN = [1, 2, 3, 4, 5, 6];
 
-export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
+export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
   const heute = heuteIso(Date.now());
   const [jahr, setJahr] = useState(() => new Date().getFullYear());
   const [monat, setMonat] = useState(() => new Date().getMonth());
@@ -24,6 +24,8 @@ export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
   const [, setStand] = useState(0);
   // Arbeit aus einer Datei, bei der gerade die Note gewählt wird
   const [noteFuer, setNoteFuer] = useState<string | null>(null);
+  // Nach dem Eintragen einer neuen Arbeit: gleich die Lerninhalte fotografieren?
+  const [fotoFrage, setFotoFrage] = useState<Klassenarbeit | null>(null);
 
   useEffect(() => {
     lerntage(profil.id).then(setLernTage);
@@ -89,6 +91,7 @@ export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
         note: vorbei ? formular.note : undefined,
       };
       await speichereArbeit(profil.id, arbeit);
+      setFotoFrage(formular.id || vorbei ? null : arbeit);
       setFormular(null);
       zeigeTag(arbeit.datum);
       setStand((n) => n + 1);
@@ -304,6 +307,23 @@ export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
           </button>
         </div>
       </header>
+
+      {fotoFrage && (
+        <section className="c-karte c-hinweis kalender-foto-frage fach-thema" style={fachVars(fotoFrage.fach)} role="status">
+          <Icon name="kamera" className="c-icon-akzent" />
+          <p className="c-ohne-rand">
+            <strong>„{fotoFrage.titel}“ ist eingetragen.</strong> Möchtest du gleich ein Foto von den Lerninhalten machen?
+          </p>
+          <div className="knopf-reihe">
+            <button type="button" className="c-neben" onClick={() => onFoto(fotoFrage.id)}>
+              <Icon name="kamera" /> Ja, Foto machen
+            </button>
+            <button type="button" className="c-leise" onClick={() => setFotoFrage(null)}>
+              Nein, danke
+            </button>
+          </div>
+        </section>
+      )}
 
       <div className="c-kalender-spalten">
         <div className="c-kalender-links">

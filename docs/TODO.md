@@ -22,7 +22,7 @@ Stand 17.12.2026. ✅ erledigt · ◐ teilweise · ⏳ offen. Diese Datei und da
 
 8. ✅ **Stundenplan in der App** (Abschnitt 17, Unterpunkt)
 9. ⏳ **Schulportal-Sync** (Abschnitt 19)
-10. ⏳ **Fotofunktion: Lernzettel fotografieren → Aufgaben** (Abschnitt 16)
+10. ◐ **Fotofunktion: Lernzettel fotografieren → Aufgaben** (Abschnitt 16) – App-Teil fertig (Fotos aufnehmen und weitergeben, Modul-Datei einlesen mit Vorschau); offen: wie aus den Fotos automatisch ein Modul wird
 11. ⏳ **Organisation und Heftführung üben** (Abschnitt 23) – Umfang wird noch gemeinsam ausgearbeitet
 
 **Phase C – Design**
@@ -350,13 +350,15 @@ Jedes Fach bekommt einen Grundstock an Fragen und Aufgaben, der den Stoff der 7.
 
 - [ ] Kosten und Anbieter-Konto klären, Monats-Limit festlegen
 - [ ] Kleinen Dienst einrichten (Schlüssel geheim, App-Code, Tageslimit)
-- [ ] Kamera-Knopf + Verkleinern im Speicher (Foto nie auf dem Gerät speichern)
+- [x] Kamera-Knopf + Verkleinern im Speicher (Foto nie auf dem Gerät speichern)
 - [ ] KI-Auftrag: Foto → Modul im App-Format, mit automatischer Prüfung
-- [ ] Eigene Module pro Profil in der Datenbank (`eigeneModule`), überall wie normale Module nutzbar
-- [ ] Vorschau mit Bearbeiten/Löschen vor dem Speichern
-- [ ] Kalender: nach dem Anlegen einer Arbeit „Gleich ein Foto von den Lerninhalten machen?“
-- [ ] Mehrere Fotos pro Arbeit, später weitere Fotos nachreichen
-- [ ] Eigene Module ins Backup (Export/Import) aufnehmen
+- [x] Eigene Module pro Profil in der Datenbank (`eigeneModule`), überall wie normale Module nutzbar
+- [x] Vorschau mit Bearbeiten/Löschen vor dem Speichern
+- [x] Kalender: nach dem Anlegen einer Arbeit „Gleich ein Foto von den Lerninhalten machen?“
+- [x] Mehrere Fotos pro Arbeit, später weitere Fotos nachreichen
+- [x] Eigene Module ins Backup (Export/Import) aufnehmen (automatisch, die Sicherung nimmt alle Tabellen)
+- [x] Zwischenweg ohne Kosten: Fotos über das Teilen-Menü an die Eltern, Claude Code baut daraus die Modul-Datei, das Kind liest sie auf der Seite „Lernzettel“ ein (bleibt privat, nie im Git)
+- [ ] Entscheiden, wie die Auswertung später automatisch läuft (Schlüssel im Eltern-Bereich oder eigener Dienst) – nur der Schritt „Fotos senden“ wird dann ausgetauscht
 
 ## 17. Neues Design der Startseite (zuletzt)
 
@@ -390,7 +392,7 @@ Noch offen aus den Vorlagen (sind neue Funktionen, nicht nur Aussehen):
 - [ ] Auf dem iPad hoch und quer, hell und dunkel durchsehen
 - [ ] Statistik: Umschalter Woche / Monat / Schuljahr und Knopf „Genau das üben“ bei „Hier hakt es noch“
 - [ ] Eltern-Bereich: Reiter (Übersicht, Noten, Arbeiten, Profile, Daten), Kacheln „Zu erledigen“ und „Sicherung“, Karte „Lehrplan-Abdeckung“
-- [ ] Kamera-Knopf in der Leiste, sobald die Fotofunktion gebaut ist
+- [x] Kamera-Knopf in der Leiste („Lernzettel“)
 
 ## 18. Stand aus Schulportal und Stundenplan (15.12.2026)
 

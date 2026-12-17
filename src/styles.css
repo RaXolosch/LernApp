@@ -1750,3 +1750,20 @@ button { font: inherit; color: inherit; }
   .c-seiten-kopf .c-kopf-knoepfe { flex: 1 1 100%; margin-left: 0; }
 }
 .abzeichen-neu-icon { color: var(--accent); display: inline-flex; font-size: 0; }
+
+/* ---------- Lernzettel (Fotofunktion) ---------- */
+.lernzettel .knopf-reihe { align-items: center; margin-top: 0.6rem; }
+.lernzettel .sicherung-datei.c-neben { min-height: 48px; }
+.lernzettel-fotos { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.lernzettel-fotos li { position: relative; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-2); aspect-ratio: 3 / 4; }
+.lernzettel-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lernzettel-fotos .c-icon-knopf { position: absolute; top: 4px; right: 4px; background: var(--surface); }
+.lernzettel-aufgaben, .lernzettel-eigene { list-style: none; margin: 0; padding: 0; }
+.lernzettel-aufgaben li, .lernzettel-eigene li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+.lernzettel-aufgaben li:first-child, .lernzettel-eigene li:first-child { border-top: 0; }
+.lernzettel-aufgabe-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.lernzettel-eigen-titel { flex: 1; text-align: left; min-height: 48px; display: flex; align-items: center; gap: 4px; }
+.lernzettel-loeschen-frage { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.c-karte.kalender-foto-frage { display: flex; flex-direction: row; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kalender-foto-frage p { flex: 1 1 260px; }
+.kalender-foto-frage .knopf-reihe { margin-top: 0; }

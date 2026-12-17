@@ -19,6 +19,7 @@ import { Uebungsblatt } from './screens/Uebungsblatt';
 import { AbzeichenSeite } from './screens/Abzeichen';
 import { Eltern } from './screens/Eltern';
 import { StundenplanSeite } from './screens/Stundenplan';
+import { Lernzettel } from './screens/Lernzettel';
 
 type Ansicht =
   | { name: 'start' }
@@ -29,6 +30,7 @@ type Ansicht =
   | { name: 'eltern' }
   | { name: 'stundenplan' }
   | { name: 'sicherung' }
+  | { name: 'lernzettel'; arbeitId?: string }
   | { name: 'modul'; modulId: string }
   | { name: 'runde'; modulId: string; art: RundenArt; regel?: string }
   | { name: 'tagesplan'; arbeitId: string }
@@ -106,7 +108,17 @@ export function App() {
   const probeArbeit = ansicht.name === 'probe' && ansicht.quelle === 'arbeit' ? findeKlassenarbeit(ansicht.id) : undefined;
 
   let inhalt;
-  if (ansicht.name === 'sicherung') {
+  if (ansicht.name === 'lernzettel') {
+    inhalt = (
+      <Lernzettel
+        key={ansicht.arbeitId ?? ''}
+        profil={profil}
+        arbeitId={ansicht.arbeitId}
+        onModul={(modulId) => setAnsicht({ name: 'modul', modulId })}
+        onZurueck={() => setAnsicht(ansicht.arbeitId ? { name: 'kalender' } : { name: 'start' })}
+      />
+    );
+  } else if (ansicht.name === 'sicherung') {
     inhalt = <Datensicherung onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'stundenplan') {
     inhalt = <StundenplanSeite profil={profil} onProfilAendern={profilAendern} onZurueck={() => setAnsicht({ name: 'start' })} />;
@@ -123,6 +135,7 @@ export function App() {
       <Kalender
         profil={profil}
         onSpickzettel={(arbeitId) => setAnsicht({ name: 'spickzettel', arbeitId })}
+        onFoto={(arbeitId) => setAnsicht({ name: 'lernzettel', arbeitId })}
         onZurueck={() => setAnsicht({ name: 'start' })}
       />
     );
@@ -189,6 +202,7 @@ export function App() {
         onEltern={() => setAnsicht({ name: 'eltern' })}
         onStundenplan={() => setAnsicht({ name: 'stundenplan' })}
         onSicherung={() => setAnsicht({ name: 'sicherung' })}
+        onLernzettel={() => setAnsicht({ name: 'lernzettel' })}
         onProfilAendern={profilAendern}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);

@@ -23,7 +23,16 @@ if (arbeitErgebnis.fehler.length > 0) {
   console.warn('Fehlerhafte Klassenarbeiten wurden übersprungen:\n' + arbeitErgebnis.fehler.join('\n'));
 }
 
-export const module: Modul[] = ergebnis.module;
+/** Module der App (Dateien). */
+export const dateiModule: Modul[] = ergebnis.module;
+/** Alle Module: die der App plus die eigenen des aktiven Profils. Wird beim Profilwechsel neu gesetzt (live). */
+export let module: Modul[] = dateiModule;
+
+/** Eigene Module des aktiven Profils (geladen aus der Datenbank, siehe db.ts). */
+export function setzeEigeneModule(liste: Modul[]) {
+  const eigene = liste.map((m) => ({ ...m, eigen: true }));
+  module = [...dateiModule, ...eigene].sort((a, b) => a.fach.localeCompare(b.fach, 'de') || a.titel.localeCompare(b.titel, 'de'));
+}
 /** Klassenarbeiten aus den JSON-Dateien. Neue Arbeiten trägt jedes Kind im Kalender ein; diese hier
  *  sieht nur ein Profil, dem sie zugeordnet sind (Tabelle noten, siehe ordneDateiArbeitenZu in db.ts). */
 export const klassenarbeiten: Klassenarbeit[] = arbeitErgebnis.arbeiten;

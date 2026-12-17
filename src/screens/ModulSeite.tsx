@@ -87,6 +87,7 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
         <div className="c-kopf-text">
           <span className="c-label c-fach-label">
             {modul.fach}
+            {modul.eigen && ' · Eigenes Modul'}
             {arbeitTage !== null && ` · Arbeit ${arbeitTage === 0 ? 'heute' : arbeitTage === 1 ? 'morgen' : `in ${arbeitTage} Tagen`}`}
           </span>
           <h1 className="c-modul-titel-gross">{modul.titel}</h1>

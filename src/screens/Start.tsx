@@ -31,6 +31,7 @@ type Props = {
   onAbzeichen: () => void;
   onEltern: () => void;
   onStundenplan: () => void;
+  onLernzettel: () => void;
   onSicherung: () => void;
   onProfilAendern: (p: Profil) => void;
   onProfilWechsel: () => void;
@@ -65,7 +66,7 @@ function mittel(module: Modul[], status: Record<string, ModulStatus>): number | 
   return werte.length ? werte.reduce((a, b) => a + b, 0) / werte.length : null;
 }
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onEltern, onStundenplan, onSicherung, onProfilAendern, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onEltern, onStundenplan, onLernzettel, onSicherung, onProfilAendern, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
   const [zuletzt, setZuletzt] = useState<{ modulId: string; zeit: number } | null>(null);
@@ -136,6 +137,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
       label: notenFehlen ? `Noten – bei ${notenFehlen} ${notenFehlen === 1 ? 'Arbeit fehlt' : 'Arbeiten fehlt'} noch die Note` : undefined,
     },
     { name: 'abzeichen', text: 'Abzeichen', onClick: onAbzeichen },
+    { name: 'kamera', text: 'Lernzettel', onClick: onLernzettel, label: 'Lernzettel fotografieren und eigene Module' },
   ];
 
   return (
