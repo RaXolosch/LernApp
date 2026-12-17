@@ -9,9 +9,9 @@ export type Neuigkeit = { version: string; datum: string; punkte: string[] };
 export const NEUIGKEITEN: Neuigkeit[] = [
   {
     version: '1.2.0',
-    datum: '2026-12-18',
+    datum: '2026-12-17',
     punkte: [
-      '🌙 Neues Aussehen: dunkel, mit neuen Schriften und einer aufgeräumten Startseite. Hell gibt es weiter über den Knopf oben rechts.',
+      '🌙 Neues Aussehen: dunkel, mit neuen Schriften, aufgeräumten Seiten und einem neuen App-Symbol. Hell gibt es weiter über den Knopf oben rechts.',
       '🎯 Tagesziel: Wie viele Minuten willst du jeden Tag üben? Die Startseite zeigt, wie weit du heute bist.',
       '🔥 Serie: Jeder Tag mit geschafftem Tagesziel zählt. Einen Tag pro Woche darfst du aussetzen.',
       '🏅 Abzeichen für echtes Können – zum Beispiel wenn Regeln sitzen oder die Probearbeit richtig gut war.',
