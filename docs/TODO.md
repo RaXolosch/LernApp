@@ -277,7 +277,7 @@ Jedes Fach bekommt einen Grundstock an Fragen und Aufgaben, der den Stoff der 7.
 
 **Grundlage:**
 
-- Hessisches Kerncurriculum Sekundarstufe I, Realschule, Jahrgang 7/8 (Realschulzweig). Für Deutsch, Mathe und Englisch liegt es schon als JSON in `material/kerncurriculum-hessen/`, mit Links zu allen PDFs in der README. Englisch: Das Kerncurriculum nennt keine Grammatik und keine Vokabeln, die müssen aus dem Schulbuch kommen.
+- Kerncurriculum des Bundeslands (Sekundarstufe I, passende Schulform, Jahrgang 7/8). Für Deutsch, Mathe und Englisch liegt es lokal als JSON unter `material/` (nicht im Git), mit Links zu allen PDFs in der README. Englisch: Das Kerncurriculum nennt keine Grammatik und keine Vokabeln, die müssen aus dem Schulbuch kommen.
 - Besser noch: Stoffverteilungsplan / Schulcurriculum der Schule oder die Themenübersicht der Lehrkräfte, falls verfügbar
 - Inhaltsverzeichnisse der Schulbücher, die tatsächlich benutzt werden
 

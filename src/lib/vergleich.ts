@@ -8,8 +8,8 @@ function zerlege(text: string): { zahl: string; einheit: string } | null {
     .toLowerCase()
     .replace(/[−–—]/g, '-')
     .replace(/[.!?]+$/, '')
-    // Tausenderpunkt: 1.200 → 1200 (ein Punkt mit genau drei Ziffern danach)
-    .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2');
+    // Tausenderpunkt: 1.200 → 1200, 12.500,50 → 12500,50. Nicht bei 0.125 – das ist eine Kommazahl mit Punkt.
+    .replace(/(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])/g, (z) => z.replace(/\./g, ''));
   const m = /^(-?\d[\d.,/ ]*?)\s*([^\d\s.,/-][^\d]*)?$/.exec(t);
   if (!m) return null;
   const einheit = (m[2] ?? '').trim().replace(/^euro$/, '€');

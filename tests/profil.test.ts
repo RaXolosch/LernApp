@@ -24,8 +24,8 @@ test('nach den Sommerferien wird nach der neuen Klasse gefragt', () => {
 
 test('Angaben vollständig', () => {
   assert.equal(angabenVollstaendig({}), false);
-  assert.equal(angabenVollstaendig({ klasse: 7, schulform: 'Gesamtschule' }), false);
-  assert.equal(angabenVollstaendig({ klasse: 7, schulform: 'Gesamtschule', bundesland: 'Hessen' }), true);
+  assert.equal(angabenVollstaendig({ klasse: 7, schulform: 'Gymnasium' }), false);
+  assert.equal(angabenVollstaendig({ klasse: 7, schulform: 'Gymnasium', bundesland: 'Bayern' }), true);
 });
 
 test('nur Stoff der eigenen Klasse', () => {

@@ -61,7 +61,11 @@ export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
   };
 
   if (formular) {
-    const fachModule = sichtbareModule().filter((m) => m.fach === formular.fach);
+    // Themen der eigenen Klasse – plus die, die in einer gespeicherten Arbeit schon angehakt sind (z. B. nach einem Klassenwechsel)
+    const sichtbar = new Set(sichtbareModule().map((m) => m.id));
+    const fachModule = alleModule.filter(
+      (m) => m.fach === formular.fach && (sichtbar.has(m.id) || m.regeln.some((r) => formular.regeln.has(`${m.id}/${r.id}`))),
+    );
     const umschalten = (schluessel: string[], an: boolean) => {
       const neu = new Set(formular.regeln);
       for (const s of schluessel) if (an) neu.add(s);
@@ -110,7 +114,7 @@ export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
             value={formular.fach}
             onChange={(e) => setFormular({ ...formular, fach: e.target.value, regeln: new Set() })}
           >
-            {faecher.map((f) => (
+            {(formular.fach && !faecher.includes(formular.fach) ? [formular.fach, ...faecher] : faecher).map((f) => (
               <option key={f} value={f}>
                 {fachStil(f).icon} {f}
               </option>
@@ -135,7 +139,11 @@ export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
 
         <section className="kalender-themen">
           <h2>Was kommt dran?</h2>
-          <p className="feld-hinweis">Hak die Themen an. Daraus entstehen Spickzettel, Tagesplan und Probearbeit.</p>
+          {fachModule.length > 0 ? (
+            <p className="feld-hinweis">Hak die Themen an. Daraus entstehen Spickzettel, Tagesplan und Probearbeit.</p>
+          ) : (
+            <p className="karte">Für deine Klasse gibt es hier noch keine Themen – deshalb kann man noch keine Arbeit eintragen. Die Themen kommen bald!</p>
+          )}
           {fachModule.map((m) => {
             const alle = m.regeln.map((r) => `${m.id}/${r.id}`);
             const an = alle.filter((s) => formular.regeln.has(s)).length;
