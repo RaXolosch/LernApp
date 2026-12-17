@@ -801,3 +801,6 @@ button { font: inherit; color: inherit; }
 .probe-frueher-note.note-1, .probe-frueher-note.note-2 { background: var(--gruen); }
 .probe-frueher-note.note-5, .probe-frueher-note.note-6 { background: var(--orange); }
 .kalender-note-schnell { flex-basis: 100%; margin-top: 0.4rem; }
+.note-frage { border-left: 6px solid var(--akzent); margin-bottom: 1rem; }
+.note-frage-titel { margin: 0 0 0.6rem; }
+.note-frage .noten-wahl { display: flex; flex-wrap: wrap; gap: 0.4rem; }

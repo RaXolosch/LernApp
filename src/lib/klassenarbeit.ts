@@ -16,10 +16,24 @@ export function tageBis(datum: string, jetzt: number): number {
   return Math.round((new Date(j, m - 1, t).getTime() - tagesbeginn(jetzt)) / TAG);
 }
 
-/** Der Spickzettel erscheint ab dem Vortag und bleibt bis zum Ende des Arbeitstags. */
+/** Ab dieser Uhrzeit gilt die Arbeit am Arbeitstag als geschrieben. */
+export const ARBEIT_VORBEI_STUNDE = 13;
+
+/** Ist die Arbeit schon geschrieben? (Vergangener Tag, oder Arbeitstag ab 13 Uhr) */
+export function istVorbei(arbeit: Klassenarbeit, jetzt: number): boolean {
+  const t = tageBis(arbeit.datum, jetzt);
+  return t < 0 || (t === 0 && new Date(jetzt).getHours() >= ARBEIT_VORBEI_STUNDE);
+}
+
+/** Der Spickzettel erscheint ab dem Vortag und bleibt bis die Arbeit geschrieben ist. */
 export function spickzettelSichtbar(arbeit: Klassenarbeit, jetzt: number): boolean {
   const t = tageBis(arbeit.datum, jetzt);
-  return t === 0 || t === 1;
+  return (t === 0 || t === 1) && !istVorbei(arbeit, jetzt);
+}
+
+/** Nach der Arbeit bis zu 7 Tage lang nach der Note fragen, solange keine eingetragen ist. */
+export function noteFragen(arbeit: Klassenarbeit, jetzt: number): boolean {
+  return istVorbei(arbeit, jetzt) && tageBis(arbeit.datum, jetzt) >= -7 && !arbeit.note;
 }
 
 export function wannText(arbeit: Klassenarbeit, jetzt: number): string {

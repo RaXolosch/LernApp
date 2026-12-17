@@ -1,6 +1,6 @@
 // Tagesplan bis zur Klassenarbeit: jeden Tag eine Runde, Schwerpunkt auf den schwachen Themen.
 // Reine Logik ohne Datenbank, damit sie sich leicht testen lässt.
-import { tageBis } from './klassenarbeit.ts';
+import { istVorbei, tageBis } from './klassenarbeit.ts';
 import { waehleAufgaben, type KartenZustand } from './lernkartei.ts';
 import type { Aufgabe, Klassenarbeit, Modul, SpickThema } from './types.ts';
 import { mischen } from './zufall.ts';
@@ -22,7 +22,7 @@ export const kartenSchluessel = (modulId: string, aufgabeId: string) => `${modul
 
 export function countdownSichtbar(arbeit: Klassenarbeit, jetzt: number): boolean {
   const t = tageBis(arbeit.datum, jetzt);
-  return t >= 0 && t <= COUNTDOWN_TAGE;
+  return t >= 0 && t <= COUNTDOWN_TAGE && !istVorbei(arbeit, jetzt);
 }
 
 export function countdownText(tage: number): string {
