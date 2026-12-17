@@ -926,3 +926,5 @@ button { font: inherit; color: inherit; }
   .quote-liste li { grid-template-columns: 1fr auto; }
   .quote-balken { grid-column: 1 / -1; grid-row: 2; }
 }
+.pin-vergessen-hinweis { text-align: center; }
+.mitte-reihe { justify-content: center; }

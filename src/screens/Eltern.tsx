@@ -1,5 +1,6 @@
 // Eltern-Bereich: hinter einer 4-stelligen PIN. Übersicht pro Kind und Einstellungen.
 import { useEffect, useState } from 'react';
+import { PinFeld } from '../components/PinFeld';
 import { findeModul, module as alleModule } from '../lib/content';
 import {
   alleAntworten,
@@ -17,7 +18,6 @@ import {
   leseSchutz,
   neuerErsatzCode,
   pinAendern,
-  PIN_LAENGE,
   pinZuEinfach,
   pruefeErsatz,
   pruefePin,
@@ -36,62 +36,6 @@ import type { Klassenarbeit } from '../lib/types';
 type Props = { profil: Profil; onSicherung: () => void; onZurueck: () => void };
 
 const TAG = 86_400_000;
-
-// ---------- PIN-Tastenfeld ----------
-
-function PinFeld({ titel, hinweis, fehler, gesperrt, onFertig }: { titel: string; hinweis?: string; fehler?: string; gesperrt?: boolean; onFertig: (pin: string) => void }) {
-  const [pin, setPin] = useState('');
-
-  const tippe = (z: string) => {
-    if (gesperrt || pin.length >= PIN_LAENGE) return;
-    const neu = pin + z;
-    setPin(neu);
-    // kurz alle Punkte zeigen, dann prüfen
-    if (neu.length === PIN_LAENGE)
-      setTimeout(() => {
-        setPin('');
-        onFertig(neu);
-      }, 150);
-  };
-
-  useEffect(() => {
-    const taste = (e: KeyboardEvent) => {
-      if (/^\d$/.test(e.key)) tippe(e.key);
-      else if (e.key === 'Backspace') setPin((alt) => alt.slice(0, -1));
-    };
-    window.addEventListener('keydown', taste);
-    return () => window.removeEventListener('keydown', taste);
-  });
-
-  return (
-    <section className="karte pin-karte" aria-label={titel}>
-      <h2>{titel}</h2>
-      {hinweis && <p className="feld-hinweis">{hinweis}</p>}
-      <div className="pin-punkte" aria-label={`${pin.length} von ${PIN_LAENGE} Ziffern`}>
-        {Array.from({ length: PIN_LAENGE }, (_, i) => (
-          <span key={i} className={'pin-punkt' + (i < pin.length ? ' voll' : '')} />
-        ))}
-      </div>
-      <p className="pin-fehler" role="alert">
-        {fehler ?? ' '}
-      </p>
-      <div className="pin-tasten">
-        {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((z) => (
-          <button key={z} type="button" className="knopf pin-taste" onClick={() => tippe(z)} disabled={gesperrt}>
-            {z}
-          </button>
-        ))}
-        <span />
-        <button type="button" className="knopf pin-taste" onClick={() => tippe('0')} disabled={gesperrt}>
-          0
-        </button>
-        <button type="button" className="knopf pin-taste leise" onClick={() => setPin((a) => a.slice(0, -1))} aria-label="Löschen" disabled={gesperrt}>
-          ⌫
-        </button>
-      </div>
-    </section>
-  );
-}
 
 // ---------- PIN anlegen / ändern ----------
 

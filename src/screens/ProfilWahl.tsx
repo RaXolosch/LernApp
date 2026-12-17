@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ProfilFormular } from '../components/ProfilFormular';
+import { PinAbfrage } from '../components/PinFeld';
+import { leseSchutz } from '../lib/elternpin';
 import { aendereProfil, db, loescheProfil, type Profil } from '../lib/db';
 import { schuljahr } from '../lib/profil';
 
@@ -9,6 +11,8 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
   const [profile, setProfile] = useState<Profil[] | null>(null);
   const [neu, setNeu] = useState(false);
   const [bearbeiten, setBearbeiten] = useState<Profil | null>(null);
+  // Löschen braucht die Eltern-PIN (falls festgelegt)
+  const [loeschen, setLoeschen] = useState<Profil | null>(null);
 
   const laden = () =>
     db.profile.toArray().then((p) => {
@@ -21,6 +25,24 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
   }, []);
 
   if (profile === null) return null;
+
+  if (loeschen) {
+    return (
+      <main className="seite schmal">
+        <PinAbfrage
+          titel={`🔒 ${loeschen.avatar} ${loeschen.name} löschen`}
+          hinweis="Zum Löschen eines Profils bitte die Eltern-PIN eingeben."
+          onOk={async () => {
+            await loescheProfil(loeschen.id);
+            setLoeschen(null);
+            setBearbeiten(null);
+            await laden();
+          }}
+          onAbbrechen={() => setLoeschen(null)}
+        />
+      </main>
+    );
+  }
 
   if (bearbeiten) {
     return (
@@ -38,6 +60,7 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
           }}
           onAbbrechen={() => setBearbeiten(null)}
           onLoeschen={async () => {
+            if (leseSchutz()) return setLoeschen(bearbeiten);
             await loescheProfil(bearbeiten.id);
             setBearbeiten(null);
             await laden();
