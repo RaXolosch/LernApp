@@ -7,7 +7,7 @@ import { sichtbar } from '../lib/ausgeblendet';
 import { blendeAus, kartenFuerModul, speichereAntwort, type Karte, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { fokusAktivitaet, fokusLesen, istPauseFaellig, pauseGemacht } from '../lib/fokus';
-import { naechsterZustand, waehleAufgaben, waehleFehlerheft } from '../lib/lernkartei';
+import { naechsterZustand, waehleAufgaben, waehleFehlerheft, RUNDEN_LAENGE } from '../lib/lernkartei';
 import { uhrText } from '../lib/lernzeit';
 import { useLernzeit } from '../lib/useLernzeit';
 import { tagesziel } from '../lib/belohnung';
@@ -20,7 +20,6 @@ import type { Aufgabe, Klassenarbeit, Modul, SpickThema } from '../lib/types';
 import { AufgabeView } from '../tasks/AufgabeView';
 import { useEnterTaste } from '../components/useEnterTaste';
 
-const RUNDEN_LAENGE = 10;
 
 /** Generator-Aufgaben gehen nie aus: Eine zu kurze Runde wird mit frisch erzeugten aufgefüllt. */
 function auffuellen(auswahl: Aufgabe[], alle: Aufgabe[]): Aufgabe[] {

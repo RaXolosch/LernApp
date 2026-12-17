@@ -67,6 +67,9 @@ const PFADE: Record<string, ReactNode> = {
   ),
   play: <path d="M7 4l13 8-13 8z" />,
   pfeil: <path d="M5 12h14M13 6l6 6-6 6" />,
+  zurueck: <path d="M15 5l-7 7 7 7" />,
+  auf: <path d="M6 15l6-6 6 6" />,
+  ab: <path d="M6 9l6 6 6-6" />,
   stundenplan: (
     <>
       <rect x="3" y="4" width="18" height="17" rx="1" />

@@ -1132,3 +1132,76 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .c-start { animation: none; }
 }
+
+/* =========================================================================
+   Design C – Modulseite (Vorlage 07)
+   ========================================================================= */
+.c-modulseite {
+  max-width: 1200px;
+  padding: calc(24px + env(safe-area-inset-top)) calc(36px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(36px + env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 18px;
+  font-size: var(--fs-text); line-height: 22px;
+  animation: c-einblenden 200ms var(--kurve) both;
+}
+.c-text { color: var(--text); }
+.c-text-muted-14 { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.c-voll { width: 100%; }
+.c-modul-kopf { display: flex; align-items: center; gap: var(--space-4); }
+.c-fach-label { color: var(--akzent); }
+.c-modul-titel-gross { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 700; }
+.c-modul-stand-gross { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.c-modul-stand-gross .c-label-text { max-width: 90px; }
+.c-modul-prozent { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--akzent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.c-modul-spalten { display: flex; gap: 18px; align-items: flex-start; }
+.c-regeln { flex: 1; min-width: 0; padding: 18px 22px; gap: 0; }
+.c-regeln-kopf { padding-bottom: 8px; }
+.c-regel {
+  display: grid; grid-template-columns: minmax(0, 1fr) 140px 70px 96px; gap: 6px 14px; align-items: center;
+  padding: 10px 0; border-top: 1px solid var(--border);
+}
+.c-regel-name {
+  display: flex; flex-direction: column; gap: 2px; text-align: left; min-height: 44px; justify-content: center;
+  background: none; border: 0; padding: 0; color: var(--text); font: inherit; cursor: pointer;
+}
+.c-regel-titel { font-size: 16px; line-height: 22px; font-weight: 500; }
+.c-regel-name:hover .c-regel-titel, .c-regel.offen .c-regel-titel { color: var(--akzent); }
+.c-regel-zahl { font-family: var(--font-display); font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; }
+.c-regel-ueben { min-height: 44px; }
+.c-regel-text { grid-column: 1 / -1; padding: 4px 0 6px; border-left: 2px solid var(--akzent); padding-left: 12px; }
+.c-regel-text p { margin: 0 0 6px; }
+.c-merkspruch { color: var(--text); }
+
+.c-modul-rechts { width: 330px; flex: none; display: flex; flex-direction: column; gap: 14px; }
+.c-empfohlen {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%), var(--surface);
+  border-color: var(--accent); padding: 18px 20px;
+}
+.c-kartei { padding: 16px 20px; }
+.c-kartei-faecher { display: flex; gap: 8px; }
+.c-kartei-fach { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.c-kartei-saeule { width: 100%; height: 72px; display: flex; align-items: flex-end; }
+.c-kartei-saeule > span { display: block; width: 100%; transition: height 400ms var(--kurve); }
+.c-kartei-zahl { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-top: 2px; }
+.c-modul-knoepfe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.c-modul-hinweis { margin: 0; }
+.c-ausgeblendet { padding: 14px 16px; gap: 8px; }
+.c-ausgeblendet p { margin: 0; }
+
+@media (max-width: 1000px) {
+  .c-modulseite { padding-left: calc(24px + env(safe-area-inset-left)); padding-right: calc(24px + env(safe-area-inset-right)); }
+  .c-modul-spalten { flex-direction: column-reverse; align-items: stretch; }
+  .c-modul-rechts { width: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c-modul-rechts > .c-modul-knoepfe, .c-modul-rechts > p, .c-modul-rechts > .c-ausgeblendet { grid-column: 1 / -1; }
+  .c-modul-knoepfe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .c-modulseite { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+  .c-modul-rechts { display: flex; }
+  .c-modul-knoepfe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c-regel { grid-template-columns: minmax(0, 1fr) 56px 80px; }
+  .c-regel-balken { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-modulseite { animation: none; }
+}

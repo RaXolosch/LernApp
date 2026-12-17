@@ -1,9 +1,14 @@
+// Modulseite im Design C (Vorlage docs/design/vorlagen/07-modulseite).
 import { useEffect, useState } from 'react';
+import { Icon } from '../components/Icon';
 import { anzahlAusgeblendet, sichtbar } from '../lib/ausgeblendet';
+import { alleArbeiten } from '../lib/content';
 import { blendeEin, kartenFuerModul, letzteProbe, type ProbeErgebnis, type Profil } from '../lib/db';
-import { fachStil, fachVars } from '../lib/faecher';
+import { fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
-import { STAND_TEXT } from '../lib/lernkartei';
+import { istVorbei, tageBis } from '../lib/klassenarbeit';
+import { RUNDEN_LAENGE } from '../lib/lernkartei';
+import { tagIso } from '../lib/lernzeit';
 import type { Modul } from '../lib/types';
 
 type Props = {
@@ -19,10 +24,23 @@ type Props = {
   onZurueck: () => void;
 };
 
+const aufgaben = (n: number) => `${n} ${n === 1 ? 'Aufgabe' : 'Aufgaben'}`;
+
+/** Farbe für einen Prozentwert: grün ab 80 %, gelb ab 60 %, sonst rot */
+function standFarbe(wert: number | null): string {
+  if (wert === null) return 'var(--text-muted)';
+  if (wert >= 0.8) return 'var(--success)';
+  if (wert >= 0.6) return 'var(--warning)';
+  return 'var(--danger)';
+}
+
+const KARTEI_FARBEN = ['var(--danger)', 'var(--warning)', 'var(--accent)', 'var(--fach-deutsch)', 'var(--success)'];
+
 export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBlatt, onProbe, onMerkzettel, onZurueck }: Props) {
   const [status, setStatus] = useState<ModulStatus | null>(null);
   const [neuLaden, setNeuLaden] = useState(0);
   const [probe, setProbe] = useState<ProbeErgebnis | undefined>();
+  const [offen, setOffen] = useState<string | null>(null);
 
   useEffect(() => {
     kartenFuerModul(profil.id, modul.id).then((k) => setStatus(modulStatus(modul, k, Date.now())));
@@ -35,103 +53,166 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
     setNeuLaden((n) => n + 1);
   };
 
-  let hinweis = '';
+  const jetzt = Date.now();
+  const heute = tagIso(jetzt);
+  const arbeit = alleArbeiten()
+    .filter((a) => a.module.includes(modul.id) && a.datum >= heute && !istVorbei(a, jetzt))
+    .sort((a, b) => a.datum.localeCompare(b.datum))[0];
+  const arbeitTage = arbeit ? tageBis(arbeit.datum, jetzt) : null;
+  const sichtbare = sichtbar(modul);
+
+  // Empfehlung: was in der nächsten Runde drankommt
+  let empfehlung = '';
   if (status) {
-    if (status.faellig > 0) hinweis = `🔁 ${status.faellig} ${status.faellig === 1 ? 'Aufgabe' : 'Aufgaben'} zum Wiederholen`;
-    else if (status.neu > 0) hinweis = `✨ ${status.neu} neue Aufgaben`;
-    else hinweis = '✅ Heute ist alles wiederholt – du kannst trotzdem weiterüben.';
+    const schwach = modul.regeln
+      .map((r) => ({ r, w: status.regelLernstand[r.id] }))
+      .filter((x): x is { r: (typeof modul.regeln)[number]; w: number } => x.w !== null && x.w < 0.8)
+      .sort((a, b) => a.w - b.w)
+      .slice(0, 2)
+      .map((x) => x.r.titel);
+    if (status.faellig > 0) empfehlung = `${aufgaben(status.faellig)} zum Wiederholen`;
+    else if (status.neu > 0) empfehlung = `${aufgaben(status.neu)} noch neu`;
+    else empfehlung = 'Heute ist alles wiederholt – du kannst trotzdem weiterüben.';
+    if (schwach.length > 0) empfehlung += ` · Schwerpunkt: ${schwach.join(' und ')}`;
   }
+  const kartei = status?.kartei ?? [0, 0, 0, 0, 0];
+  const karteiMax = Math.max(...kartei, 1);
 
   return (
-    <main className="seite fach-thema" style={fachVars(modul.fach)}>
-      <header className="kopf">
-        <button type="button" className="knopf klein leise" onClick={onZurueck}>
-          ← Zurück
+    <main className="seite fach-thema c-modulseite" style={fachVars(modul.fach)}>
+      <header className="c-modul-kopf">
+        <button type="button" className="c-neben c-icon-knopf" onClick={onZurueck} aria-label="Zurück">
+          <Icon name="zurueck" />
         </button>
+        <div className="c-kopf-text">
+          <span className="c-label c-fach-label">
+            {modul.fach}
+            {arbeitTage !== null && ` · Arbeit ${arbeitTage === 0 ? 'heute' : arbeitTage === 1 ? 'morgen' : `in ${arbeitTage} Tagen`}`}
+          </span>
+          <h1 className="c-modul-titel-gross">{modul.titel}</h1>
+        </div>
+        {status && (
+          <div className="c-modul-stand-gross">
+            <span className="c-modul-prozent">{status.lernstand === null ? '–' : `${Math.round(status.lernstand * 100)} %`}</span>
+            <span className="c-label-text">{status.lernstand === null ? 'noch nicht geübt' : 'Lernstand'}</span>
+          </div>
+        )}
       </header>
 
-      <section className="modul-hero">
-        <span className="modul-hero-icon">{fachStil(modul.fach).icon}</span>
-        <div>
-          <span className="modul-hero-fach">{modul.fach}</span>
-          <h1>{modul.titel}</h1>
-          {hinweis && <p className="modul-hero-hinweis">{hinweis}</p>}
-        </div>
-      </section>
-
-      <div className="knopf-reihe">
-        <button type="button" className="knopf haupt gross" onClick={onRunde}>
-          ▶ Runde starten
-        </button>
-        <button type="button" className="knopf gross" onClick={onMerkzettel}>
-          📄 Merkzettel
-        </button>
-        <button type="button" className="knopf gross" onClick={onProbe}>
-          📝 Probearbeit
-        </button>
-      </div>
-      {probe && (
-        <p className="probe-letzte">
-          Letzte Probearbeit: <strong>Note {probe.note}</strong> ({probe.richtig} von {probe.gesamt} richtig,{' '}
-          {new Date(probe.zeit).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })})
-        </p>
-      )}
-
-      {status && status.fehler > 0 && (
-        <section className="karte fehlerheft">
-          <div>
-            <h2>📕 Fehlerheft</h2>
-            <p>
-              {status.fehler === 1 ? '1 Aufgabe' : `${status.fehler} Aufgaben`} warten darauf, ausgebessert zu werden. Eine
-              Aufgabe verschwindet, wenn du sie 3-mal hintereinander richtig hast.
-            </p>
+      <div className="c-modul-spalten">
+        <section className="c-karte c-regeln" aria-label="Regeln">
+          <div className="c-zeile-zwischen c-regeln-kopf">
+            <span className="c-label">Regeln</span>
+            <span className="c-label-text">Tippe auf eine Regel für die Erklärung</span>
           </div>
-          <div className="knopf-reihe">
-            <button type="button" className="knopf haupt" onClick={onFehlerheft}>
-              Fehler üben
-            </button>
-            <button type="button" className="knopf" onClick={onBlatt}>
-              🖨 Übungsblatt
-            </button>
-          </div>
-        </section>
-      )}
-
-      {versteckt > 0 && (
-        <section className="karte ausgeblendet-karte">
-          <p>
-            ⏭ <strong>{versteckt === 1 ? '1 Aufgabe' : `${versteckt} Aufgaben`}</strong> ausgeblendet („Hatten wir noch
-            nicht“). Wenn ihr das Thema im Unterricht hattet, hol sie zurück.
-          </p>
-          <button type="button" className="knopf" onClick={einblenden}>
-            Wieder einblenden
-          </button>
-        </section>
-      )}
-
-      <h2>Regeln</h2>
-      <div className="regel-liste">
-        {modul.regeln.map((r) => {
-          const stand = status?.regeln[r.id] ?? 'neu';
-          return (
-            <article key={r.id} className="karte regel">
-              <div className="regel-kopf">
-                <h3>{r.titel}</h3>
-                <span className={`stand-marke stand-${stand}`}>{STAND_TEXT[stand]}</span>
-              </div>
-              <p>{r.text}</p>
-              <p className="beispiel">{r.beispiel}</p>
-              {r.merkspruch && <p className="merkspruch">💡 {r.merkspruch}</p>}
-              {sichtbar(modul).some((a) => a.regel === r.id) && (
-                <button type="button" className="knopf regel-ueben" onClick={() => onRegel(r.id)}>
-                  ▶ Nur das üben
+          {modul.regeln.map((r) => {
+            const wert = status?.regelLernstand[r.id] ?? null;
+            const ist = offen === r.id;
+            const ueben = sichtbare.some((a) => a.regel === r.id);
+            return (
+              <div key={r.id} className={'c-regel' + (ist ? ' offen' : '')}>
+                <button type="button" className="c-regel-name" aria-expanded={ist} onClick={() => setOffen(ist ? null : r.id)}>
+                  <span className="c-regel-titel">{r.titel}</span>
+                  <span className="c-label-text">{r.beispiel}</span>
                 </button>
-              )}
-            </article>
-          );
-        })}
-      </div>
+                <span className="c-balken c-regel-balken" aria-hidden="true">
+                  <span style={{ width: `${(wert ?? 0) * 100}%`, background: standFarbe(wert) }} />
+                </span>
+                <span className="c-regel-zahl" style={{ color: standFarbe(wert) }}>
+                  {wert === null ? '–' : `${Math.round(wert * 100)} %`}
+                </span>
+                {ueben ? (
+                  <button type="button" className="c-neben c-regel-ueben" onClick={() => onRegel(r.id)} aria-label={`Nur ${r.titel} üben`}>
+                    Üben
+                  </button>
+                ) : (
+                  <span />
+                )}
+                {ist && (
+                  <div className="c-regel-text">
+                    <p>{r.text}</p>
+                    {r.merkspruch && (
+                      <p className="c-merkspruch">
+                        <span className="c-label c-akzent">Merkspruch</span> {r.merkspruch}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </section>
 
+        <aside className="c-modul-rechts">
+          <section className="c-karte c-empfohlen" aria-label="Empfohlen">
+            <span className="c-label c-akzent">Empfohlen</span>
+            <span className="c-ueberschrift">Runde: {RUNDEN_LAENGE} Aufgaben</span>
+            {empfehlung && <span className="c-text-muted-14">{empfehlung}</span>}
+            <button type="button" className="knopf haupt c-voll" onClick={onRunde}>
+              Runde starten
+            </button>
+          </section>
+
+          <section className="c-karte c-kartei" aria-label="Lernkartei">
+            <span className="c-zeile-zwischen">
+              <span className="c-label">Lernkartei</span>
+              {status && status.faellig > 0 && <span className="c-text-klein c-akzent-text">{status.faellig} fällig</span>}
+            </span>
+            <div className="c-kartei-faecher">
+              {kartei.map((n, i) => (
+                <div key={i} className="c-kartei-fach">
+                  <span className="c-kartei-saeule" aria-hidden="true">
+                    <span style={{ height: n > 0 ? `${Math.max(6, (n / karteiMax) * 100)}%` : '3px', background: n > 0 ? KARTEI_FARBEN[i] : 'var(--track)' }} />
+                  </span>
+                  <span className="c-kartei-zahl">{n}</span>
+                  <span className="c-klein c-muted">Fach {i + 1}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className="c-modul-knoepfe">
+            <button type="button" className="c-neben" onClick={onMerkzettel}>
+              Merkzettel
+            </button>
+            <button type="button" className="c-neben" onClick={onProbe}>
+              Probearbeit
+            </button>
+            {status && status.fehler > 0 && (
+              <>
+                <button type="button" className="c-neben" onClick={onBlatt}>
+                  Übungsblatt
+                </button>
+                <button type="button" className="c-neben" onClick={onFehlerheft}>
+                  Fehlerheft <span className="c-marke">{status.fehler}</span>
+                </button>
+              </>
+            )}
+          </div>
+          {status && status.fehler > 0 && (
+            <p className="c-label-text c-modul-hinweis">
+              {status.fehler === 1 ? '1 Aufgabe wartet' : `${status.fehler} Aufgaben warten`} im Fehlerheft. Eine Aufgabe verschwindet, wenn du sie 3-mal hintereinander richtig hast.
+            </p>
+          )}
+          {probe && (
+            <p className="c-label-text c-modul-hinweis">
+              Letzte Probearbeit: <strong className="c-text">Note {probe.note}</strong> ({probe.richtig} von {probe.gesamt} richtig,{' '}
+              {new Date(probe.zeit).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })})
+            </p>
+          )}
+
+          {versteckt > 0 && (
+            <section className="c-karte c-ausgeblendet">
+              <p className="c-label-text">
+                <strong className="c-text">{aufgaben(versteckt)}</strong> ausgeblendet („Hatten wir noch nicht“). Wenn ihr das Thema im Unterricht hattet, hol sie zurück.
+              </p>
+              <button type="button" className="c-neben" onClick={einblenden}>
+                Wieder einblenden
+              </button>
+            </section>
+          )}
+        </aside>
+      </div>
     </main>
   );
 }

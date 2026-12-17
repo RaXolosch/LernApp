@@ -2,6 +2,9 @@
 // 5 Fächer: richtig = ein Fach weiter, falsch = zurück in Fach 1.
 // Wiederholung nach 0, 1, 3, 7, 14 Tagen (Fach 1 … 5).
 
+/** Aufgaben pro Übungsrunde */
+export const RUNDEN_LAENGE = 10;
+
 export const INTERVALL_TAGE = [0, 0, 1, 3, 7, 14]; // Index = Fach
 
 export type KartenZustand = {
@@ -62,6 +65,13 @@ export function standAus(faecher: number[]): Stand {
 export function lernstand(faecher: number[]): number | null {
   if (faecher.length === 0 || faecher.every((f) => f === 0)) return null;
   return faecher.reduce((a, f) => a + Math.max(0, f - 1), 0) / (4 * faecher.length);
+}
+
+/** Wie viele Karten in Fach 1 … 5 liegen (Index 0 = Fach 1). Noch nie beantwortete (Fach 0) zählen nicht. */
+export function karteiVerteilung(faecher: number[]): number[] {
+  const n = [0, 0, 0, 0, 0];
+  for (const f of faecher) if (f >= 1) n[Math.min(5, f) - 1]++;
+  return n;
 }
 
 function mischen<T>(liste: T[], zufall: () => number): T[] {
