@@ -1205,3 +1205,154 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .c-modulseite { animation: none; }
 }
+
+/* =========================================================================
+   Design C – Übungsrunde (Vorlagen 04 Aufgabe mit Tipp, 05 falsch, 06 geschafft)
+   und Aufgaben-Bausteine (gelten auch in der Probearbeit)
+   ========================================================================= */
+.aufgabe { margin-top: 0; }
+.frage { font-family: var(--font-sans); font-size: 26px; line-height: 34px; font-weight: 400; margin: 0 0 var(--space-6); }
+.optionen { gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); counter-reset: option; }
+.option {
+  display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 12px 20px;
+  border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface-2); box-shadow: none;
+  color: var(--text); font-size: 18px; line-height: 24px;
+  transition: transform 120ms var(--kurve), border-color 160ms, background 160ms, opacity 300ms;
+}
+.option::before {
+  counter-increment: option; content: counter(option, upper-alpha);
+  flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 14px; color: var(--text-muted);
+}
+.optionen.zwei .option::before { display: none; }
+.optionen.zwei .option { justify-content: center; font-family: var(--font-display); font-weight: 700; }
+.option:hover:not(:disabled) { border-color: var(--border-strong); }
+.option:active:not(:disabled) { transform: scale(0.97); }
+.option.richtig { border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--surface)); box-shadow: var(--glow-success); }
+.option.richtig::before { background: var(--success); border-color: var(--success); color: var(--on-accent); }
+.option.falsch { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+.option.falsch::before { background: var(--danger); border-color: var(--danger); color: var(--on-accent); }
+.option.blass { opacity: 0.45; }
+.luecke-eingabe {
+  border-radius: var(--radius-md) !important; border: 1px solid var(--border-strong) !important; background: var(--surface-2) !important;
+  color: var(--text); font-size: 22px !important;
+}
+.luecke-eingabe:focus { border-color: var(--accent) !important; box-shadow: var(--glow-accent); }
+.luecke-eingabe.richtig { border-color: var(--success) !important; }
+.luecke-eingabe.falsch { border-color: var(--danger) !important; color: var(--danger); -webkit-text-fill-color: var(--danger); }
+.hupf, .wackel { animation-timing-function: var(--kurve); }
+
+.c-runde {
+  max-width: 1200px; min-height: 100dvh;
+  padding: calc(24px + env(safe-area-inset-top)) calc(36px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(36px + env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 18px; font-size: var(--fs-text); line-height: 22px;
+}
+.c-runde-kopf { display: flex; align-items: center; gap: var(--space-4); }
+.c-runde-name { min-width: 0; max-width: 300px; }
+.c-runde-titel { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-ergebnis .c-runde-titel { white-space: normal; }
+.c-fortschritt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.c-runde-segmente { display: flex; gap: 4px; }
+.c-runde-segmente > span { flex: 1; height: 5px; background: var(--track); transition: background 200ms var(--kurve); }
+.c-runde-segmente > .gut { background: var(--success); }
+.c-runde-segmente > .schlecht { background: var(--danger); }
+.c-runde-segmente > .halb { background: var(--warning); }
+.c-runde-segmente > .aktuell { background: var(--accent); }
+.c-uhr {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; flex: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+.c-runde-mitte { display: flex; gap: 20px; align-items: flex-start; }
+.c-aufgabe-karte { flex: 1; min-width: 0; padding: 28px 32px; gap: 14px; }
+.c-tipp-spalte { width: 300px; flex: none; display: flex; flex-direction: column; gap: 12px; }
+.c-tipp-karte { padding: 18px 20px; gap: 10px; background: var(--surface-2); border-color: var(--border-strong); animation: c-einblenden 200ms var(--kurve) both; }
+.c-tipp-eintrag p { margin: 4px 0 0; }
+.c-tipp-eintrag + .c-tipp-eintrag { border-top: 1px solid var(--border); padding-top: 10px; }
+.c-tipp-kopf { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.c-tipp-icon { color: var(--warning); }
+.c-warn-text { color: var(--warning); }
+.c-neben:disabled, .c-leise:disabled { opacity: 0.4; cursor: default; }
+
+.c-feedback { flex-direction: row; gap: 28px; padding: 22px 28px; animation: c-einblenden 200ms var(--kurve) both; }
+.c-feedback.gut { border-color: var(--success); box-shadow: var(--glow-success); }
+.c-feedback.schlecht { border-color: var(--danger); }
+.c-feedback.halb { border-color: var(--warning); }
+.c-feedback-links { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.c-feedback-rechts { flex: 1.3 1 0; min-width: 0; border-left: 1px solid var(--border); padding-left: 28px; display: flex; flex-direction: column; gap: 6px; }
+.c-feedback-rechts p { margin: 0; }
+.c-feedback-titel { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 21px; font-weight: 700; }
+.c-feedback.gut .c-feedback-titel { color: var(--success); }
+.c-feedback.schlecht .c-feedback-titel { color: var(--danger); }
+.c-feedback.halb .c-feedback-titel { color: var(--warning); }
+.c-antwort-liste { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0; font-size: 17px; }
+.c-antwort-liste dt { color: var(--text-muted); }
+.c-antwort-liste dd { margin: 0; font-weight: 600; }
+.c-loesung { white-space: pre-line; }
+.c-falsch-text { color: var(--danger); text-decoration: line-through; }
+.c-richtig-text { color: var(--success); font-weight: 600; }
+.c-halb-text { color: var(--warning); }
+.c-anders { margin-top: 8px; padding: 12px 14px; background: var(--surface-2); border-radius: var(--radius-md); display: flex; flex-direction: column; gap: 6px; }
+.c-hinweis-zeile { flex-direction: row; align-items: center; gap: 10px; margin: 0; padding: 12px 16px; font-size: 14px; background: var(--surface-2); }
+/* Die Lücke zeigt die Lösung selbst – in der Runde steht sie im Feedback */
+.c-runde .luecke-loesung { display: none; }
+
+.c-runde-fuss { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding-top: var(--space-2); }
+.c-fuss-links { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.c-fuss-haupt { min-height: 52px; padding: 0 36px; font-size: 18px; margin-left: auto; }
+
+/* Ergebnis */
+.c-ergebnis-oben { display: flex; gap: 18px; align-items: stretch; flex-wrap: wrap; }
+.c-geschafft-karte {
+  flex: 1.6 1 420px; padding: 28px 32px; gap: 14px; border-color: var(--accent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%), var(--surface);
+  box-shadow: var(--schein-arbeit);
+}
+.c-ergebnis-zeile { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.c-ergebnis-zahl { font-family: var(--font-display); font-size: 96px; line-height: 96px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.c-ergebnis-prozent { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--accent); margin-right: 14px; }
+.c-geschafft-karte .c-runde-segmente > span { height: 8px; }
+.c-legende { display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; }
+.c-legende > span { display: inline-flex; align-items: center; gap: 8px; }
+.c-quadrat.gut { background: var(--success); }
+.c-quadrat.halb { background: var(--warning); }
+.c-quadrat.schlecht { background: var(--danger); }
+.c-legende .c-quadrat { width: 10px; height: 10px; }
+.c-ergebnis-rechts { flex: 1 1 280px; display: flex; flex-direction: column; gap: 18px; }
+.c-ergebnis-rechts > .c-karte { flex: 1; }
+.c-erfolg-zeile { display: flex; align-items: center; gap: 8px; color: var(--success); font-size: 14px; }
+.c-rueckblick { gap: 10px; }
+.c-rueckblick-tabelle { display: flex; flex-direction: column; }
+.c-rueckblick-zeile { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; padding: 8px 0; border-top: 1px solid var(--border); }
+.c-rueckblick-zeile.c-label { border-top: 0; padding-bottom: 4px; font-size: var(--fs-klein); }
+.c-rueckblick-zeile > span { white-space: pre-line; overflow-wrap: anywhere; }
+
+.c-runde-leer { justify-content: center; }
+.c-leer-karte { max-width: 640px; margin: 0 auto; padding: 28px 32px; }
+.c-ueberschrift-gross { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 34px; }
+.c-leer-karte p { margin: 0; }
+
+@media (max-width: 1000px) {
+  .c-runde { padding-left: calc(24px + env(safe-area-inset-left)); padding-right: calc(24px + env(safe-area-inset-right)); }
+  .c-runde-kopf { flex-wrap: wrap; }
+  .c-fortschritt { order: 3; flex-basis: 100%; }
+  .c-runde-name { flex: 1; max-width: none; }
+  .c-uhr { margin-left: auto; }
+  .c-runde-mitte { flex-direction: column; align-items: stretch; }
+  .c-tipp-spalte { width: auto; }
+  .c-aufgabe-karte { padding: 24px; }
+}
+@media (max-width: 640px) {
+  .c-runde { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+  .frage { font-size: 21px; line-height: 28px; }
+  .c-feedback { flex-direction: column; }
+  .c-feedback-rechts { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 12px; }
+  .c-rueckblick-zeile { grid-template-columns: 1fr; }
+  .c-rueckblick-zeile.c-label { display: none; }
+  .c-ergebnis-zahl { font-size: 72px; line-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-tipp-karte, .c-feedback { animation: none; }
+  .c-runde-segmente > span { transition: none; }
+}

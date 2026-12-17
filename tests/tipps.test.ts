@@ -79,3 +79,10 @@ test('Wartezeit: erster Tipp nach 20 s, weitere Stufen nach 10 s, 0 = sofort', (
   assert.equal(tippBereitIn(0, 0, 0, 0), 0);
   assert.equal(tippWarten(), 20); // ohne Einstellung (in Node gibt es keinen localStorage)
 });
+
+test('Aufgabentext für den Rückblick verrät keine Kommas', async () => {
+  const { aufgabeText } = await import('../src/lib/tipps.ts');
+  const komma = { id: 'k', typ: 'komma', regel: 'r', erklaerung: '', satz: 'Ich weiß, dass du kommst(,) und lachst.' } as const;
+  assert.equal(aufgabeText(komma as never), 'Ich weiß dass du kommst und lachst.');
+  assert.equal(aufgabeText({ id: 'a', typ: 'richtigfalsch', regel: 'r', erklaerung: '', aussage: 'Der Hund bellt.', richtig: true } as never), 'Der Hund bellt.');
+});

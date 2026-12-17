@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Konfetti, Sterne } from '../components/Feier';
+import { Konfetti } from '../components/Feier';
+import { Icon } from '../components/Icon';
 import { Pause } from '../components/Pause';
 import { VorleseKnopf } from '../components/Vorlesen';
 import { findeModul } from '../lib/content';
@@ -13,7 +14,7 @@ import { useLernzeit } from '../lib/useLernzeit';
 import { tagesziel } from '../lib/belohnung';
 import { tagIso } from '../lib/lernzeit';
 import { erzeuge, stufeAusFach } from '../lib/mathe/generatoren';
-import { loesungText, tippBereitIn, tippsMoeglich, tippText, tippWarten, wertung, type TippStufe } from '../lib/tipps';
+import { aufgabeText, loesungText, tippBereitIn, tippsMoeglich, tippText, tippWarten, wertung, type TippStufe } from '../lib/tipps';
 import { tageBis } from '../lib/klassenarbeit';
 import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, planeTagesrunde, planeThemenrunde, type PlanAufgabe } from '../lib/tagesplan';
 import type { Aufgabe, Klassenarbeit, Modul, SpickThema } from '../lib/types';
@@ -31,11 +32,10 @@ function auffuellen(auswahl: Aufgabe[], alle: Aufgabe[]): Aufgabe[] {
   return voll;
 }
 
-function sterneFuer(richtig: number, gesamt: number): number {
-  if (richtig === gesamt) return 3;
-  if (richtig / gesamt >= 0.7) return 2;
-  return richtig > 0 ? 1 : 0;
-}
+/** Was pro Aufgabe für den Rückblick am Ende gemerkt wird */
+type Protokoll = { frage: string; antwort?: string; loesung: string };
+
+const zahlText = (n: number) => n.toLocaleString('de-DE', { maximumFractionDigits: 1 });
 
 const LOB = ['Super!', 'Richtig!', 'Genau!', 'Stark!', 'Klasse!', 'Volltreffer!'];
 
@@ -66,6 +66,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   // Tipp-Stufe der aktuellen Aufgabe und genutzte Hilfe pro Aufgabe der Runde
   const [tipp, setTipp] = useState<TippStufe>(0);
   const [hilfen, setHilfen] = useState<TippStufe[]>([]);
+  const [protokoll, setProtokoll] = useState<Protokoll[]>([]);
   // Wartezeit bis zum nächsten Tipp: gezählt ab Beginn der Aufgabe bzw. ab dem letzten Tipp
   const [warte] = useState(tippWarten);
   const [tippSeit, setTippSeit] = useState(() => Date.now());
@@ -154,9 +155,17 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
 
   const hinweise = aufgabe && tippsMoeglich(aufgabe) ? [tippText(aufgabe, regel, 1, erzeugt), tippText(aufgabe, regel, 2, erzeugt)].filter((t): t is string => !!t) : [];
 
-  const beantwortet = (richtig: boolean, hilfe: TippStufe = tipp) => {
+  const beantwortet = (richtig: boolean, hilfe: TippStufe = tipp, antwort?: string) => {
     if (ergebnisse[index] !== undefined) return;
     lernzeit.gezaehlt(richtig);
+    if (aufgabe) {
+      const eintrag: Protokoll = { frage: aufgabeText(aufgabe, erzeugt), antwort, loesung: loesungText(aufgabe, erzeugt) };
+      setProtokoll((alt) => {
+        const neu = [...alt];
+        neu[index] = eintrag;
+        return neu;
+      });
+    }
     setHilfen((h) => {
       const neu = [...h];
       neu[index] = hilfe;
@@ -216,6 +225,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     setIndex(0);
     setErgebnisse([]);
     setHilfen([]);
+    setProtokoll([]);
     setFertig(false);
     setAnders(false);
     setTipp(0);
@@ -234,214 +244,364 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     );
   }
 
+  const titel = 'arbeit' in quelle ? quelle.arbeit.titel : quelle.modul.titel;
+
   if (aufgaben && aufgaben.length === 0) {
     return (
-      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(fach)}>
-        {art === 'fehlerheft' ? (
-          <>
-            <p className="leer-icon">📕✨</p>
-            <h1>Dein Fehlerheft ist leer!</h1>
-            <p className="ergebnis-text">Alle Fehler sind ausgebessert – stark!</p>
-          </>
-        ) : (
-          <>
-            <p className="leer-icon">⏭</p>
-            <h1>Hier ist gerade nichts zu üben.</h1>
-            <p className="ergebnis-text">Alle Aufgaben sind als „Hatten wir noch nicht“ ausgeblendet. Auf der Modulseite kannst du sie wieder einblenden.</p>
-          </>
-        )}
-        <div className="knopf-reihe">
-          <button type="button" className="knopf haupt gross" onClick={onEnde}>
-            Zurück
-          </button>
-        </div>
+      <main className="seite fach-thema c-runde c-runde-leer" style={fachVars(fach)}>
+        <section className="c-karte c-leer-karte">
+          <span className="c-label c-fach-label">
+            {fach} · {titel}
+          </span>
+          {art === 'fehlerheft' ? (
+            <>
+              <h1 className="c-ueberschrift-gross">Dein Fehlerheft ist leer!</h1>
+              <p className="c-muted">Alle Fehler sind ausgebessert – stark!</p>
+            </>
+          ) : (
+            <>
+              <h1 className="c-ueberschrift-gross">Hier ist gerade nichts zu üben.</h1>
+              <p className="c-muted">Alle Aufgaben sind als „Hatten wir noch nicht“ ausgeblendet. Auf der Modulseite kannst du sie wieder einblenden.</p>
+            </>
+          )}
+          <div className="c-knoepfe">
+            <button type="button" className="knopf haupt" onClick={onEnde}>
+              Zurück
+            </button>
+          </div>
+        </section>
       </main>
     );
   }
 
   if (!aufgaben || !aktuell || !aufgabe) return null;
 
+  const falschZahl = ergebnisse.filter((e) => e === false).length;
+  const segmentKlasse = (i: number) => {
+    if (ergebnisse[i] === true) return (hilfen[i] ?? 0) > 0 ? 'halb' : 'gut';
+    if (ergebnisse[i] === false) return 'schlecht';
+    return i === index && !fertig ? 'aktuell' : '';
+  };
+  const segmente = (
+    <span className="c-runde-segmente" aria-hidden="true">
+      {aufgaben.map((_, i) => (
+        <span key={i} className={segmentKlasse(i)} />
+      ))}
+    </span>
+  );
+  const zaehlerText = [
+    `${richtigZahl - mitTippZahl} richtig`,
+    falschZahl > 0 ? `${falschZahl} falsch` : '',
+    mitTippZahl > 0 ? `${mitTippZahl} mit Tipp` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   if (fertig) {
-    const sterne = sterneFuer(punkte, aufgaben.length);
+    const prozent = Math.round((punkte / aufgaben.length) * 100);
     const zielMs = tagesziel(profil, tagIso(Date.now())) * 60_000;
     const zielJetzt = lernzeit.heuteMs >= zielMs && lernzeit.heuteMs - lernzeit.rundeMs < zielMs;
     const zielRest = Math.ceil((zielMs - lernzeit.heuteMs) / 60_000);
-    const text = ['Nicht aufgeben – beim nächsten Mal klappt es besser!', 'Guter Anfang! Übung macht den Meister.', 'Richtig gut – fast alles geschafft!', 'Fehlerfrei – stark!'][sterne];
+    const text =
+      prozent === 100
+        ? 'Fehlerfrei – stark!'
+        : prozent >= 70
+          ? 'Richtig gut – fast alles geschafft!'
+          : prozent > 0
+            ? 'Guter Anfang! Übung macht den Meister.'
+            : 'Nicht aufgeben – beim nächsten Mal klappt es besser!';
+    const nochmalUeben = aufgaben.map((_, i) => i).filter((i) => ergebnisse[i] === false || (hilfen[i] ?? 0) > 0);
     return (
-      <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(fach)}>
-        {sterne === 3 && <Konfetti />}
-        <Sterne anzahl={sterne} />
-        <h1>
-          {richtigZahl} von {aufgaben.length} richtig
-        </h1>
-        {mitTippZahl > 0 && (
-          <p className="feld-hinweis">
-            💡 davon {mitTippZahl} mit Tipp – die zählen halb und kommen bald noch mal dran.
-          </p>
-        )}
-        <p className="ergebnis-text">{text}</p>
-        {quelle.art === 'tagesplan' && (
-          <p className="tagesplan-geschafft">
-            📅 Tagesplan für heute geschafft! Die Arbeit ist {countdownText(tageBis(quelle.arbeit.datum, Date.now()))}.
-          </p>
-        )}
-        {zielJetzt ? (
-          <p className="tagesziel-geschafft">🎯 Tagesziel für heute geschafft!</p>
-        ) : (
-          zielRest > 0 && (
-            <p className="feld-hinweis">
-              🎯 Noch {zielRest} {zielRest === 1 ? 'Minute' : 'Minuten'} bis zum Tagesziel.
-            </p>
-          )
-        )}
-        <div className="punkte-reihe gross" aria-hidden="true">
-          {aufgaben.map((_, i) => (
-            <span key={i} className={'punkt ' + (ergebnisse[i] ? (wertung(true, hilfen[i] ?? 0) < 1 ? 'halb' : 'gut') : 'schlecht')} />
-          ))}
+      <main className="seite fach-thema c-runde c-ergebnis" style={fachVars(fach)}>
+        {prozent === 100 && <Konfetti />}
+        <header className="c-kopf-text">
+          <span className="c-label c-fach-label">
+            {fach} · {titel}
+          </span>
+          <h1 className="c-runde-titel">Runde beendet</h1>
+        </header>
+
+        <div className="c-ergebnis-oben">
+          <section className="c-karte c-geschafft-karte" aria-label="Ergebnis">
+            <span className="c-label c-akzent">{prozent >= 50 ? 'Geschafft' : 'Runde vorbei'}</span>
+            <span className="c-ergebnis-zeile">
+              <span className="c-ergebnis-zahl">{prozent}</span>
+              <span className="c-ergebnis-prozent">%</span>
+              <span className="c-muted">
+                {zahlText(punkte)} von {aufgaben.length} Punkten
+              </span>
+            </span>
+            {segmente}
+            <span className="c-legende">
+              <span>
+                <span className="c-quadrat gut" /> {richtigZahl - mitTippZahl} richtig
+              </span>
+              {mitTippZahl > 0 && (
+                <span>
+                  <span className="c-quadrat halb" /> {mitTippZahl} mit Tipp
+                </span>
+              )}
+              {falschZahl > 0 && (
+                <span>
+                  <span className="c-quadrat schlecht" /> {falschZahl} falsch
+                </span>
+              )}
+            </span>
+            <span className="c-text-muted-14">
+              {text}
+              {mitTippZahl > 0 && ' Aufgaben mit Tipp zählen halb und kommen bald noch mal dran.'}
+            </span>
+          </section>
+
+          <div className="c-ergebnis-rechts">
+            <section className="c-karte" aria-label="Lernzeit">
+              <span className="c-label">Lernzeit</span>
+              <span className="c-ziel-zeile">
+                <span className="c-zahl">{uhrText(lernzeit.rundeMs)}</span>
+                <span className="c-muted">Minuten in dieser Runde</span>
+              </span>
+              {zielJetzt ? (
+                <span className="c-erfolg-zeile">
+                  <Icon name="haken" groesse={18} /> Tagesziel für heute geschafft!
+                </span>
+              ) : (
+                zielRest > 0 && (
+                  <span className="c-text-muted-14">
+                    Noch {zielRest} {zielRest === 1 ? 'Minute' : 'Minuten'} bis zum Tagesziel.
+                  </span>
+                )
+              )}
+            </section>
+            {quelle.art === 'tagesplan' && (
+              <section className="c-karte" aria-label="Tagesplan">
+                <span className="c-label">Tagesplan</span>
+                <span className="c-erfolg-zeile">
+                  <Icon name="haken" groesse={18} /> Für heute geschafft!
+                </span>
+                <span className="c-text-muted-14">Die Arbeit ist {countdownText(tageBis(quelle.arbeit.datum, Date.now()))}.</span>
+              </section>
+            )}
+          </div>
         </div>
-        <div className="knopf-reihe">
-          <button type="button" className="knopf haupt gross" onClick={nochmal}>
-            Noch eine Runde
-          </button>
-          <button type="button" className="knopf gross" onClick={onEnde}>
+
+        {nochmalUeben.length > 0 && (
+          <section className="c-karte c-rueckblick" aria-label="Das solltest du nochmal üben">
+            <span className="c-zeile-zwischen">
+              <span className="c-label">Das solltest du nochmal üben</span>
+              <span className="c-label-text">
+                {nochmalUeben.length} {nochmalUeben.length === 1 ? 'Aufgabe' : 'Aufgaben'}
+                {falschZahl > 0 && ' · Falsche landen im Fehlerheft'}
+              </span>
+            </span>
+            <div className="c-rueckblick-tabelle" role="table">
+              <div className="c-rueckblick-zeile c-label" role="row">
+                <span role="columnheader">Aufgabe</span>
+                <span role="columnheader">Deine Antwort</span>
+                <span role="columnheader">Richtig</span>
+              </div>
+              {nochmalUeben.map((i) => {
+                const pr = protokoll[i];
+                const falsch = ergebnisse[i] === false;
+                return (
+                  <div key={i} className="c-rueckblick-zeile" role="row">
+                    <span role="cell">{pr?.frage}</span>
+                    <span role="cell" className={falsch ? 'c-falsch-text' : 'c-halb-text'}>
+                      {hilfen[i] === 3 ? 'Lösung angesehen' : falsch ? (pr?.antwort ?? '–') : 'mit Tipp richtig'}
+                    </span>
+                    <span role="cell" className="c-richtig-text">
+                      {pr?.loesung}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        <footer className="c-runde-fuss">
+          <button type="button" className="c-neben" onClick={onEnde}>
             Fertig
           </button>
-        </div>
+          <button type="button" className="knopf haupt c-fuss-haupt" onClick={nochmal} autoFocus>
+            Noch eine Runde
+          </button>
+        </footer>
       </main>
     );
   }
 
+  const artText =
+    art === 'fehlerheft'
+      ? 'Fehlerheft – Aufgaben, die zuletzt falsch waren'
+      : quelle.art === 'regel'
+        ? `Nur „${quelle.modul.regeln.find((r) => r.id === quelle.regel)?.titel}“`
+        : quelle.art === 'thema'
+          ? `${quelle.arbeit.titel} · nur „${quelle.thema.titel}“`
+          : quelle.art === 'tagesplan'
+            ? `Tagesplan${fokus.length > 0 ? ` · Heute vor allem: ${fokus.join(', ')}` : ''}`
+            : '';
+  const zeigeLoesung = tipp === 3;
+  const feedbackArt = zeigeLoesung ? 'halb' : ergebnis ? (tipp > 0 ? 'halb' : 'gut') : 'schlecht';
+  const antwort = protokoll[index]?.antwort;
+
   return (
-    <main className="seite fach-thema" style={fachVars(fach)}>
-      <header className="kopf runde-kopf">
-        <button type="button" className="knopf klein leise" onClick={onEnde} aria-label="Runde beenden">
-          ✕
+    <main className="seite fach-thema c-runde" style={fachVars(fach)}>
+      <header className="c-runde-kopf">
+        <button type="button" className="c-neben c-icon-knopf" onClick={onEnde} aria-label="Runde beenden">
+          <Icon name="zurueck" />
         </button>
-        <div className="punkte-reihe" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
-          {aufgaben.map((_, i) => {
-            let k = 'punkt';
-            if (ergebnisse[i] === true) k += (hilfen[i] ?? 0) > 0 ? ' halb' : ' gut';
-            else if (ergebnisse[i] === false) k += ' schlecht';
-            else if (i === index) k += ' aktuell';
-            return <span key={i} className={k} />;
-          })}
+        <div className="c-kopf-text c-runde-name">
+          <span className="c-label c-fach-label">{fach}</span>
+          <span className="c-runde-titel">{titel}</span>
         </div>
-        <span className="fokus-anzeige" title="Heute gelernt (nur aktive Zeit)" aria-label={`Heute gelernt: ${uhrText(lernzeit.heuteMs)}`}>
-          ⏱ {uhrText(lernzeit.heuteMs)}
-        </span>
-        <span className="zaehler">
-          {index + 1}/{aufgaben.length}
+        <div className="c-fortschritt" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
+          {segmente}
+          <span className="c-zeile-zwischen c-klein c-muted">
+            <span>
+              Aufgabe {index + 1} von {aufgaben.length}
+            </span>
+            {ergebnisse.length > 0 && <span>{zaehlerText}</span>}
+          </span>
+        </div>
+        <span className="c-uhr" title="Heute gelernt (nur aktive Zeit)" aria-label={`Heute gelernt: ${uhrText(lernzeit.heuteMs)}`}>
+          <Icon name="uhr" groesse={18} className="c-icon-akzent" />
+          {uhrText(lernzeit.heuteMs)}
         </span>
       </header>
 
-      {art === 'fehlerheft' && <p className="runde-art">📕 Fehlerheft – Aufgaben, die zuletzt falsch waren</p>}
-      {quelle.art === 'regel' && (
-        <p className="runde-art">🎯 Nur „{quelle.modul.regeln.find((r) => r.id === quelle.regel)?.titel}“</p>
-      )}
-      {quelle.art === 'thema' && (
-        <p className="runde-art">
-          🎯 {quelle.arbeit.titel} · nur „{quelle.thema.titel}“
-        </p>
-      )}
-      {quelle.art === 'tagesplan' && (
-        <p className="runde-art">
-          📅 Tagesplan · {quelle.arbeit.titel}
-          {fokus.length > 0 && <> · Heute vor allem: {fokus.join(', ')}</>}
-        </p>
-      )}
-
-      <div
-        key={`${runde}-${index}-${aufgaben.length}`}
-        className={'aufgabe-rahmen' + (tipp === 3 ? ' gesperrt' : ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}
-        inert={tipp === 3}
-      >
-        <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(schluessel)?.fach ?? 0)} vorgabe={erzeugt} onAntwort={(richtig) => beantwortet(richtig)} />
-      </div>
-
-      {tipp > 0 && (
-        <section className="tipp-box" aria-live="polite">
-          {hinweise.slice(0, Math.min(tipp, 2)).map((h, i) => (
-            <p key={i} className="tipp-text">
-              💡 <strong>Tipp {i + 1}:</strong> {h}
-            </p>
-          ))}
-          {tipp === 3 && (
-            <div className="loesung-box">
-              <p className="tipp-text">
-                👀 <strong>Lösung:</strong>
-              </p>
-              <p className="loesung-text">{loesungText(aufgabe, erzeugt)}</p>
-            </div>
-          )}
-        </section>
-      )}
-
-      {ergebnis === null && (
-        <div className="ueberspringen-zeile">
-          {hinweise.length > 0 && tipp < hinweise.length && (
-            <button type="button" className="knopf klein tipp-knopf" disabled={tippIn > 0} onClick={() => naechsteStufe((tipp + 1) as TippStufe)}>
-              💡 {tipp === 0 ? 'Tipp' : 'Noch ein Tipp'}
-              {tippIn > 0 && <span className="tipp-countdown"> in {tippIn} s</span>}
-            </button>
-          )}
-          {aufgabe.typ !== 'karteikarte' && tipp > 0 && tipp >= hinweise.length && (
-            <button
-              type="button"
-              className="knopf klein tipp-knopf"
-              disabled={tippIn > 0}
-              onClick={() => {
-                setTipp(3);
-                beantwortet(false, 3);
-              }}
-            >
-              👀 Lösung zeigen
-              {tippIn > 0 && <span className="tipp-countdown"> in {tippIn} s</span>}
-            </button>
-          )}
-          <button type="button" className="knopf klein leise" onClick={ueberspringen}>
-            ⏭ Hatten wir noch nicht
-          </button>
-        </div>
-      )}
-
-      {ergebnis !== null && (
-        <section className={'feedback ' + (tipp === 3 ? 'halb' : ergebnis ? 'gut' : 'schlecht')} aria-live="polite">
-          <p className="feedback-titel">
-            {tipp === 3
-              ? '👀 So geht es – beim nächsten Mal schaffst du es selbst!'
-              : ergebnis
-                ? tipp > 0
-                  ? '✓ Richtig – mit Tipp zählt es halb.'
-                  : `✓ ${LOB[(index + runde) % LOB.length]}`
-                : '✗ Leider nicht'}
-          </p>
-          {aufgabe.erklaerung && <p>{aufgabe.erklaerung}</p>}
-          {!ergebnis && regel?.merkspruch && <p className="merkspruch">💡 {regel.merkspruch}</p>}
-          {!ergebnis && regel?.anders && !anders && (
-            <button type="button" className="knopf klein anders-knopf" onClick={() => setAnders(true)}>
-              🤔 Erklär's mir anders
-            </button>
-          )}
-          {!ergebnis && regel?.anders && anders && (
-            <div className="anders-box">
-              <p className="anders-titel">Noch mal anders erklärt:</p>
-              <p>{regel.anders}</p>
-              <p className="beispiel">Beispiel: {regel.beispiel}</p>
-              <VorleseKnopf text={`${regel.anders} Beispiel: ${regel.beispiel}`} klein />
-            </div>
-          )}
-          <div className="knopf-reihe">
-            {!ergebnis && (
-              <button type="button" className="knopf" onClick={() => onMerkzettel(aktuell.modul.id)}>
-                📄 Merkzettel
-              </button>
-            )}
-            <button type="button" className="knopf haupt gross" onClick={weiter} autoFocus>
-              {index + 1 >= aufgaben.length ? 'Ergebnis' : 'Weiter →'}
-            </button>
+      <div className="c-runde-mitte">
+        <section className={'c-karte c-aufgabe-karte' + (ergebnis === null ? '' : ' beantwortet')}>
+          {artText && <span className="c-label">{artText}</span>}
+          <div
+            key={`${runde}-${index}-${aufgaben.length}`}
+            className={'aufgabe-rahmen' + (zeigeLoesung ? ' gesperrt' : ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}
+            inert={zeigeLoesung}
+          >
+            <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(schluessel)?.fach ?? 0)} vorgabe={erzeugt} onAntwort={(richtig, gegeben) => beantwortet(richtig, tipp, gegeben)} />
           </div>
         </section>
+
+        {ergebnis === null && hinweise.length > 0 && (
+          <aside className="c-tipp-spalte" aria-label="Tipps">
+            {tipp > 0 && (
+              <section className="c-karte c-tipp-karte" aria-live="polite">
+                {hinweise.slice(0, Math.min(tipp, 2)).map((h, i) => (
+                  <div key={i} className="c-tipp-eintrag">
+                    <span className="c-tipp-kopf">
+                      <Icon name="tipp" className="c-tipp-icon" /> Tipp {i + 1} von {hinweise.length}
+                    </span>
+                    <p>{h}</p>
+                  </div>
+                ))}
+                <span className="c-klein c-warn-text">Mit Tipp zählt die Aufgabe halb.</span>
+              </section>
+            )}
+            {tipp < hinweise.length && (
+              <button type="button" className="c-neben c-voll" disabled={tippIn > 0} onClick={() => naechsteStufe((tipp + 1) as TippStufe)}>
+                <Icon name="tipp" className="c-icon-akzent" />
+                {tipp === 0 ? 'Tipp' : 'Noch einen Tipp'}
+                {tippIn > 0 && <span className="c-muted"> in {tippIn} s</span>}
+              </button>
+            )}
+            {aufgabe.typ !== 'karteikarte' && tipp > 0 && tipp >= hinweise.length && (
+              <button
+                type="button"
+                className="c-leise c-voll"
+                disabled={tippIn > 0}
+                onClick={() => {
+                  setTipp(3);
+                  beantwortet(false, 3);
+                }}
+              >
+                <Icon name="auge" />
+                Lösung zeigen
+                {tippIn > 0 && <span> in {tippIn} s</span>}
+              </button>
+            )}
+          </aside>
+        )}
+      </div>
+
+      {ergebnis !== null && (
+        <>
+          <section className={'c-karte c-feedback ' + feedbackArt} aria-live="polite">
+            <div className="c-feedback-links">
+              <span className="c-feedback-titel">
+                <Icon name={zeigeLoesung ? 'auge' : ergebnis ? 'haken' : 'kreuz'} />
+                {zeigeLoesung
+                  ? 'So geht es'
+                  : ergebnis
+                    ? tipp > 0
+                      ? 'Richtig – mit Tipp zählt es halb'
+                      : LOB[(index + runde) % LOB.length]
+                    : 'Leider falsch'}
+              </span>
+              {!ergebnis && (
+                <dl className="c-antwort-liste">
+                  {!zeigeLoesung && antwort && (
+                    <>
+                      <dt>Deine Antwort</dt>
+                      <dd className="c-falsch-text">{antwort}</dd>
+                    </>
+                  )}
+                  <dt>{zeigeLoesung ? 'Lösung' : 'Richtig wäre'}</dt>
+                  <dd className="c-richtig-text c-loesung">{loesungText(aufgabe, erzeugt)}</dd>
+                </dl>
+              )}
+            </div>
+            {(aufgabe.erklaerung || (!ergebnis && regel?.merkspruch) || anders) && (
+              <div className="c-feedback-rechts">
+                <span className="c-label">Warum?</span>
+                {aufgabe.erklaerung && <p>{aufgabe.erklaerung}</p>}
+                {!ergebnis && regel?.merkspruch && (
+                  <p className="c-muted">
+                    <span className="c-label c-akzent">Merkspruch</span> {regel.merkspruch}
+                  </p>
+                )}
+                {!ergebnis && regel?.anders && anders && (
+                  <div className="c-anders">
+                    <span className="c-label">Noch mal anders erklärt</span>
+                    <p>{regel.anders}</p>
+                    <p className="c-muted">Beispiel: {regel.beispiel}</p>
+                    <VorleseKnopf text={`${regel.anders} Beispiel: ${regel.beispiel}`} klein />
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+          {!ergebnis && (
+            <p className="c-streifen c-hinweis-zeile">
+              <Icon name="nochmal" groesse={18} className="c-icon-akzent" />
+              Diese Aufgabe kommt ins Fehlerheft und bald wieder dran.
+            </p>
+          )}
+        </>
       )}
+
+      <footer className="c-runde-fuss">
+        <span className="c-fuss-links">
+          {ergebnis === null && (
+            <button type="button" className="c-leise" onClick={ueberspringen}>
+              Hatten wir noch nicht
+            </button>
+          )}
+          {ergebnis === false && regel?.anders && !anders && (
+            <button type="button" className="c-neben" onClick={() => setAnders(true)}>
+              Erklär's mir anders
+            </button>
+          )}
+          {ergebnis === false && (
+            <button type="button" className="c-leise" onClick={() => onMerkzettel(aktuell.modul.id)}>
+              Merkzettel
+            </button>
+          )}
+        </span>
+        {ergebnis !== null && (
+          <button type="button" className="knopf haupt c-fuss-haupt" onClick={weiter} autoFocus>
+            {index + 1 >= aufgaben.length ? 'Ergebnis' : 'Weiter'}
+          </button>
+        )}
+      </footer>
     </main>
   );
 }

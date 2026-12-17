@@ -68,6 +68,27 @@ const PFADE: Record<string, ReactNode> = {
   play: <path d="M7 4l13 8-13 8z" />,
   pfeil: <path d="M5 12h14M13 6l6 6-6 6" />,
   zurueck: <path d="M15 5l-7 7 7 7" />,
+  tipp: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" />,
+  uhr: (
+    <>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2 2M10 2h4" />
+    </>
+  ),
+  kreuz: <path d="M6 6l12 12M18 6L6 18" />,
+  haken: <path d="M4 12l5 5L20 6" />,
+  nochmal: (
+    <>
+      <path d="M4 12a8 8 0 1 0 2.3-5.7" />
+      <path d="M4 4v4h4" />
+    </>
+  ),
+  auge: (
+    <>
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
   auf: <path d="M6 15l6-6 6 6" />,
   ab: <path d="M6 9l6 6 6-6" />,
   stundenplan: (

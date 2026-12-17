@@ -65,6 +65,22 @@ export function tippText(a: Aufgabe, regel: Regel | undefined, stufe: 1 | 2, erz
 }
 
 /** Die Lösung als Text (Stufe 3). */
+/** Kurzer Aufgabentext für Rückblicke (Ende der Runde) – ohne die Lösung zu verraten. */
+export function aufgabeText(a: Aufgabe, erzeugt?: ErzeugteAufgabe): string {
+  switch (a.typ) {
+    case 'komma':
+      return a.satz.replace(/\(,\)|,/g, '');
+    case 'richtigfalsch':
+      return a.aussage;
+    case 'karteikarte':
+      return a.vorne;
+    case 'generator':
+      return erzeugt ? `${erzeugt.anweisung} ${teileText(erzeugt.frage)}` : 'Rechenaufgabe';
+    default:
+      return a.frage;
+  }
+}
+
 export function loesungText(a: Aufgabe, erzeugt?: ErzeugteAufgabe): string {
   switch (a.typ) {
     case 'komma':
