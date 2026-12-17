@@ -3,13 +3,13 @@
   "fach": "Deutsch",
   "titel": "Getrennt- und Zusammenschreibung",
   "klasse": 7,
-  "merkzettel": "## Grundregel\nIm Zweifel schreibt man **getrennt**. Zusammen schreibt man, wenn zwei Wörter zu **einem neuen Begriff** verschmelzen.\n\n## Verb + Verb → getrennt\n*spazieren gehen, schwimmen lernen, liegen lassen, laufen üben*\n(Ausnahme: *kennenlernen* darf man auch zusammenschreiben.)\n\n## Nomen + Verb → meist getrennt\n*Rad fahren, Fußball spielen, Auto fahren, Klavier spielen*\n**Aber zusammen**, wenn das Nomen kaum noch als Nomen zu erkennen ist:\n*teilnehmen, stattfinden, heimgehen, eislaufen, kopfstehen, leidtun, preisgeben*\n\n## Adjektiv + Verb\n- **Getrennt**, wenn das Adjektiv wörtlich gemeint ist und man es steigern kann: *laut singen (lauter singen), schnell laufen, gut schreiben*\n- **Zusammen**, wenn eine **neue Bedeutung** entsteht: *schwarzfahren* (ohne Fahrschein), *krankschreiben*, *freisprechen* (vor Gericht), *schwerfallen* (Mühe machen)\n\n## Vorsilbe/Partikel + Verb → zusammen\n*aufstehen, mitkommen, weggehen, zurückgeben, vorlesen, hinfallen*\nMit **zu**: *aufzustehen, mitzukommen* – das zu rutscht in die Mitte. Bei anderen Verben steht zu getrennt: *zu lesen, zu spielen*.\n\n## Zusammengesetzte Adjektive → zusammen\nVergleiche: *eiskalt* (kalt wie Eis), *federleicht, steinhart, zuckersüß, blitzschnell*\n\n## irgend- → immer zusammen\n*irgendwann, irgendwo, irgendjemand, irgendetwas, irgendwie*\n\n**Merkspruch:** Neue Bedeutung – zusammen. Wörtlich gemeint – getrennt.",
+  "merkzettel": "## Grundregel\nIm Zweifel schreibt man **getrennt**. Zusammen schreibt man, wenn zwei Wörter zu **einem neuen Begriff** verschmelzen.\n\n## Verb + Verb → getrennt\n*spazieren gehen, schwimmen lernen, einkaufen gehen, laufen üben*\n(Ausnahme: *kennenlernen* darf man auch zusammenschreiben.)\n\n## Nomen + Verb → meist getrennt\n*Rad fahren, Fußball spielen, Auto fahren, Klavier spielen*\n**Aber zusammen**, wenn das Nomen kaum noch als Nomen zu erkennen ist:\n*teilnehmen, stattfinden, heimgehen, eislaufen, kopfstehen, leidtun, preisgeben*\n\n## Adjektiv + Verb\n- **Getrennt**, wenn das Adjektiv wörtlich gemeint ist und man es steigern kann: *laut singen (lauter singen), schnell laufen, gut schreiben*\n- **Zusammen**, wenn eine **neue Bedeutung** entsteht: *schwarzfahren* (ohne Fahrschein), *krankschreiben*, *freisprechen* (vor Gericht), *schwerfallen* (Mühe machen)\n\n## Vorsilbe/Partikel + Verb → zusammen\n*aufstehen, mitkommen, weggehen, zurückgeben, vorlesen, hinfallen*\nMit **zu**: *aufzustehen, mitzukommen* – das zu rutscht in die Mitte. Bei anderen Verben steht zu getrennt: *zu lesen, zu spielen*.\n\n## Zusammengesetzte Adjektive → zusammen\nVergleiche: *eiskalt* (kalt wie Eis), *federleicht, steinhart, zuckersüß, blitzschnell*\n\n## irgend- → immer zusammen\n*irgendwann, irgendwo, irgendjemand, irgendetwas, irgendwie*\n\n**Merkspruch:** Neue Bedeutung – zusammen. Wörtlich gemeint – getrennt.",
   "regeln": [
     {
       "id": "verb-verb",
       "titel": "Verb + Verb",
       "text": "Zwei Verben hintereinander schreibt man getrennt. Nur „kennenlernen“ darf man auch zusammenschreiben.",
-      "beispiel": "Wir wollen spazieren gehen. Er hat das Buch liegen lassen.",
+      "beispiel": "Wir wollen spazieren gehen. Meine Schwester lernt gerade schwimmen.",
       "merkspruch": "Verb und Verb – jedes für sich.",
       "anders": "Zwei Verben sind wie zwei Freunde, die nebeneinander gehen, aber nicht zusammengewachsen sind: schwimmen gehen, laufen lernen."
     },
@@ -77,9 +77,9 @@
       "id": "gz3",
       "typ": "richtigfalsch",
       "regel": "verb-verb",
-      "aussage": "„Er hat seine Jacke liegenlassen.“ ist richtig geschrieben.",
+      "aussage": "„Morgen wollen wir schwimmengehen.“ ist richtig geschrieben.",
       "richtig": false,
-      "erklaerung": "Falsch – Verb + Verb wird getrennt: liegen lassen."
+      "erklaerung": "Falsch – Verb + Verb wird getrennt: schwimmen gehen."
     },
     {
       "id": "gz4",
