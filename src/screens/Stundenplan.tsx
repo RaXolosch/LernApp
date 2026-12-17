@@ -1,7 +1,9 @@
 // Stundenplan eintragen: Fächer als Zeilen, Montag bis Freitag als Spalten – antippen = an diesem Tag.
 import { useState } from 'react';
+import { Icon } from '../components/Icon';
+import { SeitenKopf } from '../components/SeitenKopf';
 import type { Profil } from '../lib/db';
-import { fachSchluessel, fachStil, fachVars } from '../lib/faecher';
+import { fachSchluessel, fachVars } from '../lib/faecher';
 import { fachUmschalten, faecherImPlan, hatFach, SCHULTAGE, SCHULTAGE_KURZ, STANDARD_FAECHER } from '../lib/stundenplan';
 
 type Props = { profil: Profil; onProfilAendern: (p: Profil) => void; onZurueck: () => void };
@@ -27,17 +29,13 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
   const umschalten = (tag: number, fach: string) => onProfilAendern({ ...profil, stundenplan: fachUmschalten(plan, tag, fach) });
 
   return (
-    <main className="seite schmal stundenplan-seite">
-      <header className="kopf">
-        <button type="button" className="knopf klein leise" onClick={onZurueck}>
-          ← Zurück
-        </button>
-      </header>
-      <h1>🎒 Mein Stundenplan</h1>
-      <p className="feld-hinweis">
+    <main className="seite c-seite schmal stundenplan-seite">
+      <SeitenKopf label="Schulwoche" titel="Mein Stundenplan" onZurueck={onZurueck} />
+      <p className="c-text-muted-14 c-ohne-rand">
         Tipp an, an welchen Tagen du welches Fach hast. Dann zeigt dir die Startseite, was du für den nächsten Schultag üben kannst.
       </p>
 
+      <div className="c-karte c-plan-karte">
       <table className="stundenplan-tabelle">
         <thead>
           <tr>
@@ -53,7 +51,7 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
           {zeilen.map((fach) => (
             <tr key={fach} className={'fach-thema' + (imPlan.has(fachSchluessel(fach)) ? ' im-plan' : '')} style={fachVars(fach)}>
               <th scope="row">
-                <span aria-hidden="true">{fachStil(fach).icon}</span> {fach}
+                <span className="c-fach-strich" aria-hidden="true" /> {fach}
               </th>
               {SCHULTAGE.map((tagName, tag) => {
                 const an = !!plan && hatFach(plan[tag], fach);
@@ -66,7 +64,7 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
                       aria-label={`${fach} am ${tagName}`}
                       onClick={() => umschalten(tag, fach)}
                     >
-                      {an ? '✓' : ''}
+                      {an ? <Icon name="haken" groesse={20} /> : ''}
                     </button>
                   </td>
                 );
@@ -75,9 +73,10 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
           ))}
         </tbody>
       </table>
+      </div>
 
       <form
-        className="karte fach-hinzu"
+        className="c-karte fach-hinzu"
         onSubmit={(e) => {
           e.preventDefault();
           const f = neuesFach.trim().slice(0, 30);
@@ -89,7 +88,7 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
           <span className="feld-label">Fehlt ein Fach?</span>
           <input className="eingabe" value={neuesFach} onChange={(e) => setNeuesFach(e.target.value)} placeholder="z. B. Darstellendes Spiel" maxLength={30} />
         </label>
-        <button type="submit" className="knopf" disabled={!neuesFach.trim()}>
+        <button type="submit" className="c-neben" disabled={!neuesFach.trim()}>
           Hinzufügen
         </button>
       </form>
