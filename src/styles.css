@@ -1562,3 +1562,54 @@ button { font: inherit; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .c-saeule-stapel { transition: none; } }
 .c-zeile-rand { border-top: 1px solid var(--border); min-height: 48px; flex-wrap: wrap; }
+
+/* Eltern-PIN (Vorlage 12) und Eltern-Bereich (Vorlage 13) */
+.pin-karte { max-width: 340px; margin: 24px auto 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pin-karte h2 { margin: 12px 0 0; font-family: var(--font-display); font-size: 28px; line-height: 34px; }
+.pin-karte p { margin: 0; }
+.pin-schloss {
+  width: 58px; height: 58px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--accent);
+}
+.pin-punkte { gap: 16px; margin: 14px 0 0; }
+.pin-punkt { width: 18px; height: 18px; border-radius: 0; border: 1px solid var(--border-strong); }
+.pin-punkt.voll { background: var(--accent); border-color: var(--accent); }
+.pin-fehler { color: var(--danger); font-size: 14px; }
+.pin-tasten { width: 100%; gap: 12px; }
+.pin-taste.knopf { min-height: 72px; font-family: var(--font-display); font-size: 26px; border-radius: var(--radius-lg); background: var(--surface); }
+.pin-taste.knopf.leise { background: var(--surface); color: var(--text); }
+.c-pin-link { display: flex; margin: 12px auto 0; }
+.c-pin-mitte { max-width: 460px; width: 100%; margin: 24px auto 0; }
+.c-pin-mitte p { margin: 0; }
+.ersatz-code { font-family: var(--font-display); color: var(--accent); margin: 8px 0; }
+.eltern-seite > p { max-width: 560px; margin: 0 auto; text-align: center; color: var(--text-muted); }
+.eltern-seite .karte, .eltern-seite .c-karte { margin-bottom: 0; }
+.c-kinder { align-self: flex-start; }
+.c-eltern-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.c-eltern-raster .c-umschalter { align-self: flex-start; flex-wrap: wrap; }
+.eltern-seite select.eingabe { margin: 0; }
+.quote-liste li { padding: 6px 0; border-top: 1px solid var(--border); }
+.quote-balken { height: 4px; border-radius: 0; background: var(--border); }
+.quote-balken > span { border-radius: 0; }
+.quote-wert strong { font-family: var(--font-display); }
+.schwer-liste li { border-bottom: 0; border-top: 1px solid var(--border); }
+.schwer-wert { color: var(--danger); font-weight: 600; font-size: 14px; }
+.eltern-arbeit { margin: 0; padding: 8px 0; border-top: 1px solid var(--border); font-size: 15px; }
+.eltern-seite .c-karte > .c-label + .eltern-arbeit, .eltern-seite .c-karte > .c-label + p { margin-top: 4px; }
+
+/* 14-Tage-Säulen im Eltern-Bereich */
+.stat-woche { gap: 8px; }
+.stat-auswahl { margin: 0; font-size: 14px; color: var(--text-muted); }
+.stat-balken { display: flex; gap: 6px; height: 160px; align-items: stretch; }
+.stat-spalte { flex: 1; display: flex; flex-direction: column; gap: 4px; background: none; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 2px; cursor: pointer; color: var(--text-muted); font: inherit; }
+.stat-spalte.gewaehlt { border-color: var(--accent); }
+.stat-saeule-platz { flex: 1; display: flex; align-items: flex-end; }
+.stat-saeule { display: block; width: 100%; background: var(--accent); border-radius: 0; }
+.stat-tag { font-size: 11px; text-align: center; }
+.stat-tag.heute { color: var(--accent); font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .c-eltern-raster { grid-template-columns: 1fr; }
+}
+.eltern-seite .feld-hinweis { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0; }
+.eltern-seite select.eingabe { font-size: 16px; font-family: var(--font-text); }

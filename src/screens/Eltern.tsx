@@ -1,5 +1,6 @@
 // Eltern-Bereich: hinter einer 4-stelligen PIN. Übersicht pro Kind und Einstellungen.
 import { useEffect, useState } from 'react';
+import { Icon } from '../components/Icon';
 import { PinFeld } from '../components/PinFeld';
 import { findeModul, module as alleModule } from '../lib/content';
 import {
@@ -26,7 +27,7 @@ import {
   type ElternSchutz,
 } from '../lib/elternpin';
 import { letzteTage, prozent, quoteProFach, schwierigeRegeln } from '../lib/elternstatistik';
-import { fachStil, fachVars } from '../lib/faecher';
+import { fachVars } from '../lib/faecher';
 import { FOKUS_AUSWAHL, fokusMinuten, setzeFokusMinuten } from '../lib/fokus';
 import { setzeTippWarten, TIPP_WARTEN_AUSWAHL, tippWarten } from '../lib/tipps';
 import { datumLang } from '../lib/kalender';
@@ -99,10 +100,18 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
   };
 
   const zurueck = (
-    <header className="kopf">
-      <button type="button" className="knopf klein leise" onClick={onZurueck}>
-        ← Zurück
+    <header className="c-seiten-kopf">
+      <button type="button" className="c-neben c-icon-knopf" onClick={onZurueck} aria-label="Zurück zur App">
+        <Icon name="zurueck" />
       </button>
+      {zugang === 'offen' ? (
+        <div className="c-kopf-text">
+          <span className="c-label">Eltern-Bereich</span>
+          <h1 className="c-seiten-titel">Übersicht</h1>
+        </div>
+      ) : (
+        <span className="c-label-text">Zurück zur App</span>
+      )}
     </header>
   );
 
@@ -129,12 +138,12 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
     );
   } else if (zugang === 'code') {
     inhalt = (
-      <section className="karte">
-        <h2>🔑 Ersatz-Code aufschreiben</h2>
+      <section className="c-karte c-pin-mitte">
+        <h2 className="c-ueberschrift">Ersatz-Code aufschreiben</h2>
         <p>Falls ihr die PIN vergesst, kommt ihr mit diesem Code wieder hinein. Er wird nur jetzt angezeigt.</p>
         <p className="ersatz-code">{ersatzCode}</p>
         <p className="feld-hinweis">Am besten aufschreiben und nicht beim iPad aufbewahren.</p>
-        <button type="button" className="knopf haupt gross" onClick={() => setZugang('offen')}>
+        <button type="button" className="knopf haupt c-fuss-haupt" onClick={() => setZugang('offen')}>
           Aufgeschrieben – weiter
         </button>
       </section>
@@ -143,7 +152,8 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
     inhalt = (
       <>
         <PinFeld
-          titel="🔒 Eltern-PIN"
+          titel="Eltern-Bereich"
+          hinweis="PIN eingeben"
           gesperrt={gesperrt}
           fehler={gesperrt ? `Zu viele Versuche. Bitte ${Math.ceil((schutz.gesperrtBis - jetzt) / 1000)} s warten.` : fehler}
           onFertig={async (pin) => {
@@ -156,7 +166,7 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
             } else setFehler('Falsche PIN.');
           }}
         />
-        <button type="button" className="knopf klein leise" onClick={() => setZugang('vergessen')}>
+        <button type="button" className="c-leise c-pin-link" onClick={() => setZugang('vergessen')}>
           PIN vergessen?
         </button>
       </>
@@ -164,7 +174,7 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
   } else if (zugang === 'vergessen' && schutz) {
     inhalt = (
       <form
-        className="karte"
+        className="c-karte c-pin-mitte"
         onSubmit={async (e) => {
           e.preventDefault();
           const r = await pruefeErsatz(schutz, ersatzEingabe, Date.now());
@@ -176,7 +186,7 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
           } else setFehler(Date.now() < r.schutz.gesperrtBis ? 'Zu viele Versuche. Bitte kurz warten.' : 'Der Code stimmt nicht.');
         }}
       >
-        <h2>🔑 Ersatz-Code eingeben</h2>
+        <h2 className="c-ueberschrift">Ersatz-Code eingeben</h2>
         <p className="feld-hinweis">Den Code habt ihr beim Festlegen der PIN aufgeschrieben (z. B. K7QM-3XWD).</p>
         <input
           className="eingabe ersatz-eingabe"
@@ -217,7 +227,7 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
             setZugang('offen');
           }}
         />
-        <button type="button" className="knopf klein leise" onClick={() => setZugang('offen')}>
+        <button type="button" className="c-leise c-pin-link" onClick={() => setZugang('offen')}>
           Abbrechen
         </button>
       </>
@@ -227,9 +237,8 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
   }
 
   return (
-    <main className="seite schmal eltern-seite">
+    <main className="seite c-seite eltern-seite">
       {zurueck}
-      <h1>👪 Eltern-Bereich</h1>
       {inhalt}
     </main>
   );
@@ -271,9 +280,9 @@ function ElternInhalt({ startProfil, onSicherung, onPinAendern }: { startProfil:
   return (
     <>
       {profile.length > 1 && (
-        <div className="knopf-reihe eltern-profile" role="group" aria-label="Kind auswählen">
+        <div className="c-umschalter c-kinder" role="group" aria-label="Kind auswählen">
           {profile.map((x) => (
-            <button key={x.id} type="button" className={'knopf' + (x.id === p.id ? ' haupt' : '')} aria-pressed={x.id === p.id} onClick={() => {
+            <button key={x.id} type="button" className={x.id === p.id ? 'an' : ''} aria-pressed={x.id === p.id} onClick={() => {
                 setP(x);
                 setTagGewaehlt(null);
               }}>
@@ -286,25 +295,27 @@ function ElternInhalt({ startProfil, onSicherung, onPinAendern }: { startProfil:
       {d ? (
         <Uebersicht p={p} d={d} tagGewaehlt={tagGewaehlt} onTag={setTagGewaehlt} />
       ) : (
-        <p className="feld-hinweis">Lädt …</p>
+        <p className="c-muted">Lädt …</p>
       )}
 
-      <h2>⚙️ Einstellungen</h2>
-      <FokusEinstellung />
-      <TippEinstellung />
-      {d && <ModulZuruecksetzen key={p.id} p={p} antworten={d.antworten} onFertig={() => setNeuLaden((n) => n + 1)} />}
-      <section className="karte">
-        <h3>Sicherheit und Daten</h3>
-        <div className="knopf-reihe">
-          <button type="button" className="knopf" onClick={onPinAendern}>
-            🔒 PIN ändern
-          </button>
-          <button type="button" className="knopf" onClick={onSicherung}>
-            💾 Datensicherung
-          </button>
-        </div>
-        <p className="feld-hinweis">Profile bearbeiten oder löschen: auf der Startseite „Profil wechseln“ → „⚙️ Bearbeiten“.</p>
-      </section>
+      <h2 className="c-ueberschrift-h2">Einstellungen</h2>
+      <div className="c-eltern-raster">
+        <FokusEinstellung />
+        <TippEinstellung />
+        {d && <ModulZuruecksetzen key={p.id} p={p} antworten={d.antworten} onFertig={() => setNeuLaden((n) => n + 1)} />}
+        <section className="c-karte">
+          <span className="c-label">Sicherheit und Daten</span>
+          <div className="c-knoepfe">
+            <button type="button" className="c-neben" onClick={onPinAendern}>
+              <Icon name="schloss" className="c-icon-akzent" /> PIN ändern
+            </button>
+            <button type="button" className="c-neben" onClick={onSicherung}>
+              <Icon name="speichern" className="c-icon-akzent" /> Datensicherung
+            </button>
+          </div>
+          <p className="c-label-text c-ohne-rand">Profile bearbeiten oder löschen: auf der Startseite „Profil wechseln“ → „Bearbeiten“.</p>
+        </section>
+      </div>
     </>
   );
 }
@@ -327,6 +338,7 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
   const fachVon = (id: string) => findeModul(id)?.fach;
   const faecher = [...quoteProFach(d.antworten, fachVon, seit30).entries()].sort((a, b) => b[1].gesamt - a[1].gesamt);
   const schwer = schwierigeRegeln(d.antworten, seit30);
+  const gesamtQuote = faecher.reduce((s, [, q]) => ({ richtig: s.richtig + q.richtig, gesamt: s.gesamt + q.gesamt }), { richtig: 0, gesamt: 0 });
 
   const kommend = d.arbeiten.filter((a) => a.datum >= heute);
   const benotet = d.arbeiten.filter((a) => a.datum < heute && typeof a.note === 'number').reverse();
@@ -334,25 +346,34 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
 
   return (
     <>
-      <div className="stat-kacheln">
-        <div className="karte stat-kachel">
-          <span className="stat-label">Lernzeit diese 7 Tage</span>
-          <span className="stat-wert">{dauerText(woche)}</span>
-        </div>
-        <div className="karte stat-kachel">
-          <span className="stat-label">Übungstage (letzte 14)</span>
-          <span className="stat-wert">{geuebteTage} von 14</span>
-        </div>
-        <div className="karte stat-kachel">
-          <span className="stat-label">Serie (Ziel {tagesziel(p, heute)} Min/Tag)</span>
-          <span className="stat-wert">
-            🔥 {serie.laenge} {serie.laenge === 1 ? 'Tag' : 'Tage'}
+      <div className="c-stat-kacheln">
+        <section className="c-karte c-stat-kachel">
+          <span className="c-label">Diese 7 Tage</span>
+          <span className="c-stat-wert">{dauerText(woche)}</span>
+          <span className="c-label-text">Lernzeit</span>
+        </section>
+        <section className="c-karte c-stat-kachel">
+          <span className="c-label">Richtig</span>
+          <span className="c-stat-wert">{gesamtQuote.gesamt ? `${prozent(gesamtQuote)} %` : '–'}</span>
+          <span className="c-label-text">ohne Hilfe, letzte 30 Tage</span>
+        </section>
+        <section className="c-karte c-stat-kachel">
+          <span className="c-label">Übungstage</span>
+          <span className="c-stat-wert">{geuebteTage} von 14</span>
+          <span className="c-label-text">letzte 14 Tage</span>
+        </section>
+        <section className="c-karte c-stat-kachel">
+          <span className="c-label">Serie</span>
+          <span className="c-stat-wert">
+            <span className="c-akzent-text">{serie.laenge}</span> <span className="c-stat-einheit">{serie.laenge === 1 ? 'Tag' : 'Tage'}</span>
           </span>
-        </div>
+          <span className="c-label-text">Ziel {tagesziel(p, heute)} Min. pro Tag</span>
+        </section>
       </div>
 
-      <section className="karte stat-woche">
-        <h2>Lernzeit der letzten 14 Tage</h2>
+      <div className="c-eltern-raster">
+      <section className="c-karte stat-woche">
+        <span className="c-label">Lernzeit der letzten 14 Tage</span>
         <p className="stat-auswahl" aria-live="polite">
           <strong>{datumLang(tage[zeige].datum)}:</strong> {tage[zeige].ms > 0 ? dauerText(tage[zeige].ms) : 'nicht geübt'}
         </p>
@@ -375,18 +396,16 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
         </div>
       </section>
 
-      <section className="karte">
-        <h2>Trefferquote pro Fach</h2>
-        <p className="feld-hinweis">Letzte 30 Tage, ohne Hilfe richtig beantwortet (mit 💡 Tipp zählt nicht).</p>
+      <section className="c-karte">
+        <span className="c-label">Trefferquote pro Fach</span>
+        <p className="c-label-text c-ohne-rand">Letzte 30 Tage, ohne Hilfe richtig beantwortet (mit Tipp zählt nicht).</p>
         {faecher.length === 0 ? (
           <p>Noch keine Antworten in den letzten 30 Tagen.</p>
         ) : (
           <ul className="quote-liste">
             {faecher.map(([fach, q]) => (
               <li key={fach} className="fach-thema" style={fachVars(fach)}>
-                <span className="quote-fach">
-                  {fachStil(fach).icon} {fach}
-                </span>
+                <span className="quote-fach">{fach}</span>
                 <span className="quote-balken" aria-hidden="true">
                   <span style={{ width: `${prozent(q)}%` }} />
                 </span>
@@ -399,10 +418,10 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
         )}
       </section>
 
-      <section className="karte">
-        <h2>Da hakt es noch</h2>
+      <section className="c-karte">
+        <span className="c-label">Da hakt es noch</span>
         {schwer.length === 0 ? (
-          <p className="feld-hinweis">Keine Regel mit auffällig vielen Fehlern in den letzten 30 Tagen. 👍</p>
+          <p className="feld-hinweis">Keine Regel mit auffällig vielen Fehlern in den letzten 30 Tagen.</p>
         ) : (
           <ul className="schwer-liste">
             {schwer.map((r) => {
@@ -411,7 +430,7 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
               return (
                 <li key={`${r.modulId}|${r.regelId}`}>
                   <span>
-                    {m ? fachStil(m.fach).icon : ''} <strong>{regel?.titel ?? r.regelId}</strong>
+                    <strong>{regel?.titel ?? r.regelId}</strong>
                     <br />
                     <span className="feld-hinweis">{m?.titel ?? r.modulId}</span>
                   </span>
@@ -426,15 +445,15 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
         )}
       </section>
 
-      <section className="karte">
-        <h2>Klassenarbeiten</h2>
+      <section className="c-karte">
+        <span className="c-label">Klassenarbeiten</span>
         {kommend.length === 0 && benotet.length === 0 && <p className="feld-hinweis">Noch keine Arbeiten im Kalender eingetragen.</p>}
         {kommend.map((a) => {
           const ms = zeitFuerModule(d.eintraege, a.module, ab14);
           return (
             <p key={a.id} className="eltern-arbeit">
               <span>
-                {fachStil(a.fach).icon} <strong>{a.titel}</strong> · {datumLang(a.datum)}
+                <strong>{a.titel}</strong> · {datumLang(a.datum)}
               </span>
               <span className="feld-hinweis">{ms > 0 ? `in 14 Tagen ${dauerText(ms)} geübt` : 'noch nicht geübt'}</span>
             </p>
@@ -443,14 +462,14 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
         {benotet.map((a) => (
           <p key={a.id} className="eltern-arbeit">
             <span>
-              {fachStil(a.fach).icon} {a.titel} · {datumLang(a.datum)}
+              {a.titel} · {datumLang(a.datum)}
             </span>
             <strong>Note {a.note}</strong>
           </p>
         ))}
         {d.probe.length > 0 && (
           <>
-            <h3>Letzte Probearbeiten</h3>
+            <span className="c-label">Letzte Probearbeiten</span>
             {d.probe.slice(0, 5).map((x) => (
               <p key={x.id} className="eltern-arbeit">
                 <span>
@@ -464,6 +483,7 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
           </>
         )}
       </section>
+      </div>
     </>
   );
 }
@@ -476,15 +496,15 @@ function probeTitel(ziel: string): string {
 function FokusEinstellung() {
   const [min, setMin] = useState(fokusMinuten());
   return (
-    <section className="karte">
-      <h3>⏱️ Fokus-Timer</h3>
-      <p className="feld-hinweis">Nach so vielen Minuten Üben kommt eine kurze Pause (2 Min). Gilt für dieses Gerät.</p>
-      <div className="knopf-reihe" role="group" aria-label="Minuten bis zur Pause">
+    <section className="c-karte">
+      <span className="c-label">Fokus-Timer</span>
+      <p className="c-label-text c-ohne-rand">Nach so vielen Minuten Üben kommt eine kurze Pause (2 Min). Gilt für dieses Gerät.</p>
+      <div className="c-umschalter" role="group" aria-label="Minuten bis zur Pause">
         {FOKUS_AUSWAHL.map((n) => (
           <button
             key={n}
             type="button"
-            className={'knopf' + (min === n ? ' haupt' : '')}
+            className={min === n ? 'an' : ''}
             aria-pressed={min === n}
             onClick={() => {
               setzeFokusMinuten(n);
@@ -502,17 +522,17 @@ function FokusEinstellung() {
 function TippEinstellung() {
   const [s, setS] = useState(tippWarten());
   return (
-    <section className="karte">
-      <h3>💡 Tipps</h3>
-      <p className="feld-hinweis">
+    <section className="c-karte">
+      <span className="c-label">Tipps</span>
+      <p className="c-label-text c-ohne-rand">
         Erst selbst nachdenken: So lange muss eine Aufgabe offen sein, bevor es den ersten Tipp gibt. Jeder weitere Tipp und die Lösung kommen nach der Hälfte der Zeit. Gilt für dieses Gerät.
       </p>
-      <div className="knopf-reihe" role="group" aria-label="Wartezeit bis zum ersten Tipp">
+      <div className="c-umschalter" role="group" aria-label="Wartezeit bis zum ersten Tipp">
         {TIPP_WARTEN_AUSWAHL.map((n) => (
           <button
             key={n}
             type="button"
-            className={'knopf' + (s === n ? ' haupt' : '')}
+            className={s === n ? 'an' : ''}
             aria-pressed={s === n}
             onClick={() => {
               setzeTippWarten(n);
@@ -536,12 +556,12 @@ function ModulZuruecksetzen({ p, antworten, onFertig }: { p: Profil; antworten: 
   const modul = findeModul(modulId);
 
   return (
-    <section className="karte">
-      <h3>↺ Modul zurücksetzen</h3>
-      <p className="feld-hinweis">
+    <section className="c-karte">
+      <span className="c-label">Modul zurücksetzen</span>
+      <p className="c-label-text c-ohne-rand">
         Löscht Fortschritt, Fehlerheft, Lernzeit und Probearbeiten eines Themas für {p.avatar} {p.name}. Kann nicht rückgängig gemacht werden.
       </p>
-      {erledigt && <p className="zuruecksetzen-ok">✓ „{erledigt}“ wurde zurückgesetzt.</p>}
+      {erledigt && <p className="c-erfolg-zeile c-ohne-rand">„{erledigt}“ wurde zurückgesetzt.</p>}
       {auswahl.length === 0 ? (
         <p>Noch kein Thema geübt.</p>
       ) : (
