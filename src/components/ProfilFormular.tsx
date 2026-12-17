@@ -29,14 +29,14 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
 
   return (
     <form
-      className="karte profil-formular"
+      className="c-karte profil-formular"
       onSubmit={(e) => {
         e.preventDefault();
         if (fertig) onSpeichern({ name: name.trim(), avatar, klasse: klasse!, schulform, bundesland });
       }}
     >
-      <h2>{titel}</h2>
-      {hinweis && <p className="feld-hinweis">{hinweis}</p>}
+      <h2 className="c-ueberschrift">{titel}</h2>
+      {hinweis && <p className="c-text-muted-14 c-ohne-rand">{hinweis}</p>}
 
       <label className="feld">
         <span>Spitzname</span>
@@ -62,7 +62,7 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
         <span>Klasse</span>
         <div className="klassen-wahl" role="group" aria-label="Klasse">
           {KLASSEN.map((k) => (
-            <button key={k} type="button" className={'knopf' + (k === klasse ? ' haupt' : '')} aria-pressed={k === klasse} onClick={() => setKlasse(k)}>
+            <button key={k} type="button" className={'c-neben c-note-knopf' + (k === klasse ? ' an' : '')} aria-pressed={k === klasse} onClick={() => setKlasse(k)}>
               {k}
             </button>
           ))}
@@ -95,7 +95,7 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
 
       <div className="knopf-reihe">
         {onAbbrechen && (
-          <button type="button" className="knopf" onClick={onAbbrechen}>
+          <button type="button" className="c-neben" onClick={onAbbrechen}>
             Abbrechen
           </button>
         )}
@@ -106,8 +106,8 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
 
       {onLoeschen && !loeschenFragen && (
         <p className="profil-loeschen">
-          <button type="button" className="knopf klein leise" onClick={() => setLoeschenFragen(true)}>
-            🗑 Profil löschen
+          <button type="button" className="c-leise c-gefahr-text" onClick={() => setLoeschenFragen(true)}>
+            Profil löschen
           </button>
         </p>
       )}
@@ -117,13 +117,13 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
             <strong>
               {start?.avatar} {start?.name} wirklich löschen?
             </strong>{' '}
-            Dann ist alles weg: Fortschritt, Fehlerheft, Kalender, Noten und Lernzeit. Tipp: Vorher eine 💾 Datensicherung machen.
+            Dann ist alles weg: Fortschritt, Fehlerheft, Kalender, Noten und Lernzeit. Tipp: Vorher eine Datensicherung machen.
           </p>
           <div className="knopf-reihe">
             <button type="button" className="knopf gefahr" onClick={onLoeschen}>
               Ja, löschen
             </button>
-            <button type="button" className="knopf" onClick={() => setLoeschenFragen(false)}>
+            <button type="button" className="c-neben" onClick={() => setLoeschenFragen(false)}>
               Nein, behalten
             </button>
           </div>

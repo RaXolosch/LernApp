@@ -1653,3 +1653,28 @@ button { font: inherit; color: inherit; }
 .sicherung-warnung { color: var(--warning); display: flex; align-items: center; gap: 6px; }
 .sicherung-datei { align-self: flex-start; gap: 8px; }
 .c-fuss-haupt.c-links { align-self: flex-start; }
+
+/* Profilauswahl und Profil-Formular im Design C */
+.profil-seite { gap: var(--space-6); }
+.profil-liste { margin: 0; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.profil-karte {
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: none;
+  padding: 22px 14px; gap: 6px; color: var(--text); transition: border-color 160ms var(--kurve);
+}
+.profil-karte:hover { border-color: var(--accent); }
+.profil-karte .avatar { font-size: 44px; }
+.profil-name { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.profil-neu { align-self: flex-start; }
+.profil-sicherung { margin: 0; }
+.profil-sicherung .c-leise, .c-leise:has(> .icon) { display: inline-flex; align-items: center; gap: 6px; }
+.profil-formular { gap: 12px; }
+.profil-formular .feld { margin-top: 4px; }
+.profil-formular .hinweis { margin: 0; font-size: 13px; color: var(--text-muted); }
+.klassen-wahl { display: flex; gap: 6px; flex-wrap: wrap; }
+.feld input, .feld select { border-radius: var(--radius-sm); border-width: 1px; }
+.avatar-knopf { border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg); }
+.avatar-knopf.aktiv { border-color: var(--accent); background: var(--surface); transform: none; box-shadow: var(--glow-accent); }
+.c-gefahr-text { color: var(--danger); }
+@media (prefers-reduced-motion: reduce) { .profil-karte:active { transform: none; } }
+.profil-sicherung { text-align: left; }
+.feld select { font-family: var(--font-text); font-size: 16px; }

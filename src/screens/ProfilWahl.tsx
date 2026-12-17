@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Icon } from '../components/Icon';
 import { ProfilFormular } from '../components/ProfilFormular';
 import { PinAbfrage } from '../components/PinFeld';
 import { leseSchutz } from '../lib/elternpin';
@@ -28,9 +29,9 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
 
   if (loeschen) {
     return (
-      <main className="seite schmal">
+      <main className="seite c-seite schmal">
         <PinAbfrage
-          titel={`🔒 ${loeschen.avatar} ${loeschen.name} löschen`}
+          titel={`${loeschen.name} löschen`}
           hinweis="Zum Löschen eines Profils bitte die Eltern-PIN eingeben."
           onOk={async () => {
             await loescheProfil(loeschen.id);
@@ -46,7 +47,7 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
 
   if (bearbeiten) {
     return (
-      <main className="seite schmal">
+      <main className="seite c-seite schmal">
         <ProfilFormular
           key={bearbeiten.id}
           titel={`${bearbeiten.avatar} ${bearbeiten.name} bearbeiten`}
@@ -71,8 +72,11 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
   }
 
   return (
-    <main className="seite schmal">
-      <h1>Wer lernt heute?</h1>
+    <main className="seite c-seite schmal profil-seite">
+      <header className="c-kopf-text">
+        <span className="c-label">Lern-App</span>
+        <h1 className="c-seiten-titel">Wer lernt heute?</h1>
+      </header>
       {!neu && (
         <>
           <div className="profil-liste">
@@ -80,16 +84,16 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
               <div key={p.id} className="profil-eintrag">
                 <button type="button" className="profil-karte" onClick={() => onGewaehlt(p)}>
                   <span className="avatar">{p.avatar}</span>
-                  <span>{p.name}</span>
-                  {p.klasse !== undefined && <span className="profil-klasse">Klasse {p.klasse}</span>}
+                  <span className="profil-name">{p.name}</span>
+                  {p.klasse !== undefined && <span className="c-label">Klasse {p.klasse}</span>}
                 </button>
-                <button type="button" className="knopf klein leise profil-bearbeiten" aria-label={`${p.name} bearbeiten`} onClick={() => setBearbeiten(p)}>
-                  ⚙️ Bearbeiten
+                <button type="button" className="c-leise profil-bearbeiten" aria-label={`${p.name} bearbeiten`} onClick={() => setBearbeiten(p)}>
+                  Bearbeiten
                 </button>
               </div>
             ))}
           </div>
-          <button type="button" className="knopf" onClick={() => setNeu(true)}>
+          <button type="button" className="c-neben profil-neu" onClick={() => setNeu(true)}>
             + Neues Profil
           </button>
         </>
@@ -108,8 +112,8 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
         />
       )}
       <p className="profil-sicherung">
-        <button type="button" className="knopf klein leise" onClick={onSicherung}>
-          💾 Sicherung wiederherstellen
+        <button type="button" className="c-leise" onClick={onSicherung}>
+          <Icon name="speichern" groesse={18} /> Sicherung wiederherstellen
         </button>
       </p>
     </main>
