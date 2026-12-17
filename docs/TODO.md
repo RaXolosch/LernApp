@@ -1,6 +1,6 @@
 # Lern-App – To-do
 
-Stand: 2026-12-15
+Stand: 2026-12-17
 
 Alles, was in der Lern-App noch umgesetzt wird. Claude Code arbeitet die Punkte in dieser Reihenfolge ab; der Gesamtplan steht in `PLAN.md`.
 
@@ -13,6 +13,8 @@ Alles, was in der Lern-App noch umgesetzt wird. Claude Code arbeitet die Punkte 
 5. **Kalender für Klassenarbeiten** (Abschnitt 13)
 6. **Belohnungssystem** (Abschnitte 1–10)
 7. **Sammelkarten** als Bonus (Abschnitt 14)
+8. **Fotofunktion: Lernzettel fotografieren → Aufgaben** (Abschnitt 16) – Platz in der Reihenfolge noch offen
+9. **Neues Design der Startseite** (Abschnitt 17) – bewusst zuletzt
 
 ## Grundidee Belohnungssystem
 
@@ -297,3 +299,55 @@ Jedes Fach bekommt einen Grundstock an Fragen und Aufgaben, der den Stoff der 7.
 - [ ] Englisch: fehlende Themen als Module (Grammatik, Vokabeln pro Unit)
 - [ ] Nebenfächer nach Bedarf
 - [ ] `scripts/check-content.ts` erweitern: Mindestanzahl Aufgaben pro Thema prüfen
+
+## 16. Fotofunktion: Lernzettel fotografieren → Aufgaben
+
+**Idee:** Das Kind fotografiert am iPad oder Handy selbst Arbeitsblätter, Hefteinträge oder Buchseiten. Daraus macht die App sofort ein Lern-Modul mit Merkzettel, Regeln, Übungsaufgaben und Probearbeit, und hängt es an die passende Klassenarbeit.
+
+**So funktioniert es:**
+
+1. **Foto aufnehmen:** Knopf „📷 Lernzettel fotografieren“ öffnet direkt die Kamera (`<input type="file" accept="image/*" capture="environment">`). Ein so aufgenommenes Foto landet nicht in der Fotos-App, es existiert nur im Arbeitsspeicher der App.
+2. **Verkleinern:** Die App verkleinert das Foto im Speicher (z. B. auf ca. 1600 px Breite, JPEG), damit es schnell hochlädt. Mehrere Fotos (Seiten) pro Arbeit möglich.
+3. **Auswerten:** Das Foto geht verschlüsselt an einen kleinen eigenen Dienst im Internet (Serverless-Funktion, z. B. Supabase Edge Function oder Cloudflare Worker). Der schickt es an die Claude-KI mit dem Auftrag: „Lies den Stoff und erstelle ein Modul im Format der Lern-App“ (Regeln, Beispiele, Merksprüche, 30–50 Aufgaben aller Typen).
+   - Warum ein eigener Dienst: Der KI-Schlüssel (kostet Geld) darf nicht in der App stecken, weil die App öffentlich auf GitHub Pages liegt.
+4. **Prüfen:** Die Antwort wird wie jedes Modul automatisch geprüft (`src/lib/validate.ts`). Fehlerhafte Aufgaben fliegen raus.
+5. **Speichern:** Das neue Modul wird in der App-Datenbank des Profils gespeichert (Dexie, neue Tabelle `eigeneModule`), nicht im öffentlichen Git. Die App behandelt es wie ein normales Modul: üben, Fehlerheft, Probearbeit, Spickzettel, Lernzeit.
+6. **Foto weg:** Das Foto wird nirgends gespeichert, weder auf dem Gerät noch im Dienst. Nach der Auswertung wird es verworfen. Nur der erzeugte Lernstoff bleibt.
+7. **Kontrolle:** Vor dem Speichern sieht man eine Vorschau („Das habe ich erkannt: …“) und kann Aufgaben löschen oder das Modul umbenennen. Kennzeichnung in der App: „📷 aus Foto erstellt“.
+
+**Was dazu nötig ist:**
+
+- Ein Konto beim KI-Anbieter mit Zahlungsmittel (kostet pro Foto etwas; genaue Kosten vor dem Bau klären) und ein Monats-Limit
+- Der kleine Dienst (einmal einrichten; passt zu Phase 6, Supabase)
+- Schutz vor Missbrauch: Zugang nur mit einem App-Code, Tageslimit pro Gerät, Eltern-PIN fürs Freischalten
+- Datenschutz: Auf Fotos dürfen keine Namen stehen (Hinweis vor der Aufnahme); die KI-Anfrage speichert nichts dauerhaft
+
+**Im Kalender:** Nach dem Eintragen einer neuen Arbeit fragt die App: „Möchtest du gleich ein Foto von den Lerninhalten machen?“ → Ja: Kamera auf, das erzeugte Modul wird automatisch als Thema an die Arbeit gehängt (Spickzettel, Tagesplan, Probearbeit). Nein: wie bisher Themen ankreuzen.
+
+**Ohne Internet-Dienst (Zwischenlösung, geht schon jetzt):** Fotos auf dem Rechner in `material/` ablegen, Claude Code baut daraus das Modul.
+
+- [ ] Kosten und Anbieter-Konto klären, Monats-Limit festlegen
+- [ ] Kleinen Dienst einrichten (Schlüssel geheim, App-Code, Tageslimit)
+- [ ] Kamera-Knopf + Verkleinern im Speicher (Foto nie auf dem Gerät speichern)
+- [ ] KI-Auftrag: Foto → Modul im App-Format, mit automatischer Prüfung
+- [ ] Eigene Module pro Profil in der Datenbank (`eigeneModule`), überall wie normale Module nutzbar
+- [ ] Vorschau mit Bearbeiten/Löschen vor dem Speichern
+- [ ] Kalender: nach dem Anlegen einer Arbeit „Gleich ein Foto von den Lerninhalten machen?“
+- [ ] Mehrere Fotos pro Arbeit, später weitere Fotos nachreichen
+- [ ] Eigene Module ins Backup (Export/Import) aufnehmen
+
+## 17. Neues Design der Startseite (zuletzt)
+
+Entwürfe liegen im Claude-Konto: Artefakt „Lern-App – Startseite Entwürfe“ (vom Handy, 16.12.2026) mit drei Varianten: „Ruhig und klar“, „Bunt“, „Dunkel“. Echte Namen aus den Entwürfen kommen nicht in die App.
+
+Ideen aus dem Entwurf:
+
+- Kopfzeile mit Datum, Begrüßung und Knöpfen: Kalender (mit Zahl anstehender Arbeiten), Statistik, Spickzettel, Kamera, Hell/Dunkel, Schloss für den Eltern-Bereich
+- Große Kachel „Nächste Arbeit“ mit Countdown und „Probearbeit starten“
+- Kachel „Heute in der Schule“ (Stunden des Tages aus dem Stundenplan, mit Hinweis wie „Englisch-Test kommt – kurz wiederholen?“)
+- Kachel „Lernzeit“ mit heute, Wochenbalken und Wochensumme
+- Fächer als Kacheln mit Anzahl Module und Fortschrittsbalken, dazu Kachel „Lernzettel fotografieren“
+
+- [ ] Variante auswählen
+- [ ] Stundenplan in der App (pro Profil, ohne Schul- und Lehrkraft-Namen)
+- [ ] Startseite nach Entwurf umbauen (iPad hoch und quer, Hell/Dunkel)
