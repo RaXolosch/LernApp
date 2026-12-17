@@ -9,3 +9,6 @@ material/schulbuecher/
 material/schulportal/
 material/stundenplan*
 material/*.png
+
+# Original-PDFs (Kerncurricula, Leitfäden) nur lokal
+material/**/*.pdf
