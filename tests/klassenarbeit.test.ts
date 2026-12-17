@@ -1,0 +1,50 @@
+// Klassenarbeiten: wann Spickzettel, Countdown und Notenfrage erscheinen.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { noteFragen, spickzettelSichtbar, tageBis, wannText } from '../src/lib/klassenarbeit.ts';
+import { countdownSichtbar } from '../src/lib/tagesplan.ts';
+import type { Klassenarbeit } from '../src/lib/types.ts';
+import { klassenarbeiten, module } from './inhalte.ts';
+
+const arbeit = { id: 'x', datum: '2026-12-16', themen: [], module: [] } as unknown as Klassenarbeit;
+const um = (tag: number, stunde: number) => new Date(2026, 11, tag, stunde).getTime();
+
+test('Tage bis zur Arbeit', () => {
+  assert.equal(tageBis('2026-12-16', um(15, 20)), 1);
+  assert.equal(tageBis('2026-12-16', um(16, 23)), 0);
+  assert.equal(wannText(arbeit, um(18, 9)), 'vor 2 Tagen gewesen');
+});
+
+const faelle: [string, number, boolean, boolean, boolean][] = [
+  // Zeitpunkt, Spickzettel, Countdown, Notenfrage
+  ['Vortag 20 Uhr', um(15, 20), true, true, false],
+  ['Arbeitstag 8 Uhr', um(16, 8), true, true, false],
+  ['Arbeitstag 12 Uhr', um(16, 12), true, true, false],
+  ['Arbeitstag 13 Uhr', um(16, 13), false, false, true],
+  ['nächster Tag', um(17, 9), false, false, true],
+  ['7 Tage danach', um(23, 10), false, false, true],
+  ['8 Tage danach', um(24, 10), false, false, false],
+];
+for (const [name, jetzt, spick, count, note] of faelle)
+  test(`Startseite ${name}`, () => {
+    assert.equal(spickzettelSichtbar(arbeit, jetzt), spick, 'Spickzettel');
+    assert.equal(countdownSichtbar(arbeit, jetzt), count, 'Countdown');
+    assert.equal(noteFragen(arbeit, jetzt), note, 'Notenfrage');
+  });
+
+test('mit eingetragener Note keine Notenfrage mehr', () => {
+  assert.equal(noteFragen({ ...arbeit, note: 2 }, um(17, 9)), false);
+});
+
+test('Klassenarbeiten verweisen nur auf vorhandene Module', () => {
+  const ids = new Set(module.map((m) => m.id));
+  for (const a of klassenarbeiten) for (const m of a.module) assert.ok(ids.has(m), `${a.id}: Modul ${m} fehlt`);
+});
+
+test('Versionsnummer in der App passt zu package.json', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { VERSION, NEUIGKEITEN } = await import('../src/lib/neuigkeiten.ts');
+  const paket = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(paket.version, VERSION, 'package.json "version" und neuigkeiten.ts stimmen nicht überein');
+  assert.ok(NEUIGKEITEN.every((n) => n.punkte.length > 0));
+});

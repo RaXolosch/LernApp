@@ -9,6 +9,7 @@ import { leseThemaWahl, setzeThemaWahl, THEMA_REIHE, THEMA_TEXT, type ThemaWahl 
 import { noteFragen, spickzettelSichtbar, tageBis, wannText } from '../lib/klassenarbeit';
 import { countdownSichtbar, heuteErledigt, heutigerFokus, kartenSchluessel, type KartenAlle } from '../lib/tagesplan';
 import type { Klassenarbeit, Modul } from '../lib/types';
+import { NEUIGKEITEN, VERSION, neuigkeitGesehen, ungeseheneNeuigkeit } from '../lib/neuigkeiten';
 
 /** Arbeiten, bei denen „Weiß ich noch nicht“ getippt wurde – dann nicht mehr nach der Note fragen. */
 const NOTE_SPAETER = 'lernapp.noteSpaeter';
@@ -46,6 +47,8 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
   const [zuletzt, setZuletzt] = useState<string | null>(null);
   const [thema, setThema] = useState<ThemaWahl>(leseThemaWahl);
   const [noteSpaeter, setNoteSpaeter] = useState(leseNoteSpaeter);
+  const [neu, setNeu] = useState(ungeseheneNeuigkeit);
+  const [alleNeuigkeiten, setAlleNeuigkeiten] = useState(false);
   const [, setStand] = useState(0);
 
   const noteEintragen = async (a: Klassenarbeit, note: number) => {
@@ -125,6 +128,27 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           </button>
         </div>
       </header>
+
+      {neu && (
+        <section className="karte neuigkeit" aria-label={`Neu in Version ${neu.version}`}>
+          <h2>✨ Neu in der App</h2>
+          <ul>
+            {neu.punkte.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="knopf haupt"
+            onClick={() => {
+              neuigkeitGesehen();
+              setNeu(null);
+            }}
+          >
+            Alles klar 👍
+          </button>
+        </section>
+      )}
 
       {notenFrage.map((a) => (
         <section key={a.id} className="karte note-frage fach-thema" style={fachVars(a.fach)} aria-label={`Note für ${a.titel}`}>
@@ -269,6 +293,28 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           </section>
         );
       })}
+
+      <footer className="app-fuss">
+        <button type="button" className="knopf klein leise" aria-expanded={alleNeuigkeiten} onClick={() => setAlleNeuigkeiten(!alleNeuigkeiten)}>
+          Version {VERSION} · Was ist neu?
+        </button>
+        {alleNeuigkeiten && (
+          <div className="karte app-neuigkeiten">
+            {NEUIGKEITEN.map((n) => (
+              <section key={n.version}>
+                <h3>
+                  Version {n.version} <span className="feld-hinweis">· {n.datum.split('-').reverse().join('.')}</span>
+                </h3>
+                <ul>
+                  {n.punkte.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+      </footer>
 
       {import.meta.env.DEV && modulFehler.length > 0 && (
         <details className="karte warnung">

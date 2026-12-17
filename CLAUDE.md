@@ -68,4 +68,5 @@ Phase für Phase arbeiten. Nach jeder Phase kurz zusammenfassen und fragen, ob e
 - Animationen kurz halten und `prefers-reduced-motion` respektieren. Systemschrift bleiben lassen (bewusste Entscheidung).
 - Keine echten Namen oder persönlichen Daten speichern (nur Spitzname + Avatar).
 - Vite `base` muss zum GitHub-Pages-Pfad passen (`/<repo-name>/`).
-- Vor jedem Commit: `npm run build` muss ohne Fehler durchlaufen (prüft auch alle Modul-JSONs).
+- Vor jedem Commit: `npm run build` muss ohne Fehler durchlaufen (prüft alle Modul-JSONs und führt die Tests unter `tests/` aus). Neue Logik bekommt einen Test.
+- Ablauf von der Änderung bis aufs iPad (Zweige `entwicklung` → `main`, Test auf dem iPad über WLAN, Versionsnummer und „Was ist neu“ in `src/lib/neuigkeiten.ts`): siehe [docs/ABLAUF.md](docs/ABLAUF.md).

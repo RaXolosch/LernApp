@@ -1,0 +1,53 @@
+// Versionsnummer und „Was ist neu“ – die oberste Version ist die aktuelle.
+// Bei jedem Hochladen: neue Version oben eintragen (und in package.json "version" anpassen,
+// ein Test prüft, dass beides übereinstimmt).
+// Nummern: 1.2 → 1.3 bei neuen Funktionen, 1.2.1 bei kleinen Korrekturen.
+// Texte kurz und kindgerecht – die Kinder lesen das.
+
+export type Neuigkeit = { version: string; datum: string; punkte: string[] };
+
+export const NEUIGKEITEN: Neuigkeit[] = [
+  {
+    version: '1.1.0',
+    datum: '2026-12-17',
+    punkte: [
+      'Nach der Probearbeit siehst du jede Aufgabe: deine Antwort, die Lösung und „Nur Fehler“ zum Durchgehen.',
+      'Frühere Probearbeiten kannst du dir jederzeit wieder ansehen.',
+      'Zahlen im Lückentext werden großzügiger bewertet: 0,5 und 1/2 gelten beide.',
+      'Nach einer Klassenarbeit fragt die App nach deiner Note – auch im Kalender kannst du sie eintragen.',
+      'Geschriebene Arbeiten verschwinden ab 13 Uhr von der Startseite.',
+    ],
+  },
+  {
+    version: '1.0.0',
+    datum: '2026-12-15',
+    punkte: [
+      'Kalender für Klassenarbeiten mit automatischem Spickzettel',
+      'Lernzeit: Wie lange hast du heute und diese Woche geübt?',
+      'Probearbeiten sind jedes Mal anders.',
+      '„Hatten wir noch nicht“ blendet Aufgaben aus, die ihr noch nicht hattet.',
+      'Jede Regel und jedes Thema einzeln üben.',
+    ],
+  },
+];
+
+export const VERSION = NEUIGKEITEN[0].version;
+
+const SCHLUESSEL = 'lernapp.gesehenVersion';
+
+/** Neuigkeiten, die auf diesem Gerät noch nicht gezeigt wurden (nur die aktuelle Version). */
+export function ungeseheneNeuigkeit(): Neuigkeit | null {
+  try {
+    return localStorage.getItem(SCHLUESSEL) === VERSION ? null : NEUIGKEITEN[0];
+  } catch {
+    return null;
+  }
+}
+
+export function neuigkeitGesehen() {
+  try {
+    localStorage.setItem(SCHLUESSEL, VERSION);
+  } catch {
+    // Privater Modus o. Ä. – dann eben beim nächsten Mal wieder
+  }
+}

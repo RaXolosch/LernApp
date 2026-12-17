@@ -1,15 +1,9 @@
 import { useMemo, useState } from 'react';
 import type { OrdnenAufgabe } from '../lib/types';
 import { mischenAnders } from '../lib/zufall';
+import { istOrdnungRichtig } from '../lib/pruefen';
 
 type Props = { aufgabe: OrdnenAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
-
-const norm = (teile: string[]) => teile.map((t) => t.trim().toLowerCase()).join(' ');
-
-export function istOrdnungRichtig(aufgabe: OrdnenAufgabe, antwort: string[]): boolean {
-  const a = norm(antwort);
-  return [aufgabe.teile, ...(aufgabe.alternativen ?? [])].some((r) => norm(r) === a);
-}
 
 export function Ordnen({ aufgabe, onAntwort }: Props) {
   // Indizes in aufgabe.teile; gemischt, damit gleiche Texte eindeutig bleiben

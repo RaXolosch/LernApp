@@ -804,3 +804,13 @@ button { font: inherit; color: inherit; }
 .note-frage { border-left: 6px solid var(--akzent); margin-bottom: 1rem; }
 .note-frage-titel { margin: 0 0 0.6rem; }
 .note-frage .noten-wahl { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* Versionsnummer und „Was ist neu“ */
+.neuigkeit { border-left: 6px solid var(--akzent); margin-bottom: 1rem; }
+.neuigkeit h2 { margin-top: 0; }
+.neuigkeit ul, .app-neuigkeiten ul { margin: 0.4rem 0 0.8rem; padding-left: 1.2rem; }
+.neuigkeit li, .app-neuigkeiten li { margin: 0.25rem 0; }
+.app-fuss { margin-top: 2.5rem; text-align: center; }
+.app-fuss .knopf { color: var(--text-leise); }
+.app-neuigkeiten { text-align: left; margin-top: 0.6rem; }
+.app-neuigkeiten h3 { margin: 0.6rem 0 0; font-size: 1rem; }

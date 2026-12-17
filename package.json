@@ -1,12 +1,13 @@
 {
   "name": "lern-app",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
     "check": "node scripts/check-content.ts",
-    "build": "npm run check && tsc --noEmit && vite build",
+    "test": "node --test --test-reporter=dot \"tests/*.test.ts\"",
+    "build": "npm run check && npm test && tsc --noEmit && vite build",
     "preview": "vite preview --host"
   },
   "dependencies": {
