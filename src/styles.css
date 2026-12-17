@@ -1525,3 +1525,40 @@ button { font: inherit; color: inherit; }
   .c-tag-arbeit { font-size: 0; gap: 0; }
   .c-tag-arbeit .c-quadrat { width: 8px; height: 8px; }
 }
+
+/* Statistik (Vorlage 11) */
+.c-stat-kacheln { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.c-stat-kachel { padding: 16px 18px; gap: 4px; }
+.c-stat-wert { font-family: var(--font-display); font-size: 30px; line-height: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.c-stat-einheit { font-size: 16px; color: var(--text-muted); }
+.c-stat-mitte { display: flex; gap: 18px; align-items: stretch; }
+.c-stat-diagramm { flex: 1.2 1 0; min-width: 0; gap: 10px; }
+.c-stat-auswahl { margin: 0; font-size: 14px; color: var(--text-muted); min-height: 22px; }
+.c-saeulen { position: relative; height: 260px; display: flex; gap: 12px; align-items: flex-end; border-bottom: 1px solid var(--border); }
+.c-ziel-linie { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--border-strong); pointer-events: none; z-index: 1; }
+.c-saeule {
+  flex: 1; height: 100%; display: flex; align-items: flex-end; padding: 3px; background: none;
+  border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; transition: border-color 160ms;
+}
+.c-saeule:hover { border-color: var(--border); }
+.c-saeule.gewaehlt { border-color: var(--accent); }
+.c-saeule.zukunft { opacity: 0.4; }
+.c-saeule-stapel { width: 100%; display: flex; flex-direction: column-reverse; gap: 2px; transition: height 400ms var(--kurve); }
+.c-saeule-stapel > span { display: block; min-height: 2px; }
+.c-saeulen-tage { display: flex; gap: 12px; }
+.c-saeulen-tage > span { flex: 1; text-align: center; font-size: 13px; color: var(--text-muted); }
+.c-saeulen-tage > .heute { color: var(--accent); font-weight: 700; }
+.c-stat-rechts { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.c-stat-hakt { flex: 1; }
+.c-tabelle { width: 100%; border-collapse: collapse; font-size: 15px; }
+.c-tabelle th { text-align: right; font-size: var(--fs-klein); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 4px 0 6px 12px; }
+.c-tabelle td { text-align: right; padding: 6px 0 6px 12px; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.c-tabelle th:first-child, .c-tabelle td:first-child { text-align: left; padding-left: 0; }
+.c-fach-strich { display: inline-block; width: 3px; height: 16px; background: var(--akzent); vertical-align: -3px; margin-right: 6px; }
+@media (max-width: 1000px) {
+  .c-stat-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c-stat-mitte { flex-direction: column; }
+  .c-saeulen { height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) { .c-saeule-stapel { transition: none; } }
+.c-zeile-rand { border-top: 1px solid var(--border); min-height: 48px; flex-wrap: wrap; }
