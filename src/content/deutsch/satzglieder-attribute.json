@@ -1,0 +1,82 @@
+{
+  "id": "deutsch-satzglieder-attribute",
+  "fach": "Deutsch",
+  "titel": "Satzglieder, Adverbiale und Attribute",
+  "klasse": 7,
+  "merkzettel": "## Satzglieder finden: die Umstellprobe\nWörter, die beim Umstellen **zusammenbleiben**, bilden ein Satzglied. Das gebeugte Verb bleibt an Platz 2.\n- *Der Hund | bellt | am Abend | laut.*\n- *Am Abend | bellt | der Hund | laut.*\n\n## Die wichtigsten Satzglieder\n- **Prädikat** (Satzaussage): das Verb. *Was tut jemand?* – *bellt, hat gebellt*\n- **Subjekt** (Satzgegenstand): *Wer oder was?* – *der Hund*\n- **Akkusativobjekt:** *Wen oder was?* – *Ich sehe **den Hund**.*\n- **Dativobjekt:** *Wem?* – *Ich helfe **meiner Oma**.*\n- **Genitivobjekt** (selten): *Wessen?* – *Wir gedenken **der Toten**.*\n\n## Adverbiale Bestimmungen (Umstände)\n- **Zeit** (temporal): *Wann? Wie lange? Wie oft?* – *am Abend, seit Montag*\n- **Ort** (lokal): *Wo? Wohin? Woher?* – *im Garten, nach Hause*\n- **Art und Weise** (modal): *Wie? Womit?* – *laut, mit dem Fahrrad*\n- **Grund** (kausal): *Warum? Weshalb?* – *wegen des Regens*\n\n## Attribute (Beifügungen)\nEin Attribut ist **kein eigenes Satzglied**. Es hängt an einem Nomen und beschreibt es genauer. Beim Umstellen wandert es mit.\n- **Adjektivattribut:** *der **rote** Ball*\n- **Genitivattribut:** *das Fahrrad **meines Bruders***\n- **Präpositionales Attribut:** *das Haus **am See***\n- **Relativsatz** (Attributsatz): *der Junge, **der neben mir sitzt***\n- Frage: **Was für ein …? / Welcher …?**\n\n## Attribut oder Adverbiale?\nUmstellprobe! *Das Haus am See ist alt.* → „am See“ bleibt beim Haus: **Attribut**.\n*Wir wohnen am See.* → „am See“ lässt sich allein verschieben: *Am See wohnen wir.* → **Adverbiale**.\n\n**Merkspruch:** Satzglieder kann man verschieben, Attribute kleben am Nomen.",
+  "regeln": [
+    {
+      "id": "satzglieder",
+      "titel": "Satzglieder und Umstellprobe",
+      "text": "Wörter, die beim Umstellen zusammenbleiben, sind ein Satzglied. Subjekt: Wer oder was? Prädikat: Was tut jemand? Akkusativobjekt: Wen oder was? Dativobjekt: Wem?",
+      "beispiel": "Meine Schwester | schenkt | unserem Opa | ein Buch.",
+      "merkspruch": "Wer umstellt, findet die Glieder.",
+      "anders": "Stell dir den Satz als Zug vor: Jeder Waggon ist ein Satzglied. Du kannst die Waggons tauschen, aber nicht auseinanderreißen. Nur die Lok, das gebeugte Verb, bleibt immer an Platz 2."
+    },
+    {
+      "id": "adverbiale",
+      "titel": "Adverbiale Bestimmungen",
+      "text": "Sie sagen, unter welchen Umständen etwas passiert: Zeit (wann?), Ort (wo? wohin?), Art und Weise (wie?), Grund (warum?).",
+      "beispiel": "Wegen des Regens (Grund) fuhren wir am Sonntag (Zeit) mit dem Bus (Art und Weise) in die Stadt (Ort).",
+      "merkspruch": "Wann, wo, wie, warum – das sind die Umstände drumherum.",
+      "anders": "Denk an einen Polizeibericht: Wann ist es passiert? Wo? Wie? Warum? Alle Antworten darauf sind adverbiale Bestimmungen."
+    },
+    {
+      "id": "attribut",
+      "titel": "Attribute",
+      "text": "Ein Attribut beschreibt ein Nomen genauer und gehört zu seinem Satzglied. Arten: Adjektivattribut, Genitivattribut, präpositionales Attribut, Relativsatz. Frage: Was für ein …? Welcher …?",
+      "beispiel": "Der kleine Hund (Adjektiv) meiner Nachbarin (Genitiv) mit dem roten Halsband (Präposition) bellt.",
+      "merkspruch": "Attribute kleben am Nomen.",
+      "anders": "Ein Attribut ist wie ein Aufkleber auf einem Nomen. Wohin das Nomen auch geht, der Aufkleber geht mit. Allein kann er nicht verschoben werden."
+    },
+    {
+      "id": "unterscheiden",
+      "titel": "Attribut oder Adverbiale?",
+      "text": "Mach die Umstellprobe: Lässt sich der Ausdruck allein an den Satzanfang stellen, ist er ein eigenes Satzglied (Adverbiale). Bleibt er am Nomen hängen, ist er ein Attribut.",
+      "beispiel": "Das Haus am See ist alt. (Attribut) – Wir wohnen am See. (Adverbiale: Am See wohnen wir.)",
+      "merkspruch": "Allein nach vorn? Adverbiale. Nur mit Nomen? Attribut.",
+      "anders": "Versuch, den Ausdruck allein nach vorne zu ziehen. „Am See ist das Haus alt“ bedeutet etwas anderes. Also gehört „am See“ zum Haus und ist ein Attribut."
+    }
+  ],
+  "aufgaben": [
+    { "id": "sg1", "typ": "auswahl", "regel": "satzglieder", "frage": "Welches Satzglied ist das Subjekt? „Am Morgen füttert mein Bruder die Katze.“", "optionen": ["Am Morgen", "füttert", "mein Bruder", "die Katze"], "richtig": 2, "erklaerung": "Wer füttert die Katze? – mein Bruder. Das Subjekt antwortet auf „Wer oder was?“." },
+    { "id": "sg2", "typ": "auswahl", "regel": "satzglieder", "frage": "Welches Satzglied ist das Akkusativobjekt? „Lisa schreibt ihrer Freundin einen Brief.“", "optionen": ["Lisa", "ihrer Freundin", "einen Brief", "schreibt"], "richtig": 2, "erklaerung": "Wen oder was schreibt Lisa? – einen Brief. „Ihrer Freundin“ ist das Dativobjekt (Wem?)." },
+    { "id": "sg3", "typ": "auswahl", "regel": "satzglieder", "frage": "Welches Satzglied ist das Dativobjekt? „Der Lehrer erklärt den Schülern die Aufgabe.“", "optionen": ["Der Lehrer", "den Schülern", "die Aufgabe", "erklärt"], "richtig": 1, "erklaerung": "Wem erklärt der Lehrer die Aufgabe? – den Schülern." },
+    { "id": "sg4", "typ": "auswahl", "regel": "satzglieder", "frage": "Wie viele Satzglieder hat der Satz? „Mein alter Opa liest jeden Abend die Zeitung.“", "optionen": ["3", "4", "6", "8"], "richtig": 1, "erklaerung": "Mein alter Opa | liest | jeden Abend | die Zeitung. Umstellprobe: „Jeden Abend liest mein alter Opa die Zeitung.“ Das sind 4 Satzglieder." },
+    { "id": "sg5", "typ": "richtigfalsch", "regel": "satzglieder", "aussage": "Bei der Umstellprobe bleibt das gebeugte Verb im Aussagesatz immer an zweiter Stelle.", "richtig": true, "erklaerung": "Richtig – das Prädikat ist der feste Punkt. Davor steht genau ein Satzglied." },
+    { "id": "sg6", "typ": "richtigfalsch", "regel": "satzglieder", "aussage": "Ein Satzglied besteht immer aus genau einem Wort.", "richtig": false, "erklaerung": "Falsch – „mein alter Opa“ sind drei Wörter, aber ein Satzglied." },
+    { "id": "sg7", "typ": "zuordnen", "regel": "satzglieder", "frage": "Verbinde das Satzglied mit seiner Frage.", "paare": [["Subjekt", "Wer oder was?"], ["Akkusativobjekt", "Wen oder was?"], ["Dativobjekt", "Wem?"], ["Genitivobjekt", "Wessen?"], ["Prädikat", "Was tut jemand?"]], "erklaerung": "Mit der richtigen Frage findest du jedes Satzglied." },
+    { "id": "sg8", "typ": "ordnen", "regel": "satzglieder", "frage": "Stell den Satz so um, dass die Zeitangabe vorne steht.", "teile": ["Am Wochenende", "besuchen", "wir", "unsere Tante."], "erklaerung": "„Am Wochenende“ ist ein Satzglied und kommt nach vorne. Das Verb „besuchen“ bleibt an Platz 2." },
+    { "id": "sg9", "typ": "karteikarte", "regel": "satzglieder", "vorne": "Wie funktioniert die Umstellprobe?", "hinten": "Den Satz umstellen, ohne dass er falsch wird. Was zusammenbleibt, ist ein Satzglied. Das gebeugte Verb bleibt an Platz 2." },
+
+    { "id": "ad1", "typ": "auswahl", "regel": "adverbiale", "frage": "Welche Art von Adverbiale ist „seit drei Wochen“? „Seit drei Wochen übt sie Klavier.“", "optionen": ["Zeit", "Ort", "Art und Weise", "Grund"], "richtig": 0, "erklaerung": "Seit wann übt sie? – Zeit (temporal)." },
+    { "id": "ad2", "typ": "auswahl", "regel": "adverbiale", "frage": "Welche Art von Adverbiale ist „wegen der Hitze“? „Wegen der Hitze fiel der Sport aus.“", "optionen": ["Zeit", "Ort", "Art und Weise", "Grund"], "richtig": 3, "erklaerung": "Warum fiel der Sport aus? – Grund (kausal)." },
+    { "id": "ad3", "typ": "auswahl", "regel": "adverbiale", "frage": "Welche Art von Adverbiale ist „mit großer Mühe“? „Er schob das Rad mit großer Mühe den Berg hinauf.“", "optionen": ["Zeit", "Ort", "Art und Weise", "Grund"], "richtig": 2, "erklaerung": "Wie schob er das Rad? – mit großer Mühe: Art und Weise (modal)." },
+    { "id": "ad4", "typ": "auswahl", "regel": "adverbiale", "frage": "Welche Art von Adverbiale ist „in den Keller“? „Mama trägt die Kisten in den Keller.“", "optionen": ["Zeit", "Ort", "Art und Weise", "Grund"], "richtig": 1, "erklaerung": "Wohin trägt sie die Kisten? – Ort (lokal). Auch „wohin“ und „woher“ fragen nach dem Ort." },
+    { "id": "ad5", "typ": "auswahl", "regel": "adverbiale", "frage": "Welches Satzglied ist eine adverbiale Bestimmung der Zeit? „Mein Vater fährt jeden Morgen mit dem Zug nach Frankfurt.“", "optionen": ["Mein Vater", "jeden Morgen", "mit dem Zug", "nach Frankfurt"], "richtig": 1, "erklaerung": "Wann fährt er? – jeden Morgen. „Mit dem Zug“ ist Art und Weise, „nach Frankfurt“ ist Ort." },
+    { "id": "ad6", "typ": "auswahl", "regel": "adverbiale", "frage": "Mit welcher Frage findest du eine adverbiale Bestimmung des Grundes?", "optionen": ["Wann?", "Wo?", "Wie?", "Warum?"], "richtig": 3, "erklaerung": "Grund = kausal = Warum? Weshalb? Weswegen?" },
+    { "id": "ad7", "typ": "zuordnen", "regel": "adverbiale", "frage": "Verbinde die Adverbiale mit ihrer Art.", "paare": [["gestern Abend", "Zeit"], ["unter dem Tisch", "Ort"], ["sehr vorsichtig", "Art und Weise"], ["aus Angst", "Grund"]], "erklaerung": "Wann? → Zeit, Wo? → Ort, Wie? → Art und Weise, Warum? → Grund." },
+    { "id": "ad8", "typ": "zuordnen", "regel": "adverbiale", "frage": "Verbinde den Fachbegriff mit seiner deutschen Bedeutung.", "paare": [["temporal", "Zeit"], ["lokal", "Ort"], ["modal", "Art und Weise"], ["kausal", "Grund"]], "erklaerung": "temporal (Tempo, Zeit), lokal (Lokal = Ort), modal (Modus = Art), kausal (Kausa = Grund)." },
+    { "id": "ad9", "typ": "richtigfalsch", "regel": "adverbiale", "aussage": "„Wohin?“ fragt nach einer adverbialen Bestimmung des Ortes.", "richtig": true, "erklaerung": "Richtig – wo, wohin und woher fragen alle nach dem Ort." },
+    { "id": "ad10", "typ": "luecke", "regel": "adverbiale", "frage": "Ergänze die Frage für die Art und Weise: „W___?“ (ein Wort)", "loesungen": ["wie", "wie?"], "erklaerung": "Wie? fragt nach der Art und Weise: Wie läuft er? – schnell." },
+    { "id": "ad11", "typ": "karteikarte", "regel": "adverbiale", "vorne": "Welche vier adverbialen Bestimmungen gibt es, und wie fragt man nach ihnen?", "hinten": "Zeit (wann?), Ort (wo? wohin? woher?), Art und Weise (wie?), Grund (warum?)." },
+
+    { "id": "at1", "typ": "auswahl", "regel": "attribut", "frage": "Welches Wort ist ein Adjektivattribut? „Der freche Papagei ruft laut.“", "optionen": ["Der", "freche", "ruft", "laut"], "richtig": 1, "erklaerung": "„freche“ steht vor dem Nomen „Papagei“ und beschreibt ihn: Adjektivattribut. „laut“ gehört zum Verb, nicht zum Nomen." },
+    { "id": "at2", "typ": "auswahl", "regel": "attribut", "frage": "Was ist „meines Bruders“ in „Das Handy meines Bruders ist kaputt.“?", "optionen": ["Genitivattribut", "Adjektivattribut", "Dativobjekt", "Adverbiale"], "richtig": 0, "erklaerung": "Wessen Handy? – meines Bruders. Es steht im Genitiv und hängt am Nomen „Handy“." },
+    { "id": "at3", "typ": "auswahl", "regel": "attribut", "frage": "Was ist „mit den blauen Fensterläden“ in „Das Haus mit den blauen Fensterläden gehört uns.“?", "optionen": ["Präpositionales Attribut", "Adverbiale des Ortes", "Akkusativobjekt", "Relativsatz"], "richtig": 0, "erklaerung": "Welches Haus? – das mit den blauen Fensterläden. Es beginnt mit einer Präposition und hängt am Nomen „Haus“." },
+    { "id": "at4", "typ": "auswahl", "regel": "attribut", "frage": "Welche Art von Attribut ist „der neben mir sitzt“? „Der Junge, der neben mir sitzt, heißt Ben.“", "optionen": ["Relativsatz", "Genitivattribut", "Adjektivattribut", "Adverbiale"], "richtig": 0, "erklaerung": "Ein Nebensatz mit „der/die/das“, der ein Nomen beschreibt: Relativsatz (Attributsatz)." },
+    { "id": "at5", "typ": "auswahl", "regel": "attribut", "frage": "Mit welcher Frage findest du ein Attribut?", "optionen": ["Was für ein …?", "Wann?", "Wem?", "Was tut jemand?"], "richtig": 0, "erklaerung": "Was für ein Hund? – ein kleiner. Welcher Hund? – der von nebenan. Attribute beschreiben Nomen genauer." },
+    { "id": "at6", "typ": "richtigfalsch", "regel": "attribut", "aussage": "Ein Attribut ist ein eigenes Satzglied.", "richtig": false, "erklaerung": "Falsch – ein Attribut ist Teil eines Satzglieds. Es wandert beim Umstellen mit seinem Nomen mit." },
+    { "id": "at7", "typ": "richtigfalsch", "regel": "attribut", "aussage": "In „das Fahrrad meiner Schwester“ ist „meiner Schwester“ ein Genitivattribut.", "richtig": true, "erklaerung": "Richtig – wessen Fahrrad? meiner Schwester. Genitiv, am Nomen." },
+    { "id": "at8", "typ": "zuordnen", "regel": "attribut", "frage": "Verbinde das Beispiel mit der Art des Attributs.", "paare": [["der schnelle Zug", "Adjektivattribut"], ["der Zug nach Berlin", "Präpositionales Attribut"], ["der Zug meines Onkels", "Genitivattribut"], ["der Zug, der gleich abfährt", "Relativsatz"]], "erklaerung": "Adjektiv vor dem Nomen, Präposition dahinter, Genitiv dahinter oder ein ganzer Nebensatz mit „der/die/das“." },
+    { "id": "at9", "typ": "luecke", "regel": "attribut", "frage": "Ergänze ein passendes Adjektivattribut: „Wir wohnen in einem ___ Haus.“ (z. B. groß, alt, klein …)", "loesungen": ["großen", "alten", "kleinen", "schönen", "neuen", "gelben", "roten", "weißen", "hohen", "hübschen", "gemütlichen", "riesigen", "winzigen", "blauen", "grünen"], "erklaerung": "Das Adjektiv braucht die richtige Endung: „in einem großen Haus“ (Dativ, -en)." },
+    { "id": "at10", "typ": "karteikarte", "regel": "attribut", "vorne": "Nenne vier Arten von Attributen mit Beispiel.", "hinten": "Adjektivattribut (der rote Ball), Genitivattribut (der Ball meines Bruders), präpositionales Attribut (der Ball im Garten), Relativsatz (der Ball, der kaputt ist)." },
+
+    { "id": "un1", "typ": "auswahl", "regel": "unterscheiden", "frage": "Was ist „im Park“ in „Wir spielen im Park.“?", "optionen": ["Adverbiale des Ortes", "Präpositionales Attribut"], "richtig": 0, "erklaerung": "Umstellprobe: „Im Park spielen wir.“ Es lässt sich allein verschieben – eigenes Satzglied, also Adverbiale." },
+    { "id": "un2", "typ": "auswahl", "regel": "unterscheiden", "frage": "Was ist „im Park“ in „Die Bank im Park ist frisch gestrichen.“?", "optionen": ["Adverbiale des Ortes", "Präpositionales Attribut"], "richtig": 1, "erklaerung": "Welche Bank? – die im Park. „Im Park ist die Bank frisch gestrichen“ meint etwas anderes. „Im Park“ klebt an „Bank“: Attribut." },
+    { "id": "un3", "typ": "auswahl", "regel": "unterscheiden", "frage": "Was ist „schnell“ in „Der Hund rennt schnell.“?", "optionen": ["Adverbiale der Art und Weise", "Adjektivattribut"], "richtig": 0, "erklaerung": "Wie rennt der Hund? – schnell. Es beschreibt das Verb, nicht ein Nomen. Ein Adjektivattribut stünde vor dem Nomen: „der schnelle Hund“." },
+    { "id": "un4", "typ": "auswahl", "regel": "unterscheiden", "frage": "Was ist „nach dem Unterricht“ in „Das Treffen nach dem Unterricht fällt aus.“?", "optionen": ["Adverbiale der Zeit", "Präpositionales Attribut"], "richtig": 1, "erklaerung": "Welches Treffen? – das nach dem Unterricht. Es hängt am Nomen „Treffen“, also Attribut." },
+    { "id": "un5", "typ": "richtigfalsch", "regel": "unterscheiden", "aussage": "In „Am Abend gehen wir ins Kino.“ ist „am Abend“ ein Attribut.", "richtig": false, "erklaerung": "Falsch – „am Abend“ steht allein am Satzanfang und sagt, wann. Adverbiale der Zeit." },
+    { "id": "un6", "typ": "karteikarte", "regel": "unterscheiden", "vorne": "Wie unterscheide ich ein präpositionales Attribut von einer Adverbiale?", "hinten": "Umstellprobe: Lässt sich der Ausdruck allein nach vorne stellen, ist er eine Adverbiale. Bleibt er am Nomen hängen (Welcher …?), ist er ein Attribut." }
+  ]
+}

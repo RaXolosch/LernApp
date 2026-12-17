@@ -19,6 +19,7 @@ export const NEUIGKEITEN: Neuigkeit[] = [
       'Jedes Profil hat jetzt seine Klasse: Du siehst nur die Themen deiner Klasse. Profile kann man bearbeiten und löschen.',
       'Mit der Enter-Taste prüfen und weiter – ganz ohne Tippen auf den Bildschirm.',
       'Klassenarbeiten trägt jeder selbst im 📅 Kalender ein.',
+      'Neu in Deutsch: Satzglieder und Attribute, Aussageweisen (Modus), Getrennt- und Zusammenschreibung, Inhaltsangabe und Charakterisierung.',
       '💾 Datensicherung (ganz unten): Sichere deinen Lernstand, damit nie etwas verloren geht.',
     ],
   },

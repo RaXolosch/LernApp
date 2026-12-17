@@ -1,0 +1,76 @@
+{
+  "id": "deutsch-modus",
+  "fach": "Deutsch",
+  "titel": "Aussageweisen (Modus)",
+  "klasse": 7,
+  "merkzettel": "## Die drei Aussageweisen\n- **Indikativ** (Wirklichkeitsform): So ist es wirklich. *Er kommt heute.*\n- **Imperativ** (Befehlsform): eine Aufforderung. *Komm her! Kommt her!*\n- **Konjunktiv** (Möglichkeitsform):\n  - **Konjunktiv I** für die **indirekte Rede**: *Sie sagt, er **komme** heute.*\n  - **Konjunktiv II** für **Wünsche, Unwirkliches, Höflichkeit**: *Wenn ich Zeit **hätte**, **käme** ich.*\n\n## Imperativ bilden\n- du-Form: Stamm, oft ohne Endung: *geh! lauf! lies!* (e → i: *lesen → lies, geben → gib*)\n- ihr-Form: *geht! lauft! lest!*\n- Höflichkeitsform: *Gehen Sie! Lesen Sie!*\n\n## Konjunktiv I bilden\nStamm + **-e**-Endungen: *er komm**e**, sie hab**e**, er sei, sie geh**e***\nWenn er gleich aussieht wie der Indikativ (*sie haben*), nimmt man Konjunktiv II (*sie hätten*).\n\n## Konjunktiv II bilden\n- vom Präteritum, oft mit Umlaut: *kam → käme, war → wäre, hatte → hätte, ging → ginge*\n- oder mit **würde + Infinitiv**: *ich würde kommen*\n\n## Indirekte Rede\n*Tim sagt: „Ich bin krank.“* → *Tim sagt, er **sei** krank.*\nPronomen anpassen (ich → er) und Konjunktiv I benutzen.\n\n**Merkspruch:** Indikativ = wirklich, Konjunktiv = könnte, Imperativ = mach!",
+  "regeln": [
+    {
+      "id": "indikativ",
+      "titel": "Indikativ (Wirklichkeitsform)",
+      "text": "Der Indikativ beschreibt, was wirklich ist oder war. Die meisten Sätze stehen im Indikativ.",
+      "beispiel": "Heute regnet es. Gestern schien die Sonne.",
+      "merkspruch": "Indikativ – so ist es.",
+      "anders": "Wenn du eine Tatsache erzählst, ohne zu wünschen, zu befehlen oder etwas weiterzusagen, benutzt du den Indikativ."
+    },
+    {
+      "id": "imperativ",
+      "titel": "Imperativ (Befehlsform)",
+      "text": "Mit dem Imperativ fordert man jemanden auf. Es gibt eine du-Form (Geh!), eine ihr-Form (Geht!) und die Höflichkeitsform (Gehen Sie!). Bei e/i-Wechsel: lesen → lies!",
+      "beispiel": "Räum bitte dein Zimmer auf! Lest den Text! Setzen Sie sich!",
+      "merkspruch": "Imperativ – mach mal!",
+      "anders": "Stell dir einen Trainer vor, der ruft: „Lauf! Spring! Gib ab!“ Das sind Imperative: kurze Aufforderungen, oft mit Ausrufezeichen."
+    },
+    {
+      "id": "konjunktiv1",
+      "titel": "Konjunktiv I (indirekte Rede)",
+      "text": "Den Konjunktiv I benutzt man, um wiederzugeben, was jemand gesagt hat. Gebildet mit Stamm + e: er komme, sie habe, er sei. Sieht er aus wie der Indikativ, nimmt man den Konjunktiv II.",
+      "beispiel": "Lena sagt: „Ich habe keine Zeit.“ → Lena sagt, sie habe keine Zeit.",
+      "merkspruch": "Konjunktiv I – so hat er es gesagt.",
+      "anders": "Wie ein Reporter: Du gibst weiter, was jemand gesagt hat, ohne zu behaupten, dass es stimmt. „Der Trainer sagt, das Spiel sei schwer.“"
+    },
+    {
+      "id": "konjunktiv2",
+      "titel": "Konjunktiv II (Wünsche und Unwirkliches)",
+      "text": "Der Konjunktiv II drückt Wünsche, Vorstellungen, Unwirkliches und Höflichkeit aus. Gebildet vom Präteritum mit Umlaut (hatte → hätte, war → wäre, kam → käme) oder mit würde + Infinitiv.",
+      "beispiel": "Wenn ich fliegen könnte, wäre ich jetzt am Meer. Könntest du mir bitte helfen?",
+      "merkspruch": "Hätte, wäre, würde – Konjunktiv-Hürde.",
+      "anders": "Alles, was nur in deinem Kopf passiert – Träume, „was wäre wenn“, höfliche Bitten –, steht im Konjunktiv II."
+    }
+  ],
+  "aufgaben": [
+    { "id": "mo1", "typ": "auswahl", "regel": "indikativ", "frage": "In welcher Aussageweise steht der Satz? „Mein Bruder spielt Handball.“", "optionen": ["Indikativ", "Imperativ", "Konjunktiv I", "Konjunktiv II"], "richtig": 0, "erklaerung": "Eine Tatsache, so ist es wirklich: Indikativ." },
+    { "id": "mo2", "typ": "auswahl", "regel": "imperativ", "frage": "In welcher Aussageweise steht der Satz? „Mach endlich deine Hausaufgaben!“", "optionen": ["Indikativ", "Imperativ", "Konjunktiv I", "Konjunktiv II"], "richtig": 1, "erklaerung": "Eine Aufforderung: Imperativ." },
+    { "id": "mo3", "typ": "auswahl", "regel": "konjunktiv2", "frage": "In welcher Aussageweise steht der Satz? „Wenn ich reich wäre, würde ich eine Insel kaufen.“", "optionen": ["Indikativ", "Imperativ", "Konjunktiv I", "Konjunktiv II"], "richtig": 3, "erklaerung": "Etwas Unwirkliches, ein Gedankenspiel: Konjunktiv II (wäre, würde kaufen)." },
+    { "id": "mo4", "typ": "auswahl", "regel": "konjunktiv1", "frage": "In welcher Aussageweise steht das Verb „sei“? „Der Zeuge sagt, er sei zu Hause gewesen.“", "optionen": ["Indikativ", "Imperativ", "Konjunktiv I", "Konjunktiv II"], "richtig": 2, "erklaerung": "Indirekte Rede: Jemand gibt wieder, was gesagt wurde. „sei“ ist Konjunktiv I von „sein“." },
+    { "id": "mo5", "typ": "zuordnen", "regel": "indikativ", "frage": "Verbinde die Aussageweise mit ihrem deutschen Namen.", "paare": [["Indikativ", "Wirklichkeitsform"], ["Imperativ", "Befehlsform"], ["Konjunktiv", "Möglichkeitsform"]], "erklaerung": "Indikativ = wirklich, Imperativ = Befehl, Konjunktiv = möglich oder nur gesagt." },
+    { "id": "mo6", "typ": "richtigfalsch", "regel": "indikativ", "aussage": "Die meisten Sätze in einem Bericht stehen im Indikativ.", "richtig": true, "erklaerung": "Richtig – ein Bericht erzählt Tatsachen, also Indikativ." },
+
+    { "id": "im1", "typ": "luecke", "regel": "imperativ", "frage": "Bilde den Imperativ (du-Form) von „lesen“: ___!", "loesungen": ["lies", "lies!"], "erklaerung": "lesen hat den e/i-Wechsel: du liest → Lies!" },
+    { "id": "im2", "typ": "luecke", "regel": "imperativ", "frage": "Bilde den Imperativ (du-Form) von „geben“: ___ mir das Buch!", "loesungen": ["gib"], "erklaerung": "geben → du gibst → Gib!" },
+    { "id": "im3", "typ": "luecke", "regel": "imperativ", "frage": "Bilde den Imperativ (ihr-Form) von „kommen“: ___ schnell her!", "loesungen": ["kommt"], "erklaerung": "Die ihr-Form sieht aus wie im Indikativ, nur ohne „ihr“: Kommt!" },
+    { "id": "im4", "typ": "luecke", "regel": "imperativ", "frage": "Bilde den Imperativ (du-Form) von „helfen“: ___ mir bitte!", "loesungen": ["hilf"], "erklaerung": "helfen → du hilfst → Hilf!" },
+    { "id": "im5", "typ": "auswahl", "regel": "imperativ", "frage": "Welche Form ist der höfliche Imperativ von „warten“?", "optionen": ["Warten Sie bitte!", "Wartet bitte!", "Warte bitte!", "Sie warten bitte."], "richtig": 0, "erklaerung": "Höflichkeitsform: Verb vorne + „Sie“: Warten Sie bitte!" },
+    { "id": "im6", "typ": "richtigfalsch", "regel": "imperativ", "aussage": "„Esse dein Gemüse!“ ist der richtige Imperativ.", "richtig": false, "erklaerung": "Falsch – essen hat den e/i-Wechsel: du isst → Iss dein Gemüse!" },
+    { "id": "im7", "typ": "karteikarte", "regel": "imperativ", "vorne": "Welche drei Imperativ-Formen gibt es?", "hinten": "du-Form (Geh! Lies!), ihr-Form (Geht! Lest!), Höflichkeitsform (Gehen Sie! Lesen Sie!)." },
+
+    { "id": "k1a", "typ": "luecke", "regel": "konjunktiv1", "frage": "Setze in die indirekte Rede: Paul sagt: „Ich bin müde.“ → Paul sagt, er ___ müde.", "loesungen": ["sei"], "erklaerung": "Konjunktiv I von „sein“: er sei." },
+    { "id": "k1b", "typ": "luecke", "regel": "konjunktiv1", "frage": "Setze in die indirekte Rede: Mia sagt: „Ich habe Hunger.“ → Mia sagt, sie ___ Hunger.", "loesungen": ["habe"], "erklaerung": "Konjunktiv I von „haben“: sie habe." },
+    { "id": "k1c", "typ": "luecke", "regel": "konjunktiv1", "frage": "Setze in die indirekte Rede: Der Trainer sagt: „Das Spiel beginnt um drei.“ → Der Trainer sagt, das Spiel ___ um drei.", "loesungen": ["beginne"], "erklaerung": "Stamm „beginn“ + e: das Spiel beginne." },
+    { "id": "k1d", "typ": "auswahl", "regel": "konjunktiv1", "frage": "Welche Form passt in die indirekte Rede? Tom sagt: „Ich komme morgen.“ → Tom sagt, er ___ morgen.", "optionen": ["kommt", "komme", "käme", "kam"], "richtig": 1, "erklaerung": "Konjunktiv I: Stamm + e → er komme. „kommt“ wäre Indikativ." },
+    { "id": "k1e", "typ": "auswahl", "regel": "konjunktiv1", "frage": "Die Kinder sagen: „Wir haben keine Lust.“ Welche Form ist in der indirekten Rede richtig?", "optionen": ["Sie sagen, sie haben keine Lust.", "Sie sagen, sie hätten keine Lust.", "Sie sagen, sie habt keine Lust."], "richtig": 1, "erklaerung": "Konjunktiv I „sie haben“ sieht aus wie der Indikativ. Dann nimmt man den Konjunktiv II: sie hätten." },
+    { "id": "k1f", "typ": "ordnen", "regel": "konjunktiv1", "frage": "Bilde die indirekte Rede zu: Anna sagt: „Ich lerne Spanisch.“", "teile": ["Anna", "sagt,", "sie", "lerne", "Spanisch."], "erklaerung": "„ich“ wird zu „sie“, und „lerne“ ist Konjunktiv I." },
+    { "id": "k1g", "typ": "richtigfalsch", "regel": "konjunktiv1", "aussage": "In der indirekten Rede ändert man oft das Pronomen, zum Beispiel „ich“ zu „er“.", "richtig": true, "erklaerung": "Richtig – man spricht ja jetzt über die Person: „Ich bin krank.“ → Er sagt, er sei krank." },
+    { "id": "k1h", "typ": "karteikarte", "regel": "konjunktiv1", "vorne": "Wofür braucht man den Konjunktiv I, und wie bildet man ihn?", "hinten": "Für die indirekte Rede. Verbstamm + e: er komme, sie habe, er sei. Sieht er aus wie der Indikativ, nimmt man Konjunktiv II." },
+
+    { "id": "k2a", "typ": "luecke", "regel": "konjunktiv2", "frage": "Konjunktiv II von „haben“: Wenn ich Zeit ___, würde ich mitkommen.", "loesungen": ["hätte"], "erklaerung": "hatte (Präteritum) + Umlaut → hätte." },
+    { "id": "k2b", "typ": "luecke", "regel": "konjunktiv2", "frage": "Konjunktiv II von „sein“: Es ___ schön, wenn du kommst.", "loesungen": ["wäre"], "erklaerung": "war (Präteritum) + Umlaut + e → wäre." },
+    { "id": "k2c", "typ": "luecke", "regel": "konjunktiv2", "frage": "Konjunktiv II von „können“: ___ du mir bitte das Salz geben?", "loesungen": ["könntest"], "erklaerung": "konnte → könnte; mit du: könntest. Höfliche Bitten stehen oft im Konjunktiv II." },
+    { "id": "k2d", "typ": "luecke", "regel": "konjunktiv2", "frage": "Konjunktiv II von „kommen“: Wenn er früher ___, könnten wir gehen.", "loesungen": ["käme", "kaeme"], "erklaerung": "kam (Präteritum) + Umlaut + e → käme." },
+    { "id": "k2e", "typ": "auswahl", "regel": "konjunktiv2", "frage": "Welcher Satz drückt einen Wunsch im Konjunktiv II aus?", "optionen": ["Ich habe einen Hund.", "Hätte ich doch einen Hund!", "Hol den Hund!", "Sie sagt, sie habe einen Hund."], "richtig": 1, "erklaerung": "„Hätte ich doch …“ ist ein Wunsch, der (noch) nicht wahr ist: Konjunktiv II." },
+    { "id": "k2f", "typ": "auswahl", "regel": "konjunktiv2", "frage": "Welche Ersatzform des Konjunktivs II ist richtig gebildet?", "optionen": ["ich würde spielen", "ich werde spielen", "ich wurde spielen", "ich würde gespielt"], "richtig": 0, "erklaerung": "würde + Infinitiv: ich würde spielen. „werde spielen“ ist Futur." },
+    { "id": "k2g", "typ": "zuordnen", "regel": "konjunktiv2", "frage": "Verbinde das Präteritum mit dem Konjunktiv II.", "paare": [["hatte", "hätte"], ["war", "wäre"], ["ging", "ginge"], ["konnte", "könnte"], ["musste", "müsste"]], "erklaerung": "Konjunktiv II kommt vom Präteritum, oft mit Umlaut und -e." },
+    { "id": "k2h", "typ": "richtigfalsch", "regel": "konjunktiv2", "aussage": "„Würdest du bitte das Fenster schließen?“ ist eine höfliche Bitte im Konjunktiv II.", "richtig": true, "erklaerung": "Richtig – würde + Infinitiv macht Bitten höflicher." },
+    { "id": "k2i", "typ": "karteikarte", "regel": "konjunktiv2", "vorne": "Wofür braucht man den Konjunktiv II?", "hinten": "Für Wünsche (Hätte ich doch …), Unwirkliches (Wenn ich fliegen könnte …), höfliche Bitten (Könntest du …?) und als Ersatz, wenn der Konjunktiv I wie der Indikativ aussieht." }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "deutsch-inhaltsangabe-charakterisierung",
+  "fach": "Deutsch",
+  "titel": "Inhaltsangabe und Charakterisierung",
+  "klasse": 7,
+  "merkzettel": "## Die Inhaltsangabe\nSie fasst einen Text **kurz und sachlich** zusammen, sodass jemand ihn versteht, ohne ihn gelesen zu haben.\n\n### Aufbau\n1. **Einleitung (Basissatz):** Textart, Titel, Autor/in, Erscheinungsjahr (wenn bekannt) und Thema in einem Satz.\n   *In der Kurzgeschichte „…“ von … aus dem Jahr … geht es um einen Jungen, der …*\n2. **Hauptteil:** die wichtigsten Handlungsschritte in der **richtigen Reihenfolge**, mit Zusammenhängen (weil, deshalb, obwohl).\n3. **Schluss (wenn verlangt):** eigene Meinung oder Absicht des Textes.\n\n### Regeln\n- Zeitform: **Präsens** (Vorzeitiges im Perfekt)\n- **Keine wörtliche Rede** → indirekte Rede oder Umschreibung\n- **Sachlich:** keine Spannung, keine Ausrufe, keine eigene Wertung im Hauptteil\n- **Eigene Worte**, keine Sätze abschreiben\n- **Nur das Wichtige:** keine Nebensächlichkeiten\n\n## Die Charakterisierung\nSie beschreibt eine **Figur** aus einem Text: wie sie ist und warum.\n\n### Aufbau\n1. **Einleitung:** Textart, Titel, Autor/in, wer die Figur ist\n2. **Hauptteil:**\n   - **Äußeres:** Alter, Aussehen, Kleidung\n   - **Lebensumstände:** Familie, Wohnort, Beruf/Schule\n   - **Verhalten und Eigenschaften:** z. B. hilfsbereit, ängstlich, mutig – immer **mit Beleg** aus dem Text\n   - **Beziehungen** zu anderen Figuren\n   - **Entwicklung:** Verändert sich die Figur?\n3. **Schluss:** eigene begründete Meinung zur Figur\n\n### Regeln\n- Präsens, sachlich\n- Eigenschaften mit **Textstellen belegen** (Zitat mit Zeilenangabe: Z. 12)\n- **Direkte Charakterisierung:** Der Text sagt es selbst (*Sie war schüchtern.*)\n- **Indirekte Charakterisierung:** Man schließt es aus dem Verhalten (*Sie schaute zu Boden und sagte nichts.* → schüchtern)\n\n**Merkspruch:** Inhaltsangabe: Was passiert? Charakterisierung: Wie ist die Figur?",
+  "regeln": [
+    {
+      "id": "einleitung",
+      "titel": "Einleitung (Basissatz)",
+      "text": "Der erste Satz nennt Textart, Titel, Autor/in, wenn bekannt das Erscheinungsjahr und das Thema.",
+      "beispiel": "In der Kurzgeschichte „Das Brot“ von Wolfgang Borchert aus dem Jahr 1946 geht es um ein altes Ehepaar, bei dem der Mann nachts heimlich Brot isst.",
+      "merkspruch": "Was? Wie heißt es? Von wem? Wann? Worum geht es?",
+      "anders": "Stell dir vor, du empfiehlst den Text einem Freund in einem Satz: Was ist es, wie heißt es, wer hat es geschrieben und worum geht es?"
+    },
+    {
+      "id": "inhaltsangabe-regeln",
+      "titel": "Regeln der Inhaltsangabe",
+      "text": "Präsens, sachlich, eigene Worte, keine wörtliche Rede, nur die wichtigsten Schritte in der richtigen Reihenfolge, Zusammenhänge zeigen (weil, deshalb).",
+      "beispiel": "Statt „‚Hau ab!‘, schrie Tom.“ schreibt man: Tom fordert ihn wütend auf zu gehen.",
+      "merkspruch": "Präsens, sachlich, keine Rede.",
+      "anders": "Schreib wie ein Nachrichtensprecher: ruhig, kurz, ohne Spannung und ohne Gefühle. Du erzählst nicht nach, du fasst zusammen."
+    },
+    {
+      "id": "charakterisierung",
+      "titel": "Charakterisierung",
+      "text": "Eine Charakterisierung beschreibt eine Figur: Äußeres, Lebensumstände, Verhalten und Eigenschaften, Beziehungen und Entwicklung. Jede Eigenschaft wird mit einer Textstelle belegt.",
+      "beispiel": "Lisa ist hilfsbereit, denn sie trägt der alten Nachbarin die Einkäufe nach Hause (Z. 14).",
+      "merkspruch": "Eigenschaft + Beleg = Charakterisierung.",
+      "anders": "Du bist ein Detektiv: Du behauptest etwas über die Figur und zeigst den Beweis aus dem Text, also Zitat und Zeile."
+    },
+    {
+      "id": "direkt-indirekt",
+      "titel": "Direkte und indirekte Charakterisierung",
+      "text": "Direkt: Der Text nennt die Eigenschaft selbst (Er war geizig.). Indirekt: Man erschließt sie aus Verhalten, Sprache oder Aussehen (Er zählte jeden Cent zweimal.).",
+      "beispiel": "Indirekt: „Max sprang als Erster ins kalte Wasser.“ → Max ist mutig.",
+      "merkspruch": "Direkt gesagt – indirekt gezeigt.",
+      "anders": "Direkt ist, wenn dir jemand sagt: „Er ist nett.“ Indirekt ist, wenn du siehst, wie er einem Kind hilft, und selbst merkst, dass er nett ist."
+    }
+  ],
+  "aufgaben": [
+    { "id": "ia1", "typ": "auswahl", "regel": "einleitung", "frage": "Was gehört NICHT in den Einleitungssatz einer Inhaltsangabe?", "optionen": ["Titel", "Autor/in", "Textart", "das Ende der Geschichte"], "richtig": 3, "erklaerung": "Die Einleitung nennt Titel, Autor/in, Textart und Thema. Das Ende gehört in den Hauptteil." },
+    { "id": "ia2", "typ": "auswahl", "regel": "einleitung", "frage": "Welcher Einleitungssatz ist am besten?", "optionen": ["In der Fabel „Der Fuchs und der Rabe“ von Äsop geht es darum, wie ein eitler Rabe durch Schmeichelei seinen Käse verliert.", "Ich habe eine spannende Geschichte über einen Fuchs gelesen.", "Es war einmal ein Rabe, der hatte einen Käse.", "Der Fuchs ist schlau und der Rabe dumm."], "richtig": 0, "erklaerung": "Textart (Fabel), Titel, Autor und Thema stehen alle in einem sachlichen Satz." },
+    { "id": "ia3", "typ": "ordnen", "regel": "einleitung", "frage": "Bringe den Einleitungssatz in die richtige Reihenfolge.", "teile": ["In der Kurzgeschichte", "„Die Tür“", "von Anna Beispiel", "geht es um ein Mädchen,", "das sich nicht nach Hause traut."], "erklaerung": "Textart – Titel – Autorin – Thema. (Die Geschichte ist ausgedacht, nur zum Üben.)" },
+    { "id": "ia4", "typ": "karteikarte", "regel": "einleitung", "vorne": "Was steht im Einleitungssatz (Basissatz) einer Inhaltsangabe?", "hinten": "Textart, Titel, Autor/in, wenn bekannt das Erscheinungsjahr, und das Thema (Worum geht es?)." },
+
+    { "id": "ib1", "typ": "auswahl", "regel": "inhaltsangabe-regeln", "frage": "In welcher Zeitform schreibt man eine Inhaltsangabe?", "optionen": ["Präsens", "Präteritum", "Futur", "Plusquamperfekt"], "richtig": 0, "erklaerung": "Inhaltsangaben stehen im Präsens. Was vorher passiert ist, steht im Perfekt." },
+    { "id": "ib2", "typ": "auswahl", "regel": "inhaltsangabe-regeln", "frage": "Welcher Satz passt in eine Inhaltsangabe?", "optionen": ["Tim bittet seine Mutter, länger aufbleiben zu dürfen.", "„Darf ich länger aufbleiben?“, fragte Tim.", "Tim fragte total nervig, ob er länger aufbleiben darf!", "Und dann – oh Schreck – sagt die Mutter Nein!"], "richtig": 0, "erklaerung": "Präsens, keine wörtliche Rede, sachlich, ohne Ausrufe." },
+    { "id": "ib3", "typ": "auswahl", "regel": "inhaltsangabe-regeln", "frage": "Wie gibt man „‚Ich komme nicht mit‘, sagt Mia.“ in einer Inhaltsangabe wieder?", "optionen": ["Mia sagt, sie komme nicht mit.", "„Ich komme nicht mit“, sagt Mia.", "Mia: „Ich komme nicht mit!“", "Mia sagte, dass sie nicht mitkam."], "richtig": 0, "erklaerung": "Wörtliche Rede wird zur indirekten Rede (Konjunktiv I) und steht im Präsens." },
+    { "id": "ib4", "typ": "richtigfalsch", "regel": "inhaltsangabe-regeln", "aussage": "In einer Inhaltsangabe soll man die Spannung der Geschichte nachmachen.", "richtig": false, "erklaerung": "Falsch – eine Inhaltsangabe ist sachlich und ohne Spannung. Sie informiert nur." },
+    { "id": "ib5", "typ": "richtigfalsch", "regel": "inhaltsangabe-regeln", "aussage": "In einer Inhaltsangabe soll man Zusammenhänge zeigen, zum Beispiel mit „weil“ oder „deshalb“.", "richtig": true, "erklaerung": "Richtig – nicht nur aufzählen, was passiert, sondern auch, warum." },
+    { "id": "ib6", "typ": "richtigfalsch", "regel": "inhaltsangabe-regeln", "aussage": "Man darf ganze Sätze aus dem Text abschreiben.", "richtig": false, "erklaerung": "Falsch – eine Inhaltsangabe wird mit eigenen Worten geschrieben." },
+    { "id": "ib7", "typ": "luecke", "regel": "inhaltsangabe-regeln", "frage": "Setze ins Präsens für die Inhaltsangabe: „Der Junge rannte weg.“ → „Der Junge ___ weg.“", "loesungen": ["rennt"], "erklaerung": "Präsens von rennen: er rennt." },
+    { "id": "ib8", "typ": "luecke", "regel": "inhaltsangabe-regeln", "frage": "Setze ins Präsens für die Inhaltsangabe: „Sie fand den Schlüssel.“ → „Sie ___ den Schlüssel.“", "loesungen": ["findet"], "erklaerung": "Präsens von finden: sie findet." },
+    { "id": "ib9", "typ": "zuordnen", "regel": "inhaltsangabe-regeln", "frage": "Was ist erlaubt, was nicht? Verbinde.", "paare": [["Präsens", "ja, das ist die Zeitform"], ["wörtliche Rede", "nein, indirekt umschreiben"], ["eigene Worte", "ja, immer"], ["Spannung, Ausrufe", "nein, sachlich bleiben"]], "erklaerung": "Präsens, eigene Worte, sachlich, keine wörtliche Rede." },
+    { "id": "ib10", "typ": "karteikarte", "regel": "inhaltsangabe-regeln", "vorne": "Nenne die wichtigsten Regeln der Inhaltsangabe.", "hinten": "Präsens, sachlich, eigene Worte, keine wörtliche Rede, nur das Wichtige in der richtigen Reihenfolge, Zusammenhänge zeigen (weil, deshalb), keine eigene Wertung im Hauptteil." },
+
+    { "id": "ch1", "typ": "auswahl", "regel": "charakterisierung", "frage": "Was beschreibt eine Charakterisierung?", "optionen": ["eine Figur aus einem Text", "den ganzen Handlungsverlauf", "den Lebenslauf des Autors", "den Ort der Handlung"], "richtig": 0, "erklaerung": "Eine Charakterisierung beschreibt eine Figur: Wie ist sie und warum?" },
+    { "id": "ch2", "typ": "auswahl", "regel": "charakterisierung", "frage": "Welcher Satz ist eine gute Aussage in einer Charakterisierung?", "optionen": ["Jonas ist ehrgeizig, denn er trainiert jeden Morgen vor der Schule (Z. 8).", "Jonas ist ehrgeizig.", "Ich finde Jonas blöd.", "Jonas trainierte jeden Morgen."], "richtig": 0, "erklaerung": "Eigenschaft + Begründung + Textbeleg mit Zeile – und im Präsens." },
+    { "id": "ch3", "typ": "ordnen", "regel": "charakterisierung", "frage": "Bringe die Teile einer Charakterisierung in eine sinnvolle Reihenfolge.", "teile": ["Einleitung: Titel, Autor/in, wer die Figur ist", "Äußeres und Lebensumstände", "Verhalten und Eigenschaften mit Belegen", "Beziehungen und Entwicklung", "Schluss: eigene Meinung zur Figur"], "erklaerung": "Von außen nach innen: erst das Sichtbare, dann Eigenschaften, Beziehungen und Entwicklung, am Ende die eigene Meinung." },
+    { "id": "ch4", "typ": "richtigfalsch", "regel": "charakterisierung", "aussage": "In einer Charakterisierung muss man Eigenschaften mit Textstellen belegen.", "richtig": true, "erklaerung": "Richtig – zum Beispiel mit einem kurzen Zitat und der Zeilenangabe (Z. 12)." },
+    { "id": "ch5", "typ": "richtigfalsch", "regel": "charakterisierung", "aussage": "Eine Charakterisierung schreibt man im Präteritum.", "richtig": false, "erklaerung": "Falsch – wie die Inhaltsangabe im Präsens." },
+    { "id": "ch6", "typ": "zuordnen", "regel": "charakterisierung", "frage": "Zu welchem Bereich gehört die Angabe?", "paare": [["trägt eine zu große Jacke", "Äußeres"], ["lebt bei seiner Oma", "Lebensumstände"], ["hilft immer seinen Freunden", "Verhalten / Eigenschaft"], ["streitet sich oft mit dem Bruder", "Beziehungen"], ["wird am Ende mutiger", "Entwicklung"]], "erklaerung": "Äußeres, Lebensumstände, Verhalten, Beziehungen, Entwicklung – das sind die Bausteine." },
+    { "id": "ch7", "typ": "karteikarte", "regel": "charakterisierung", "vorne": "Welche Bausteine hat der Hauptteil einer Charakterisierung?", "hinten": "Äußeres, Lebensumstände, Verhalten und Eigenschaften (mit Belegen), Beziehungen zu anderen Figuren, Entwicklung der Figur." },
+
+    { "id": "di1", "typ": "auswahl", "regel": "direkt-indirekt", "frage": "Direkt oder indirekt? „Herr Kranz war ein unfreundlicher Mann.“", "optionen": ["direkte Charakterisierung", "indirekte Charakterisierung"], "richtig": 0, "erklaerung": "Der Text nennt die Eigenschaft selbst (unfreundlich): direkt." },
+    { "id": "di2", "typ": "auswahl", "regel": "direkt-indirekt", "frage": "Direkt oder indirekt? „Herr Kranz knallte jedem Kind die Tür vor der Nase zu.“", "optionen": ["direkte Charakterisierung", "indirekte Charakterisierung"], "richtig": 1, "erklaerung": "Die Eigenschaft (unfreundlich) wird nicht genannt, man schließt sie aus dem Verhalten: indirekt." },
+    { "id": "di3", "typ": "auswahl", "regel": "direkt-indirekt", "frage": "Welche Eigenschaft passt? „Ella teilte ihr letztes Pausenbrot mit dem neuen Mitschüler.“", "optionen": ["großzügig", "geizig", "faul", "ängstlich"], "richtig": 0, "erklaerung": "Sie gibt etwas ab, obwohl sie wenig hat: großzügig (indirekt erschlossen)." },
+    { "id": "di4", "typ": "auswahl", "regel": "direkt-indirekt", "frage": "Welche Eigenschaft passt? „Noah fing an zu zittern und versteckte sich hinter seiner Mutter.“", "optionen": ["ängstlich", "frech", "neugierig", "mutig"], "richtig": 0, "erklaerung": "Zittern und Verstecken zeigen Angst: ängstlich (indirekt)." },
+    { "id": "di5", "typ": "richtigfalsch", "regel": "direkt-indirekt", "aussage": "Bei der indirekten Charakterisierung muss man die Eigenschaft selbst aus dem Verhalten erschließen.", "richtig": true, "erklaerung": "Richtig – der Text zeigt nur, was die Figur tut oder sagt." },
+    { "id": "di6", "typ": "karteikarte", "regel": "direkt-indirekt", "vorne": "Was ist der Unterschied zwischen direkter und indirekter Charakterisierung?", "hinten": "Direkt: Der Text nennt die Eigenschaft (Sie war mutig.). Indirekt: Man schließt sie aus Verhalten, Sprache oder Aussehen (Sie sprang als Erste ins Wasser.)." }
+  ]
+}

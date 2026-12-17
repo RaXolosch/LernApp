@@ -1,0 +1,358 @@
+{
+  "id": "deutsch-getrennt-zusammen",
+  "fach": "Deutsch",
+  "titel": "Getrennt- und Zusammenschreibung",
+  "klasse": 7,
+  "merkzettel": "## Grundregel\nIm Zweifel schreibt man **getrennt**. Zusammen schreibt man, wenn zwei Wörter zu **einem neuen Begriff** verschmelzen.\n\n## Verb + Verb → getrennt\n*spazieren gehen, schwimmen lernen, liegen lassen, laufen üben*\n(Ausnahme: *kennenlernen* darf man auch zusammenschreiben.)\n\n## Nomen + Verb → meist getrennt\n*Rad fahren, Fußball spielen, Auto fahren, Klavier spielen*\n**Aber zusammen**, wenn das Nomen kaum noch als Nomen zu erkennen ist:\n*teilnehmen, stattfinden, heimgehen, eislaufen, kopfstehen, leidtun, preisgeben*\n\n## Adjektiv + Verb\n- **Getrennt**, wenn das Adjektiv wörtlich gemeint ist und man es steigern kann: *laut singen (lauter singen), schnell laufen, gut schreiben*\n- **Zusammen**, wenn eine **neue Bedeutung** entsteht: *schwarzfahren* (ohne Fahrschein), *krankschreiben*, *freisprechen* (vor Gericht), *schwerfallen* (Mühe machen)\n\n## Vorsilbe/Partikel + Verb → zusammen\n*aufstehen, mitkommen, weggehen, zurückgeben, vorlesen, hinfallen*\nMit **zu**: *aufzustehen, mitzukommen* – das zu rutscht in die Mitte. Bei anderen Verben steht zu getrennt: *zu lesen, zu spielen*.\n\n## Zusammengesetzte Adjektive → zusammen\nVergleiche: *eiskalt* (kalt wie Eis), *federleicht, steinhart, zuckersüß, blitzschnell*\n\n## irgend- → immer zusammen\n*irgendwann, irgendwo, irgendjemand, irgendetwas, irgendwie*\n\n**Merkspruch:** Neue Bedeutung – zusammen. Wörtlich gemeint – getrennt.",
+  "regeln": [
+    {
+      "id": "verb-verb",
+      "titel": "Verb + Verb",
+      "text": "Zwei Verben hintereinander schreibt man getrennt. Nur „kennenlernen“ darf man auch zusammenschreiben.",
+      "beispiel": "Wir wollen spazieren gehen. Er hat das Buch liegen lassen.",
+      "merkspruch": "Verb und Verb – jedes für sich.",
+      "anders": "Zwei Verben sind wie zwei Freunde, die nebeneinander gehen, aber nicht zusammengewachsen sind: schwimmen gehen, laufen lernen."
+    },
+    {
+      "id": "nomen-verb",
+      "titel": "Nomen + Verb",
+      "text": "Nomen und Verb schreibt man meist getrennt (Rad fahren, Fußball spielen). Zusammen schreibt man, wenn das Nomen seine Bedeutung als Ding verloren hat: teilnehmen, stattfinden, eislaufen, kopfstehen, leidtun.",
+      "beispiel": "Ich fahre gern Rad. – Das Fest findet morgen statt.",
+      "merkspruch": "Ist das Nomen noch ein Ding? Dann getrennt.",
+      "anders": "Bei „Rad fahren“ fährst du wirklich ein Rad. Bei „stattfinden“ gibt es keine „Statt“, die man finden kann. Das Nomen ist verschwunden, also schreibt man es zusammen."
+    },
+    {
+      "id": "adjektiv-verb",
+      "titel": "Adjektiv + Verb",
+      "text": "Getrennt, wenn das Adjektiv wörtlich gemeint ist (laut singen, schnell laufen). Zusammen, wenn eine neue Bedeutung entsteht (schwarzfahren = ohne Fahrschein fahren, krankschreiben, freisprechen, schwerfallen).",
+      "beispiel": "Sie kann sehr schnell laufen. – Er ist schwarzgefahren und musste Strafe zahlen.",
+      "merkspruch": "Neue Bedeutung – zusammen.",
+      "anders": "Teste mit „sehr“ oder Steigern: „sehr laut singen“ geht, also getrennt. Wer schwarzfährt, fährt nicht „sehr schwarz“. Neue Bedeutung, also zusammen."
+    },
+    {
+      "id": "partikel-verb",
+      "titel": "Vorsilbe + Verb und das „zu“",
+      "text": "Verben mit Vorsilben wie auf-, mit-, weg-, zurück-, vor-, hin- schreibt man zusammen. Beim Infinitiv mit zu rutscht das zu in die Mitte: aufzustehen. Bei anderen Verben steht zu allein: zu lesen.",
+      "beispiel": "Ich habe keine Lust aufzustehen. Es ist schön, Bücher zu lesen.",
+      "merkspruch": "Auf-zu-stehen: zu in die Mitte, wenn eine Vorsilbe da ist.",
+      "anders": "Die Vorsilbe ist mit dem Verb verwachsen: Im Satz geht sie manchmal ans Ende („Ich stehe auf.“), in der Grundform klebt sie vorne dran („aufstehen“)."
+    },
+    {
+      "id": "adjektive-irgend",
+      "titel": "Zusammengesetzte Adjektive und irgend-",
+      "text": "Adjektive mit Vergleich schreibt man zusammen: eiskalt, steinhart, federleicht, blitzschnell. Wörter mit irgend- schreibt man immer zusammen: irgendwann, irgendwo, irgendjemand.",
+      "beispiel": "Das Wasser war eiskalt. Irgendwann klappt es.",
+      "merkspruch": "Irgend klebt immer.",
+      "anders": "„Eiskalt“ heißt „so kalt wie Eis“: Der Vergleich ist in ein Wort gepackt. Und „irgend“ steht nie allein, es hängt immer an einem anderen Wort."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "gz1",
+      "typ": "auswahl",
+      "regel": "verb-verb",
+      "frage": "Wie schreibt man es richtig? „Am Sonntag wollen wir ___.“",
+      "optionen": [
+        "spazieren gehen",
+        "spazierengehen",
+        "Spazieren gehen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Verb + Verb wird getrennt geschrieben: spazieren gehen."
+    },
+    {
+      "id": "gz2",
+      "typ": "auswahl",
+      "regel": "verb-verb",
+      "frage": "Wie schreibt man es richtig? „Meine kleine Schwester will ___ lernen.“",
+      "optionen": [
+        "schwimmen",
+        "Schwimmen",
+        "schwimmenlernen"
+      ],
+      "richtig": 0,
+      "erklaerung": "„schwimmen lernen“ – zwei Verben, getrennt, klein."
+    },
+    {
+      "id": "gz3",
+      "typ": "richtigfalsch",
+      "regel": "verb-verb",
+      "aussage": "„Er hat seine Jacke liegenlassen.“ ist richtig geschrieben.",
+      "richtig": false,
+      "erklaerung": "Falsch – Verb + Verb wird getrennt: liegen lassen."
+    },
+    {
+      "id": "gz4",
+      "typ": "richtigfalsch",
+      "regel": "verb-verb",
+      "aussage": "„kennenlernen“ darf man auch zusammenschreiben.",
+      "richtig": true,
+      "erklaerung": "Richtig – das ist die Ausnahme: kennen lernen und kennenlernen sind beide erlaubt."
+    },
+    {
+      "id": "gz5",
+      "typ": "auswahl",
+      "regel": "nomen-verb",
+      "frage": "Welche Schreibung ist richtig?",
+      "optionen": [
+        "Wir wollen heute Rad fahren.",
+        "Wir wollen heute radfahren.",
+        "Wir wollen heute Radfahren."
+      ],
+      "richtig": 0,
+      "erklaerung": "Nomen + Verb meist getrennt: Rad fahren. Das Rad ist ein echtes Ding, darum groß und getrennt."
+    },
+    {
+      "id": "gz6",
+      "typ": "auswahl",
+      "regel": "nomen-verb",
+      "frage": "Welche Schreibung ist richtig?",
+      "optionen": [
+        "Das Konzert findet morgen statt.",
+        "Das Konzert findet morgen Statt.",
+        "Das Konzert Stattfindet morgen."
+      ],
+      "richtig": 0,
+      "erklaerung": "„stattfinden“ – die „Statt“ ist kein Ding mehr, deshalb zusammen und klein: es findet statt."
+    },
+    {
+      "id": "gz7",
+      "typ": "auswahl",
+      "regel": "nomen-verb",
+      "frage": "Welche Schreibung ist richtig?",
+      "optionen": [
+        "Ich möchte am Ausflug teilnehmen.",
+        "Ich möchte am Ausflug Teil nehmen.",
+        "Ich möchte am Ausflug teil nehmen."
+      ],
+      "richtig": 0,
+      "erklaerung": "„teilnehmen“ wird zusammengeschrieben – man nimmt kein „Teil“ in die Hand."
+    },
+    {
+      "id": "gz8",
+      "typ": "auswahl",
+      "regel": "nomen-verb",
+      "frage": "Welche Schreibung ist richtig?",
+      "optionen": [
+        "Es tut mir leid.",
+        "Es tut mir Leid.",
+        "Es tut mir leit."
+      ],
+      "richtig": 0,
+      "erklaerung": "„leidtun“ wird zusammen- und kleingeschrieben: Es tut mir leid."
+    },
+    {
+      "id": "gz9",
+      "typ": "zuordnen",
+      "regel": "nomen-verb",
+      "frage": "Verbinde die Wörter mit der richtigen Schreibung.",
+      "paare": [
+        [
+          "Rad + fahren",
+          "Rad fahren"
+        ],
+        [
+          "Eis + laufen",
+          "eislaufen"
+        ],
+        [
+          "statt + finden",
+          "stattfinden"
+        ],
+        [
+          "Fußball + spielen",
+          "Fußball spielen"
+        ]
+      ],
+      "erklaerung": "Rad und Fußball sind echte Dinge → getrennt. Bei eislaufen und stattfinden ist das Nomen verblasst → zusammen."
+    },
+    {
+      "id": "gz10",
+      "typ": "richtigfalsch",
+      "regel": "nomen-verb",
+      "aussage": "„Wir wollen heute Auto fahren.“ ist richtig geschrieben.",
+      "richtig": true,
+      "erklaerung": "Richtig – das Auto ist ein echtes Ding: Auto fahren, getrennt."
+    },
+    {
+      "id": "gz11",
+      "typ": "karteikarte",
+      "regel": "nomen-verb",
+      "vorne": "Nomen + Verb: Wann getrennt, wann zusammen?",
+      "hinten": "Meist getrennt (Rad fahren, Fußball spielen). Zusammen, wenn das Nomen kein richtiges Ding mehr ist: teilnehmen, stattfinden, eislaufen, kopfstehen, leidtun, heimgehen."
+    },
+    {
+      "id": "gz12",
+      "typ": "auswahl",
+      "regel": "adjektiv-verb",
+      "frage": "Was ist gemeint? „Er ist schwarzgefahren.“",
+      "optionen": [
+        "Er ist ohne Fahrschein gefahren.",
+        "Er ist mit einem schwarzen Auto gefahren.",
+        "Er ist nachts gefahren."
+      ],
+      "richtig": 0,
+      "erklaerung": "Zusammen geschrieben = neue Bedeutung: ohne gültigen Fahrschein fahren."
+    },
+    {
+      "id": "gz13",
+      "typ": "auswahl",
+      "regel": "adjektiv-verb",
+      "frage": "Wie schreibt man es richtig? „Im Chor sollen wir ___.“",
+      "optionen": [
+        "laut singen",
+        "lautsingen",
+        "Laut singen"
+      ],
+      "richtig": 0,
+      "erklaerung": "„laut“ ist wörtlich gemeint und steigerbar (lauter singen) → getrennt."
+    },
+    {
+      "id": "gz14",
+      "typ": "auswahl",
+      "regel": "adjektiv-verb",
+      "frage": "Welche Schreibung ist richtig?",
+      "optionen": [
+        "Mathe fällt mir schwer.",
+        "Mathe fällt mir Schwer.",
+        "Mathe schwerfällt mir."
+      ],
+      "richtig": 0,
+      "erklaerung": "„schwerfallen“ (= Mühe machen) wird in der Grundform zusammengeschrieben. Im Satz trennt sich das Verb: Es fällt mir schwer."
+    },
+    {
+      "id": "gz15",
+      "typ": "auswahl",
+      "regel": "adjektiv-verb",
+      "frage": "Welche Grundform ist richtig, wenn der Arzt jemandem bescheinigt, dass er krank ist?",
+      "optionen": [
+        "krankschreiben",
+        "krank schreiben",
+        "Krank schreiben"
+      ],
+      "richtig": 0,
+      "erklaerung": "Neue Bedeutung (eine Krankmeldung ausstellen) → zusammen: krankschreiben."
+    },
+    {
+      "id": "gz16",
+      "typ": "richtigfalsch",
+      "regel": "adjektiv-verb",
+      "aussage": "„Sie kann sehr schnelllaufen.“ ist richtig geschrieben.",
+      "richtig": false,
+      "erklaerung": "Falsch – „schnell“ ist wörtlich gemeint und steigerbar (sehr schnell) → getrennt: schnell laufen."
+    },
+    {
+      "id": "gz17",
+      "typ": "karteikarte",
+      "regel": "adjektiv-verb",
+      "vorne": "Adjektiv + Verb: Wie finde ich heraus, ob getrennt oder zusammen?",
+      "hinten": "Kann ich das Adjektiv steigern oder „sehr“ davorsetzen und ist es wörtlich gemeint? → getrennt (sehr laut singen). Entsteht eine neue Bedeutung? → zusammen (schwarzfahren, krankschreiben)."
+    },
+    {
+      "id": "gz18",
+      "typ": "auswahl",
+      "regel": "partikel-verb",
+      "frage": "Wie schreibt man es richtig? „Ich habe keine Lust, so früh ___.“",
+      "optionen": [
+        "aufzustehen",
+        "auf zu stehen",
+        "zu aufstehen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Verb mit Vorsilbe (aufstehen): Das zu kommt in die Mitte und alles wird zusammengeschrieben."
+    },
+    {
+      "id": "gz19",
+      "typ": "auswahl",
+      "regel": "partikel-verb",
+      "frage": "Wie schreibt man es richtig? „Es macht Spaß, Comics ___.“",
+      "optionen": [
+        "zu lesen",
+        "zulesen",
+        "lesen zu"
+      ],
+      "richtig": 0,
+      "erklaerung": "„lesen“ hat keine Vorsilbe, deshalb steht zu getrennt davor: zu lesen."
+    },
+    {
+      "id": "gz20",
+      "typ": "luecke",
+      "regel": "partikel-verb",
+      "frage": "Bilde den Infinitiv mit zu von „mitkommen“: „Hast du Lust, ___?“",
+      "loesungen": [
+        "mitzukommen"
+      ],
+      "erklaerung": "mit-zu-kommen: zu in die Mitte, zusammengeschrieben."
+    },
+    {
+      "id": "gz21",
+      "typ": "luecke",
+      "regel": "partikel-verb",
+      "frage": "Bilde den Infinitiv mit zu von „zurückgeben“: „Vergiss nicht, das Buch ___.“",
+      "loesungen": [
+        "zurückzugeben",
+        "zurueckzugeben"
+      ],
+      "erklaerung": "zurück-zu-geben: zu in die Mitte, zusammengeschrieben."
+    },
+    {
+      "id": "gz22",
+      "typ": "richtigfalsch",
+      "regel": "partikel-verb",
+      "aussage": "„Kannst du mir bitte die Geschichte vorlesen?“ ist richtig geschrieben.",
+      "richtig": true,
+      "erklaerung": "Richtig – „vorlesen“ hat die Vorsilbe vor- und wird zusammengeschrieben."
+    },
+    {
+      "id": "gz23",
+      "typ": "auswahl",
+      "regel": "adjektive-irgend",
+      "frage": "Wie schreibt man es richtig? „Das Wasser im See war ___.“",
+      "optionen": [
+        "eiskalt",
+        "eis kalt",
+        "Eis kalt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Vergleich (so kalt wie Eis) in einem Wort → zusammen: eiskalt."
+    },
+    {
+      "id": "gz24",
+      "typ": "auswahl",
+      "regel": "adjektive-irgend",
+      "frage": "Welche Schreibung ist richtig?",
+      "optionen": [
+        "Irgendwann schaffe ich das.",
+        "Irgend wann schaffe ich das.",
+        "Irgend-wann schaffe ich das."
+      ],
+      "richtig": 0,
+      "erklaerung": "Wörter mit irgend- werden immer zusammengeschrieben."
+    },
+    {
+      "id": "gz25",
+      "typ": "luecke",
+      "regel": "adjektive-irgend",
+      "frage": "Schreibe als ein Wort: so schnell wie ein Blitz = ___",
+      "loesungen": [
+        "blitzschnell"
+      ],
+      "erklaerung": "Vergleich in einem Wort: blitzschnell (klein, weil es ein Adjektiv ist)."
+    },
+    {
+      "id": "gz26",
+      "typ": "richtigfalsch",
+      "regel": "adjektive-irgend",
+      "aussage": "„Hat irgend jemand meinen Schlüssel gesehen?“ ist richtig geschrieben.",
+      "richtig": false,
+      "erklaerung": "Falsch – irgend- klebt immer: irgendjemand."
+    },
+    {
+      "id": "gz27",
+      "typ": "karteikarte",
+      "regel": "adjektive-irgend",
+      "vorne": "Wie schreibt man Adjektive mit Vergleich und Wörter mit irgend-?",
+      "hinten": "Immer zusammen: eiskalt, federleicht, steinhart, blitzschnell – irgendwann, irgendwo, irgendjemand, irgendetwas."
+    }
+  ]
+}
