@@ -1,4 +1,5 @@
 // Tagesziel-Karte für die Startseite (Design C) und Hinweis auf neue Abzeichen.
+import { Icon } from './Icon';
 import type { Abzeichen } from '../lib/belohnung';
 import { WOCHENTAGE } from '../lib/kalender';
 import { dauerText } from '../lib/lernzeit';
@@ -49,7 +50,7 @@ export function NeueAbzeichen({ neue, onOk, onAnsehen }: { neue: Abzeichen[]; on
         {neue.map((a) => (
           <li key={a.id}>
             <span className="abzeichen-neu-icon" aria-hidden="true">
-              {a.icon}
+              <Icon name="abzeichen" groesse={26} />
             </span>
             <span>
               <strong>{a.titel}</strong>

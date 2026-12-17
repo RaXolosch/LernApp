@@ -5,7 +5,7 @@ import { mischenAnders } from '../lib/zufall';
 type Props = { aufgabe: ZuordnenAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
 // Farben, an denen man sieht, was zusammengehört (zusätzlich eine Nummer).
-const FARBEN = ['#3b6fd8', '#e0712c', '#8a4fd6', '#0f9a8a', '#c9387f', '#7a8a1d'];
+const FARBEN = ['var(--fach-deutsch)', 'var(--accent)', 'var(--fach-musik)', 'var(--fach-mathe)', 'var(--fach-englisch)', 'var(--fach-biologie)'];
 
 export function Zuordnen({ aufgabe, onAntwort }: Props) {
   const rechts = useMemo(() => mischenAnders(aufgabe.paare.map((p) => p[1])), [aufgabe]);

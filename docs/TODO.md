@@ -23,15 +23,16 @@ Stand 17.12.2026. ✅ erledigt · ◐ teilweise · ⏳ offen. Diese Datei und da
 8. ✅ **Stundenplan in der App** (Abschnitt 17, Unterpunkt)
 9. ⏳ **Schulportal-Sync** (Abschnitt 19)
 10. ⏳ **Fotofunktion: Lernzettel fotografieren → Aufgaben** (Abschnitt 16)
+11. ⏳ **Organisation und Heftführung üben** (Abschnitt 23) – Umfang wird noch gemeinsam ausgearbeitet
 
 **Phase C – Design**
 
-11. ⏳ **Design C umsetzen** (Abschnitt 17) – Design-System und 15 Seitenvorlagen liegen bereit
+12. ⏳ **Design C umsetzen** (Abschnitt 17) – Design-System und 15 Seitenvorlagen liegen bereit
 
 **Phase D – ganz zum Schluss**
 
-12. ◐ **Belohnungssystem** (Abschnitte 1–10) – schlanke Version fertig (1.2.0): Tagesziel, Serie mit freiem Tag, Abzeichen. Münzen, Shop, echte Belohnungen und gekaufte Tipps (Abschnitt 20) erst, wenn sich das bewährt.
-13. ⏳ **Sammelkarten** als Bonus (Abschnitt 14)
+13. ◐ **Belohnungssystem** (Abschnitte 1–10) – schlanke Version fertig (1.2.0): Tagesziel, Serie mit freiem Tag, Abzeichen. Münzen, Shop, echte Belohnungen und gekaufte Tipps (Abschnitt 20) erst, wenn sich das bewährt.
+14. ⏳ **Sammelkarten** als Bonus (Abschnitt 14)
 
 ## Grundidee Belohnungssystem
 
@@ -376,11 +377,20 @@ Ideen aus dem Entwurf:
 **Alle Design-Unterlagen liegen im Projekt unter `docs/design/`** (zuerst `docs/design/README.md` lesen): Design-System mit Regeln und Tokens, App-Icon und 13 Seitenvorlagen als Bild und HTML. Die claude.ai-Links unten sind nur für die Eltern sichtbar.
 
 - [x] Variante auswählen: **C – Dunkel & Gaming** (dunkler Grund, Orange als Akzent, Schrift Oxanium für Überschriften, Inter für Text; Entscheidung 17.12.2026)
-- [ ] Design-System übernehmen: Claude-Artefakt „Lern-App Design-System (C – Dunkel)“ (https://claude.ai/artifact/Cs8cwwB5oo6P8nfvdWvCLR) – Farben Dunkel/Hell, Schrift Oxanium + Inter, Buttons mit Zuständen, Verlauf/Leuchten-Regeln, Animationen, App-Icon. Tokens als CSS-Variablen in `src/styles/tokens.css`, Fachfarben in `src/lib/faecher.ts` darauf umstellen
-- [ ] Vorlagen für die anderen Seiten im selben Artefakt: „C – Übungsrunde mit Tipp“, „C – Übungsrunde: falsche Antwort“, „C – Runde geschafft“, „C – Kalender“, „C – Statistik“, „C – Modulseite“, „C – Spickzettel“, „C – Probearbeit“, „C – Eltern-PIN“, „C – Eltern-Bereich“, „C – Startseite hell“ (Hell-Variante), „C – Startseite hochkant“ (iPad hochkant)
-- [ ] Vorlage für die Startseite: Artboard „C verfeinert (gewählt)“ im Artefakt „Lern-App – Startseite Entwürfe“; App-Icon aus dem Artboard „App-Icon“ als PNG 180/192/512 px
+- [x] Design-System übernehmen (17.12.2026, live in 1.2.0): Claude-Artefakt „Lern-App Design-System (C – Dunkel)“ (https://claude.ai/artifact/Cs8cwwB5oo6P8nfvdWvCLR) – Farben Dunkel/Hell, Schrift Oxanium + Inter, Buttons mit Zuständen, Verlauf/Leuchten-Regeln, Animationen, App-Icon. Tokens als CSS-Variablen in `src/styles/tokens.css`, Fachfarben in `src/lib/faecher.ts` darauf umstellen
+- [x] Vorlagen für die anderen Seiten umgesetzt (17.12.2026): „C – Übungsrunde mit Tipp“, „C – Übungsrunde: falsche Antwort“, „C – Runde geschafft“, „C – Kalender“, „C – Statistik“, „C – Modulseite“, „C – Spickzettel“, „C – Probearbeit“, „C – Eltern-PIN“, „C – Eltern-Bereich“, „C – Startseite hell“ (Hell-Variante), „C – Startseite hochkant“ (iPad hochkant)
+- [x] Vorlage für die Startseite: Artboard „C verfeinert (gewählt)“ im Artefakt „Lern-App – Startseite Entwürfe“; App-Icon aus dem Artboard „App-Icon“ als PNG 180/192/512 px
 - [x] Stundenplan in der App (pro Profil, ohne Schul- und Lehrkraft-Namen) – Karte „Morgen hast du …“ mit Übungsvorschlägen
-- [ ] Startseite nach Entwurf umbauen (iPad hoch und quer, Hell/Dunkel)
+- [x] Startseite nach Entwurf umbauen (iPad hoch und quer, Hell/Dunkel)
+- [x] Alle übrigen Seiten und Aufgabentypen angeglichen, keine Emojis mehr außer den Avataren
+- [x] Abzeichen-Bereich auf der Startseite verkleinern (jetzt nur Knopf in der Leiste + Tagesziel-Karte) – ist zu groß und zu prominent (17.12.2026). Lernen und nächste Arbeit sollen im Vordergrund stehen; Abzeichen z. B. als schmale Zeile/kleine Kachel mit Link zur Abzeichen-Seite
+
+Noch offen aus den Vorlagen (sind neue Funktionen, nicht nur Aussehen):
+
+- [ ] Auf dem iPad hoch und quer, hell und dunkel durchsehen
+- [ ] Statistik: Umschalter Woche / Monat / Schuljahr und Knopf „Genau das üben“ bei „Hier hakt es noch“
+- [ ] Eltern-Bereich: Reiter (Übersicht, Noten, Arbeiten, Profile, Daten), Kacheln „Zu erledigen“ und „Sicherung“, Karte „Lehrplan-Abdeckung“
+- [ ] Kamera-Knopf in der Leiste, sobald die Fotofunktion gebaut ist
 
 ## 18. Stand aus Schulportal und Stundenplan (15.12.2026)
 
@@ -453,3 +463,24 @@ Erreichbar über das Schloss in der Button-Leiste, geschützt mit 4-stelliger PI
 - [ ] Lehrplan-Abdeckung pro Fach (Abschnitt 15)
 - [ ] Hinweis „Note eintragen“ und „bald neu sichern“ in der Übersicht
 - [ ] Design nach Vorlage „C – Eltern-PIN“ und „C – Eltern-Bereich“
+
+## 23. Organisation und Formatierung üben (Idee 17.12.2026, noch ausarbeiten)
+
+Ziel: Das Kind lernt, sich selbst zu organisieren und Hefte und Texte sauber zu gestalten. Er macht die Dinge selbst, die App gibt Rückmeldung, statt nur Regeln abzufragen. Umfang und Reihenfolge werden noch gemeinsam festgelegt – vorher nichts davon umsetzen.
+
+**Organisation**
+
+- [ ] Lernplan selbst bauen: vor einer Klassenarbeit plant er seine Lerntage im Kalender; die App prüft, ob der Plan realistisch ist (gut verteilt, nicht alles am letzten Abend) und gibt Verbesserungstipps
+- [ ] Abend-Check: aus dem Stundenplan jeden Abend „Was brauchst du morgen?“ (Bücher, Hefte, Sportzeug, Hausaufgaben) zum Abhaken; zählt fürs Tagesziel
+- [ ] Hausaufgaben-Planer: Aufgaben mit Fälligkeit eintragen, große Aufgaben (z. B. Referat) in kleine Schritte zerlegen, nach dringend/wichtig sortieren
+- [ ] Sortier-Übungen „Was machst du zuerst?“ mit Begründung
+
+**Formatierung und Heftführung**
+
+- [ ] Heftseite prüfen: Heftseite fotografieren und Checkliste abhaken (Datum, Überschrift unterstrichen, Rand, Seitenzahl, sauber abgeschlossen) – passt zur Fotofunktion (Abschnitt 16)
+- [ ] „Was ist hier falsch?“: Beispielseiten mit Fehlern, er tippt an, was nicht passt
+- [ ] Digitale Texte formatieren: kleiner Editor in der App mit Aufgaben wie „Überschrift, Aufzählung, Fachbegriff fett“; die App prüft automatisch – Vorbereitung für Referate und Präsentationen
+- [ ] Lernzettel selbst erstellen: aus Stichpunkten, Überschriften und Beispielen; die App gibt Tipps zum Aufbau
+- [ ] Zurückbekommene Klassenarbeiten fotografieren: Fotos werden dem Fach und der Arbeit im Kalender zugeordnet, die Anmerkungen der Lehrkraft nach Fehlerarten kategorisiert – vor allem Form und Formatierung (Rand, Datum, Überschrift, Unterstreichen, Lesbarkeit, Abzüge für Form), daneben inhaltliche Fehler. Häufige Formfehler fließen in „Was ist hier falsch?“ und die Heftseiten-Checkliste ein; Note direkt auf der Noten-Seite eintragen. Fotos nicht auf dem iPad speichern (wie Abschnitt 16)
+
+Vorschlag für den Start: Abend-Check und Lernplan (laufen täglich, Stundenplan und Kalender sind schon da).

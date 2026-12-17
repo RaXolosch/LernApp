@@ -1749,3 +1749,4 @@ button { font: inherit; color: inherit; }
   .c-seiten-kopf .c-kopf-text { flex: 1 1 calc(100% - 80px); }
   .c-seiten-kopf .c-kopf-knoepfe { flex: 1 1 100%; margin-left: 0; }
 }
+.abzeichen-neu-icon { color: var(--accent); display: inline-flex; font-size: 0; }

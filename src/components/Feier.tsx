@@ -1,19 +1,7 @@
-// Sterne und Konfetti für den Ergebnis-Bildschirm.
+// Konfetti für den Ergebnis-Bildschirm (Farben aus den Design-Tokens).
 import { useMemo, type CSSProperties } from 'react';
 
-export function Sterne({ anzahl }: { anzahl: number }) {
-  return (
-    <div className="sterne" aria-label={`${anzahl} von 3 Sternen`}>
-      {[0, 1, 2].map((i) => (
-        <span key={i} className={'stern' + (i < anzahl ? ' an' : '')} style={{ animationDelay: `${0.15 + i * 0.2}s` }}>
-          ★
-        </span>
-      ))}
-    </div>
-  );
-}
-
-const FARBEN = ['#ffcc33', '#ff6b6b', '#4ecdc4', '#5b8def', '#b57bff', '#5fd59a'];
+const FARBEN = ['var(--accent)', 'var(--fach-deutsch)', 'var(--fach-mathe)', 'var(--fach-englisch)', 'var(--fach-musik)', 'var(--warning)'];
 
 export function Konfetti() {
   const teile = useMemo(
