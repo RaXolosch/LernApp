@@ -190,7 +190,7 @@ Dateien: `src/exam/pool.ts` (Pools, Ausschluss, Gewichtung), `src/exam/generator
 - [x] Generatoren für Mathe (Zufallszahlen + Lösung)
 - [ ] Satzbanken für Deutsch/Englisch
 - [x] Builder: Abdeckung, Mischen, Ausschluss der letzten 3, Schwächen-Gewichtung
-- [ ] Seed/Kennung speichern + Ansicht alter Probearbeiten
+- [x] Seed/Kennung speichern + Ansicht alter Probearbeiten (komplette Auswertung wird gespeichert)
 - [x] Warnung, wenn ein Pool zu klein für Abwechslung ist
 
 ### Fehler-Auswertung nach der Abgabe (Bug, zuerst beheben)
@@ -213,9 +213,9 @@ Dateien: `src/exam/pool.ts` (Pools, Ausschluss, Gewichtung), `src/exam/generator
 - Die Auswertung zeigt nur die Punktzahl, aber nicht die einzelnen Aufgaben
 
 - [x] Ursache finden und beheben (eigene Antwort wurde nicht gespeichert)
-- [ ] Auswertungsseite mit eigener Antwort, richtig/falsch und Lösung
-- [ ] Toleranter Antwort-Vergleich (Normalisierung) pro Aufgabentyp
-- [ ] Fehler automatisch in den Pool der Fehler-Runde
+- [x] Auswertungsseite mit eigener Antwort, richtig/falsch und Lösung (Filter „Alle / Nur Fehler“)
+- [x] Toleranter Antwort-Vergleich (Normalisierung) pro Aufgabentyp (Zahlen im Lückentext: 0,5 = 0.5 = 1/2, Einheit darf fehlen)
+- [x] Fehler automatisch in den Pool der Fehler-Runde
 - [ ] Tests: je Aufgabentyp eine richtige und eine falsche Antwort durchspielen
 
 ## 13. Kalender für Klassenarbeiten

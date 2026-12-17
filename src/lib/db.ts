@@ -5,6 +5,7 @@ import { naechsterZustand, type KartenZustand } from './lernkartei';
 import { setzeEigeneArbeiten } from './content';
 import type { LernEintrag } from './lernzeit';
 import type { Aufgabe, Klassenarbeit, Modul } from './types';
+import type { Notenbild } from './noten';
 
 export interface Profil {
   id: number;
@@ -43,6 +44,22 @@ export interface ProbeErgebnis {
   note: number;
   /** Welche Aufgaben drankamen ("modulId/aufgabeId") – damit die nächsten Probearbeiten andere nehmen */
   aufgaben?: string[];
+  /** Für die Rückschau (ab Dezember 2026 gespeichert): Titel, Dauer, jede Aufgabe mit Antwort und Lösung */
+  titel?: string;
+  minuten?: number;
+  uebersprungen?: number;
+  zeilen?: ProbeZeile[];
+}
+
+/** Eine Aufgabe in der gespeicherten Auswertung – als fertiger Text, damit sie auch später noch so aussieht. */
+export interface ProbeZeile {
+  gruppe: string;
+  frage: string;
+  loesung: string;
+  antwort?: string;
+  richtig: boolean;
+  erklaerung?: string;
+  noten?: Notenbild;
 }
 
 /** Aufgabe, die das Kind mit „Hatten wir noch nicht“ ausgeblendet hat. */
@@ -203,8 +220,8 @@ export async function blendeEin(profilId: number, modulId: string) {
   await db.ausgeblendet.where('[profilId+modulId]').equals([profilId, modulId]).delete();
 }
 
-export async function speichereProbe(e: Omit<ProbeErgebnis, 'id'>) {
-  await db.probearbeiten.add(e as ProbeErgebnis);
+export async function speichereProbe(e: Omit<ProbeErgebnis, 'id'>): Promise<number> {
+  return (await db.probearbeiten.add(e as ProbeErgebnis)) as number;
 }
 
 /** Die letzte Probearbeit zu einem Ziel (Modul oder Klassenarbeit), falls es eine gibt. */
@@ -214,6 +231,12 @@ export async function letzteProbe(profilId: number, ziel: string): Promise<Probe
 }
 
 /** Aufgaben der letzten n Probearbeiten zu einem Ziel. */
+/** Alle gespeicherten Probearbeiten zu einem Ziel mit Rückschau, neueste zuerst. */
+export async function fruehereProben(profilId: number, ziel: string): Promise<ProbeErgebnis[]> {
+  const alle = await db.probearbeiten.where('[profilId+ziel]').equals([profilId, ziel]).sortBy('zeit');
+  return alle.filter((p) => p.zeilen && p.zeilen.length > 0).reverse();
+}
+
 export async function letzteProbenAufgaben(profilId: number, ziel: string, n = 3): Promise<Set<string>> {
   const alle = await db.probearbeiten.where('[profilId+ziel]').equals([profilId, ziel]).sortBy('zeit');
   return new Set(alle.slice(-n).flatMap((p) => p.aufgaben ?? []));

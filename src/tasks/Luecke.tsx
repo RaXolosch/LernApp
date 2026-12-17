@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Notenzeile } from '../components/Notenzeile';
 import type { LueckeAufgabe } from '../lib/types';
+import { zahlGleich } from '../lib/vergleich';
 
 type Props = { aufgabe: LueckeAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
@@ -10,13 +11,15 @@ function normal(s: string): string {
   return s.trim().toLowerCase().replace(/[’`´]/g, "'").replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
 }
 
-/** Richtig, wenn es eine Lösung ist – auch mit vorangestelltem Pronomen ("wir hatten gegessen"). */
+/** Richtig, wenn es eine Lösung ist – auch mit vorangestelltem Pronomen ("wir hatten gegessen") oder als gleicher Zahlenwert. */
 export function istLueckeRichtig(eingabe: string, loesungen: string[]): boolean {
   const e = normal(eingabe);
   if (!e) return false;
   return loesungen.some((l) => {
     const n = normal(l);
     if (e === n) return true;
+    // Zahlen: 0,5 = 0.5 = 1/2, Einheit darf fehlen
+    if (zahlGleich(eingabe, l)) return true;
     const [erstes, ...rest] = e.split(' ');
     return PRONOMEN.includes(erstes) && rest.join(' ') === n;
   });

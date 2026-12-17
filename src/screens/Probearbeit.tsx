@@ -1,21 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
-import { Konfetti } from '../components/Feier';
-import { Notenzeile } from '../components/Notenzeile';
-import { antwortenFuerModule, letzteProbenAufgaben, speichereAntwort, speichereProbe, type Profil } from '../lib/db';
+import { ProbeAuswertung } from '../components/ProbeAuswertung';
+import {
+  antwortenFuerModule,
+  fruehereProben,
+  letzteProbenAufgaben,
+  speichereAntwort,
+  speichereProbe,
+  type ProbeErgebnis,
+  type ProbeZeile,
+  type Profil,
+} from '../lib/db';
+import { datumLang, heuteIso } from '../lib/kalender';
 import { fachVars } from '../lib/faecher';
 import { fokusAktivitaet } from '../lib/fokus';
 import { ergebnisText, teileText } from '../lib/mathe/generatoren';
 import {
-  NOTEN_SCHLUESSEL,
-  NOTEN_TEXT,
   PROBE_STUFE,
   noteFuer,
-  prozentFuer,
   schwaecheJeGruppe,
   vorratReicht,
-  themenErgebnis,
   waehleProbe,
-  wackelt,
   type ProbeAufgabe,
   type ProbeGruppe,
 } from '../lib/probearbeit';
@@ -79,13 +83,19 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   // Was das Kind tatsächlich geantwortet hat – für die Rückschau bei Fehlern
   const [antworten, setAntworten] = useState<(string | undefined)[]>([]);
   const start = useRef(0);
-  const [minuten, setMinuten] = useState(0);
   const [abbrechen, setAbbrechen] = useState(false);
   const [uebersprungen, setUebersprungen] = useState(0);
+  // Fertige Auswertung (gerade abgegeben) und frühere Probearbeiten zum Ansehen
+  const [auswertung, setAuswertung] = useState<Omit<ProbeErgebnis, 'id'> | null>(null);
+  const [frueher, setFrueher] = useState<ProbeErgebnis[]>([]);
+  const [alteAnsicht, setAlteAnsicht] = useState<ProbeErgebnis | null>(null);
+
+  useEffect(() => {
+    if (phase === 'start') void fruehereProben(profil.id, ziel).then(setFrueher);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, profil.id, ziel]);
 
   const lernzeit = useLernzeit(profil.id, phase === 'laeuft' ? aufgaben[index]?.modul.id : undefined);
-  const richtig = ergebnisse.filter(Boolean).length;
-  const note = noteFuer(richtig, aufgaben.length);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -97,28 +107,47 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     void speichereAntwort(profil.id, p.modul, p.aufgabe, ok);
     fokusAktivitaet();
     const neu = [...ergebnisse, ok];
+    const neueAntworten = [...antworten, antwort];
     setErgebnisse(neu);
-    setAntworten((a) => [...a, antwort]);
+    setAntworten(neueAntworten);
     // Sofort weiter – das Ergebnis gibt es erst am Ende, wie in einer echten Arbeit
     if (index + 1 < aufgaben.length) {
       setIndex(index + 1);
       return;
     }
-    abgeben(neu, aufgaben.length);
+    abgeben(aufgaben, neu, neueAntworten, uebersprungen);
   };
 
-  const abgeben = (alle: boolean[], gesamt: number) => {
+  /** Abgeben: Auswertung mit jeder Aufgabe bauen und komplett speichern. */
+  const abgeben = (liste: ProbeAufgabe[], alle: boolean[], alleAntworten: (string | undefined)[], weg: number) => {
     const r = alle.filter(Boolean).length;
-    setMinuten(Math.max(1, Math.round((Date.now() - start.current) / 60_000)));
-    void speichereProbe({
+    const zeilen: ProbeZeile[] = liste.map((p, i) => {
+      const { frage, loesung } = rueckschau(p);
+      return {
+        gruppe: p.gruppe,
+        frage,
+        loesung,
+        antwort: alleAntworten[i],
+        richtig: !!alle[i],
+        ...(p.aufgabe.erklaerung ? { erklaerung: p.aufgabe.erklaerung } : {}),
+        ...(p.aufgabe.noten ? { noten: p.aufgabe.noten } : {}),
+      };
+    });
+    const ergebnis: Omit<ProbeErgebnis, 'id'> = {
       profilId: profil.id,
       ziel,
       zeit: Date.now(),
       richtig: r,
-      gesamt,
-      note: noteFuer(r, gesamt),
-      aufgaben: aufgaben.map((p) => `${p.modul.id}/${p.aufgabe.id}`),
-    });
+      gesamt: liste.length,
+      note: noteFuer(r, liste.length),
+      aufgaben: liste.map((p) => `${p.modul.id}/${p.aufgabe.id}`),
+      titel,
+      minuten: Math.max(1, Math.round((Date.now() - start.current) / 60_000)),
+      uebersprungen: weg,
+      zeilen,
+    };
+    setAuswertung(ergebnis);
+    void speichereProbe(ergebnis);
     setPhase('ende');
   };
 
@@ -129,7 +158,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     setUebersprungen((n) => n + 1);
     if (index < rest.length) return;
     if (rest.length === 0) onEnde();
-    else abgeben(ergebnisse, rest.length);
+    else abgeben(rest, ergebnisse, antworten, uebersprungen + 1);
   };
 
   const nochmal = () => {
@@ -140,6 +169,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     setErgebnisse([]);
     setAntworten([]);
     setUebersprungen(0);
+    setAuswertung(null);
     setPhase('start');
   };
 
@@ -152,6 +182,26 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
         <button type="button" className="knopf haupt gross" onClick={onEnde}>
           Zurück
         </button>
+      </main>
+    );
+  }
+
+  if (alteAnsicht?.zeilen) {
+    const d = new Date(alteAnsicht.zeit);
+    return (
+      <main className="seite schmal fach-thema probe-ende" style={fachVars(fach)}>
+        <header className="kopf">
+          <button type="button" className="knopf klein leise" onClick={() => setAlteAnsicht(null)}>
+            ← Zurück
+          </button>
+        </header>
+        <ProbeAuswertung
+          note={alteAnsicht.note}
+          zeilen={alteAnsicht.zeilen}
+          minuten={alteAnsicht.minuten}
+          uebersprungen={alteAnsicht.uebersprungen}
+          datum={`Probearbeit vom ${datumLang(heuteIso(alteAnsicht.zeit))}, ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} Uhr`}
+        />
       </main>
     );
   }
@@ -192,6 +242,28 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
         >
           Los geht's
         </button>
+
+        {frueher.length > 0 && (
+          <section className="probe-frueher">
+            <h2>📜 Frühere Probearbeiten</h2>
+            <ul>
+              {frueher.map((p) => (
+                <li key={p.id}>
+                  <button type="button" className="karte probe-frueher-eintrag" onClick={() => setAlteAnsicht(p)}>
+                    <span className={`probe-frueher-note note-${p.note}`}>{p.note}</span>
+                    <span className="probe-frueher-text">
+                      <strong>{datumLang(heuteIso(p.zeit))}</strong>
+                      <span>
+                        {p.richtig} von {p.gesamt} richtig
+                      </span>
+                    </span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </main>
     );
   }
@@ -246,92 +318,33 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     );
   }
 
-  const themen = themenErgebnis(aufgaben, ergebnisse);
-  const falsch = aufgaben.map((p, i) => ({ p, i })).filter(({ i }) => !ergebnisse[i]);
-  const wackelig = themen.filter(wackelt);
+  if (!auswertung?.zeilen) return null;
+  const fehler = auswertung.gesamt - auswertung.richtig;
 
   return (
     <main className="seite schmal fach-thema probe-ende" style={fachVars(fach)}>
-      {note <= 2 && <Konfetti />}
-      <div className={`note-kreis note-${note}`} aria-label={`Note ${note}`}>
-        <span className="note-wort">Note</span>
-        <span className="note-zahl">{note}</span>
-      </div>
-      <h1>
-        {richtig} von {aufgaben.length} richtig
-      </h1>
-      <p className="ergebnis-text">
-        {prozentFuer(richtig, aufgaben.length)} % · in {minuten} {minuten === 1 ? 'Minute' : 'Minuten'}
-      </p>
-      <p className="probe-noten-text">{NOTEN_TEXT[note]}</p>
-      {uebersprungen > 0 && (
-        <p className="probe-hinweis">
-          ⏭ {uebersprungen === 1 ? '1 Aufgabe' : `${uebersprungen} Aufgaben`} übersprungen („Hatten wir noch nicht“) – zählt nicht zur Note.
-        </p>
-      )}
-
-      <section className="karte probe-themen">
-        <h2>{wackelig.length > 0 ? '🎯 Das wackelt noch' : '✅ Alle Themen sitzen'}</h2>
-        <ul>
-          {themen.map((t) => (
-            <li key={t.titel} className={wackelt(t) ? 'wackelt' : 'sitzt'}>
-              <span>{t.titel}</span>
-              <span className="probe-thema-zahl">
-                {t.richtig}/{t.gesamt} {wackelt(t) ? '⚠️' : '✓'}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {falsch.length > 0 && (
-        <section className="probe-falsch">
-          <h2>Deine Fehler</h2>
-          {falsch.map(({ p, i }) => {
-            const r = rueckschau(p);
-            return (
-              <article key={i} className="karte probe-falsch-karte">
-                <p className="probe-falsch-thema">
-                  Aufgabe {i + 1} · {p.gruppe}
-                </p>
-                {p.aufgabe.noten && <Notenzeile bild={p.aufgabe.noten} klein />}
-                <p className="probe-falsch-frage">{r.frage}</p>
-                {antworten[i] && (
-                  <p className="probe-falsch-deine">
-                    <span className="probe-falsch-label">Deine Antwort:</span> ✗ <strong>{antworten[i]}</strong>
-                  </p>
-                )}
-                {r.loesung && (
-                  <p className="probe-falsch-loesung">
-                    <span className="probe-falsch-label">Richtig wäre:</span> ✓ <strong>{r.loesung}</strong>
-                  </p>
-                )}
-                {p.aufgabe.erklaerung && <p className="probe-falsch-erklaerung">{p.aufgabe.erklaerung}</p>}
-              </article>
-            );
-          })}
-          <p className="probe-hinweis">Alle falschen Aufgaben stehen jetzt auch im 📕 Fehlerheft.</p>
-        </section>
-      )}
-
-      <div className="knopf-reihe probe-knoepfe">
-        {onFehlerheft && falsch.length > 0 && (
-          <button type="button" className="knopf haupt gross" onClick={onFehlerheft}>
-            📕 Fehler üben
+      <ProbeAuswertung
+        note={auswertung.note}
+        zeilen={auswertung.zeilen}
+        minuten={auswertung.minuten}
+        uebersprungen={auswertung.uebersprungen}
+        feiern
+        fehlerHinweis="Alle falschen Aufgaben stehen jetzt auch im 📕 Fehlerheft."
+      >
+        <div className="knopf-reihe probe-knoepfe">
+          {onFehlerheft && fehler > 0 && (
+            <button type="button" className="knopf haupt gross" onClick={onFehlerheft}>
+              📕 Fehler üben
+            </button>
+          )}
+          <button type="button" className={'knopf gross' + (onFehlerheft && fehler > 0 ? '' : ' haupt')} onClick={nochmal}>
+            Neue Probearbeit
           </button>
-        )}
-        <button type="button" className={'knopf gross' + (onFehlerheft && falsch.length > 0 ? '' : ' haupt')} onClick={nochmal}>
-          Neue Probearbeit
-        </button>
-        <button type="button" className="knopf gross" onClick={onEnde}>
-          Fertig
-        </button>
-      </div>
-
-      <p className="probe-schluessel">
-        Notenschlüssel: {NOTEN_SCHLUESSEL.slice(0, 5).map(([ab, n]) => `${n} ab ${ab} %`).join(' · ')} · darunter 6. Deine
-        Lehrkraft rechnet vielleicht etwas anders.
-      </p>
+          <button type="button" className="knopf gross" onClick={onEnde}>
+            Fertig
+          </button>
+        </div>
+      </ProbeAuswertung>
     </main>
   );
 }

@@ -773,3 +773,30 @@ button { font: inherit; color: inherit; }
 .stat-tabelle td:not(:first-child), .stat-tabelle th:not(:first-child) { text-align: right; white-space: nowrap; }
 @media (max-width: 520px) { .stat-kacheln { grid-template-columns: 1fr; } }
 .spick-geuebt { margin: 0.3rem 0 0; font-weight: 650; }
+
+/* Probearbeit: Auswertung mit Filter, frühere Probearbeiten */
+.probe-liste-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.8rem; }
+.probe-liste-kopf h2 { margin: 0; }
+.probe-filter { display: flex; gap: 0.4rem; }
+.probe-filter .knopf { min-height: 48px; }
+.probe-falsch-karte { border-left: 6px solid var(--rand); }
+.probe-falsch-karte.ist-richtig { border-left-color: var(--gruen); }
+.probe-falsch-karte.ist-falsch { border-left-color: var(--rot); }
+.probe-zeichen { font-weight: 800; }
+.ist-richtig .probe-zeichen { color: var(--gruen); }
+.ist-falsch .probe-zeichen { color: var(--rot); }
+.probe-datum { color: var(--text-leise); margin: 0 0 0.5rem; }
+.probe-frueher { margin-top: 2rem; text-align: left; }
+.probe-frueher ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.probe-frueher-eintrag {
+  width: 100%; display: flex; align-items: center; gap: 0.9rem; min-height: 56px; text-align: left;
+  font: inherit; color: var(--text); cursor: pointer; border: 1px solid var(--rand);
+}
+.probe-frueher-text { flex: 1; display: flex; flex-direction: column; gap: 0.1rem; }
+.probe-frueher-text span { color: var(--text-leise); font-size: 0.9rem; }
+.probe-frueher-note {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 800; font-size: 1.2rem; background: var(--akzent); color: #fff;
+}
+.probe-frueher-note.note-1, .probe-frueher-note.note-2 { background: var(--gruen); }
+.probe-frueher-note.note-5, .probe-frueher-note.note-6 { background: var(--orange); }
