@@ -8,6 +8,16 @@ export type Neuigkeit = { version: string; datum: string; punkte: string[] };
 
 export const NEUIGKEITEN: Neuigkeit[] = [
   {
+    version: '1.3.0',
+    datum: '2026-12-17',
+    punkte: [
+      '🎒 Abend-Check: Ab 16 Uhr fragt die Startseite „Was brauchst du morgen?“. Hak ab, was im Ranzen ist – mit eigener Serie und zwei neuen Abzeichen. Unter „Liste ändern“ legst du fest, was du pro Fach einpackst.',
+      '📷 Lernzettel: Fotografiere Arbeitsblätter oder Hefteinträge und schick sie weiter. Daraus wird ein eigenes Modul, das du hier einliest.',
+      '⏸️ Der Fokus-Timer schlägt jetzt nach 15 Minuten eine kurze Pause vor.',
+      '📚 Neue Themen für Klasse 6 in vielen Fächern.',
+    ],
+  },
+  {
     version: '1.2.0',
     datum: '2026-12-17',
     punkte: [
