@@ -13,7 +13,7 @@ Stand 17.12.2026. ✅ erledigt · ◐ teilweise · ⏳ offen. Diese Datei und da
 1. ✅ **Bugs:** Fehler-Auswertung der Probearbeit (Abschnitt 12) und abgelaufene Klassenarbeiten (Abschnitt 21)
 2. ⏳ **Alle Fächer stabil** – vorhandene Module fehlerfrei, Standard-Aufgabenpool nach Lehrplan (Abschnitt 15), Stand aus dem Schulportal (Abschnitt 18)
 3. ✅ **Lernzeit-Messung** (Abschnitt 11)
-4. ⏳ **Tipp-System** (Abschnitt 20)
+4. ◐ **Tipp-System** (Abschnitt 20) – zwei Tipps + Lösung mit Wartezeit live seit 1.2.0; gekaufte Tipps erst mit dem Belohnungssystem
 5. ◐ **Probearbeiten jedes Mal anders** (Abschnitt 12) – offen: Markdown-Tests in Pools, Satzbanken, Tests
 6. ◐ **Kalender für Klassenarbeiten** (Abschnitt 13) – offen: Foto-Frage beim Anlegen (kommt mit Abschnitt 16)
 7. ✅ **Eltern-Bereich mit PIN** (Abschnitt 22)
@@ -27,7 +27,7 @@ Stand 17.12.2026. ✅ erledigt · ◐ teilweise · ⏳ offen. Diese Datei und da
 
 **Phase C – Design**
 
-12. ⏳ **Design C umsetzen** (Abschnitt 17) – Design-System und 15 Seitenvorlagen liegen bereit
+12. ✅ **Design C umsetzen** (Abschnitt 17) – live seit 1.2.0 (17.12.2026); offen nur noch iPad-Durchsicht und die Zusatzfunktionen aus den Vorlagen
 
 **Phase D – ganz zum Schluss**
 

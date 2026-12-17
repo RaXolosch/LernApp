@@ -1,7 +1,7 @@
 // Fokus-Timer: nach einer Lernzeit gibt es eine kurze Pause.
 // Die Lernzeit bis zur Pause ist im Eltern-Bereich einstellbar (0 = keine Pausen).
 export const FOKUS = {
-  lernMinuten: 10,
+  lernMinuten: 15,
   pauseMinuten: 2,
   /** Wer so lange nichts beantwortet hat, hatte schon eine Pause – die Lernzeit beginnt neu. */
   ruheMinuten: 5,

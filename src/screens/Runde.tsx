@@ -75,7 +75,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   const [karten, setKarten] = useState<Map<string, Karte>>(new Map());
   const [pause, setPause] = useState(false);
 
-  // Fokus-Timer (Pause nach 10 Minuten): läuft ab Rundenstart.
+  // Fokus-Timer (Pause nach 15 Minuten, einstellbar): läuft ab Rundenstart.
   useEffect(() => {
     fokusAktivitaet();
   }, []);
