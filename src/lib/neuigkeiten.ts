@@ -8,6 +8,15 @@ export type Neuigkeit = { version: string; datum: string; punkte: string[] };
 
 export const NEUIGKEITEN: Neuigkeit[] = [
   {
+    version: '1.2.0',
+    datum: '2026-12-18',
+    punkte: [
+      '🎯 Tagesziel: Wie viele Minuten willst du jeden Tag üben? Die Startseite zeigt, wie weit du heute bist.',
+      '🔥 Serie: Jeder Tag mit geschafftem Tagesziel zählt. Einen Tag pro Woche darfst du aussetzen.',
+      '🏅 Abzeichen für echtes Können – zum Beispiel wenn Regeln sitzen oder die Probearbeit richtig gut war.',
+    ],
+  },
+  {
     version: '1.1.0',
     datum: '2026-12-17',
     punkte: [

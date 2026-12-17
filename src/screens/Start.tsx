@@ -12,6 +12,8 @@ import { noteFehlt, spickzettelSichtbar, tageBis, wannText } from '../lib/klasse
 import { countdownSichtbar, heuteErledigt, heutigerFokus, kartenSchluessel, type KartenAlle } from '../lib/tagesplan';
 import type { Modul } from '../lib/types';
 import { NEUIGKEITEN, VERSION, neuigkeitGesehen, ungeseheneNeuigkeit } from '../lib/neuigkeiten';
+import { useBelohnung } from '../lib/useBelohnung';
+import { NeueAbzeichen, TageszielKarte } from '../components/Belohnung';
 
 
 type Props = {
@@ -24,6 +26,7 @@ type Props = {
   onKalender: () => void;
   onStatistik: () => void;
   onNoten: () => void;
+  onAbzeichen: () => void;
   onSicherung: () => void;
   onProfilAendern: (p: Profil) => void;
   onProfilWechsel: () => void;
@@ -37,13 +40,14 @@ function gruss(): string {
   return 'Guten Abend';
 }
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onSicherung, onProfilAendern, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onSicherung, onProfilAendern, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
   const [zuletzt, setZuletzt] = useState<string | null>(null);
   const [thema, setThema] = useState<ThemaWahl>(leseThemaWahl);
   const [neu, setNeu] = useState(ungeseheneNeuigkeit);
   const [alleNeuigkeiten, setAlleNeuigkeiten] = useState(false);
+  const { belohnung, gesehen } = useBelohnung(profil);
 
   const themaWechseln = () => {
     const naechstes = THEMA_REIHE[(THEMA_REIHE.indexOf(thema) + 1) % THEMA_REIHE.length];
@@ -111,6 +115,9 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           >
             🎓 Noten{notenFehlen > 0 && <span className="zaehler-marke">{notenFehlen}</span>}
           </button>
+          <button type="button" className="knopf klein leise" onClick={onAbzeichen}>
+            🏅 Abzeichen
+          </button>
           <button type="button" className="knopf klein leise" onClick={onProfilWechsel}>
             Profil wechseln
           </button>
@@ -155,6 +162,10 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           </button>
         </section>
       )}
+
+      {belohnung && belohnung.neue.length > 0 && <NeueAbzeichen neue={belohnung.neue} onOk={gesehen} onAnsehen={onAbzeichen} />}
+
+      {belohnung && <TageszielKarte b={belohnung} onAbzeichen={onAbzeichen} />}
 
       {spickzettel.map((a) => (
         <button

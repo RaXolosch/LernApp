@@ -858,3 +858,40 @@ button { font: inherit; color: inherit; }
 .profil-bearbeiten { align-self: center; }
 .profil-loeschen { margin: 1.4rem 0 0; text-align: center; }
 .profil-loeschen-frage { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--rand); }
+
+/* ---------- Belohnung: Tagesziel, Serie, Abzeichen ---------- */
+.tagesziel-karte { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.tagesziel-teil { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.tagesziel-label { font-weight: 700; }
+.tagesziel-balken { height: 14px; border-radius: 999px; background: var(--rand); overflow: hidden; }
+.tagesziel-balken > span { display: block; height: 100%; border-radius: 999px; background: var(--orange); transition: width 0.4s ease; }
+.tagesziel-balken.voll > span { background: var(--gruen); }
+.tagesziel-text { color: var(--text-leise); font-size: 0.95rem; }
+.serie-teil {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 88px; min-height: 72px; padding: 0.4rem 0.6rem; border-radius: 14px;
+  border: 1px solid var(--rand); background: var(--orange-hell); color: inherit; font: inherit; cursor: pointer;
+}
+.serie-flamme { font-size: 1.5rem; filter: grayscale(1); opacity: 0.5; }
+.serie-flamme.an { filter: none; opacity: 1; }
+.serie-zahl { font-size: 1.4rem; font-weight: 800; line-height: 1.1; }
+.serie-text { font-size: 0.8rem; color: var(--text-leise); }
+.tagesziel-geschafft { font-weight: 700; color: var(--gruen); }
+
+.abzeichen-neu { border-left-color: var(--orange); }
+.abzeichen-neu-liste { list-style: none; padding: 0 !important; }
+.abzeichen-neu-liste li { display: flex; align-items: center; gap: 0.7rem; margin: 0.5rem 0; }
+.abzeichen-neu-icon { font-size: 2rem; animation: abzeichen-pop 0.6s ease both; }
+@keyframes abzeichen-pop { 0% { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
+
+.abzeichen-raster { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.7rem; }
+.abzeichen { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.3rem; margin: 0; opacity: 0.6; }
+.abzeichen.erreicht { opacity: 1; border-color: var(--orange); background: var(--orange-hell); }
+.abzeichen-icon { font-size: 2.2rem; }
+.abzeichen-titel { font-weight: 700; }
+.abzeichen-text { font-size: 0.85rem; color: var(--text-leise); }
+
+@media (max-width: 500px) {
+  .tagesziel-karte { gap: 0.6rem; }
+  .serie-teil { min-width: 72px; }
+}

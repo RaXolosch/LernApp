@@ -10,6 +10,8 @@ import { fokusAktivitaet, fokusLesen, istPauseFaellig, pauseGemacht } from '../l
 import { naechsterZustand, waehleAufgaben, waehleFehlerheft } from '../lib/lernkartei';
 import { uhrText } from '../lib/lernzeit';
 import { useLernzeit } from '../lib/useLernzeit';
+import { tagesziel } from '../lib/belohnung';
+import { tagIso } from '../lib/lernzeit';
 import { stufeAusFach } from '../lib/mathe/generatoren';
 import { tageBis } from '../lib/klassenarbeit';
 import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, planeTagesrunde, planeThemenrunde, type PlanAufgabe } from '../lib/tagesplan';
@@ -217,6 +219,9 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
 
   if (fertig) {
     const sterne = sterneFuer(richtigZahl, aufgaben.length);
+    const zielMs = tagesziel(profil, tagIso(Date.now())) * 60_000;
+    const zielJetzt = lernzeit.heuteMs >= zielMs && lernzeit.heuteMs - lernzeit.rundeMs < zielMs;
+    const zielRest = Math.ceil((zielMs - lernzeit.heuteMs) / 60_000);
     const text = ['Nicht aufgeben – beim nächsten Mal klappt es besser!', 'Guter Anfang! Übung macht den Meister.', 'Richtig gut – fast alles geschafft!', 'Fehlerfrei – stark!'][sterne];
     return (
       <main className="seite schmal mitte fach-thema ergebnis" style={fachVars(fach)}>
@@ -230,6 +235,15 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
           <p className="tagesplan-geschafft">
             📅 Tagesplan für heute geschafft! Die Arbeit ist {countdownText(tageBis(quelle.arbeit.datum, Date.now()))}.
           </p>
+        )}
+        {zielJetzt ? (
+          <p className="tagesziel-geschafft">🎯 Tagesziel für heute geschafft!</p>
+        ) : (
+          zielRest > 0 && (
+            <p className="feld-hinweis">
+              🎯 Noch {zielRest} {zielRest === 1 ? 'Minute' : 'Minuten'} bis zum Tagesziel.
+            </p>
+          )
         )}
         <div className="punkte-reihe gross" aria-hidden="true">
           {aufgaben.map((_, i) => (

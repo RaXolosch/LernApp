@@ -50,6 +50,8 @@ Pflichtfelder: `id` (eindeutig, z. B. `deutsch-kommasetzung`), `fach`, `titel`, 
 
 **Profile** haben Spitzname, Avatar, Klasse, Schulform und Bundesland (`src/lib/profil.ts`). Jedes Profil sieht nur Module mit seiner `klasse` (`sichtbareModule()` in content.ts). Schulform und Bundesland werden erfasst, filtern aber noch nichts.
 
+**Belohnung (schlanke Version)** – Logik in `src/lib/belohnung.ts`, Laden in `useBelohnung.ts`: Tagesziel = Minuten aktiver Lernzeit (pro Profil `tageszielVerlauf`, ein neues Ziel gilt erst ab dem Tag der Änderung), Serie mit einem freien Tag pro Woche, Abzeichen nur für Können (Regeln „sitzt“, Themen ≥ 90 %, Probearbeit-/Klassenarbeitsnoten, Serie). Erreichte Abzeichen bleiben (localStorage `lernapp.abzeichen.<profilId>`, ist in der Sicherung). Keine Münzen, kein Shop, keine echten Belohnungen.
+
 ## Phasen
 
 1. Gerüst, PWA, Profile, Modul-Lader, Typen `komma`/`auswahl`/`richtigfalsch`, Merkzettel, Hosting

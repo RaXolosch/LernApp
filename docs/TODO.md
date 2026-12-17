@@ -11,7 +11,7 @@ Alles, was in der Lern-App noch umgesetzt wird. Claude Code arbeitet die Punkte 
 3. **Lernzeit-Messung** (Abschnitt 11)
 4. **Probearbeiten jedes Mal anders** (Abschnitt 12)
 5. **Kalender für Klassenarbeiten** (Abschnitt 13)
-6. **Belohnungssystem** (Abschnitte 1–10)
+6. **Belohnungssystem** (Abschnitte 1–10) – schlanke Version ist fertig (1.2.0): Tagesziel, Serie mit freiem Tag, Abzeichen für Können. Münzen/Shop/echte Belohnungen erst, wenn sich das bewährt.
 7. **Sammelkarten** als Bonus (Abschnitt 14)
 8. **Fotofunktion: Lernzettel fotografieren → Aufgaben** (Abschnitt 16) – Platz in der Reihenfolge noch offen
 9. **Neues Design der Startseite** (Abschnitt 17) – bewusst zuletzt
@@ -348,6 +348,6 @@ Ideen aus dem Entwurf:
 - Kachel „Lernzeit“ mit heute, Wochenbalken und Wochensumme
 - Fächer als Kacheln mit Anzahl Module und Fortschrittsbalken, dazu Kachel „Lernzettel fotografieren“
 
-- [ ] Variante auswählen
+- [x] Variante auswählen: **C – Dunkel & Gaming** (dunkler Grund, Orange als Akzent, Schrift Oxanium für Überschriften, Inter für Text; Entscheidung 17.12.2026)
 - [ ] Stundenplan in der App (pro Profil, ohne Schul- und Lehrkraft-Namen)
 - [ ] Startseite nach Entwurf umbauen (iPad hoch und quer, Hell/Dunkel)

@@ -8,12 +8,15 @@ import type { LernEintrag } from './lernzeit';
 import type { Aufgabe, Klassenarbeit, Modul } from './types';
 import type { Notenbild } from './noten';
 import { baueSicherung, type Sicherung } from './sicherung';
+import type { AbzeichenStand, ZielAenderung } from './belohnung';
 
 export interface Profil extends SchulAngaben {
   id: number;
   name: string;
   avatar: string;
   erstellt: number;
+  /** Tagesziel in Minuten aktiver Lernzeit, mit Datum ab wann (fehlt = Standard) */
+  tageszielVerlauf?: ZielAenderung[];
 }
 
 export interface Antwort {
@@ -229,10 +232,30 @@ export async function loescheProfil(profilId: number) {
   const weg: string[] = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k?.startsWith(`lernapp.tagesplan.${profilId}.`)) weg.push(k);
+    if (k?.startsWith(`lernapp.tagesplan.${profilId}.`) || k === abzeichenKey(profilId)) weg.push(k);
   }
   for (const k of weg) localStorage.removeItem(k);
   if (aktivesProfilId() === profilId) setzeAktivesProfil(null);
+}
+
+// ---------- Belohnung ----------
+
+const abzeichenKey = (profilId: number) => `lernapp.abzeichen.${profilId}`;
+
+export function leseAbzeichen(profilId: number): AbzeichenStand {
+  try {
+    return JSON.parse(localStorage.getItem(abzeichenKey(profilId)) ?? '{}') as AbzeichenStand;
+  } catch {
+    return {};
+  }
+}
+
+export function speichereAbzeichen(profilId: number, stand: AbzeichenStand) {
+  localStorage.setItem(abzeichenKey(profilId), JSON.stringify(stand));
+}
+
+export async function probeNoten(profilId: number): Promise<number[]> {
+  return (await db.probearbeiten.where('profilId').equals(profilId).toArray()).map((p) => p.note);
 }
 
 export async function speichereLernzeit(zeile: LernZeile) {
