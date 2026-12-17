@@ -958,3 +958,14 @@ button { font: inherit; color: inherit; }
 .morgen-vorschlag .vorschlag-text { flex: 1; display: flex; flex-direction: column; }
 .morgen-vorschlag .vorschlag-info { font-size: 0.85rem; color: var(--text-leise); }
 .morgen-vorschlag .vorschlag-play { font-size: 1.2rem; color: var(--akzent); }
+
+/* ---------- Tipps ---------- */
+.ueberspringen-zeile { flex-wrap: wrap; gap: 0.6rem; }
+.tipp-knopf { background: var(--orange-hell); border-color: var(--orange); }
+.tipp-box { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 14px; border: 2px dashed var(--orange); background: var(--orange-hell); }
+.tipp-text { margin: 0.3rem 0; }
+.loesung-text { white-space: pre-line; font-weight: 700; font-size: 1.1rem; margin: 0.2rem 0 0.4rem; }
+.aufgabe-rahmen.gesperrt { opacity: 0.55; }
+.punkt.halb { background: var(--orange); }
+.feedback.halb { border-color: var(--orange); background: var(--orange-hell); }
+.feedback.halb .feedback-titel { color: var(--orange); }

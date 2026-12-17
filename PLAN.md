@@ -55,6 +55,8 @@ Jedes Thema ist eine eigene JSON-Datei unter `src/content/<fach>/<thema>.json`. 
 
 Jede Aufgabe hat eine kurze Erklärung, die nach dem Antworten erscheint. Lösungen sieht er erst, nachdem er geantwortet hat.
 
+**Tipps:** In Übungsrunden (nicht in der Probearbeit) gibt es bei jeder Aufgabe außer Karteikarten einen Tipp-Knopf: Tipp 1 (Regel-Hinweis), Tipp 2 (halbe Lösung bzw. erster Rechenschritt), dann „Lösung zeigen“. Optional im Modul: `"tipps": ["Hinweis", "halbe Lösung"]`; sonst erzeugt die App die Tipps. Mit Tipp zählt die Aufgabe halb und rückt in der Lernkartei nicht vor, mit gezeigter Lösung zählt sie als nicht gewusst.
+
 ## Lernlogik
 
 - **Kurze Runden:** 10 Aufgaben oder rund 10 Minuten.

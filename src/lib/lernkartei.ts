@@ -18,7 +18,14 @@ export function tagesbeginn(t: number): number {
   return d.getTime();
 }
 
-export function naechsterZustand(alt: KartenZustand | undefined, richtig: boolean, jetzt: number): KartenZustand {
+/** mitTipp: richtig, aber mit Hilfe – die Karte bleibt in ihrem Fach (kein Aufstieg, kein Absturz) und kommt bald wieder. */
+export function naechsterZustand(alt: KartenZustand | undefined, richtig: boolean, jetzt: number, mitTipp = false): KartenZustand {
+  if (richtig && mitTipp) {
+    const fach = Math.max(1, alt?.fach ?? 1);
+    const d = new Date(tagesbeginn(jetzt));
+    d.setDate(d.getDate() + Math.min(1, INTERVALL_TAGE[fach]));
+    return { fach, faellig: d.getTime(), richtigInFolge: alt?.richtigInFolge ?? 0, imFehlerheft: alt?.imFehlerheft ?? 0 };
+  }
   const fach = richtig ? Math.min(5, (alt?.fach ?? 1) + 1) : 1;
   const richtigInFolge = richtig ? (alt?.richtigInFolge ?? 0) + 1 : 0;
   let imFehlerheft: 0 | 1 = alt?.imFehlerheft ?? 0;

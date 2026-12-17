@@ -31,6 +31,14 @@ test('Schwierige Regeln: genug Antworten, unter 80 %, schlechteste zuerst', () =
   );
 });
 
+test('Mit Tipp oder Lösung zählt nicht als richtig, wird aber gezählt', () => {
+  const liste = [a('m1', 'r', true), { ...a('m1', 'r', true), tipp: 1 }, { ...a('m1', 'r', false), tipp: 3 }, a('m1', 'r', false)];
+  assert.deepEqual(quoteProFach(liste, () => 'Deutsch').get('Deutsch'), { richtig: 1, gesamt: 4 });
+  const [r] = schwierigeRegeln(liste);
+  assert.equal(r.richtig, 1);
+  assert.equal(r.tipps, 2);
+});
+
 test('Letzte Tage: über den Monatswechsel, fehlende Tage mit 0', () => {
   const tage = letzteTage(new Map([['2026-11-30', 600_000]]), '2026-12-02', 4);
   assert.deepEqual(tage, [

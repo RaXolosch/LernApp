@@ -65,6 +65,11 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
       else if (aufgabenIds.has(a.id)) f(`${wo}: id kommt doppelt vor.`);
       else aufgabenIds.add(a.id);
       if (a.typ !== 'karteikarte' && a.typ !== 'generator' && !istText(a.erklaerung)) f(`${wo}: Feld "erklaerung" fehlt.`);
+      if (a.tipps !== undefined) {
+        if (a.typ === 'karteikarte') f(`${wo}: Karteikarten haben keine Tipps.`);
+        else if (!Array.isArray(a.tipps) || a.tipps.length < 1 || a.tipps.length > 2 || !a.tipps.every((t) => istText(t) && String(t).length <= 200))
+          f(`${wo}: "tipps" muss eine Liste mit 1–2 Texten (je höchstens 200 Zeichen) sein.`);
+      }
       if (a.noten !== undefined) {
         if (!['auswahl', 'richtigfalsch', 'luecke'].includes(String(a.typ))) f(`${wo}: "noten" geht nur bei auswahl, richtigfalsch und luecke.`);
         const nf = pruefeNotenbild(a.noten);

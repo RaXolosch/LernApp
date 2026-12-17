@@ -6,15 +6,32 @@ Alles, was in der Lern-App noch umgesetzt wird. Claude Code arbeitet die Punkte 
 
 ## Reihenfolge
 
-1. **Bug: Fehler-Auswertung der Probearbeit** (Abschnitt 12, Unterpunkt)
-2. **Alle Fächer stabil** – vorhandene Module fertig und fehlerfrei, plus Standard-Aufgabenpool pro Fach nach Lehrplan (Abschnitt 15)
-3. **Lernzeit-Messung** (Abschnitt 11)
-4. **Probearbeiten jedes Mal anders** (Abschnitt 12)
-5. **Kalender für Klassenarbeiten** (Abschnitt 13)
-6. **Belohnungssystem** (Abschnitte 1–10) – schlanke Version ist fertig (1.2.0): Tagesziel, Serie mit freiem Tag, Abzeichen für Können. Münzen/Shop/echte Belohnungen erst, wenn sich das bewährt.
-7. **Sammelkarten** als Bonus (Abschnitt 14)
-8. **Fotofunktion: Lernzettel fotografieren → Aufgaben** (Abschnitt 16) – Platz in der Reihenfolge noch offen
-9. **Neues Design der Startseite** (Abschnitt 17) – bewusst zuletzt
+Stand 17.12.2026. ✅ erledigt · ◐ teilweise · ⏳ offen. Diese Datei und das Claude-Dokument „Lern-App – To-do“ haben denselben Inhalt; diese Datei ist die gültige Fassung für Claude Code.
+
+**Phase A – stabil laufen**
+
+1. ✅ **Bugs:** Fehler-Auswertung der Probearbeit (Abschnitt 12) und abgelaufene Klassenarbeiten (Abschnitt 21)
+2. ⏳ **Alle Fächer stabil** – vorhandene Module fehlerfrei, Standard-Aufgabenpool nach Lehrplan (Abschnitt 15), Stand aus dem Schulportal (Abschnitt 18)
+3. ✅ **Lernzeit-Messung** (Abschnitt 11)
+4. ⏳ **Tipp-System** (Abschnitt 20)
+5. ◐ **Probearbeiten jedes Mal anders** (Abschnitt 12) – offen: Markdown-Tests in Pools, Satzbanken, Tests
+6. ◐ **Kalender für Klassenarbeiten** (Abschnitt 13) – offen: Foto-Frage beim Anlegen (kommt mit Abschnitt 16)
+7. ✅ **Eltern-Bereich mit PIN** (Abschnitt 22)
+
+**Phase B – Alltag erleichtern**
+
+8. ✅ **Stundenplan in der App** (Abschnitt 17, Unterpunkt)
+9. ⏳ **Schulportal-Sync** (Abschnitt 19)
+10. ⏳ **Fotofunktion: Lernzettel fotografieren → Aufgaben** (Abschnitt 16)
+
+**Phase C – Design**
+
+11. ⏳ **Design C umsetzen** (Abschnitt 17) – Design-System und 15 Seitenvorlagen liegen bereit
+
+**Phase D – ganz zum Schluss**
+
+12. ◐ **Belohnungssystem** (Abschnitte 1–10) – schlanke Version fertig (1.2.0): Tagesziel, Serie mit freiem Tag, Abzeichen. Münzen, Shop, echte Belohnungen und gekaufte Tipps (Abschnitt 20) erst, wenn sich das bewährt.
+13. ⏳ **Sammelkarten** als Bonus (Abschnitt 14)
 
 ## Grundidee Belohnungssystem
 
@@ -324,6 +341,10 @@ Jedes Fach bekommt einen Grundstock an Fragen und Aufgaben, der den Stoff der 7.
 
 **Im Kalender:** Nach dem Eintragen einer neuen Arbeit fragt die App: „Möchtest du gleich ein Foto von den Lerninhalten machen?“ → Ja: Kamera auf, das erzeugte Modul wird automatisch als Thema an die Arbeit gehängt (Spickzettel, Tagesplan, Probearbeit). Nein: wie bisher Themen ankreuzen.
 
+**Ohne Netz:** Hinweis „Kein Netz – Foto später nochmal machen“; das Foto wird nicht heimlich zwischengespeichert.
+
+**Optional:** Das Original-Foto zusätzlich privat für die Eltern ablegen (z. B. Supabase-Speicher; das iPad darf nur hochladen, nicht lesen oder löschen). Offene Frage an die Eltern: Soll das Kind seine Fotos in der App wieder ansehen dürfen (nur lesen)?
+
 **Ohne Internet-Dienst (Zwischenlösung, geht schon jetzt):** Fotos auf dem Rechner in `material/` ablegen, Claude Code baut daraus das Modul.
 
 - [ ] Kosten und Anbieter-Konto klären, Monats-Limit festlegen
@@ -348,9 +369,87 @@ Ideen aus dem Entwurf:
 - Kachel „Lernzeit“ mit heute, Wochenbalken und Wochensumme
 - Fächer als Kacheln mit Anzahl Module und Fortschrittsbalken, dazu Kachel „Lernzettel fotografieren“
 
+**Vorgehen:** erst Design-System als Tokens einbauen, dann Seite für Seite umbauen (Startseite → Modulseite → Runde → Auswertung → Kalender → Statistik → Spickzettel → Probearbeit → Eltern-Bereich), nach jeder Seite auf dem iPad hoch und quer testen. Optional mit dem Claude-Code-Plugin „Frontend Design“ (`/plugin install frontend-design@claude-plugins-official`), das sich an das Design-System halten muss.
+
+**Grundsätze:** Tippflächen mind. 44 px, wenig Text pro Bildschirm, klare Rückmeldung bei richtig/falsch, Animationen sparsam und mit „Bewegung reduzieren“, alles auch hochkant nutzbar. Kalender, Hell/Dunkel, Statistik, Spickzettel, Kamera und Eltern-Schloss als feste, gut sichtbare Button-Leiste auf jeder Seite.
+
+**Alle Design-Unterlagen liegen im Projekt unter `docs/design/`** (zuerst `docs/design/README.md` lesen): Design-System mit Regeln und Tokens, App-Icon und 13 Seitenvorlagen als Bild und HTML. Die claude.ai-Links unten sind nur für die Eltern sichtbar.
+
 - [x] Variante auswählen: **C – Dunkel & Gaming** (dunkler Grund, Orange als Akzent, Schrift Oxanium für Überschriften, Inter für Text; Entscheidung 17.12.2026)
 - [ ] Design-System übernehmen: Claude-Artefakt „Lern-App Design-System (C – Dunkel)“ (https://claude.ai/artifact/Cs8cwwB5oo6P8nfvdWvCLR) – Farben Dunkel/Hell, Schrift Oxanium + Inter, Buttons mit Zuständen, Verlauf/Leuchten-Regeln, Animationen, App-Icon. Tokens als CSS-Variablen in `src/styles/tokens.css`, Fachfarben in `src/lib/faecher.ts` darauf umstellen
 - [ ] Vorlagen für die anderen Seiten im selben Artefakt: „C – Übungsrunde mit Tipp“, „C – Übungsrunde: falsche Antwort“, „C – Runde geschafft“, „C – Kalender“, „C – Statistik“, „C – Modulseite“, „C – Spickzettel“, „C – Probearbeit“, „C – Eltern-PIN“, „C – Eltern-Bereich“, „C – Startseite hell“ (Hell-Variante), „C – Startseite hochkant“ (iPad hochkant)
 - [ ] Vorlage für die Startseite: Artboard „C verfeinert (gewählt)“ im Artefakt „Lern-App – Startseite Entwürfe“; App-Icon aus dem Artboard „App-Icon“ als PNG 180/192/512 px
 - [x] Stundenplan in der App (pro Profil, ohne Schul- und Lehrkraft-Namen) – Karte „Morgen hast du …“ mit Übungsvorschlägen
 - [ ] Startseite nach Entwurf umbauen (iPad hoch und quer, Hell/Dunkel)
+
+## 18. Stand aus Schulportal und Stundenplan (15.12.2026)
+
+Stundenplan und aktuelle Themen liegen im Projekt: `material/stundenplan.json` und `material/schulportal/aktuelle-themen.json`. Belegt: Spanisch, evangelische Religion, AG Streitschlichter.
+
+- [ ] Englisch-Schülerbuch Lighthouse 3 fotografieren – Class Test steht an
+- [ ] Deutsch-Arbeit „Verben konjugieren“: Modul `zeitformen.json` prüfen und gezielt erweitern (starke Verben, Präteritum)
+- [ ] Religion: Arbeitsblätter zur Kirchengeschichte (Ost-/Westkirche, Kreuzzüge, Inquisition) fotografieren – nicht im Kursbuch
+- [ ] Wahlpflichtkurs Mi 7.–8. Stunde klären
+- [ ] Buchfotos für Physik, PoWi, Kunst, Arbeitslehre (falls dort Arbeiten/Tests geschrieben werden)
+- [ ] Aktuelle Themen regelmäßig aus dem Schulportal nachtragen (bis der Sync aus Abschnitt 19 läuft)
+
+## 19. Schulportal-Sync (täglich automatisch)
+
+Ein Skript auf dem PC liest täglich Klassenarbeiten und aktuelle Themen aus dem Schulportal Hessen und trägt sie in die App ein.
+
+**Zuerst prüfen (Eltern):** Hat der Kalender im Schulportal einen Button „Exportieren“, „Abonnieren“ oder „iCal“? Dann reicht ein Abo-Link (.ics) für die Klassenarbeiten, ohne Login-Skript.
+
+**Ablauf:** Windows-Aufgabenplanung startet das Skript täglich (z. B. 16:00) → Login mit dem Zugang des Kindes (Vorbild: Open-Source-App Lanis Mobile, github.com/alessioC42/lanis-mobile, bzw. npm-Bibliothek maria-hessen) → Kalender und „Mein Unterricht“ auslesen → neue Arbeiten in den App-Kalender, Themen in `aktuelle-themen.json` → Hinweis bei neuer Arbeit.
+
+**Regeln:** Passwort nur in der Windows-Anmeldeinformationsverwaltung (Python `keyring`), nie im Code oder auf GitHub. Schulportal-Daten nie ins öffentliche Repo (`.gitignore`); aufs iPad erst über den Sync in Phase 6. Einmal täglich abfragen. Bei Fehlern klare Meldung im Protokoll.
+
+- [ ] Kalender im Schulportal auf iCal-Export/Abo prüfen (Eltern)
+- [ ] Skript: Login + Session, Passwort über `keyring`
+- [ ] Kalender auslesen → Klassenarbeiten in die App-Daten
+- [ ] „Mein Unterricht“ auslesen → `aktuelle-themen.json`
+- [ ] Windows-Aufgabenplanung einrichten, Protokoll-Datei
+- [ ] `.gitignore` für alle Schulportal-Daten
+- [ ] Benachrichtigung bei neuer Arbeit
+
+## 20. Tipp-System bei Aufgaben
+
+Jede Aufgabe bekommt einen Tipp-Button mit gestuften Hilfen.
+
+1. **Tipp 1 – Regel-Hinweis** (z. B. „Denk an die Kommaregel bei weil-Sätzen.“)
+2. **Tipp 2 – halbe Lösung** bzw. der erste Rechenschritt
+3. **Lösung zeigen** mit kurzer Erklärung; die Aufgabe kommt später wieder
+
+**Regeln:** Übungsmodus: Tipps erlaubt, mit Tipp zählt die Aufgabe halb, mit Lösung gar nicht. Probearbeit: keine Tipps. Statistik zählt Tipps pro Regel → diese Themen kommen öfter in Wiederholung und Fehler-Runde, sichtbar im Eltern-Bereich. Tipps stehen in den Modul-Dateien (`tipps`, `erklaerung`); Mathe-Generatoren erzeugen sie aus dem Rechenweg; ohne eigenen Tipp gilt der Regel-Hinweis des Moduls. Später optional: „Tipp des Tages“.
+
+**Phase D:** Tipps kosten Münzen – 3 Gratis-Tipps pro Tag, „Lösung zeigen“ immer gratis, bei 0 Münzen keine Sperre, Preise im Eltern-Bereich einstellbar.
+
+- [x] Modul-Format um `tipps` erweitern (1–2 Texte, optional; `src/lib/types.ts`, `src/lib/validate.ts`)
+- [x] Tipp-Button in der Runde mit 3 Stufen (Tipp, noch ein Tipp, Lösung zeigen); ohne eigenen Tipp erzeugt `src/lib/tipps.ts` ihn aus Regel und Aufgabentyp
+- [x] Wertung: halbe Punkte mit Tipp, keine mit Lösung; Probearbeit hat keine Tipps
+- [x] Mit Tipp rückt die Karte nicht vor (kommt bald wieder); Eltern-Bereich zählt Hilfen pro Regel
+- [ ] Eigene Tipps für die vorhandenen Module ergänzen (wo der automatische Tipp zu schwach ist)
+- [x] Automatische Tipps für Mathe-Generatoren (erster Rechenschritt, Lösung mit Rechenweg)
+- Phase D (Tipps mit Münzen) entfällt – Belohnung bewusst ohne Münzen
+
+## 21. Bug: Abgelaufene Klassenarbeiten wurden noch angezeigt
+
+Gemeldet 16.12.2026 (Musik und Englisch tauchten nach dem Schreiben noch auf). Behoben am 17.12.2026.
+
+- [x] Arbeiten verschwinden nach dem Schreiben von Startseite, Countdown und Tagesplan
+- [x] Startseite fragt danach nach der Note
+- [ ] Vergangene Arbeiten im Kalender ausgegraut statt versteckt (prüfen)
+- [ ] Tests: Arbeit gestern, heute vor/nach Schulschluss, morgen
+
+## 22. Eltern-Bereich
+
+Erreichbar über das Schloss in der Button-Leiste, geschützt mit 4-stelliger PIN. Solange alles nur auf dem iPad liegt, ist die PIN eine Hürde, kein echter Schutz; echte Sicherheit erst mit eigenem Eltern-Login über den Sync (Phase 6).
+
+- [x] PIN festlegen und abfragen (`src/lib/elternpin.ts`, `src/screens/Eltern.tsx`)
+- [x] Übersicht pro Kind: Lernzeit 14 Tage, Trefferquote pro Fach, schwierige Regeln
+- [x] Fokus-Timer, Modul zurücksetzen, Profil löschen nur mit PIN
+- [x] Noten (eigene Seite) und Datensicherung (speichern/wiederherstellen)
+- [ ] Bereich sperrt sich nach 5 Minuten ohne Eingabe wieder
+- [ ] Einstellungen: Tagesziel, Rundenlänge, Tipps an/aus, Hell/Dunkel
+- [ ] Lehrplan-Abdeckung pro Fach (Abschnitt 15)
+- [ ] Hinweis „Note eintragen“ und „bald neu sichern“ in der Übersicht
+- [ ] Design nach Vorlage „C – Eltern-PIN“ und „C – Eltern-Bereich“

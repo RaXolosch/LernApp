@@ -30,6 +30,8 @@ export interface Antwort {
   regelId: string;
   richtig: boolean;
   zeit: number;
+  /** Tipp-Stufe (1–2 = Tipp genutzt, 3 = Lösung angesehen); fehlt = ohne Hilfe */
+  tipp?: number;
 }
 
 /** Lernkartei-Karte: eine pro Profil und Aufgabe. */
@@ -345,7 +347,7 @@ export async function letzteProbenAufgaben(profilId: number, ziel: string, n = 3
 }
 
 /** Speichert eine Antwort und schiebt die Karte in der Lernkartei weiter. */
-export async function speichereAntwort(profilId: number, modul: Modul, aufgabe: Aufgabe, richtig: boolean) {
+export async function speichereAntwort(profilId: number, modul: Modul, aufgabe: Aufgabe, richtig: boolean, tipp = 0) {
   const jetzt = Date.now();
   await db.transaction('rw', db.antworten, db.karten, async () => {
     await db.antworten.add({
@@ -355,6 +357,7 @@ export async function speichereAntwort(profilId: number, modul: Modul, aufgabe: 
       regelId: aufgabe.regel,
       richtig,
       zeit: jetzt,
+      ...(tipp > 0 ? { tipp } : {}),
     } as Antwort);
     const alt = await db.karten.get([profilId, modul.id, aufgabe.id]);
     await db.karten.put({
@@ -363,7 +366,7 @@ export async function speichereAntwort(profilId: number, modul: Modul, aufgabe: 
       aufgabeId: aufgabe.id,
       regelId: aufgabe.regel,
       zuletzt: jetzt,
-      ...naechsterZustand(alt, richtig, jetzt),
+      ...naechsterZustand(alt, richtig, jetzt, tipp > 0),
     });
   });
 }

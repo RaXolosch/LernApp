@@ -1,8 +1,11 @@
 // Auswertungen für den Eltern-Bereich: Lernzeit der letzten Tage, Trefferquote pro Fach, Regeln mit vielen Fehlern.
+// „Richtig“ heißt hier: ohne Hilfe richtig. Antworten mit Tipp oder angesehener Lösung zählen nicht als richtig.
 
 export type Quote = { richtig: number; gesamt: number };
 
-type AntwortKurz = { modulId: string; regelId: string; richtig: boolean; zeit: number };
+type AntwortKurz = { modulId: string; regelId: string; richtig: boolean; zeit: number; tipp?: number };
+
+const ohneHilfe = (a: AntwortKurz) => a.richtig && !a.tipp;
 
 /** Trefferquote pro Fach (nur Antworten ab Zeitpunkt `ab`). */
 export function quoteProFach(antworten: AntwortKurz[], fachVon: (modulId: string) => string | undefined, ab = 0): Map<string, Quote> {
@@ -13,13 +16,13 @@ export function quoteProFach(antworten: AntwortKurz[], fachVon: (modulId: string
     if (!fach) continue;
     const q = m.get(fach) ?? { richtig: 0, gesamt: 0 };
     q.gesamt++;
-    if (a.richtig) q.richtig++;
+    if (ohneHilfe(a)) q.richtig++;
     m.set(fach, q);
   }
   return m;
 }
 
-export type SchwereRegel = { modulId: string; regelId: string; richtig: number; gesamt: number; quote: number };
+export type SchwereRegel = { modulId: string; regelId: string; richtig: number; gesamt: number; quote: number; tipps: number };
 
 /** Regeln mit der schlechtesten Trefferquote (mind. `minAnzahl` Antworten, unter 80 %), schlechteste zuerst. */
 export function schwierigeRegeln(antworten: AntwortKurz[], ab = 0, minAnzahl = 4, max = 5): SchwereRegel[] {
@@ -27,9 +30,10 @@ export function schwierigeRegeln(antworten: AntwortKurz[], ab = 0, minAnzahl = 4
   for (const a of antworten) {
     if (a.zeit < ab) continue;
     const key = `${a.modulId}|${a.regelId}`;
-    const r = m.get(key) ?? { modulId: a.modulId, regelId: a.regelId, richtig: 0, gesamt: 0, quote: 0 };
+    const r = m.get(key) ?? { modulId: a.modulId, regelId: a.regelId, richtig: 0, gesamt: 0, quote: 0, tipps: 0 };
     r.gesamt++;
-    if (a.richtig) r.richtig++;
+    if (ohneHilfe(a)) r.richtig++;
+    if (a.tipp) r.tipps++;
     m.set(key, r);
   }
   return [...m.values()]

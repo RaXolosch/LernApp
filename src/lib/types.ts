@@ -16,6 +16,8 @@ type AufgabeBasis = {
   regel: string;
   /** Pflicht – außer bei Karteikarten und Generatoren (die zeigen ihren Rechenweg). */
   erklaerung?: string;
+  /** Eigene Tipps (1–2): Stufe 1 = Hinweis, Stufe 2 = halbe Lösung. Fehlt er, erzeugt die App einen. */
+  tipps?: string[];
   /** Musik: Notensystem mit Noten, wird über der Frage gezeichnet (auswahl, richtigfalsch, luecke) */
   noten?: Notenbild;
 };

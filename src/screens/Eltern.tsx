@@ -375,7 +375,7 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
 
       <section className="karte">
         <h2>Trefferquote pro Fach</h2>
-        <p className="feld-hinweis">Letzte 30 Tage, alle Übungsrunden und Probearbeiten.</p>
+        <p className="feld-hinweis">Letzte 30 Tage, ohne Hilfe richtig beantwortet (mit 💡 Tipp zählt nicht).</p>
         {faecher.length === 0 ? (
           <p>Noch keine Antworten in den letzten 30 Tagen.</p>
         ) : (
@@ -415,6 +415,7 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
                   </span>
                   <span className="schwer-wert">
                     {r.richtig} von {r.gesamt} richtig
+                    {r.tipps > 0 && <span className="feld-hinweis"> · {r.tipps}× Hilfe</span>}
                   </span>
                 </li>
               );

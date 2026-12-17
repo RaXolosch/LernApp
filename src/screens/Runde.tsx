@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Konfetti, Sterne } from '../components/Feier';
 import { Pause } from '../components/Pause';
 import { VorleseKnopf } from '../components/Vorlesen';
@@ -12,7 +12,8 @@ import { uhrText } from '../lib/lernzeit';
 import { useLernzeit } from '../lib/useLernzeit';
 import { tagesziel } from '../lib/belohnung';
 import { tagIso } from '../lib/lernzeit';
-import { stufeAusFach } from '../lib/mathe/generatoren';
+import { erzeuge, stufeAusFach } from '../lib/mathe/generatoren';
+import { loesungText, tippsMoeglich, tippText, wertung, type TippStufe } from '../lib/tipps';
 import { tageBis } from '../lib/klassenarbeit';
 import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, planeTagesrunde, planeThemenrunde, type PlanAufgabe } from '../lib/tagesplan';
 import type { Aufgabe, Klassenarbeit, Modul, SpickThema } from '../lib/types';
@@ -63,6 +64,9 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   const [fertig, setFertig] = useState(false);
   const [runde, setRunde] = useState(0);
   const [anders, setAnders] = useState(false);
+  // Tipp-Stufe der aktuellen Aufgabe und genutzte Hilfe pro Aufgabe der Runde
+  const [tipp, setTipp] = useState<TippStufe>(0);
+  const [hilfen, setHilfen] = useState<TippStufe[]>([]);
   // Lernkartei-Stand während der Runde (Schlüssel "modulId/aufgabeId") – daraus kommt die Stufe der Generator-Aufgaben
   const [karten, setKarten] = useState<Map<string, Karte>>(new Map());
   const [pause, setPause] = useState(false);
@@ -119,9 +123,25 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   const regel = aktuell && aktuell.modul.regeln.find((r) => r.id === aktuell.aufgabe.regel);
   const schluessel = aktuell ? kartenSchluessel(aktuell.modul.id, aktuell.aufgabe.id) : '';
   const richtigZahl = ergebnisse.filter(Boolean).length;
+  const mitTippZahl = ergebnisse.filter((e, i) => e && (hilfen[i] ?? 0) > 0 && (hilfen[i] ?? 0) < 3).length;
+  const punkte = ergebnisse.reduce((s, e, i) => s + wertung(e, hilfen[i] ?? 0), 0);
 
-  const beantwortet = (richtig: boolean) => {
+  // Rechenaufgaben hier erzeugen (nicht erst in der Aufgabe), damit Tipp und Lösung dieselben Zahlen kennen
+  const erzeugt = useMemo(
+    () => (aufgabe?.typ === 'generator' ? erzeuge(aufgabe, stufeAusFach(karten.get(schluessel)?.fach ?? 0)) : undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [aufgabe, runde, index, aufgaben?.length],
+  );
+  const hinweise = aufgabe && tippsMoeglich(aufgabe) ? [tippText(aufgabe, regel, 1, erzeugt), tippText(aufgabe, regel, 2, erzeugt)].filter((t): t is string => !!t) : [];
+
+  const beantwortet = (richtig: boolean, hilfe: TippStufe = tipp) => {
+    if (ergebnisse[index] !== undefined) return;
     lernzeit.gezaehlt(richtig);
+    setHilfen((h) => {
+      const neu = [...h];
+      neu[index] = hilfe;
+      return neu;
+    });
     setErgebnisse((e) => {
       const neu = [...e];
       neu[index] = richtig;
@@ -129,12 +149,12 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     });
     if (aktuell) {
       const { modul, aufgabe } = aktuell;
-      void speichereAntwort(profil.id, modul, aufgabe, richtig);
+      void speichereAntwort(profil.id, modul, aufgabe, richtig, hilfe);
       const jetzt = Date.now();
       setKarten((alt) => {
         const k = alt.get(schluessel);
         const neu = new Map(alt);
-        neu.set(schluessel, { ...(k ?? { profilId: profil.id, modulId: modul.id, aufgabeId: aufgabe.id, regelId: aufgabe.regel }), zuletzt: jetzt, ...naechsterZustand(k, richtig, jetzt) });
+        neu.set(schluessel, { ...(k ?? { profilId: profil.id, modulId: modul.id, aufgabeId: aufgabe.id, regelId: aufgabe.regel }), zuletzt: jetzt, ...naechsterZustand(k, richtig, jetzt, hilfe > 0) });
         return neu;
       });
     }
@@ -149,6 +169,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     const rest = aufgaben.filter((p, i) => i < index || p.modul.id !== aktuell.modul.id || p.aufgabe.id !== aktuell.aufgabe.id);
     setAufgaben(rest);
     setAnders(false);
+    setTipp(0);
     if (index >= rest.length) {
       if (index === 0) onEnde();
       else setFertig(true);
@@ -166,6 +187,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     else {
       setIndex(index + 1);
       setAnders(false);
+      setTipp(0);
     }
   };
 
@@ -173,8 +195,10 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     setAufgaben(null);
     setIndex(0);
     setErgebnisse([]);
+    setHilfen([]);
     setFertig(false);
     setAnders(false);
+    setTipp(0);
     setRunde((r) => r + 1);
   };
 
@@ -218,7 +242,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   if (!aufgaben || !aktuell || !aufgabe) return null;
 
   if (fertig) {
-    const sterne = sterneFuer(richtigZahl, aufgaben.length);
+    const sterne = sterneFuer(punkte, aufgaben.length);
     const zielMs = tagesziel(profil, tagIso(Date.now())) * 60_000;
     const zielJetzt = lernzeit.heuteMs >= zielMs && lernzeit.heuteMs - lernzeit.rundeMs < zielMs;
     const zielRest = Math.ceil((zielMs - lernzeit.heuteMs) / 60_000);
@@ -230,6 +254,11 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         <h1>
           {richtigZahl} von {aufgaben.length} richtig
         </h1>
+        {mitTippZahl > 0 && (
+          <p className="feld-hinweis">
+            💡 davon {mitTippZahl} mit Tipp – die zählen halb und kommen bald noch mal dran.
+          </p>
+        )}
         <p className="ergebnis-text">{text}</p>
         {quelle.art === 'tagesplan' && (
           <p className="tagesplan-geschafft">
@@ -247,7 +276,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         )}
         <div className="punkte-reihe gross" aria-hidden="true">
           {aufgaben.map((_, i) => (
-            <span key={i} className={'punkt ' + (ergebnisse[i] ? 'gut' : 'schlecht')} />
+            <span key={i} className={'punkt ' + (ergebnisse[i] ? (wertung(true, hilfen[i] ?? 0) < 1 ? 'halb' : 'gut') : 'schlecht')} />
           ))}
         </div>
         <div className="knopf-reihe">
@@ -271,7 +300,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         <div className="punkte-reihe" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
           {aufgaben.map((_, i) => {
             let k = 'punkt';
-            if (ergebnisse[i] === true) k += ' gut';
+            if (ergebnisse[i] === true) k += (hilfen[i] ?? 0) > 0 ? ' halb' : ' gut';
             else if (ergebnisse[i] === false) k += ' schlecht';
             else if (i === index) k += ' aktuell';
             return <span key={i} className={k} />;
@@ -301,12 +330,51 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         </p>
       )}
 
-      <div key={`${runde}-${index}-${aufgaben.length}`} className={'aufgabe-rahmen' + (ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}>
-        <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(schluessel)?.fach ?? 0)} onAntwort={beantwortet} />
+      <div
+        key={`${runde}-${index}-${aufgaben.length}`}
+        className={'aufgabe-rahmen' + (tipp === 3 ? ' gesperrt' : ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}
+        inert={tipp === 3}
+      >
+        <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(schluessel)?.fach ?? 0)} vorgabe={erzeugt} onAntwort={(richtig) => beantwortet(richtig)} />
       </div>
+
+      {tipp > 0 && (
+        <section className="tipp-box" aria-live="polite">
+          {hinweise.slice(0, Math.min(tipp, 2)).map((h, i) => (
+            <p key={i} className="tipp-text">
+              💡 <strong>Tipp {i + 1}:</strong> {h}
+            </p>
+          ))}
+          {tipp === 3 && (
+            <div className="loesung-box">
+              <p className="tipp-text">
+                👀 <strong>Lösung:</strong>
+              </p>
+              <p className="loesung-text">{loesungText(aufgabe, erzeugt)}</p>
+            </div>
+          )}
+        </section>
+      )}
 
       {ergebnis === null && (
         <div className="ueberspringen-zeile">
+          {hinweise.length > 0 && tipp < hinweise.length && (
+            <button type="button" className="knopf klein tipp-knopf" onClick={() => setTipp((tipp + 1) as TippStufe)}>
+              💡 {tipp === 0 ? 'Tipp' : 'Noch ein Tipp'}
+            </button>
+          )}
+          {aufgabe.typ !== 'karteikarte' && tipp > 0 && tipp >= hinweise.length && (
+            <button
+              type="button"
+              className="knopf klein tipp-knopf"
+              onClick={() => {
+                setTipp(3);
+                beantwortet(false, 3);
+              }}
+            >
+              👀 Lösung zeigen
+            </button>
+          )}
           <button type="button" className="knopf klein leise" onClick={ueberspringen}>
             ⏭ Hatten wir noch nicht
           </button>
@@ -314,9 +382,15 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
       )}
 
       {ergebnis !== null && (
-        <section className={'feedback ' + (ergebnis ? 'gut' : 'schlecht')} aria-live="polite">
+        <section className={'feedback ' + (tipp === 3 ? 'halb' : ergebnis ? 'gut' : 'schlecht')} aria-live="polite">
           <p className="feedback-titel">
-            {ergebnis ? `✓ ${LOB[(index + runde) % LOB.length]}` : '✗ Leider nicht'}
+            {tipp === 3
+              ? '👀 So geht es – beim nächsten Mal schaffst du es selbst!'
+              : ergebnis
+                ? tipp > 0
+                  ? '✓ Richtig – mit Tipp zählt es halb.'
+                  : `✓ ${LOB[(index + runde) % LOB.length]}`
+                : '✗ Leider nicht'}
           </p>
           {aufgabe.erklaerung && <p>{aufgabe.erklaerung}</p>}
           {!ergebnis && regel?.merkspruch && <p className="merkspruch">💡 {regel.merkspruch}</p>}
