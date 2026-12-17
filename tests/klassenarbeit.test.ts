@@ -1,7 +1,7 @@
 // Klassenarbeiten: wann Spickzettel, Countdown und Notenfrage erscheinen.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { noteFragen, spickzettelSichtbar, tageBis, wannText } from '../src/lib/klassenarbeit.ts';
+import { noteFehlt, spickzettelSichtbar, tageBis, wannText } from '../src/lib/klassenarbeit.ts';
 import { countdownSichtbar } from '../src/lib/tagesplan.ts';
 import type { Klassenarbeit } from '../src/lib/types.ts';
 import { klassenarbeiten, module } from './inhalte.ts';
@@ -16,24 +16,23 @@ test('Tage bis zur Arbeit', () => {
 });
 
 const faelle: [string, number, boolean, boolean, boolean][] = [
-  // Zeitpunkt, Spickzettel, Countdown, Notenfrage
+  // Zeitpunkt, Spickzettel, Countdown, Note fehlt (Zähler am Knopf „Noten“)
   ['Vortag 20 Uhr', um(15, 20), true, true, false],
   ['Arbeitstag 8 Uhr', um(16, 8), true, true, false],
   ['Arbeitstag 12 Uhr', um(16, 12), true, true, false],
   ['Arbeitstag 13 Uhr', um(16, 13), false, false, true],
   ['nächster Tag', um(17, 9), false, false, true],
-  ['7 Tage danach', um(23, 10), false, false, true],
-  ['8 Tage danach', um(24, 10), false, false, false],
+  ['2 Wochen danach', um(30, 10), false, false, true],
 ];
 for (const [name, jetzt, spick, count, note] of faelle)
   test(`Startseite ${name}`, () => {
     assert.equal(spickzettelSichtbar(arbeit, jetzt), spick, 'Spickzettel');
     assert.equal(countdownSichtbar(arbeit, jetzt), count, 'Countdown');
-    assert.equal(noteFragen(arbeit, jetzt), note, 'Notenfrage');
+    assert.equal(noteFehlt(arbeit, jetzt), note, 'Note fehlt');
   });
 
-test('mit eingetragener Note keine Notenfrage mehr', () => {
-  assert.equal(noteFragen({ ...arbeit, note: 2 }, um(17, 9)), false);
+test('mit eingetragener Note fehlt nichts mehr', () => {
+  assert.equal(noteFehlt({ ...arbeit, note: 2 }, um(17, 9)), false);
 });
 
 test('Klassenarbeiten verweisen nur auf vorhandene Module', () => {

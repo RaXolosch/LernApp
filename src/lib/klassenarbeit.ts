@@ -31,9 +31,9 @@ export function spickzettelSichtbar(arbeit: Klassenarbeit, jetzt: number): boole
   return (t === 0 || t === 1) && !istVorbei(arbeit, jetzt);
 }
 
-/** Nach der Arbeit bis zu 7 Tage lang nach der Note fragen, solange keine eingetragen ist. */
-export function noteFragen(arbeit: Klassenarbeit, jetzt: number): boolean {
-  return istVorbei(arbeit, jetzt) && tageBis(arbeit.datum, jetzt) >= -7 && !arbeit.note;
+/** Arbeit ist geschrieben, aber die Note fehlt noch (für den Zähler am Knopf „Noten“). */
+export function noteFehlt(arbeit: Klassenarbeit, jetzt: number): boolean {
+  return istVorbei(arbeit, jetzt) && !arbeit.note;
 }
 
 export function wannText(arbeit: Klassenarbeit, jetzt: number): string {

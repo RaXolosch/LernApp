@@ -801,9 +801,6 @@ button { font: inherit; color: inherit; }
 .probe-frueher-note.note-1, .probe-frueher-note.note-2 { background: var(--gruen); }
 .probe-frueher-note.note-5, .probe-frueher-note.note-6 { background: var(--orange); }
 .kalender-note-schnell { flex-basis: 100%; margin-top: 0.4rem; }
-.note-frage { border-left: 6px solid var(--akzent); margin-bottom: 1rem; }
-.note-frage-titel { margin: 0 0 0.6rem; }
-.note-frage .noten-wahl { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
 /* Versionsnummer und „Was ist neu“ */
 .neuigkeit { border-left: 6px solid var(--akzent); margin-bottom: 1rem; }
@@ -814,3 +811,22 @@ button { font: inherit; color: inherit; }
 .app-fuss .knopf { color: var(--text-leise); }
 .app-neuigkeiten { text-align: left; margin-top: 0.6rem; }
 .app-neuigkeiten h3 { margin: 0.6rem 0 0; font-size: 1rem; }
+
+/* Noten */
+.zaehler-marke {
+  display: inline-grid; place-items: center; min-width: 1.4em; height: 1.4em; padding: 0 0.3em; margin-left: 0.35em;
+  border-radius: 999px; background: var(--orange); color: #fff; font-size: 0.8em; font-weight: 750;
+}
+.noten-schnitt { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+.noten-schnitt-fach { display: flex; flex-direction: column; gap: 0.15rem; border-left: 6px solid var(--akzent); }
+.noten-schnitt-fach strong { font-size: 1.4rem; }
+.noten-arbeit { border-left: 6px solid var(--akzent); margin-bottom: 0.8rem; }
+.noten-arbeit h3 { margin: 0.2rem 0; }
+.noten-arbeit p { margin: 0 0 0.4rem; }
+.noten-arbeit-kopf { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.noten-kreis {
+  flex: none; width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--rand); background: var(--karte);
+  font: inherit; font-size: 1.6rem; font-weight: 800; color: var(--text); cursor: pointer;
+}
+.noten-kreis.note-1, .noten-kreis.note-2 { border-color: var(--gruen); }
+.noten-kreis.note-5, .noten-kreis.note-6 { border-color: var(--orange); }

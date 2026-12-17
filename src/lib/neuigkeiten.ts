@@ -14,7 +14,7 @@ export const NEUIGKEITEN: Neuigkeit[] = [
       'Nach der Probearbeit siehst du jede Aufgabe: deine Antwort, die Lösung und „Nur Fehler“ zum Durchgehen.',
       'Frühere Probearbeiten kannst du dir jederzeit wieder ansehen.',
       'Zahlen im Lückentext werden großzügiger bewertet: 0,5 und 1/2 gelten beide.',
-      'Nach einer Klassenarbeit fragt die App nach deiner Note – auch im Kalender kannst du sie eintragen.',
+      'Neu: 🎓 Noten – trag die Note ein, sobald die Arbeit zurück ist. Mit Durchschnitt pro Fach.',
       'Geschriebene Arbeiten verschwinden ab 13 Uhr von der Startseite.',
     ],
   },

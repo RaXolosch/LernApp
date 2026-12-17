@@ -2,24 +2,15 @@ import { useEffect, useState } from 'react';
 import { Ring } from '../components/Ring';
 import { sichtbar } from '../lib/ausgeblendet';
 import { alleArbeiten, findeModul, modulFehler, module, nachFach } from '../lib/content';
-import { alleKarten, speichereArbeit, speichereNote, type Karte, type Profil } from '../lib/db';
+import { alleKarten, type Karte, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { leseThemaWahl, setzeThemaWahl, THEMA_REIHE, THEMA_TEXT, type ThemaWahl } from '../lib/thema';
-import { noteFragen, spickzettelSichtbar, tageBis, wannText } from '../lib/klassenarbeit';
+import { noteFehlt, spickzettelSichtbar, tageBis, wannText } from '../lib/klassenarbeit';
 import { countdownSichtbar, heuteErledigt, heutigerFokus, kartenSchluessel, type KartenAlle } from '../lib/tagesplan';
-import type { Klassenarbeit, Modul } from '../lib/types';
+import type { Modul } from '../lib/types';
 import { NEUIGKEITEN, VERSION, neuigkeitGesehen, ungeseheneNeuigkeit } from '../lib/neuigkeiten';
 
-/** Arbeiten, bei denen „Weiß ich noch nicht“ getippt wurde – dann nicht mehr nach der Note fragen. */
-const NOTE_SPAETER = 'lernapp.noteSpaeter';
-function leseNoteSpaeter(): Set<string> {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(NOTE_SPAETER) ?? '[]'));
-  } catch {
-    return new Set();
-  }
-}
 
 type Props = {
   profil: Profil;
@@ -30,6 +21,7 @@ type Props = {
   onProbe: (arbeitId: string) => void;
   onKalender: () => void;
   onStatistik: () => void;
+  onNoten: () => void;
   onProfilWechsel: () => void;
 };
 
@@ -41,29 +33,13 @@ function gruss(): string {
   return 'Guten Abend';
 }
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onProfilWechsel }: Props) {
   const [status, setStatus] = useState<Record<string, ModulStatus>>({});
   const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
   const [zuletzt, setZuletzt] = useState<string | null>(null);
   const [thema, setThema] = useState<ThemaWahl>(leseThemaWahl);
-  const [noteSpaeter, setNoteSpaeter] = useState(leseNoteSpaeter);
   const [neu, setNeu] = useState(ungeseheneNeuigkeit);
   const [alleNeuigkeiten, setAlleNeuigkeiten] = useState(false);
-  const [, setStand] = useState(0);
-
-  const noteEintragen = async (a: Klassenarbeit, note: number) => {
-    if (a.eigen) {
-      const { eigen: _, ...rest } = a;
-      await speichereArbeit(profil.id, { ...rest, note });
-    } else await speichereNote(profil.id, a.id, note);
-    setStand((x) => x + 1);
-  };
-
-  const spaeter = (id: string) => {
-    const neu = new Set(noteSpaeter).add(`${profil.id}:${id}`);
-    localStorage.setItem(NOTE_SPAETER, JSON.stringify([...neu]));
-    setNoteSpaeter(neu);
-  };
 
   const themaWechseln = () => {
     const naechstes = THEMA_REIHE[(THEMA_REIHE.indexOf(thema) + 1) % THEMA_REIHE.length];
@@ -96,7 +72,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
   const klassenarbeiten = alleArbeiten();
   const spickzettel = klassenarbeiten.filter((a) => spickzettelSichtbar(a, jetzt));
   const anstehend = klassenarbeiten.filter((a) => countdownSichtbar(a, jetzt));
-  const notenFrage = klassenarbeiten.filter((a) => noteFragen(a, jetzt) && !noteSpaeter.has(`${profil.id}:${a.id}`));
+  const notenFehlen = klassenarbeiten.filter((a) => noteFehlt(a, jetzt)).length;
 
   return (
     <main className="seite">
@@ -122,6 +98,14 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           </button>
           <button type="button" className="knopf klein leise" onClick={onStatistik}>
             📊 Lernzeit
+          </button>
+          <button
+            type="button"
+            className="knopf klein leise"
+            onClick={onNoten}
+            aria-label={notenFehlen > 0 ? `Noten – bei ${notenFehlen} ${notenFehlen === 1 ? 'Arbeit fehlt' : 'Arbeiten fehlt'} noch die Note` : 'Noten'}
+          >
+            🎓 Noten{notenFehlen > 0 && <span className="zaehler-marke">{notenFehlen}</span>}
           </button>
           <button type="button" className="knopf klein leise" onClick={onProfilWechsel}>
             Profil wechseln
@@ -149,24 +133,6 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           </button>
         </section>
       )}
-
-      {notenFrage.map((a) => (
-        <section key={a.id} className="karte note-frage fach-thema" style={fachVars(a.fach)} aria-label={`Note für ${a.titel}`}>
-          <p className="note-frage-titel">
-            {fachStil(a.fach).icon} Wie lief die <strong>{a.titel}</strong>? 🎓 Note eintragen:
-          </p>
-          <div className="noten-wahl">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
-              <button key={n} type="button" className="knopf note-knopf" onClick={() => noteEintragen(a, n)}>
-                {n}
-              </button>
-            ))}
-            <button type="button" className="knopf leise" onClick={() => spaeter(a.id)}>
-              Weiß ich noch nicht
-            </button>
-          </div>
-        </section>
-      ))}
 
       {spickzettel.map((a) => (
         <button
