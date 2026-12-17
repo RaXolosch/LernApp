@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { alleArbeiten, module as alleModule, nachFach } from '../lib/content';
-import { lerntage, loescheArbeit, speichereArbeit, type Profil } from '../lib/db';
+import { lerntage, loescheArbeit, speichereArbeit, speichereNote, type Profil } from '../lib/db';
 import { fachStil, fachVars } from '../lib/faecher';
 import { MONATE, WOCHENTAGE, datumLang, heuteIso, monatsRaster, regelnDerArbeit, themenAusRegeln } from '../lib/kalender';
 import type { Klassenarbeit } from '../lib/types';
@@ -20,6 +20,8 @@ export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
   const [loeschenFragen, setLoeschenFragen] = useState(false);
   const [lernTage, setLernTage] = useState<Set<string>>(new Set());
   const [, setStand] = useState(0);
+  // Arbeit aus einer Datei, bei der gerade die Note gewählt wird
+  const [noteFuer, setNoteFuer] = useState<string | null>(null);
 
   useEffect(() => {
     lerntage(profil.id).then(setLernTage);
@@ -305,8 +307,31 @@ export function Kalender({ profil, onSpickzettel, onZurueck }: Props) {
                   <button type="button" className="knopf" onClick={() => bearbeiten(a)}>
                     {a.datum <= heute && !a.note ? '🎓 Note / Ändern' : '✏️ Ändern'}
                   </button>
+                ) : a.datum <= heute ? (
+                  <button type="button" className="knopf" aria-expanded={noteFuer === a.id} onClick={() => setNoteFuer(noteFuer === a.id ? null : a.id)}>
+                    {a.note ? '🎓 Note ändern' : '🎓 Note eintragen'}
+                  </button>
                 ) : null}
               </div>
+              {noteFuer === a.id && (
+                <div className="noten-wahl kalender-note-schnell" role="group" aria-label="Welche Note gab es?">
+                  {NOTEN.map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      className={'knopf note-knopf' + (a.note === n ? ' haupt' : '')}
+                      aria-pressed={a.note === n}
+                      onClick={async () => {
+                        await speichereNote(profil.id, a.id, a.note === n ? undefined : n);
+                        setNoteFuer(null);
+                        setStand((x) => x + 1);
+                      }}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              )}
             </article>
           ))}
           <button type="button" className="knopf gross kalender-neu" onClick={() => neueArbeit(gewaehlt)}>

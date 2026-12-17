@@ -33,9 +33,16 @@ export function setzeEigeneArbeiten(liste: Klassenarbeit[]) {
   eigeneArbeiten = liste;
 }
 
+/** Noten des aktiven Profils für Arbeiten aus Dateien (arbeitId → Note). */
+let notenDateiArbeiten = new Map<string, number>();
+export function setzeNoten(noten: Map<string, number>) {
+  notenDateiArbeiten = noten;
+}
+
 /** Alle Klassenarbeiten: JSON-Dateien und Kalender, nach Datum sortiert. */
 export function alleArbeiten(): Klassenarbeit[] {
-  return [...klassenarbeiten, ...eigeneArbeiten].sort((a, b) => a.datum.localeCompare(b.datum));
+  const ausDateien = klassenarbeiten.map((a) => (notenDateiArbeiten.has(a.id) ? { ...a, note: notenDateiArbeiten.get(a.id) } : a));
+  return [...ausDateien, ...eigeneArbeiten].sort((a, b) => a.datum.localeCompare(b.datum));
 }
 export const modulFehler: string[] = [...ergebnis.fehler, ...arbeitErgebnis.fehler];
 

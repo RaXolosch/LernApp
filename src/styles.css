@@ -141,13 +141,13 @@ button { font: inherit; color: inherit; }
 .avatar-knopf.aktiv { border-color: var(--akzent); background: var(--akzent-hell); transform: scale(1.08); }
 
 /* Start: Begrüßung */
-.begruessung { display: flex; align-items: center; gap: 1rem; margin: 0.4rem 0 1.4rem; }
+.begruessung { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 0.4rem 0 1.4rem; }
 .begruessung-avatar {
   font-size: 2.4rem; width: 72px; height: 72px; flex: none;
   display: grid; place-items: center; border-radius: 50%;
   background: var(--karte); box-shadow: var(--schatten);
 }
-.begruessung-text { flex: 1; min-width: 0; }
+.begruessung-text { flex: 1 1 15rem; min-width: 0; }
 .begruessung-text h1 { margin: 0; }
 .begruessung-text p { margin: 0.1rem 0 0; color: var(--text-leise); }
 
@@ -800,3 +800,4 @@ button { font: inherit; color: inherit; }
 }
 .probe-frueher-note.note-1, .probe-frueher-note.note-2 { background: var(--gruen); }
 .probe-frueher-note.note-5, .probe-frueher-note.note-6 { background: var(--orange); }
+.kalender-note-schnell { flex-basis: 100%; margin-top: 0.4rem; }

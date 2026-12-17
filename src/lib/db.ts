@@ -2,7 +2,7 @@
 import { Dexie, type EntityTable, type Table } from 'dexie';
 import { merkeAusgeblendet, setzeAusgeblendet, vergissAusgeblendet } from './ausgeblendet';
 import { naechsterZustand, type KartenZustand } from './lernkartei';
-import { setzeEigeneArbeiten } from './content';
+import { setzeEigeneArbeiten, setzeNoten } from './content';
 import type { LernEintrag } from './lernzeit';
 import type { Aufgabe, Klassenarbeit, Modul } from './types';
 import type { Notenbild } from './noten';
@@ -90,7 +90,15 @@ export const db = new Dexie('lernapp') as Dexie & {
   ausgeblendet: Table<Ausgeblendet, [number, string, string]>;
   arbeiten: EntityTable<EigeneArbeit, 'id'>;
   lernzeit: EntityTable<LernZeile, 'id'>;
+  noten: Table<ArbeitsNote, [number, string]>;
 };
+
+/** Note für eine Klassenarbeit aus einer Datei (bei Kalender-Arbeiten steht die Note in der Arbeit selbst). */
+export interface ArbeitsNote {
+  profilId: number;
+  arbeitId: string;
+  note: number;
+}
 
 db.version(1).stores({
   profile: '++id, name',
@@ -160,6 +168,31 @@ db.version(6).stores({
   lernzeit: 'id, profilId, [profilId+modulId], [profilId+datum]',
 });
 
+// Version 7: Noten für Klassenarbeiten aus Dateien
+db.version(7).stores({
+  profile: '++id, name',
+  antworten: '++id, profilId, [profilId+modulId], zeit',
+  karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  probearbeiten: '++id, profilId, [profilId+ziel]',
+  ausgeblendet: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  arbeiten: 'id, profilId',
+  lernzeit: 'id, profilId, [profilId+modulId], [profilId+datum]',
+  noten: '[profilId+arbeitId], profilId',
+});
+
+/** Lädt die Noten der Datei-Arbeiten eines Profils in den Speicher. */
+export async function ladeNoten(profilId: number) {
+  const liste = await db.noten.where('profilId').equals(profilId).toArray();
+  setzeNoten(new Map(liste.map((n) => [n.arbeitId, n.note])));
+}
+
+/** Note setzen (oder mit undefined löschen) – für Arbeiten aus Dateien. */
+export async function speichereNote(profilId: number, arbeitId: string, note: number | undefined) {
+  if (note === undefined) await db.noten.delete([profilId, arbeitId]);
+  else await db.noten.put({ profilId, arbeitId, note });
+  await ladeNoten(profilId);
+}
+
 export async function speichereLernzeit(zeile: LernZeile) {
   await db.lernzeit.put(zeile);
 }
@@ -191,7 +224,7 @@ export async function loescheArbeit(profilId: number, id: string) {
 
 /** Alles, was ein Profil vor dem ersten Anzeigen braucht. */
 export async function ladeProfilDaten(profilId: number) {
-  await Promise.all([ladeAusgeblendet(profilId), ladeArbeiten(profilId)]);
+  await Promise.all([ladeAusgeblendet(profilId), ladeArbeiten(profilId), ladeNoten(profilId)]);
 }
 
 /** Tage (JJJJ-MM-TT), an denen das Profil geübt hat – für die Punkte im Kalender. */
