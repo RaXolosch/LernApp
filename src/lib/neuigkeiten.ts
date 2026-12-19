@@ -8,6 +8,18 @@ export type Neuigkeit = { version: string; datum: string; punkte: string[] };
 
 export const NEUIGKEITEN: Neuigkeit[] = [
   {
+    version: '1.4.0',
+    datum: '2026-12-19',
+    punkte: [
+      'Die App heißt jetzt Questlog – mit neuem Symbol und einem Startbildschirm. Antippen überspringt ihn.',
+      'Alles sieht neu aus: Karten mit schrägen Ecken, kräftige Knöpfe und neue Schriften.',
+      '44 Abzeichen in deiner Vitrine – von Bronze bis Legendär, manche mit drei Stufen und ein paar geheime. Deine bisherigen Abzeichen bleiben erhalten.',
+      'Neues Abzeichen? Dann gibt es eine große Freischalt-Animation, danach fliegt es in die Vitrine.',
+      'Deine Serie läuft jetzt über Wochenenden, Feiertage und Ferien weiter.',
+      'Hell oder Dunkel stellt jetzt jedes Kind für sich ein.',
+    ],
+  },
+  {
     version: '1.3.0',
     datum: '2026-12-17',
     punkte: [
