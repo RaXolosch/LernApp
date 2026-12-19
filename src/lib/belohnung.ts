@@ -1,7 +1,6 @@
 // Schlanke Belohnung: Tagesziel (aktive Lernzeit), Serie mit einem freien Tag pro Woche, Abzeichen für echtes Können.
 // Nur reine Logik, damit Node die Datei direkt testen kann.
 import { tagIso } from './lernzeit.ts';
-import type { Stand } from './lernkartei.ts';
 
 const TAG = 86_400_000;
 
@@ -64,10 +63,10 @@ export type Serie = {
 };
 
 /**
- * Serie bis zum Tag `bis` (einschließlich). Ist das Ziel an `bis` noch nicht erreicht, zählt der Tag nicht,
+ * Serie bis zum Tag `bis` (einschließlich). Schulfreie Tage (`frei`) reißen sie nie. Ist das Ziel an `bis` noch nicht erreicht, zählt der Tag nicht,
  * reißt die Serie aber auch nicht (er läuft ja noch). Ein verpasster Tag pro Woche wird verziehen.
  */
-export function serieBis(ziel: Set<string>, bis: string): Serie {
+export function serieBis(ziel: Set<string>, bis: string, schulfrei?: (tag: string) => boolean): Serie {
   const heuteGeschafft = ziel.has(bis);
   const frei = new Map<string, number>();
   let laenge = 0;
@@ -78,7 +77,9 @@ export function serieBis(ziel: Set<string>, bis: string): Serie {
   while (t >= fruehestes - TAG) {
     const tag = tagIso(t);
     if (ziel.has(tag)) laenge++;
-    else {
+    else if (schulfrei?.(tag)) {
+      // Wochenende, Feiertag, Ferien: zählt nur mit, wenn gelernt wurde – reißt die Serie aber nicht
+    } else {
       const w = wochenSchluessel(t);
       const n = (frei.get(w) ?? 0) + 1;
       if (n > FREIE_TAGE_PRO_WOCHE) break;
@@ -91,80 +92,10 @@ export function serieBis(ziel: Set<string>, bis: string): Serie {
 }
 
 /** Längste Serie, die es je gab (für Abzeichen, die man behält). */
-export function besteSerie(ziel: Set<string>): number {
+export function besteSerie(ziel: Set<string>, frei?: (tag: string) => boolean): number {
   let best = 0;
-  for (const tag of ziel) best = Math.max(best, serieBis(ziel, tag).laenge);
+  for (const tag of ziel) best = Math.max(best, serieBis(ziel, tag, frei).laenge);
   return best;
 }
 
-// ---------- Abzeichen ----------
-
-export type AbzeichenDaten = {
-  /** Stand jeder Regel aus allen Modulen */
-  regeln: { fach: string; stand: Stand }[];
-  /** Lernstand 0..1 je Modul (null = noch nichts geübt) */
-  module: (number | null)[];
-  /** Noten aller Probearbeiten */
-  probeNoten: number[];
-  /** echte Noten aus Klassenarbeiten */
-  arbeitsNoten: number[];
-  besteSerie: number;
-  zielTage: number;
-  /** Längste Serie erledigter Abend-Checks */
-  besteAbendSerie?: number;
-};
-
-export type Abzeichen = {
-  id: string;
-  icon: string;
-  titel: string;
-  /** Was man dafür tun muss */
-  text: string;
-  erreicht: (d: AbzeichenDaten) => boolean;
-};
-
-const sitzt = (d: AbzeichenDaten) => d.regeln.filter((r) => r.stand === 'sitzt');
-
-export const ABZEICHEN: Abzeichen[] = [
-  { id: 'regel-1', icon: '🌱', titel: 'Erste Regel sitzt', text: 'Übe eine Regel, bis sie sitzt.', erreicht: (d) => sitzt(d).length >= 1 },
-  { id: 'regel-5', icon: '🌿', titel: '5 Regeln sitzen', text: 'Bring 5 Regeln auf „sitzt“.', erreicht: (d) => sitzt(d).length >= 5 },
-  { id: 'regel-15', icon: '🌳', titel: '15 Regeln sitzen', text: 'Bring 15 Regeln auf „sitzt“.', erreicht: (d) => sitzt(d).length >= 15 },
-  { id: 'regel-30', icon: '🏔️', titel: '30 Regeln sitzen', text: 'Bring 30 Regeln auf „sitzt“.', erreicht: (d) => sitzt(d).length >= 30 },
-  { id: 'faecher-3', icon: '🎒', titel: 'Allrounder', text: 'In 3 Fächern sitzt mindestens eine Regel.', erreicht: (d) => new Set(sitzt(d).map((r) => r.fach)).size >= 3 },
-  { id: 'thema-1', icon: '🏆', titel: 'Thema gemeistert', text: 'Bring ein ganzes Thema auf 90 %.', erreicht: (d) => d.module.some((m) => m !== null && m >= 0.9) },
-  { id: 'thema-3', icon: '👑', titel: '3 Themen gemeistert', text: 'Bring 3 Themen auf 90 %.', erreicht: (d) => d.module.filter((m) => m !== null && m >= 0.9).length >= 3 },
-  { id: 'probe-2', icon: '📝', titel: 'Gut vorbereitet', text: 'Schreib eine Probearbeit mit Note 2 oder besser.', erreicht: (d) => d.probeNoten.some((n) => n <= 2) },
-  { id: 'probe-1', icon: '⭐', titel: 'Glatte Eins', text: 'Schreib eine Probearbeit mit Note 1.', erreicht: (d) => d.probeNoten.some((n) => n <= 1) },
-  { id: 'arbeit-2', icon: '🎓', titel: 'Es hat sich gelohnt', text: 'Bekomm in einer echten Klassenarbeit eine 2 oder besser.', erreicht: (d) => d.arbeitsNoten.some((n) => n <= 2) },
-  { id: 'serie-3', icon: '🔥', titel: '3 Tage am Stück', text: 'Schaff dein Tagesziel 3 Tage in Folge.', erreicht: (d) => d.besteSerie >= 3 },
-  { id: 'serie-7', icon: '🔥', titel: 'Eine Woche dran', text: 'Schaff dein Tagesziel 7 Tage in Folge.', erreicht: (d) => d.besteSerie >= 7 },
-  { id: 'serie-14', icon: '🚀', titel: 'Zwei Wochen dran', text: 'Schaff dein Tagesziel 14 Tage in Folge.', erreicht: (d) => d.besteSerie >= 14 },
-  { id: 'serie-30', icon: '🌟', titel: 'Ein ganzer Monat', text: 'Schaff dein Tagesziel 30 Tage in Folge.', erreicht: (d) => d.besteSerie >= 30 },
-  { id: 'ziel-10', icon: '🎯', titel: '10 Tagesziele', text: 'Schaff dein Tagesziel an 10 Tagen.', erreicht: (d) => d.zielTage >= 10 },
-  { id: 'abend-5', icon: '🎒', titel: 'Ranzen-Profi', text: 'Mach den Abend-Check an 5 Schulabenden in Folge.', erreicht: (d) => (d.besteAbendSerie ?? 0) >= 5 },
-  { id: 'abend-20', icon: '🧭', titel: 'Immer bereit', text: 'Mach den Abend-Check an 20 Schulabenden in Folge.', erreicht: (d) => (d.besteAbendSerie ?? 0) >= 20 },
-  { id: 'ziel-50', icon: '💎', titel: '50 Tagesziele', text: 'Schaff dein Tagesziel an 50 Tagen.', erreicht: (d) => d.zielTage >= 50 },
-];
-
-/** Gespeicherte Abzeichen eines Profils: id → wann erreicht, und ob schon gezeigt. */
-export type AbzeichenStand = Record<string, { zeit: number; gesehen: boolean }>;
-
-/**
- * Neu erreichte Abzeichen eintragen. Einmal erreicht, bleibt ein Abzeichen – auch wenn eine Regel später
- * wieder rutscht. Gibt den neuen Stand zurück (der alte bleibt unverändert).
- */
-export function aktualisiereAbzeichen(alt: AbzeichenStand, d: AbzeichenDaten, jetzt: number): AbzeichenStand {
-  const neu: AbzeichenStand = { ...alt };
-  for (const a of ABZEICHEN) if (!neu[a.id] && a.erreicht(d)) neu[a.id] = { zeit: jetzt, gesehen: false };
-  return neu;
-}
-
-export function ungesehen(stand: AbzeichenStand): Abzeichen[] {
-  return ABZEICHEN.filter((a) => stand[a.id] && !stand[a.id].gesehen);
-}
-
-export function alleGesehen(stand: AbzeichenStand): AbzeichenStand {
-  const neu: AbzeichenStand = {};
-  for (const [id, s] of Object.entries(stand)) neu[id] = { ...s, gesehen: true };
-  return neu;
-}
+// Abzeichen: siehe abzeichen.ts

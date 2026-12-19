@@ -382,3 +382,4 @@ button.li:last-child { border-bottom: 0; }
 .pw-emblem svg, .pf-emblem svg { width: 100%; height: auto; display: block; }
 .pw-emblem, .pf-emblem { display: block; }
 .k.pw-kachel > .f .pw-emblem svg { width: 96px; height: auto; }
+.pf-geburtstag { gap: 10px; } .pf-geburtstag .inp { width: auto; min-width: 120px; }

@@ -7,14 +7,18 @@ import { NamensEmblem } from './NamensEmblem';
 
 export const AVATARE = ['🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🐲', '🚀', '⚽', '🎮', '🎸'];
 
-export type ProfilWerte = { name: string; avatar: string; klasse?: number; schulform?: string; bundesland?: string };
+export type ProfilWerte = { name: string; avatar: string; klasse?: number; schulform?: string; bundesland?: string; geburtstag?: string };
+type Gespeichert = Required<Omit<ProfilWerte, 'geburtstag'>> & { geburtstag?: string };
+
+const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+const TAGE_IM_MONAT = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 type Props = {
   start?: Partial<ProfilWerte>;
   titel: string;
   hinweis?: string;
   knopf: string;
-  onSpeichern: (werte: Required<ProfilWerte>) => void;
+  onSpeichern: (werte: Gespeichert) => void;
   onAbbrechen?: () => void;
   /** Nur beim Bearbeiten: Profil löschen (fragt vorher nach) */
   onLoeschen?: () => void;
@@ -28,6 +32,10 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
   const [schulform, setSchulform] = useState(start?.schulform ?? '');
   const [bundesland, setBundesland] = useState(start?.bundesland ?? '');
   const [loeschenFragen, setLoeschenFragen] = useState(false);
+  // Geburtstag nur Tag und Monat ("MM-TT"), freiwillig
+  const [gMonat, setGMonat] = useState(start?.geburtstag ? Number(start.geburtstag.slice(0, 2)) : 0);
+  const [gTag, setGTag] = useState(start?.geburtstag ? Number(start.geburtstag.slice(3, 5)) : 0);
+  const geburtstag = gMonat && gTag ? `${String(gMonat).padStart(2, '0')}-${String(Math.min(gTag, TAGE_IM_MONAT[gMonat - 1])).padStart(2, '0')}` : undefined;
 
   const fertig = !!name.trim() && klasse !== undefined && !!schulform && !!bundesland;
 
@@ -36,7 +44,7 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
       className="card profil-formular"
       onSubmit={(e) => {
         e.preventDefault();
-        if (fertig) onSpeichern({ name: name.trim(), avatar, klasse: klasse!, schulform, bundesland });
+        if (fertig) onSpeichern({ name: name.trim(), avatar, klasse: klasse!, schulform, bundesland, geburtstag });
       }}
     >
       <h2 className="disp pf-titel">{titel}</h2>
@@ -97,6 +105,29 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
           ))}
         </select>
       </label>
+
+      <div>
+        <div className="lbl">Geburtstag (freiwillig, ohne Jahr)</div>
+        <div className="row pf-geburtstag">
+          <select className="inp" aria-label="Geburtstag: Tag" value={gTag} onChange={(e) => setGTag(Number(e.target.value))}>
+            <option value={0}>Tag</option>
+            {Array.from({ length: 31 }, (_, i) => i + 1).map((t) => (
+              <option key={t} value={t}>
+                {t}.
+              </option>
+            ))}
+          </select>
+          <select className="inp" aria-label="Geburtstag: Monat" value={gMonat} onChange={(e) => setGMonat(Number(e.target.value))}>
+            <option value={0}>Monat</option>
+            {MONATE.map((m, i) => (
+              <option key={m} value={i + 1}>
+                {m}
+              </option>
+            ))}
+          </select>
+        </div>
+        <span className="small dim pf-hinweis">Nur für ein geheimes Abzeichen. Das Jahr wird nicht gebraucht.</span>
+      </div>
 
       <div className="row pf-fuss">
         {onAbbrechen && (

@@ -9,7 +9,8 @@ import type { LernEintrag } from './lernzeit';
 import type { Aufgabe, Klassenarbeit, Modul } from './types';
 import type { Notenbild } from './noten';
 import { baueSicherung, type Sicherung } from './sicherung';
-import type { AbzeichenStand, ZielAenderung } from './belohnung';
+import type { ZielAenderung } from './belohnung';
+import type { AbzeichenStand } from './abzeichen';
 import type { Stundenplan } from './stundenplan';
 import type { Packliste } from './abendcheck';
 
@@ -24,6 +25,8 @@ export interface Profil extends SchulAngaben {
   stundenplan?: Stundenplan;
   /** Was pro Fach eingepackt wird (Abend-Check); fehlt ein Fach, gelten die Vorschläge */
   packliste?: Packliste;
+  /** Geburtstag nur als Tag und Monat ("MM-TT"), freiwillig – für ein geheimes Abzeichen */
+  geburtstag?: string;
 }
 
 export interface Antwort {
@@ -107,7 +110,33 @@ export const db = new Dexie('lernapp') as Dexie & {
   noten: Table<ArbeitsNote, [number, string]>;
   eigeneModule: Table<EigenesModul, [number, string]>;
   abendChecks: Table<AbendCheck, [number, string]>;
+  runden: EntityTable<RundenEintrag, 'id'>;
 };
+
+/** Eine beendete Lernrunde (ab Version 1.4 gespeichert) – für die Abzeichen. */
+export interface RundenEintrag {
+  id: number;
+  profilId: number;
+  /** Beginn und Ende der Runde (ms) */
+  start: number;
+  ende: number;
+  /** normal, fehlerheft, regel, tagesplan, thema */
+  art: string;
+  fach: string;
+  modulIds: string[];
+  gesamt: number;
+  /** richtig ohne Hilfe */
+  richtig: number;
+  /** richtig mit Tipp */
+  mitTipp: number;
+  falsch: number;
+  /** Aufgaben, bei denen die Lösung angezeigt wurde */
+  loesung: number;
+  /** längste Folge falscher Antworten hintereinander */
+  fehlerFolge: number;
+  /** Punkte wie in der Runde (mit Tipp halb) */
+  punkte: number;
+}
 
 /** Eigenes Modul eines Profils – z. B. aus einem Lernzettel-Foto erstellt und als Datei eingelesen. Nie im Git. */
 /** Abend-Check eines Abends (datum = der Abend, JJJJ-MM-TT). */
@@ -241,6 +270,25 @@ db.version(9).stores({
   eigeneModule: '[profilId+modulId], profilId',
   abendChecks: '[profilId+datum], profilId',
 });
+
+// Version 10: beendete Runden (für die Abzeichen)
+db.version(10).stores({
+  profile: '++id, name',
+  antworten: '++id, profilId, [profilId+modulId], zeit',
+  karten: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  probearbeiten: '++id, profilId, [profilId+ziel]',
+  ausgeblendet: '[profilId+modulId+aufgabeId], profilId, [profilId+modulId]',
+  arbeiten: 'id, profilId',
+  lernzeit: 'id, profilId, [profilId+modulId], [profilId+datum]',
+  noten: '[profilId+arbeitId], profilId',
+  eigeneModule: '[profilId+modulId], profilId',
+  abendChecks: '[profilId+datum], profilId',
+  runden: '++id, profilId',
+});
+
+export async function speichereRunde(r: Omit<RundenEintrag, 'id'>) {
+  await db.runden.add(r as RundenEintrag);
+}
 
 /** Alle Abend-Checks eines Profils. */
 export async function abendChecksVon(profilId: number): Promise<AbendCheck[]> {

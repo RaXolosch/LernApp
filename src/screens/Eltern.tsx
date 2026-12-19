@@ -39,6 +39,8 @@ import { datumLang } from '../lib/kalender';
 import { dauerText, tagIso, zeitFuerModule, type LernEintrag } from '../lib/lernzeit';
 import { serieBis, tagesziel, zeitProTag, zielTage } from '../lib/belohnung';
 import { abendSerie, letzteSchulabende } from '../lib/abendcheck';
+import { istSchulfrei } from '../lib/ferien';
+import { setzeTon, tonAn } from '../lib/freischalten';
 import { gesamtSchnitt, notenProFach, schnittText } from '../lib/notenschnitt';
 import { ProfilFormular } from '../components/ProfilFormular';
 import { schuljahr } from '../lib/profil';
@@ -364,6 +366,7 @@ function ElternInhalt({
             <div className="cap">Einstellungen</div>
             <FokusEinstellung />
             <TippEinstellung />
+            <TonEinstellung />
             <div className="row el-knoepfe">
               <Knopf k="sm" onClick={onPinAendern}>
                 <Icon name="schloss" /> PIN ändern
@@ -404,6 +407,7 @@ function Uebersicht({ p, d, tagGewaehlt, onTag, onReiter }: { p: Profil; d: Date
   const serie = serieBis(
     zielTage(proTag, (tag) => tagesziel(p, tag)),
     heute,
+    (tag) => istSchulfrei(tag, p.bundesland),
   );
   const max = Math.max(...tage.map((t) => t.ms), 1);
   const zeige = tagGewaehlt ?? tage.length - 1;
@@ -529,8 +533,8 @@ function Uebersicht({ p, d, tagGewaehlt, onTag, onReiter }: { p: Profil; d: Date
 
 /** Abend-Check: Serie und die Schulabende der letzten 14 Tage. */
 function AbendUebersicht({ p, abende, erster, heute }: { p: Profil; abende: Set<string>; erster?: string; heute: string }) {
-  const liste = letzteSchulabende(abende, p.stundenplan, heute, 14, erster ?? heute);
-  const serie = abendSerie(abende, p.stundenplan, heute).laenge;
+  const liste = letzteSchulabende(abende, p.stundenplan, heute, 14, erster ?? heute, p.bundesland);
+  const serie = abendSerie(abende, p.stundenplan, heute, p.bundesland).laenge;
   const gemacht = liste.filter((a) => a.erledigt).length;
   return (
     <section className="c-karte">
@@ -619,6 +623,30 @@ function TippEinstellung() {
             {n === 0 ? 'Sofort' : `${n} s`}
           </button>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function TonEinstellung() {
+  const [an, setAn] = useState(tonAn());
+  const setzen = (x: boolean) => {
+    setzeTon(x);
+    setAn(x);
+  };
+  return (
+    <div className="el-zeile">
+      <div className="grow">
+        <div className="el-zeile-titel">Klänge bei Abzeichen</div>
+        <div className="small dim">Kurze Töne, wenn ein Abzeichen freigeschaltet wird. Gilt für dieses Gerät.</div>
+      </div>
+      <div className="row el-chips" role="group" aria-label="Klänge bei Abzeichen">
+        <button type="button" className={'chip' + (!an ? ' on' : '')} aria-pressed={!an} onClick={() => setzen(false)}>
+          Aus
+        </button>
+        <button type="button" className={'chip' + (an ? ' on' : '')} aria-pressed={an} onClick={() => setzen(true)}>
+          An
+        </button>
       </div>
     </div>
   );

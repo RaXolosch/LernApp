@@ -1,0 +1,163 @@
+/* ===== Abzeichen: Grafik, Vitrine, Details, Freischalt-Animation (Vorlage docs/design/abzeichen/vitrine.html) ===== */
+
+/* ---------- Grafik ---------- */
+.abz-bild { display: flex; justify-content: center; }
+.abz-art { position: relative; width: 156px; height: 136.5px; margin: 0 auto; transform-style: preserve-3d; transition: transform 0.2s ease-out; }
+.abz-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.abz-art.gesperrt { filter: grayscale(1) brightness(0.42) contrast(1.1); }
+html.light .abz-art.gesperrt { filter: grayscale(1) brightness(0.9) contrast(0.8) opacity(0.55); }
+.abz-art.t-gold:not(.gesperrt) { filter: drop-shadow(0 0 10px rgba(245, 192, 74, 0.35)); }
+.abz-art.t-legendaer:not(.gesperrt) { filter: drop-shadow(0 0 14px rgba(242, 140, 40, 0.55)) drop-shadow(0 0 26px rgba(192, 75, 255, 0.25)); }
+.abz-schloss { position: absolute; right: 20px; bottom: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line2); display: grid; place-items: center; }
+.abz-clip { position: absolute; inset: 0; clip-path: polygon(50% 7.9%, 76.5% 24.3%, 76.5% 61.4%, 50% 77.9%, 23.5% 61.4%, 23.5% 24.3%); pointer-events: none; }
+.abz-glanz { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 48%, transparent 62%); background-size: 250% 100%; background-position: 150% 0; mix-blend-mode: overlay; }
+.abz-art.da .abz-glanz { animation: abz-glanz 6s ease-in-out infinite; }
+.abz-art.da.t-bronze .abz-glanz { animation-delay: 1s; }
+.abz-art.da.t-silber .abz-glanz { animation-delay: 2.5s; }
+@keyframes abz-glanz { 0%, 70% { background-position: 150% 0; } 90%, 100% { background-position: -60% 0; } }
+.abz-holo {
+  background: linear-gradient(var(--ang, 115deg), rgba(255, 0, 140, 0) 10%, rgba(255, 60, 180, 0.45) 25%, rgba(255, 220, 80, 0.45) 40%, rgba(80, 255, 200, 0.45) 55%, rgba(80, 160, 255, 0.45) 70%, rgba(200, 80, 255, 0.45) 85%, transparent 95%);
+  background-size: 300% 300%; background-position: var(--hx, 50%) var(--hy, 50%); mix-blend-mode: color-dodge; opacity: 0.75;
+}
+.abz-art.da.t-legendaer .abz-holo { animation: abz-holo 7s linear infinite; }
+.abz-art.kippt .abz-holo { animation: none !important; }
+@keyframes abz-holo { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.abz-funke { position: absolute; width: 6px; height: 6px; background: #fff; opacity: 0; animation: abz-funke 2.4s ease-in-out infinite;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+@keyframes abz-funke { 0%, 100% { opacity: 0; transform: scale(0.3); } 50% { opacity: 1; transform: scale(1.2); } }
+.abz-art.da.t-gold, .abz-art.da.t-legendaer { animation: abz-schweben 4s ease-in-out infinite; }
+.abz-art.da.t-legendaer { animation-duration: 3s; }
+@keyframes abz-schweben { 50% { translate: 0 -5px; } }
+
+/* ---------- Vitrine ---------- */
+.abzeichen-seite { gap: 18px; }
+.abz-uebersicht { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; }
+.abz-ring { position: relative; width: 96px; height: 96px; }
+.abz-ring svg { transform: rotate(-90deg); }
+.abz-ring-grund { stroke: var(--surface2); }
+.abz-ring-bogen { transition: stroke-dashoffset 0.9s var(--kurve); }
+.abz-ring-zahl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 26px/1 var(--font-display); }
+.abz-ring-zahl span { display: inline-block; }
+.abz-ring-zahl small { font: 500 12px var(--font-sans); color: var(--muted); margin-top: 3px; }
+.abz-stufen { display: flex; gap: 22px; flex-wrap: wrap; }
+.abz-stufenwert { display: flex; align-items: center; gap: 10px; }
+.abz-stufenwert b { font: 700 20px var(--font-display); }
+.abz-stufenwert span { color: var(--muted); font-size: 13px; display: block; }
+.abz-punkt { width: 12px; height: 12px; border-radius: 50%; background: var(--tc); box-shadow: 0 0 8px var(--tc); }
+.t-bronze { --tc: var(--bronze); } .t-silber { --tc: var(--silber); } .t-gold { --tc: var(--gold); } .t-legendaer { --tc: var(--leg); }
+html.light .t-silber { --tc: #8a93a6; }
+.abz-naechstes { background: var(--surface2); padding: 12px 16px; min-width: 250px; display: flex; flex-direction: column; gap: 6px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.abz-naechstes-name { font: 600 16px var(--font-display); }
+.abz-balken { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; width: 100%; }
+.abz-naechstes .abz-balken { background: var(--bg); }
+.abz-balken.gross { height: 10px; border-radius: 5px; }
+.abz-balken i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2), #ffe2b8, var(--accent2), var(--accent));
+  background-size: 300% 100%; animation: abz-balken 3s linear infinite; }
+@keyframes abz-balken { from { background-position: 100% 0; } to { background-position: -200% 0; } }
+.abz-filter { gap: 8px; flex-wrap: wrap; }
+.abz-filter .chip, .abz-ziel .chip { min-height: 44px; }
+.abz-ziel { gap: 6px; flex-wrap: wrap; }
+.abz-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+
+.abz-fach { position: relative; background: linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%); padding: 18px 12px 14px; text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text); font: inherit; border: 0; overflow: hidden; perspective: 600px;
+  --bc: var(--line); box-shadow: inset 0 0 0 1px var(--bc);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: transform 0.15s, box-shadow 0.15s; }
+.abz-fach::before { content: ''; position: absolute; left: 15%; right: 15%; top: 128px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent); }
+html.light .abz-fach::before { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.18), transparent); }
+@media (hover: hover) { .abz-fach:hover { transform: translateY(-2px); --bc: var(--line2); } }
+.abz-fach:focus-visible { outline: none; --bc: var(--accent); }
+.abz-fach.da.t-gold { --bc: rgba(245, 192, 74, 0.45); }
+.abz-fach.da.t-legendaer { --bc: var(--leg); box-shadow: inset 0 0 0 2px var(--bc), inset 0 0 24px rgba(242, 140, 40, 0.18); }
+.abz-fach.da::after { content: ''; position: absolute; top: -40px; left: 50%; width: 170px; height: 190px; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, var(--spot, rgba(255, 255, 255, 0.07)), transparent 70%); }
+.abz-fach.da.t-gold { --spot: rgba(245, 192, 74, 0.14); }
+.abz-fach.da.t-legendaer { --spot: rgba(242, 140, 40, 0.2); }
+.abz-fach:active .abz-art.da { scale: 0.94; }
+.abz-name { font: 600 15px var(--font-display); margin-top: 7px; max-width: 100%; overflow-wrap: anywhere; }
+.abz-meta { font-size: 12px; color: var(--muted); }
+.abz-stufe { font: 700 11px var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--tc); }
+.abz-stufe-text { color: var(--tc); font-weight: 700; }
+.abz-fach .abz-balken { margin-top: 5px; }
+.abz-pips { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+.abz-pips i { width: 16px; height: 4px; border-radius: 2px; background: var(--line2); }
+.abz-pips i.on { background: var(--silber); }
+html.light .abz-pips i.on { background: var(--accent); }
+.abz-pips.breit i { width: 34px; height: 6px; }
+.abz-neu { position: absolute; top: 8px; right: 8px; z-index: 2; background: var(--accent); color: var(--on-accent, #111); font: 800 10px var(--font-display); letter-spacing: 0.08em; padding: 3px 6px;
+  animation: abz-neu 1.4s ease-in-out infinite; }
+@keyframes abz-neu { 50% { box-shadow: 0 0 14px var(--accent); transform: scale(1.08); } }
+.abz-unten { align-items: start; }
+
+/* Flug in die Vitrine */
+.abz-flieger { position: fixed; left: 50%; top: 40%; width: 320px; height: 280px; margin: -140px 0 0 -160px; z-index: 70; pointer-events: none; }
+.abz-flieger .abz-art { width: 320px; height: 280px; }
+
+/* ---------- Details von unten ---------- */
+.abz-blatt { position: fixed; inset: 0; z-index: 40; }
+.abz-blatt-hinter { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
+.abz-blatt-karte { position: absolute; left: 50%; bottom: 0; width: min(520px, 100%); transform: translateX(-50%); align-items: center; text-align: center;
+  padding: 26px 28px calc(30px + env(safe-area-inset-bottom)); animation: abz-hoch 0.28s var(--kurve); max-height: 92vh; overflow: auto; }
+@keyframes abz-hoch { from { transform: translate(-50%, 100%); } }
+.abz-blatt-karte .abz-art { width: 200px; height: 175px; }
+.abz-blatt-karte h3 { font: 700 24px var(--font-display); margin: 6px 0 0; overflow-wrap: anywhere; }
+.abz-blatt-karte p { margin: 0; }
+.abz-blatt-fortschritt { font: 600 14px var(--font-display); }
+.abz-blatt-knoepfe { justify-content: center; margin-top: 8px; }
+
+/* ---------- Freischalt-Animation (bleibt immer dunkel) ---------- */
+.abz-funken { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 80; pointer-events: none; }
+.abz-ov { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; perspective: 900px; color: var(--abz-ov-text); overflow: hidden; }
+.abz-ov-hinter { position: absolute; inset: 0; opacity: 0; backdrop-filter: blur(4px);
+  background: radial-gradient(circle at 50% 42%, rgba(30, 24, 18, 0.9), rgba(8, 9, 12, 0.97) 70%); }
+.abz-ov-strahlen { position: absolute; left: 50%; top: 40%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, var(--rc) 0deg 7deg, transparent 7deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 22%, transparent 48%); mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 22%, transparent 48%);
+  animation: abz-dreh 26s linear infinite; }
+.abz-ov-strahlen.leg { background: repeating-conic-gradient(from 0deg, rgba(242, 140, 40, 0.3) 0 6deg, transparent 6deg 15deg, rgba(255, 95, 176, 0.22) 15deg 20deg, transparent 20deg 30deg,
+  rgba(184, 75, 255, 0.26) 30deg 36deg, transparent 36deg 45deg, rgba(59, 200, 255, 0.22) 45deg 50deg, transparent 50deg 60deg); }
+@keyframes abz-dreh { to { transform: rotate(360deg); } }
+.abz-ov-buehne { position: relative; text-align: center; transform-style: preserve-3d; padding: 0 20px; max-width: 100vw; }
+.abz-ov-gross { width: 320px; height: 280px; margin: 0 auto; transform-style: preserve-3d; }
+.abz-ov-gross .abz-art { width: 320px; height: 280px; }
+.abz-ov-gross.schwebt { animation: abz-wippen 3.2s ease-in-out infinite; }
+@keyframes abz-wippen { 50% { translate: 0 -10px; } }
+.abz-ov-welle { position: absolute; left: 50%; top: 120px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; border: 3px solid var(--rc2); opacity: 0; pointer-events: none; }
+.abz-ov-kugel { position: absolute; left: 50%; top: 120px; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff 0%, #fff 12%, var(--rc2) 38%, transparent 70%); box-shadow: 0 0 80px 20px var(--rc2); }
+.abz-ov-aura { position: absolute; left: 50%; top: 120px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.abz-ov-a1 { width: 330px; height: 330px; margin: -165px 0 0 -165px; border: 2px dashed var(--rc2); animation: abz-dreh 14s linear infinite; }
+.abz-ov-a2 { width: 400px; height: 400px; margin: -200px 0 0 -200px; border: 4px dotted var(--rc2); animation: abz-dreh 22s linear infinite reverse; }
+.abz-ov-glut { position: absolute; left: 50%; top: 120px; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; opacity: 0; filter: blur(10px);
+  background: radial-gradient(circle, var(--rc2) 0%, transparent 62%); }
+.abz-ov-kicker { font: 700 14px var(--font-display); letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-top: 26px; opacity: 0; }
+.abz-ov-name { font: 800 40px/1.15 var(--font-display); margin-top: 6px; max-width: 90vw; margin-inline: auto; }
+.abz-ov-wort { display: inline-block; white-space: nowrap; margin: 0 0.14em; }
+.abz-ov-wort > span { display: inline-block; opacity: 0; }
+.abz-ov-text { color: var(--abz-ov-muted); font-size: 16px; margin-top: 6px; opacity: 0; max-width: 520px; margin-inline: auto; }
+.abz-ov-stufe { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 999px; font: 700 12px var(--font-display); letter-spacing: 0.15em; text-transform: uppercase;
+  opacity: 0; color: var(--tc); box-shadow: inset 0 0 0 1px var(--tc); }
+.abz-ov-stufe.t-legendaer { color: #111; background: linear-gradient(90deg, #ffb347, #f28c28, #ff5fb0, #b84bff, #3bc8ff); }
+.abz-ov-stufe.t-silber { --tc: var(--silber); }
+.abz-ov-knoepfe { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; }
+.abz-ov .k.nc { --fc: var(--abz-ov-muted); }
+.abz-ov-blitz { position: fixed; inset: 0; z-index: 2; background: #fff; opacity: 0; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .abz-uebersicht { grid-template-columns: auto 1fr; }
+  .abz-naechstes { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .abz-raster { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .abz-fach .abz-art { width: 118px; height: 103px; }
+  .abz-fach::before { top: 100px; }
+  .abz-ov-name { font-size: 30px; }
+}
+@media (max-height: 700px) {
+  .abz-ov-gross, .abz-ov-gross .abz-art { width: 240px; height: 210px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abz-art, .abz-art *, .abz-balken i, .abz-neu, .abz-ov-strahlen, .abz-ov-aura, .abz-ov-gross { animation: none !important; }
+}

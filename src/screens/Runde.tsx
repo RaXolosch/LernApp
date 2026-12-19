@@ -5,7 +5,8 @@ import { Pause } from '../components/Pause';
 import { VorleseKnopf } from '../components/Vorlesen';
 import { findeModul } from '../lib/content';
 import { sichtbar } from '../lib/ausgeblendet';
-import { blendeAus, kartenFuerModul, speichereAntwort, type Karte, type Profil } from '../lib/db';
+import { blendeAus, kartenFuerModul, speichereAntwort, speichereRunde, type Karte, type Profil } from '../lib/db';
+import { ladeBelohnung } from '../lib/useBelohnung';
 import { fachVars } from '../lib/faecher';
 import { fokusAktivitaet, fokusLesen, istPauseFaellig, pauseGemacht } from '../lib/fokus';
 import { naechsterZustand, waehleAufgaben, waehleFehlerheft, RUNDEN_LAENGE } from '../lib/lernkartei';
@@ -75,6 +76,8 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   // Lernkartei-Stand während der Runde (Schlüssel "modulId/aufgabeId") – daraus kommt die Stufe der Generator-Aufgaben
   const [karten, setKarten] = useState<Map<string, Karte>>(new Map());
   const [pause, setPause] = useState(false);
+  // Beginn der Runde (für die Abzeichen: Tempo, Runden pro Tag)
+  const [rundenStart, setRundenStart] = useState(() => Date.now());
 
   // Fokus-Timer (Pause nach 15 Minuten, einstellbar): läuft ab Rundenstart.
   useEffect(() => {
@@ -120,6 +123,46 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [art, herkunft, profil.id, runde]);
+
+  // Uhr der Runde startet, sobald die Aufgaben da sind
+  useEffect(() => {
+    if (aufgaben && index === 0 && ergebnisse.length === 0) setRundenStart(Date.now());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aufgaben === null, runde]);
+
+  // Runde beendet: Ergebnis merken und Abzeichen prüfen – neue zeigt die App danach (Freischalt-Animation)
+  useEffect(() => {
+    if (!fertig || !aufgaben) return;
+    let folge = 0;
+    let fehlerFolge = 0;
+    for (const e of ergebnisse) {
+      folge = e === false ? folge + 1 : 0;
+      fehlerFolge = Math.max(fehlerFolge, folge);
+    }
+    const gezaehlt = ergebnisse.map((e, i) => ({ e, h: hilfen[i] ?? 0 })).filter((x) => x.e !== undefined);
+    const modulIds = [...new Set(aufgaben.map((a) => a.modul.id))];
+    let zeit = 0;
+    void speichereRunde({
+        profilId: profil.id,
+        start: rundenStart,
+        ende: Date.now(),
+        art: quelle.art,
+        fach,
+        modulIds,
+        gesamt: gezaehlt.length,
+        richtig: gezaehlt.filter((x) => x.e && x.h === 0).length,
+        mitTipp: gezaehlt.filter((x) => x.e && x.h > 0 && x.h < 3).length,
+        falsch: gezaehlt.filter((x) => !x.e).length,
+        loesung: gezaehlt.filter((x) => x.h >= 3).length,
+        fehlerFolge,
+        punkte: ergebnisse.reduce((sum, e, i) => sum + wertung(e, hilfen[i] ?? 0), 0),
+    }).then(() => {
+      // kurz warten, damit erst das Ergebnis der Runde zu sehen ist
+      zeit = window.setTimeout(() => void ladeBelohnung(profil), 900);
+    });
+    return () => clearTimeout(zeit);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fertig]);
 
   const aktuell = aufgaben?.[index];
   const lernzeit = useLernzeit(profil.id, aktuell?.modul.id);

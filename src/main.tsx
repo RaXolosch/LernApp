@@ -15,6 +15,7 @@ import './styles/tokens.css';
 import './styles.css';
 import './styles/hud.css';
 import './styles/seiten.css';
+import './styles/abzeichen.css';
 
 starteThema();
 

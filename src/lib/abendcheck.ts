@@ -3,6 +3,7 @@
 // Nur reine Logik, damit Node die Datei direkt testen kann.
 import { fachSchluessel } from './faecher.ts';
 import type { Stundenplan } from './stundenplan.ts';
+import { istSchulfrei } from './ferien.ts';
 
 const TAG = 86_400_000;
 
@@ -71,28 +72,28 @@ function mittag(tag: string): number {
   return new Date(j, m - 1, t, 12).getTime();
 }
 
-/** Fächer am Tag nach `abend` (JJJJ-MM-TT) – leer, wenn dann keine Schule ist. */
-export function faecherAmTagNach(plan: Stundenplan | undefined, abend: string): string[] {
+/** Fächer am Tag nach `abend` (JJJJ-MM-TT) – leer, wenn dann keine Schule ist (auch Feiertage und Ferien im Bundesland). */
+export function faecherAmTagNach(plan: Stundenplan | undefined, abend: string, bundesland?: string): string[] {
   if (!plan) return [];
   const morgen = new Date(mittag(abend) + TAG);
   const tag = (morgen.getDay() + 6) % 7; // 0 = Montag
-  if (tag > 4) return [];
+  if (tag > 4 || istSchulfrei(iso(morgen), bundesland)) return [];
   return plan[tag].filter((f, j, a) => a.findIndex((x) => fachSchluessel(x) === fachSchluessel(f)) === j);
 }
 
 /** Ist am Tag nach `abend` laut Stundenplan Schule? */
-export function istSchulabend(plan: Stundenplan | undefined, abend: string): boolean {
-  return faecherAmTagNach(plan, abend).length > 0;
+export function istSchulabend(plan: Stundenplan | undefined, abend: string, bundesland?: string): boolean {
+  return faecherAmTagNach(plan, abend, bundesland).length > 0;
 }
 
 export type Abend = { datum: string; morgen: string; faecher: string[] };
 
 /** Der Abend-Check, der jetzt dran ist: ab 16 Uhr, wenn morgen Schule ist. Sonst null. */
-export function abendJetzt(plan: Stundenplan | undefined, jetzt: number): Abend | null {
+export function abendJetzt(plan: Stundenplan | undefined, jetzt: number, bundesland?: string): Abend | null {
   const d = new Date(jetzt);
   if (d.getHours() < ABEND_AB_STUNDE) return null;
   const datum = iso(d);
-  const faecher = faecherAmTagNach(plan, datum);
+  const faecher = faecherAmTagNach(plan, datum, bundesland);
   if (faecher.length === 0) return null;
   return { datum, morgen: iso(new Date(mittag(datum) + TAG)), faecher };
 }
@@ -108,7 +109,7 @@ export type AbendSerie = { laenge: number; heuteErledigt: boolean };
  * Serie erledigter Abend-Checks bis zum Abend `bis` (einschließlich). Es zählen nur Abende vor einem Schultag.
  * Ein noch offener Abend `bis` reißt die Serie nicht. Ein verpasster Schulabend pro Woche wird verziehen.
  */
-export function abendSerie(erledigt: Set<string>, plan: Stundenplan | undefined, bis: string): AbendSerie {
+export function abendSerie(erledigt: Set<string>, plan: Stundenplan | undefined, bis: string, bundesland?: string): AbendSerie {
   const heuteErledigt = erledigt.has(bis);
   if (erledigt.size === 0) return { laenge: 0, heuteErledigt };
   const fruehestes = Math.min(...[...erledigt].map(mittag));
@@ -120,7 +121,7 @@ export function abendSerie(erledigt: Set<string>, plan: Stundenplan | undefined,
       laenge++;
       continue;
     }
-    if (!istSchulabend(plan, tag)) continue;
+    if (!istSchulabend(plan, tag, bundesland)) continue;
     const w = wochenSchluessel(t);
     const n = (frei.get(w) ?? 0) + 1;
     if (n > FREIE_ABENDE_PRO_WOCHE) break;
@@ -130,9 +131,9 @@ export function abendSerie(erledigt: Set<string>, plan: Stundenplan | undefined,
 }
 
 /** Längste Serie, die es je gab (für Abzeichen, die man behält). */
-export function besteAbendSerie(erledigt: Set<string>, plan: Stundenplan | undefined): number {
+export function besteAbendSerie(erledigt: Set<string>, plan: Stundenplan | undefined, bundesland?: string): number {
   let best = 0;
-  for (const tag of erledigt) best = Math.max(best, abendSerie(erledigt, plan, tag).laenge);
+  for (const tag of erledigt) best = Math.max(best, abendSerie(erledigt, plan, tag, bundesland).laenge);
   return best;
 }
 
@@ -140,12 +141,12 @@ export function besteAbendSerie(erledigt: Set<string>, plan: Stundenplan | undef
  * Für die Eltern: Schulabende der letzten `anzahl` Tage bis `bis` – erledigt oder nicht. Ein offener Abend `bis` fehlt,
  * ebenso alles vor `ab` (dem ersten Abend, an dem der Check überhaupt erschienen ist).
  */
-export function letzteSchulabende(erledigt: Set<string>, plan: Stundenplan | undefined, bis: string, anzahl: number, ab = '') {
+export function letzteSchulabende(erledigt: Set<string>, plan: Stundenplan | undefined, bis: string, anzahl: number, ab = '', bundesland?: string) {
   const liste: { datum: string; erledigt: boolean }[] = [];
   for (let i = anzahl - 1; i >= 0; i--) {
     const tag = iso(new Date(mittag(bis) - i * TAG));
     const ok = erledigt.has(tag);
-    if (!ok && !istSchulabend(plan, tag)) continue;
+    if (!ok && !istSchulabend(plan, tag, bundesland)) continue;
     if (!ok && (tag === bis || tag < ab)) continue;
     liste.push({ datum: tag, erledigt: ok });
   }

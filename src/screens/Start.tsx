@@ -1,7 +1,7 @@
 // Startseite (Vorlage docs/design/seiten/01-startseite.html, hochkant ≤ 900 px).
 import { useState, type CSSProperties } from 'react';
 import { Icon, type IconName } from '../components/Icon';
-import { NeueAbzeichen, TageszielKarte } from '../components/Belohnung';
+import { TageszielKarte } from '../components/Belohnung';
 import { FachKachel, ModulListe, kartenText, mittel } from '../components/FachKachel';
 import { NamensEmblem } from '../components/NamensEmblem';
 import { alleArbeiten, findeModul, modulFehler, nachFach } from '../lib/content';
@@ -64,7 +64,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
   const [alleNeuigkeiten, setAlleNeuigkeiten] = useState(false);
   const [offenesFach, setOffenesFach] = useState<string | null>(null);
   const [belohnungNeu, setBelohnungNeu] = useState(0);
-  const { belohnung, gesehen } = useBelohnung(profil, belohnungNeu);
+  const { belohnung } = useBelohnung(profil, belohnungNeu);
 
   const themaWechseln = () => {
     setzeThemaWahl(hell ? 'dunkel' : 'hell');
@@ -101,7 +101,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
   const countdowns = begrenze(kommend, 3);
   const stunden = begrenze(heuteFaecher ?? [], 3);
   const serie = belohnung?.serie.laenge ?? 0;
-  const neueAbzeichen = belohnung?.neue.length ?? 0;
+  const neueAbzeichen = belohnung ? Object.entries(belohnung.stand).filter(([id, e]) => !id.startsWith('_') && e.neu).length : 0;
 
   const leiste: { name: IconName; text: string; onClick: () => void; zahl?: number; label?: string }[] = [
     { name: 'kalender', text: 'Kalender', onClick: onKalender, zahl: kommend.length || undefined, label: kommend.length ? `Kalender, ${kommend.length} anstehende Arbeiten` : undefined },
@@ -178,8 +178,6 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           </div>
         </section>
       )}
-
-      {belohnung && belohnung.neue.length > 0 && <NeueAbzeichen neue={belohnung.neue} onOk={gesehen} onAnsehen={onAbzeichen} />}
 
       <section className="card st-gc" aria-label="Begrüßung">
         <div className="st-embw">

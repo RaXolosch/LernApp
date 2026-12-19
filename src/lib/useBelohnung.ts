@@ -1,23 +1,15 @@
-// React-Hook: Tagesziel, Serie und Abzeichen eines Profils laden. Neu erreichte Abzeichen werden gleich gespeichert.
-import { useCallback, useEffect, useState } from 'react';
-import { alleArbeiten, module } from './content';
+// Tagesziel, Serie und Abzeichen eines Profils laden. Neu erreichte Abzeichen werden gleich gespeichert
+// und an die Freischalt-Animation gemeldet (freischalten.ts).
+import { useEffect, useState } from 'react';
+import { alleArbeiten, module, sichtbareModule } from './content';
 import { besteAbendSerie } from './abendcheck';
-import { alleKarten, erledigteAbende, leseAbzeichen, lernzeitEintraege, probeNoten, speichereAbzeichen, type Karte, type Profil } from './db';
+import { abzeichenFuer, aktualisiere, berechneWerte, ungezeigt, type Abzeichen, type AbzeichenStand, type Werte } from './abzeichen';
+import { alleAntworten, alleKarten, db, erledigteAbende, leseAbzeichen, lernzeitEintraege, probearbeitenVon, speichereAbzeichen, type Karte, type Profil } from './db';
+import { istSchulfrei } from './ferien';
 import { modulStatus } from './fortschritt';
 import { tagIso, wochenTage } from './lernzeit';
-import {
-  aktualisiereAbzeichen,
-  alleGesehen,
-  besteSerie,
-  serieBis,
-  tagesziel,
-  ungesehen,
-  zeitProTag,
-  zielTage,
-  type Abzeichen,
-  type AbzeichenStand,
-  type Serie,
-} from './belohnung';
+import { besteSerie, serieBis, tagesziel, zeitProTag, zielTage, type Serie } from './belohnung';
+import { meldeFreischaltungen } from './freischalten';
 
 export type Belohnung = {
   /** Tagesziel in Minuten */
@@ -29,73 +21,83 @@ export type Belohnung = {
   besteSerie: number;
   zielTage: number;
   stand: AbzeichenStand;
-  neue: Abzeichen[];
+  liste: Abzeichen[];
+  werte: Werte;
 };
+
+/** Alles laden, Abzeichen aktualisieren und speichern. Neue (noch nicht gezeigte) werden gemeldet. */
+export async function ladeBelohnung(profil: Profil): Promise<Belohnung> {
+  const [eintraege, karten, probe, abende, antworten, runden] = await Promise.all([
+    lernzeitEintraege(profil.id),
+    alleKarten(profil.id),
+    probearbeitenVon(profil.id),
+    erledigteAbende(profil.id),
+    alleAntworten(profil.id),
+    db.runden.where('profilId').equals(profil.id).toArray(),
+  ]);
+  const jetzt = Date.now();
+  const heute = tagIso(jetzt);
+  const frei = (tag: string) => istSchulfrei(tag, profil.bundesland);
+  const proTag = zeitProTag(eintraege);
+  const tage = zielTage(proTag, (tag) => tagesziel(profil, tag));
+
+  const sichtbar = sichtbareModule();
+  const proModul = new Map<string, Map<string, Karte>>();
+  for (const k of karten) {
+    if (!proModul.has(k.modulId)) proModul.set(k.modulId, new Map());
+    proModul.get(k.modulId)!.set(k.aufgabeId, k);
+  }
+  const gemeistert = sichtbar.filter((m) => (modulStatus(m, proModul.get(m.id) ?? new Map(), jetzt).lernstand ?? 0) >= 0.9).length;
+
+  const alt = leseAbzeichen(profil.id);
+  const werte = berechneWerte({
+    jetzt,
+    alteRundenBis: alt._v2?.zeit ?? jetzt,
+    bundesland: profil.bundesland,
+    geburtstag: profil.geburtstag,
+    stundenplan: profil.stundenplan,
+    antworten,
+    runden,
+    lernzeit: eintraege,
+    probe,
+    kartenFaecher: karten.map((k) => k.fach),
+    arbeiten: alleArbeiten().map((a) => ({ id: a.id, fach: a.fach, datum: a.datum, module: a.module, regeln: a.themen.flatMap((t) => t.regeln), note: a.note })),
+    modulFach: Object.fromEntries(module.map((m) => [m.id, m.fach])),
+    gemeisterteThemen: gemeistert,
+    zielTage: tage,
+    besteAbendSerie: besteAbendSerie(abende, profil.stundenplan, profil.bundesland),
+  });
+  const liste = abzeichenFuer([...new Set(sichtbar.map((m) => m.fach))], sichtbar.map((m) => m.id));
+
+  const stand = aktualisiere(alt, liste, werte, jetzt);
+  if (JSON.stringify(stand) !== JSON.stringify(alt)) speichereAbzeichen(profil.id, stand);
+  const neu = ungezeigt(stand, liste);
+  if (neu.length) meldeFreischaltungen(profil.id, neu);
+
+  return {
+    ziel: tagesziel(profil, heute),
+    heuteMs: proTag.get(heute) ?? 0,
+    woche: wochenTage(jetzt).map((datum) => ({ datum, ms: proTag.get(datum) ?? 0 })),
+    serie: serieBis(tage, heute, frei),
+    besteSerie: besteSerie(tage, frei),
+    zielTage: tage.size,
+    stand,
+    liste,
+    werte,
+  };
+}
 
 /** `neuLaden`: hochzählen, wenn sich etwas geändert hat, das nicht im Profil steht (z. B. Abend-Check fertig). */
 export function useBelohnung(profil: Profil, neuLaden = 0) {
   const [b, setB] = useState<Belohnung | null>(null);
-
   useEffect(() => {
     let aktiv = true;
-    (async () => {
-      const [eintraege, karten, noten, abende] = await Promise.all([lernzeitEintraege(profil.id), alleKarten(profil.id), probeNoten(profil.id), erledigteAbende(profil.id)]);
-      const jetzt = Date.now();
-      const heute = tagIso(jetzt);
-      const ziel = tagesziel(profil, heute);
-      const proTag = zeitProTag(eintraege);
-      const tage = zielTage(proTag, (tag) => tagesziel(profil, tag));
-      const beste = besteSerie(tage);
-
-      const proModul = new Map<string, Map<string, Karte>>();
-      for (const k of karten) {
-        if (!proModul.has(k.modulId)) proModul.set(k.modulId, new Map());
-        proModul.get(k.modulId)!.set(k.aufgabeId, k);
-      }
-      const regeln: { fach: string; stand: ReturnType<typeof modulStatus>['regeln'][string] }[] = [];
-      const lernstaende: (number | null)[] = [];
-      for (const m of module) {
-        const s = modulStatus(m, proModul.get(m.id) ?? new Map(), jetzt);
-        lernstaende.push(s.lernstand);
-        for (const stand of Object.values(s.regeln)) regeln.push({ fach: m.fach, stand });
-      }
-      const arbeitsNoten = alleArbeiten()
-        .map((a) => a.note)
-        .filter((n): n is number => typeof n === 'number');
-
-      const alt = leseAbzeichen(profil.id);
-      const stand = aktualisiereAbzeichen(
-        alt,
-        { regeln, module: lernstaende, probeNoten: noten, arbeitsNoten, besteSerie: beste, zielTage: tage.size, besteAbendSerie: besteAbendSerie(abende, profil.stundenplan) },
-        jetzt,
-      );
-      if (Object.keys(stand).length !== Object.keys(alt).length) speichereAbzeichen(profil.id, stand);
-      if (!aktiv) return;
-      setB({
-        ziel,
-        heuteMs: proTag.get(heute) ?? 0,
-        woche: wochenTage(jetzt).map((datum) => ({ datum, ms: proTag.get(datum) ?? 0 })),
-        serie: serieBis(tage, heute),
-        besteSerie: beste,
-        zielTage: tage.size,
-        stand,
-        neue: ungesehen(stand),
-      });
-    })();
+    ladeBelohnung(profil).then((x) => {
+      if (aktiv) setB(x);
+    });
     return () => {
       aktiv = false;
     };
   }, [profil, neuLaden]);
-
-  /** Neue Abzeichen als gesehen markieren. */
-  const gesehen = useCallback(() => {
-    setB((alt) => {
-      if (!alt) return alt;
-      const stand = alleGesehen(alt.stand);
-      speichereAbzeichen(profil.id, stand);
-      return { ...alt, stand, neue: [] };
-    });
-  }, [profil.id]);
-
-  return { belohnung: b, gesehen };
+  return { belohnung: b };
 }

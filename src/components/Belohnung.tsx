@@ -1,10 +1,8 @@
-// Tagesziel-Karte für die Startseite (Design C) und Hinweis auf neue Abzeichen.
+// Tagesziel-Karte für die Startseite (Design C).
 import { Icon } from './Icon';
-import type { Abzeichen } from '../lib/belohnung';
 import { WOCHENTAGE } from '../lib/kalender';
 import { dauerText } from '../lib/lernzeit';
 import type { Belohnung } from '../lib/useBelohnung';
-import { Knopf } from './Knopf';
 
 const minuten = (ms: number) => Math.floor(ms / 60_000);
 
@@ -49,42 +47,5 @@ export function TageszielKarte({ b, heute, onAbzeichen }: { b: Belohnung; heute:
         ))}
       </span>
     </button>
-  );
-}
-
-export function NeueAbzeichen({ neue, onOk, onAnsehen }: { neue: Abzeichen[]; onOk: () => void; onAnsehen: () => void }) {
-  return (
-    <section className="c-karte c-hinweis" aria-label="Neues Abzeichen">
-      <span className="c-label c-akzent">{neue.length === 1 ? 'Neues Abzeichen' : `${neue.length} neue Abzeichen`}</span>
-      <ul className="abzeichen-neu-liste">
-        {neue.map((a) => (
-          <li key={a.id}>
-            <span className="abzeichen-neu-icon" aria-hidden="true">
-              <Icon name="abzeichen" groesse={26} />
-            </span>
-            <span>
-              <strong>{a.titel}</strong>
-              <br />
-              <span className="c-muted">{a.text}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <div className="c-knoepfe">
-        <Knopf type="button" k="pri" onClick={onOk}>
-          Super
-        </Knopf>
-        <Knopf
-          type="button"
-         
-          onClick={() => {
-            onOk();
-            onAnsehen();
-          }}
-        >
-          Alle Abzeichen
-        </Knopf>
-      </div>
-    </section>
   );
 }

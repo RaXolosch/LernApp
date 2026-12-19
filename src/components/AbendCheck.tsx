@@ -17,7 +17,7 @@ type Props = {
 };
 
 export function AbendCheck({ profil, jetzt, onProfilAendern, onFertig }: Props) {
-  const abend = abendJetzt(profil.stundenplan, jetzt);
+  const abend = abendJetzt(profil.stundenplan, jetzt, profil.bundesland);
   const [check, setCheck] = useState<Check | null>(null);
   const [serie, setSerie] = useState(0);
   const [aendern, setAendern] = useState(false);
@@ -35,7 +35,7 @@ export function AbendCheck({ profil, jetzt, onProfilAendern, onFertig }: Props) 
       if (!da) speichereAbendCheck(heute);
       setCheck(heute);
       const erledigt = new Set(liste.filter((c) => c.fertig).map((c) => c.datum));
-      setSerie(abendSerie(erledigt, profil.stundenplan, abend.datum).laenge);
+      setSerie(abendSerie(erledigt, profil.stundenplan, abend.datum, profil.bundesland).laenge);
     });
     return () => {
       aktiv = false;

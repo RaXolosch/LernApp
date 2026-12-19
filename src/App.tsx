@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { FreischaltSchicht } from './components/Freischalten';
+import type { Freischaltung } from './lib/abzeichen';
 import { findeKlassenarbeit, findeModul, module as alleModule } from './lib/content';
 import { gruppenAusArbeit, gruppenAusModul } from './lib/probearbeit';
 import { aendereProfil, aktivesProfilId, db, ladeProfilDaten, ordneDateiArbeitenZu, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
@@ -28,7 +30,7 @@ type Ansicht =
   | { name: 'faecher' }
   | { name: 'statistik' }
   | { name: 'noten' }
-  | { name: 'abzeichen' }
+  | { name: 'abzeichen'; ankunft?: Freischaltung }
   | { name: 'eltern' }
   | { name: 'stundenplan' }
   | { name: 'sicherung' }
@@ -129,7 +131,7 @@ export function App() {
   } else if (ansicht.name === 'eltern') {
     inhalt = <Eltern profil={profil} onSicherung={() => setAnsicht({ name: 'sicherung' })} onZurueck={() => setAnsicht({ name: 'start' })} onProfilAendern={profilAendern} />;
   } else if (ansicht.name === 'abzeichen') {
-    inhalt = <AbzeichenSeite profil={profil} onProfilAendern={profilAendern} onZurueck={() => setAnsicht({ name: 'start' })} />;
+    inhalt = <AbzeichenSeite key={ansicht.ankunft?.id ?? ''} profil={profil} ankunft={ansicht.ankunft} onProfilAendern={profilAendern} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'noten') {
     inhalt = <Noten profil={profil} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'statistik') {
@@ -247,6 +249,13 @@ export function App() {
     <>
       <div hidden={!!merkModul}>{inhalt}</div>
       {merkModul && <Merkzettel modul={merkModul} onZurueck={() => setMerkzettel(null)} />}
+      <FreischaltSchicht
+        profilId={profil.id}
+        onVitrine={(letzte) => {
+          setMerkzettel(null);
+          setAnsicht({ name: 'abzeichen', ankunft: letzte });
+        }}
+      />
     </>
   );
 }
