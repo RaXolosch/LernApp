@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { ZuordnenAufgabe } from '../lib/types';
 import { mischenAnders } from '../lib/zufall';
+import { Knopf } from '../components/Knopf';
 
 type Props = { aufgabe: ZuordnenAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
@@ -89,9 +90,9 @@ export function Zuordnen({ aufgabe, onAntwort }: Props) {
         </div>
       </div>
       {!geprueft && (
-        <button type="button" className="knopf haupt" onClick={pruefen} disabled={!alleVerbunden}>
+        <Knopf type="button" k="pri" onClick={pruefen} disabled={!alleVerbunden}>
           Prüfen
-        </button>
+        </Knopf>
       )}
       {geprueft && aufgabe.paare.some((_, i) => !istRichtig(i)) && (
         <div className="loesung-liste">

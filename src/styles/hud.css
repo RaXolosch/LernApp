@@ -1,0 +1,235 @@
+/* Neon-HUD – Grundbausteine aus der Design-Vorlage (docs/design/design.css, nur lokal).
+   Schnittecken oben links / unten rechts, Rand als Innenschatten (auch über die Schräge),
+   massive Knöpfe (Komponente src/components/Knopf.tsx). Farben nur über Variablen aus tokens.css. */
+
+/* ---------- Seitengrund: leichter Schein oben, feine Rasterlinien ---------- */
+body {
+  background: radial-gradient(1200px 500px at 20% -10%, rgba(242, 140, 40, 0.07), transparent 60%) fixed, var(--bg);
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+  z-index: 0;
+}
+#root { position: relative; z-index: 1; }
+:root[data-theme='hell'] body { background: radial-gradient(1200px 500px at 20% -10%, rgba(224, 118, 26, 0.1), transparent 60%) fixed, var(--bg); }
+:root[data-theme='hell'] body::before { background: none; }
+
+/* ---------- Karten mit Schnittecken ---------- */
+.c-karte,
+.karte,
+.c-streifen {
+  --bc: var(--border);
+  --bw: 1px;
+  position: relative;
+  border-radius: 0;
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 var(--bw) var(--bc);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.c-karte::before,
+.karte::before,
+.c-streifen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--bc) 50%, var(--bc) calc(50% + var(--bw) + 0.4px), transparent calc(50% + var(--bw) + 0.4px)) top left / var(--cut) var(--cut) no-repeat,
+    linear-gradient(135deg, transparent calc(50% - var(--bw) - 0.4px), var(--bc) calc(50% - var(--bw) - 0.4px), var(--bc) 50%, transparent 50%) bottom right / var(--cut) var(--cut) no-repeat;
+}
+:root[data-theme='hell'] .c-karte,
+:root[data-theme='hell'] .karte,
+:root[data-theme='hell'] .c-streifen { box-shadow: inset 0 0 0 var(--bw) var(--bc), 0 2px 6px rgba(60, 50, 35, 0.06); }
+
+/* Karten-Varianten: hervorgehoben (orange), richtig (grün), falsch (rot) */
+.c-karte.c-hinweis,
+.c-karte.hot {
+  --bc: var(--accent);
+  background: radial-gradient(500px 200px at 0% 0%, rgba(242, 140, 40, 0.13), transparent 60%), var(--surface);
+}
+.c-karte.okc { --bc: var(--success); background: radial-gradient(500px 200px at 0% 0%, rgba(52, 199, 123, 0.12), transparent 60%), var(--surface); }
+.c-karte.badc { --bc: var(--danger); --bw: 2px; background: radial-gradient(500px 200px at 0% 0%, rgba(255, 90, 95, 0.1), transparent 60%), var(--surface); }
+:root[data-theme='hell'] .c-karte.c-hinweis,
+:root[data-theme='hell'] .c-karte.hot { background: radial-gradient(500px 200px at 0% 0%, rgba(224, 118, 26, 0.1), transparent 60%), var(--surface); }
+:root[data-theme='hell'] .c-karte.okc { background: radial-gradient(500px 200px at 0% 0%, rgba(23, 149, 90, 0.09), transparent 60%), var(--surface); }
+:root[data-theme='hell'] .c-karte.badc { background: radial-gradient(500px 200px at 0% 0%, rgba(217, 54, 60, 0.08), transparent 60%), var(--surface); }
+
+/* ---------- Knöpfe (2C „Neon-HUD Massiv“) ---------- */
+@property --na { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.k {
+  --c: 16px;
+  --h: 8px;
+  --rimc: var(--k-rand);
+  --glow: rgba(120, 140, 180, 0.18);
+  --face: var(--k-flaeche);
+  --fc: var(--k-schrift);
+  position: relative;
+  display: inline-grid;
+  grid-template-rows: 1fr;
+  padding: 0 0 var(--h);
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  font: 700 15px var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fc);
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+  filter: drop-shadow(0 0 8px var(--glow)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+  transition: filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.k > .s { clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+.k > .b { position: absolute; left: 0; right: 0; top: var(--h); bottom: 0; background: color-mix(in srgb, var(--rimc) 45%, #0b0d11); }
+.k > .r { position: absolute; left: 0; right: 0; top: 0; bottom: var(--h); background: var(--rimc); transition: transform 0.1s, background 0.15s; }
+.k > .f {
+  --c: 14px;
+  position: relative;
+  margin: 3px;
+  min-height: 48px;
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  line-height: 1.2;
+  overflow: hidden;
+  transition: transform 0.1s;
+  background: radial-gradient(circle at 50% 120%, rgba(120, 140, 180, 0.14), transparent 60%), var(--face);
+}
+.k > .f svg { width: 20px; height: 20px; flex: none; }
+.k > .f::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0 6px, transparent 6px 14px);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.k > .f::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 45%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent); pointer-events: none; }
+.k:focus-visible { outline: none; }
+.k:focus-visible > .r { background: var(--accent); }
+@media (hover: hover) {
+  .k:hover:not(:disabled) { --rimc: var(--accent); --glow: rgba(242, 140, 40, 0.45); --fc: #ffd08a; }
+  .k:hover:not(:disabled) > .f::before { opacity: 1; animation: k-streifen 0.8s linear infinite; }
+}
+@keyframes k-streifen { to { background-position: -40px 0; } }
+.k:active:not(:disabled) > .r,
+.k:active:not(:disabled) > .f { transform: translateY(var(--h)); }
+.k:active:not(:disabled) { filter: drop-shadow(0 0 20px var(--glow)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); }
+
+/* Hauptknopf: orange, atmet, Lichtlauf um die Kante */
+.k.pri { --rimc: var(--accent); --glow: rgba(242, 140, 40, 0.55); --face: var(--k-pri-flaeche); --fc: var(--accent2); font-size: 16px; animation: k-atmen 2.2s ease-in-out infinite; }
+.k.pri > .f { text-shadow: 0 0 10px rgba(242, 140, 40, 0.9); min-height: 54px; padding: 6px 24px; background: radial-gradient(circle at 50% 120%, rgba(242, 140, 40, 0.28), transparent 60%), var(--face); }
+.k.pri > .r { background: conic-gradient(from var(--na), var(--rimc) 0 62%, #fff6e0 76%, var(--rimc) 90%); animation: k-lauf 2.4s linear infinite; }
+@keyframes k-lauf { to { --na: 360deg; } }
+@keyframes k-atmen { 50% { filter: drop-shadow(0 0 18px rgba(242, 140, 40, 0.85)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); } }
+.k.pri:active:not(:disabled) { animation: none; filter: drop-shadow(0 0 28px rgba(255, 170, 80, 1)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); }
+
+.k.sel { --rimc: var(--accent); --glow: rgba(242, 140, 40, 0.5); --fc: #ffd08a; --face: var(--k-sel-flaeche); }
+.k.sel > .f { background: radial-gradient(circle at 50% 120%, rgba(242, 140, 40, 0.25), transparent 60%), var(--face); }
+.k.okb { --rimc: var(--success-hell); --glow: rgba(52, 199, 123, 0.7); --face: var(--k-ok-flaeche); --fc: var(--success-hell); }
+.k.badb { --rimc: var(--danger-hell); --glow: rgba(255, 90, 95, 0.7); --face: var(--k-bad-flaeche); --fc: var(--danger-hell); }
+.k.nc { text-transform: none; letter-spacing: 0.01em; font-family: var(--font-sans); font-weight: 600; }
+.k.sm { --h: 6px; --c: 11px; }
+.k.sm > .f { --c: 9px; min-height: 40px; padding: 4px 14px; font-size: 13px; }
+.k.xs { --h: 4px; --c: 7px; }
+.k.xs > .f { --c: 6px; min-height: 34px; padding: 2px 10px; font-size: 13px; }
+.k.wide { width: 100%; }
+.k:disabled { filter: none; cursor: not-allowed; animation: none; }
+.k:disabled > .r { background: var(--k-aus-rand); animation: none; }
+.k:disabled > .b { background: var(--k-aus-fuss); }
+.k:disabled > .f { background: var(--k-aus-flaeche); color: var(--k-aus-schrift); text-shadow: none; }
+/* Nur Symbol – gleiche eckige Form */
+.k.iconly > .f { padding: 0; width: 50px; }
+.k.iconly.sm > .f { width: 44px; min-height: 44px; }
+.k.iconly.xs > .f { width: 36px; }
+/* Kachel (Fächer, Kalendertage …) */
+.k.tile { --c: 16px; text-align: left; text-transform: none; letter-spacing: 0; font-family: var(--font-sans); width: 100%; }
+.k.tile > .f { --c: 14px; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; padding: 12px 16px; color: var(--text); text-align: left; }
+@media (hover: hover) {
+  .k.tile:hover:not(:disabled) { --rimc: var(--akzent, var(--accent)); --glow: color-mix(in srgb, var(--akzent, var(--accent)) 50%, transparent); }
+}
+
+/* Helle Version: helle Fläche, Kante bleibt farbig und massiv */
+:root[data-theme='hell'] .k { --glow: rgba(90, 100, 120, 0.1); filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 6px 8px rgba(60, 50, 35, 0.16)); }
+:root[data-theme='hell'] .k > .b { background: color-mix(in srgb, var(--rimc) 70%, #3a3024); }
+:root[data-theme='hell'] .k > .f { background: radial-gradient(circle at 50% 120%, rgba(120, 130, 150, 0.08), transparent 60%), var(--face); }
+:root[data-theme='hell'] .k > .f::before { background: repeating-linear-gradient(135deg, rgba(224, 118, 26, 0.1) 0 6px, transparent 6px 14px); }
+:root[data-theme='hell'] .k > .f::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent); }
+@media (hover: hover) {
+  :root[data-theme='hell'] .k:hover:not(:disabled) { --rimc: var(--accent); --glow: rgba(224, 118, 26, 0.3); --fc: var(--accent2); }
+}
+:root[data-theme='hell'] .k:active:not(:disabled) { filter: drop-shadow(0 0 12px var(--glow)) drop-shadow(0 2px 3px rgba(60, 50, 35, 0.2)); }
+:root[data-theme='hell'] .k.pri { --glow: rgba(224, 118, 26, 0.35); --fc: #ffffff; animation-name: k-atmen-hell; }
+:root[data-theme='hell'] .k.pri > .f { text-shadow: 0 1px 0 rgba(120, 50, 0, 0.35); background: radial-gradient(circle at 50% 120%, rgba(255, 220, 170, 0.35), transparent 60%), var(--face); }
+:root[data-theme='hell'] .k.pri > .r { background: conic-gradient(from var(--na), #b8590a 0 62%, #ffe2b8 76%, #b8590a 90%); }
+:root[data-theme='hell'] .k.pri > .b { background: #8a4108; }
+@keyframes k-atmen-hell { 50% { filter: drop-shadow(0 0 14px rgba(224, 118, 26, 0.55)) drop-shadow(0 6px 8px rgba(60, 50, 35, 0.16)); } }
+:root[data-theme='hell'] .k.sel { --glow: rgba(224, 118, 26, 0.3); --fc: var(--accent2); }
+:root[data-theme='hell'] .k.sel > .f { background: var(--face); }
+:root[data-theme='hell'] .k.okb { --rimc: var(--success); --glow: rgba(23, 149, 90, 0.35); }
+:root[data-theme='hell'] .k.badb { --rimc: var(--danger); --glow: rgba(217, 54, 60, 0.35); }
+:root[data-theme='hell'] .k.tile > .f { color: var(--text); }
+
+/* ---------- Eingaben mit Schnittecken ---------- */
+.eingabe,
+.feld input,
+.feld select,
+.feld textarea,
+.c-eingabe {
+  --bcx: var(--border-strong);
+  border-radius: 0 !important;
+  border-color: transparent !important;
+  background: var(--eingabe-grund);
+  box-shadow: inset 0 0 0 1px var(--bcx);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.eingabe:focus,
+.feld input:focus,
+.feld select:focus,
+.feld textarea:focus,
+.c-eingabe:focus { --bcx: var(--accent); box-shadow: inset 0 0 0 1px var(--bcx), inset 0 0 12px rgba(242, 140, 40, 0.15) !important; outline: none; }
+
+/* ---------- Kleine Bausteine ---------- */
+.c-marke { border-radius: 0; clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); box-shadow: 0 0 10px var(--accent); }
+:root[data-theme='hell'] .c-marke { box-shadow: 0 0 6px rgba(224, 118, 26, 0.5); }
+.c-quadrat { transform: rotate(45deg); box-shadow: 0 0 8px var(--akzent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .k, .k > .r, .k > .f, .k > .f::before { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Randfarben einzelner Karten (statt border-color) ---------- */
+.c-karte.c-modul-liste { --bc: var(--akzent); }
+.c-karte.c-tipp-karte { --bc: var(--border-strong); }
+.c-karte.c-feedback.gut { --bc: var(--success); box-shadow: inset 0 0 0 var(--bw) var(--bc), 0 0 24px rgba(52, 199, 123, 0.18); }
+.c-karte.c-feedback.schlecht { --bc: var(--danger); --bw: 2px; }
+.c-karte.c-feedback.halb { --bc: var(--warning); }
+.c-karte.abend-check.fertig { --bc: var(--success); }
+.c-karte.c-weiter-knopf:hover { --bc: var(--accent); }
+.c-karte.c-tagesziel:hover { --bc: var(--border-strong); box-shadow: inset 0 0 0 var(--bw) var(--bc), var(--lift); }
+
+/* ---------- Plätze der Knöpfe auf den Seiten (früher an .knopf/.c-neben gebunden) ---------- */
+.aufgabe > .k { margin-top: 1.1rem; }
+.c-streifen-zeile > .k { margin-left: auto; }
+.c-spick-thema > .k { margin-top: auto; width: 100%; }
+.eltern-seite > .k.sm { display: grid; width: max-content; margin: 0 auto 1rem; }
+.lernzettel-fotos .k.iconly { position: absolute; top: 4px; right: 4px; }
+.pin-taste.k { width: 100%; }
+.pin-taste.k > .f { min-height: 68px; font-size: 26px; }
+.klassen-wahl .k > .f, .c-noten-wahl .k > .f, .noten-wahl .k > .f { padding: 0; font-size: 1.05rem; }
+.knopf-reihe { align-items: flex-end; }
+.k.vorlesen .icon, .k .c-icon-akzent { color: var(--accent); }

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { leseSchutz, PIN_LAENGE, pruefePin, speichereSchutz } from '../lib/elternpin';
 import { Icon } from './Icon';
+import { Knopf } from './Knopf';
 
 export function PinFeld({ titel, hinweis, fehler, gesperrt, onFertig }: { titel: string; hinweis?: string; fehler?: string; gesperrt?: boolean; onFertig: (pin: string) => void }) {
   const [pin, setPin] = useState('');
@@ -44,17 +45,17 @@ export function PinFeld({ titel, hinweis, fehler, gesperrt, onFertig }: { titel:
       </p>
       <div className="pin-tasten">
         {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((z) => (
-          <button key={z} type="button" className="knopf pin-taste" onClick={() => tippe(z)} disabled={gesperrt}>
+          <Knopf key={z} type="button" className="pin-taste" onClick={() => tippe(z)} disabled={gesperrt}>
             {z}
-          </button>
+          </Knopf>
         ))}
         <span />
-        <button type="button" className="knopf pin-taste" onClick={() => tippe('0')} disabled={gesperrt}>
+        <Knopf type="button" className="pin-taste" onClick={() => tippe('0')} disabled={gesperrt}>
           0
-        </button>
-        <button type="button" className="knopf pin-taste leise" onClick={() => setPin((a) => a.slice(0, -1))} aria-label="Löschen" disabled={gesperrt}>
+        </Knopf>
+        <Knopf type="button" k="nc" className="pin-taste" onClick={() => setPin((a) => a.slice(0, -1))} aria-label="Löschen" disabled={gesperrt}>
           <Icon name="loeschen" groesse={26} />
-        </button>
+        </Knopf>
       </div>
     </section>
   );
@@ -93,9 +94,9 @@ export function PinAbfrage({ titel, hinweis, onOk, onAbbrechen }: { titel: strin
       />
       <p className="feld-hinweis pin-vergessen-hinweis">PIN vergessen? Im Eltern-Bereich mit dem Ersatz-Code eine neue festlegen.</p>
       <div className="knopf-reihe mitte-reihe">
-        <button type="button" className="knopf" onClick={onAbbrechen}>
+        <Knopf type="button" onClick={onAbbrechen}>
           Abbrechen
-        </button>
+        </Knopf>
       </div>
     </>
   );

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { VorleseKnopf } from '../components/Vorlesen';
 import type { KarteikarteAufgabe } from '../lib/types';
+import { Knopf } from '../components/Knopf';
 
 type Props = { aufgabe: KarteikarteAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
@@ -26,9 +27,9 @@ export function Karteikarte({ aufgabe, onAntwort }: Props) {
         {umgedreht && <div className="karteikarte-hinten">{aufgabe.hinten}</div>}
       </div>
       {!umgedreht && (
-        <button type="button" className="knopf haupt c-fuss-haupt karteikarte-dreh" onClick={() => setUmgedreht(true)}>
+        <Knopf type="button" k="pri" className="c-fuss-haupt karteikarte-dreh" onClick={() => setUmgedreht(true)}>
           <Icon name="nochmal" /> Umdrehen
-        </button>
+        </Knopf>
       )}
       {umgedreht && (
         <div className="optionen zwei">

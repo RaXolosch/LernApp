@@ -6,6 +6,7 @@ import { fachVars } from '../lib/faecher';
 import { datumLang } from '../lib/kalender';
 import { istVorbei } from '../lib/klassenarbeit';
 import type { Klassenarbeit } from '../lib/types';
+import { Knopf } from '../components/Knopf';
 
 type Props = { profil: Profil; onZurueck: () => void };
 
@@ -47,20 +48,20 @@ export function Noten({ profil, onZurueck }: Props) {
   const notenWahl = (a: Klassenarbeit) => (
     <div className="c-noten-wahl" role="group" aria-label={`Note für ${a.titel}`}>
       {NOTEN.map((n) => (
-        <button
+        <Knopf
           key={n}
-          type="button"
-          className={'c-neben c-note-knopf' + (a.note === n ? ' an' : '')}
+          k={'sm' + (a.note === n ? ' sel' : '')}
+          className="c-note-knopf"
           aria-pressed={a.note === n}
           onClick={() => setzen(a, n)}
         >
           {n}
-        </button>
+        </Knopf>
       ))}
       {a.note && (
-        <button type="button" className="c-leise" onClick={() => setzen(a, undefined)}>
+        <Knopf type="button" k="nc" onClick={() => setzen(a, undefined)}>
           Note löschen
-        </button>
+        </Knopf>
       )}
     </div>
   );

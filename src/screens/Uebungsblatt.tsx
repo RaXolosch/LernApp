@@ -8,6 +8,7 @@ import { kartenFuerModul, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { waehleFehlerheft } from '../lib/lernkartei';
 import type { Modul } from '../lib/types';
+import { Knopf } from '../components/Knopf';
 
 const MAX_AUFGABEN = 20;
 
@@ -27,9 +28,9 @@ export function Uebungsblatt({ modul, profil, onZurueck }: Props) {
   return (
     <main className="seite blatt fach-thema" style={fachVars(modul.fach)}>
       <SeitenKopf className="nicht-drucken" label="Aus dem Fehlerheft" titel="Übungsblatt" onZurueck={onZurueck}>
-        <button type="button" className="knopf haupt" onClick={() => window.print()} disabled={eintraege.length === 0}>
+        <Knopf type="button" k="pri" onClick={() => window.print()} disabled={eintraege.length === 0}>
           <Icon name="speichern" /> Drucken
-        </button>
+        </Knopf>
       </SeitenKopf>
 
       <section className="blatt-kopf">

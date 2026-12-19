@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Notenzeile } from '../components/Notenzeile';
 import type { LueckeAufgabe } from '../lib/types';
 import { istLueckeRichtig } from '../lib/pruefen';
+import { Knopf } from '../components/Knopf';
 
 type Props = { aufgabe: LueckeAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
@@ -42,9 +43,9 @@ export function Luecke({ aufgabe, onAntwort }: Props) {
           aria-label="Antwort"
         />
         {ergebnis === null && (
-          <button type="submit" className="knopf haupt" disabled={!eingabe.trim()}>
+          <Knopf type="submit" k="pri" disabled={!eingabe.trim()}>
             Prüfen
-          </button>
+          </Knopf>
         )}
       </form>
       {ergebnis === false && (

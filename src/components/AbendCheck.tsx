@@ -6,6 +6,7 @@ import { alleArbeiten } from '../lib/content';
 import { abendChecksVon, speichereAbendCheck, type AbendCheck as Check, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { Icon } from './Icon';
+import { Knopf } from './Knopf';
 
 type Props = {
   profil: Profil;
@@ -83,9 +84,9 @@ export function AbendCheck({ profil, jetzt, onProfilAendern, onFertig }: Props) 
             <Icon name="haken" groesse={22} className="abend-ok" /> Ranzen gepackt – alles bereit für morgen!
           </p>
           <div className="c-knoepfe">
-            <button type="button" className="c-leise" onClick={() => setZu(true)}>
+            <Knopf type="button" k="nc" onClick={() => setZu(true)}>
               Ausblenden
-            </button>
+            </Knopf>
           </div>
         </>
       ) : (
@@ -131,9 +132,9 @@ export function AbendCheck({ profil, jetzt, onProfilAendern, onFertig }: Props) 
                   {sachen.map((s) => (
                     <li key={s}>
                       <span>{s}</span>
-                      <button type="button" className="c-leise c-icon-knopf" aria-label={`${s} entfernen`} onClick={() => sachenSpeichern(f, sachen.filter((x) => x !== s))}>
+                      <Knopf type="button" k="iconly sm nc" aria-label={`${s} entfernen`} onClick={() => sachenSpeichern(f, sachen.filter((x) => x !== s))}>
                         <Icon name="kreuz" groesse={18} />
-                      </button>
+                      </Knopf>
                     </li>
                   ))}
                 </ul>
@@ -148,14 +149,14 @@ export function AbendCheck({ profil, jetzt, onProfilAendern, onFertig }: Props) 
                     onChange={(e) => setNeu({ ...neu, [f]: e.target.value })}
                     onKeyDown={(e) => e.key === 'Enter' && hinzu()}
                   />
-                  <button type="button" className="c-neben" onClick={hinzu}>
+                  <Knopf type="button" onClick={hinzu}>
                     Hinzufügen
-                  </button>
+                  </Knopf>
                 </div>
                 {sachen.join('|') !== vorschlagSachen(f).join('|') && (
-                  <button type="button" className="c-leise c-klein-knopf" onClick={() => sachenSpeichern(f, vorschlagSachen(f))}>
+                  <Knopf type="button" k="sm nc" onClick={() => sachenSpeichern(f, vorschlagSachen(f))}>
                     Vorschlag wiederherstellen
-                  </button>
+                  </Knopf>
                 )}
               </div>
             );
@@ -165,9 +166,9 @@ export function AbendCheck({ profil, jetzt, onProfilAendern, onFertig }: Props) 
 
       {!fertig && (
         <div className="c-knoepfe">
-          <button type="button" className="c-leise" onClick={() => setAendern(!aendern)}>
+          <Knopf type="button" k="nc" onClick={() => setAendern(!aendern)}>
             {aendern ? 'Fertig mit Ändern' : 'Liste ändern'}
-          </button>
+          </Knopf>
         </div>
       )}
     </section>

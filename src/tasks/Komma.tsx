@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { KommaAufgabe } from '../lib/types';
 import { bewerteLuecke, istKommaSatzRichtig, zerlegeKommaSatz } from '../lib/komma';
+import { Knopf } from '../components/Knopf';
 
 type Props = { aufgabe: KommaAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
@@ -53,9 +54,9 @@ export function Komma({ aufgabe, onAntwort }: Props) {
         })}
       </div>
       {!geprueft && (
-        <button type="button" className="knopf haupt" onClick={pruefen}>
+        <Knopf type="button" k="pri" onClick={pruefen}>
           Prüfen
-        </button>
+        </Knopf>
       )}
       {geprueft && (
         <p className="legende">

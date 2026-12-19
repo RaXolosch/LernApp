@@ -5,6 +5,7 @@ import { fachVars } from '../lib/faecher';
 import { schwacheThemen, wannText, type ThemaFehler } from '../lib/klassenarbeit';
 import { dauerText, tagIso, zeitFuerModule } from '../lib/lernzeit';
 import type { Klassenarbeit } from '../lib/types';
+import { Knopf } from '../components/Knopf';
 
 type Props = {
   arbeit: Klassenarbeit;
@@ -38,9 +39,9 @@ export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZ
   return (
     <main className="seite c-seite fach-thema" style={fachVars(arbeit.fach)}>
       <header className="c-seiten-kopf">
-        <button type="button" className="c-neben c-icon-knopf" onClick={onZurueck} aria-label="Zurück">
+        <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück">
           <Icon name="zurueck" />
-        </button>
+        </Knopf>
         <div className="c-kopf-text">
           <span className="c-label c-akzent">
             Spickzettel · {arbeit.fach} · {datum}
@@ -53,12 +54,12 @@ export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZ
           </span>
         </div>
         <div className="c-kopf-knoepfe">
-          <button type="button" className="knopf" onClick={onProbe}>
+          <Knopf type="button" onClick={onProbe}>
             {probe ? 'Probearbeit noch mal' : 'Probearbeit'}
-          </button>
-          <button type="button" className="knopf haupt" onClick={onTagesplan}>
+          </Knopf>
+          <Knopf type="button" k="pri" onClick={onTagesplan}>
             Alle Themen üben
-          </button>
+          </Knopf>
         </div>
       </header>
 
@@ -111,9 +112,9 @@ export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZ
                 </span>
               </p>
             )}
-            <button type="button" className="c-neben" onClick={() => onThema(i)}>
+            <Knopf type="button" onClick={() => onThema(i)}>
               Nur dieses Thema üben
-            </button>
+            </Knopf>
           </article>
         ))}
       </div>

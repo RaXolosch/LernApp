@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { OrdnenAufgabe } from '../lib/types';
 import { mischenAnders } from '../lib/zufall';
 import { istOrdnungRichtig } from '../lib/pruefen';
+import { Knopf } from '../components/Knopf';
 
 type Props = { aufgabe: OrdnenAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
@@ -51,9 +52,9 @@ export function Ordnen({ aufgabe, onAntwort }: Props) {
         </div>
       )}
       {ergebnis === null && (
-        <button type="button" className="knopf haupt" onClick={pruefen} disabled={pool.length > 0}>
+        <Knopf type="button" k="pri" onClick={pruefen} disabled={pool.length > 0}>
           Prüfen
-        </button>
+        </Knopf>
       )}
       {ergebnis === false && (
         <p className="luecke-loesung">

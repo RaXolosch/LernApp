@@ -10,6 +10,7 @@ import { istVorbei, tageBis } from '../lib/klassenarbeit';
 import { RUNDEN_LAENGE } from '../lib/lernkartei';
 import { tagIso } from '../lib/lernzeit';
 import type { Modul } from '../lib/types';
+import { Knopf } from '../components/Knopf';
 
 type Props = {
   modul: Modul;
@@ -81,9 +82,9 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
   return (
     <main className="seite fach-thema c-modulseite" style={fachVars(modul.fach)}>
       <header className="c-modul-kopf">
-        <button type="button" className="c-neben c-icon-knopf" onClick={onZurueck} aria-label="Zurück">
+        <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück">
           <Icon name="zurueck" />
-        </button>
+        </Knopf>
         <div className="c-kopf-text">
           <span className="c-label c-fach-label">
             {modul.fach}
@@ -123,9 +124,9 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
                   {wert === null ? '–' : `${Math.round(wert * 100)} %`}
                 </span>
                 {ueben ? (
-                  <button type="button" className="c-neben c-regel-ueben" onClick={() => onRegel(r.id)} aria-label={`Nur ${r.titel} üben`}>
+                  <Knopf type="button" className="c-regel-ueben" onClick={() => onRegel(r.id)} aria-label={`Nur ${r.titel} üben`}>
                     Üben
-                  </button>
+                  </Knopf>
                 ) : (
                   <span />
                 )}
@@ -149,9 +150,9 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
             <span className="c-label c-akzent">Empfohlen</span>
             <span className="c-ueberschrift">Runde: {RUNDEN_LAENGE} Aufgaben</span>
             {empfehlung && <span className="c-text-muted-14">{empfehlung}</span>}
-            <button type="button" className="knopf haupt c-voll" onClick={onRunde}>
+            <Knopf type="button" k="pri" className="c-voll" onClick={onRunde}>
               Runde starten
-            </button>
+            </Knopf>
           </section>
 
           <section className="c-karte c-kartei" aria-label="Lernkartei">
@@ -173,20 +174,20 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
           </section>
 
           <div className="c-modul-knoepfe">
-            <button type="button" className="c-neben" onClick={onMerkzettel}>
+            <Knopf type="button" onClick={onMerkzettel}>
               Merkzettel
-            </button>
-            <button type="button" className="c-neben" onClick={onProbe}>
+            </Knopf>
+            <Knopf type="button" onClick={onProbe}>
               Probearbeit
-            </button>
+            </Knopf>
             {status && status.fehler > 0 && (
               <>
-                <button type="button" className="c-neben" onClick={onBlatt}>
+                <Knopf type="button" onClick={onBlatt}>
                   Übungsblatt
-                </button>
-                <button type="button" className="c-neben" onClick={onFehlerheft}>
+                </Knopf>
+                <Knopf type="button" onClick={onFehlerheft}>
                   Fehlerheft <span className="c-marke">{status.fehler}</span>
-                </button>
+                </Knopf>
               </>
             )}
           </div>
@@ -207,9 +208,9 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
               <p className="c-label-text">
                 <strong className="c-text">{aufgaben(versteckt)}</strong> ausgeblendet („Hatten wir noch nicht“). Wenn ihr das Thema im Unterricht hattet, hol sie zurück.
               </p>
-              <button type="button" className="c-neben" onClick={einblenden}>
+              <Knopf type="button" onClick={einblenden}>
                 Wieder einblenden
-              </button>
+              </Knopf>
             </section>
           )}
         </aside>

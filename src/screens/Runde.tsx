@@ -20,6 +20,7 @@ import { countdownText, heutigerFokus, kartenSchluessel, markiereErledigt, plane
 import type { Aufgabe, Klassenarbeit, Modul, SpickThema } from '../lib/types';
 import { AufgabeView } from '../tasks/AufgabeView';
 import { useEnterTaste } from '../components/useEnterTaste';
+import { Knopf } from '../components/Knopf';
 
 
 /** Generator-Aufgaben gehen nie aus: Eine zu kurze Runde wird mit frisch erzeugten aufgefüllt. */
@@ -265,9 +266,9 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
             </>
           )}
           <div className="c-knoepfe">
-            <button type="button" className="knopf haupt" onClick={onEnde}>
+            <Knopf type="button" k="pri" onClick={onEnde}>
               Zurück
-            </button>
+            </Knopf>
           </div>
         </section>
       </main>
@@ -419,12 +420,12 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         )}
 
         <footer className="c-runde-fuss">
-          <button type="button" className="c-neben" onClick={onEnde}>
+          <Knopf type="button" onClick={onEnde}>
             Fertig
-          </button>
-          <button type="button" className="knopf haupt c-fuss-haupt" onClick={nochmal} autoFocus>
+          </Knopf>
+          <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={nochmal} autoFocus>
             Noch eine Runde
-          </button>
+          </Knopf>
         </footer>
       </main>
     );
@@ -447,9 +448,9 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   return (
     <main className="seite fach-thema c-runde" style={fachVars(fach)}>
       <header className="c-runde-kopf">
-        <button type="button" className="c-neben c-icon-knopf" onClick={onEnde} aria-label="Runde beenden">
+        <Knopf type="button" k="iconly sm" onClick={onEnde} aria-label="Runde beenden">
           <Icon name="zurueck" />
-        </button>
+        </Knopf>
         <div className="c-kopf-text c-runde-name">
           <span className="c-label c-fach-label">{fach}</span>
           <span className="c-runde-titel">{titel}</span>
@@ -497,16 +498,16 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
               </section>
             )}
             {tipp < hinweise.length && (
-              <button type="button" className="c-neben c-voll" disabled={tippIn > 0} onClick={() => naechsteStufe((tipp + 1) as TippStufe)}>
+              <Knopf type="button" className="c-voll" disabled={tippIn > 0} onClick={() => naechsteStufe((tipp + 1) as TippStufe)}>
                 <Icon name="tipp" className="c-icon-akzent" />
                 {tipp === 0 ? 'Tipp' : 'Noch einen Tipp'}
                 {tippIn > 0 && <span className="c-muted"> in {tippIn} s</span>}
-              </button>
+              </Knopf>
             )}
             {aufgabe.typ !== 'karteikarte' && tipp > 0 && tipp >= hinweise.length && (
-              <button
+              <Knopf
                 type="button"
-                className="c-leise c-voll"
+                k="nc" className="c-voll"
                 disabled={tippIn > 0}
                 onClick={() => {
                   setTipp(3);
@@ -516,7 +517,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
                 <Icon name="auge" />
                 Lösung zeigen
                 {tippIn > 0 && <span> in {tippIn} s</span>}
-              </button>
+              </Knopf>
             )}
           </aside>
         )}
@@ -581,25 +582,25 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
       <footer className="c-runde-fuss">
         <span className="c-fuss-links">
           {ergebnis === null && (
-            <button type="button" className="c-leise" onClick={ueberspringen}>
+            <Knopf type="button" k="nc" onClick={ueberspringen}>
               Hatten wir noch nicht
-            </button>
+            </Knopf>
           )}
           {ergebnis === false && regel?.anders && !anders && (
-            <button type="button" className="c-neben" onClick={() => setAnders(true)}>
+            <Knopf type="button" onClick={() => setAnders(true)}>
               Erklär's mir anders
-            </button>
+            </Knopf>
           )}
           {ergebnis === false && (
-            <button type="button" className="c-leise" onClick={() => onMerkzettel(aktuell.modul.id)}>
+            <Knopf type="button" k="nc" onClick={() => onMerkzettel(aktuell.modul.id)}>
               Merkzettel
-            </button>
+            </Knopf>
           )}
         </span>
         {ergebnis !== null && (
-          <button type="button" className="knopf haupt c-fuss-haupt" onClick={weiter} autoFocus>
+          <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={weiter} autoFocus>
             {index + 1 >= aufgaben.length ? 'Ergebnis' : 'Weiter'}
-          </button>
+          </Knopf>
         )}
       </footer>
     </main>

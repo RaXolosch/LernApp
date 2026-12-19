@@ -5,6 +5,7 @@ import { erstelleSicherung, letzteSicherung, merkeSicherung, sicherungsTabellen,
 import { datumLang, heuteIso } from '../lib/kalender';
 import { VERSION } from '../lib/neuigkeiten';
 import { dateiname, inhaltVon, pruefeSicherung, type Inhalt, type Sicherung } from '../lib/sicherung';
+import { Knopf } from '../components/Knopf';
 
 type Props = { onZurueck: () => void };
 
@@ -129,9 +130,9 @@ export function Datensicherung({ onZurueck }: Props) {
           Letzte Sicherung: <strong>{letzte ? datumText(letzte) : 'noch nie'}</strong>
         </p>
         {aktuell && <InhaltListe inhalt={inhaltVon(aktuell)} />}
-        <button type="button" className="knopf haupt c-fuss-haupt c-links" onClick={speichern} disabled={arbeitet}>
+        <Knopf type="button" k="pri" className="c-fuss-haupt c-links" onClick={speichern} disabled={arbeitet}>
           <Icon name="speichern" /> Sicherung speichern
-        </button>
+        </Knopf>
         {meldung && (
           <p className="sicherung-meldung" role="status">
             {meldung}
@@ -145,9 +146,13 @@ export function Datensicherung({ onZurueck }: Props) {
       <section className="c-karte">
         <span className="c-label">Sicherung wiederherstellen</span>
         <p className="c-label-text c-ohne-rand">Zum Beispiel auf einem neuen iPad: die gespeicherte Datei auswählen.</p>
-        <label className="c-neben sicherung-datei">
-          <Icon name="spickzettel" className="c-icon-akzent" /> Sicherungsdatei auswählen
-          <input ref={datei} type="file" accept="application/json,.json" onChange={(e) => einlesen(e.target.files?.[0])} />
+        <label className="k nc sicherung-datei">
+          <span className="s b" aria-hidden="true" />
+          <span className="s r" aria-hidden="true" />
+          <span className="s f">
+            <Icon name="spickzettel" className="c-icon-akzent" /> Sicherungsdatei auswählen
+            <input ref={datei} type="file" accept="application/json,.json" onChange={(e) => einlesen(e.target.files?.[0])} />
+          </span>
         </label>
         {fehler && (
           <p className="sicherung-fehler" role="alert">
@@ -164,12 +169,12 @@ export function Datensicherung({ onZurueck }: Props) {
               <Icon name="warnung" groesse={18} /> Alles, was jetzt auf diesem Gerät gespeichert ist, wird dabei <strong>ersetzt</strong>.
             </p>
             <div className="knopf-reihe">
-              <button type="button" className="knopf gefahr" onClick={wiederherstellen} disabled={arbeitet}>
+              <Knopf type="button" k="badb" onClick={wiederherstellen} disabled={arbeitet}>
                 Ja, wiederherstellen
-              </button>
-              <button type="button" className="c-neben" onClick={() => setGelesen(null)}>
+              </Knopf>
+              <Knopf type="button" onClick={() => setGelesen(null)}>
                 Abbrechen
-              </button>
+              </Knopf>
             </div>
           </div>
         )}

@@ -5,6 +5,7 @@ import { PinAbfrage } from '../components/PinFeld';
 import { leseSchutz } from '../lib/elternpin';
 import { aendereProfil, db, loescheProfil, type Profil } from '../lib/db';
 import { schuljahr } from '../lib/profil';
+import { Knopf } from '../components/Knopf';
 
 type Props = { onGewaehlt: (p: Profil) => void; onSicherung: () => void };
 
@@ -87,15 +88,15 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
                   <span className="profil-name">{p.name}</span>
                   {p.klasse !== undefined && <span className="c-label">Klasse {p.klasse}</span>}
                 </button>
-                <button type="button" className="c-leise profil-bearbeiten" aria-label={`${p.name} bearbeiten`} onClick={() => setBearbeiten(p)}>
+                <Knopf type="button" k="nc" className="profil-bearbeiten" aria-label={`${p.name} bearbeiten`} onClick={() => setBearbeiten(p)}>
                   Bearbeiten
-                </button>
+                </Knopf>
               </div>
             ))}
           </div>
-          <button type="button" className="c-neben profil-neu" onClick={() => setNeu(true)}>
+          <Knopf type="button" className="profil-neu" onClick={() => setNeu(true)}>
             + Neues Profil
-          </button>
+          </Knopf>
         </>
       )}
       {neu && (
@@ -112,9 +113,9 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
         />
       )}
       <p className="profil-sicherung">
-        <button type="button" className="c-leise" onClick={onSicherung}>
+        <Knopf type="button" k="nc" onClick={onSicherung}>
           <Icon name="speichern" groesse={18} /> Sicherung wiederherstellen
-        </button>
+        </Knopf>
       </p>
     </main>
   );

@@ -1,4 +1,4 @@
-/* Design-System „Lern-App C – Dunkel & Gaming“ (docs/design/design-system/tokens.json).
+/* Design-System „Neon-HUD“ (Design C, Vorlage docs/design/design.css – nur lokal).
    Dunkel ist der Standard; Hell über data-theme="hell" (Schalter in src/lib/thema.ts).
    Neue Seiten nutzen nur diese Variablen – keine eigenen Hex-Werte. */
 
@@ -6,68 +6,105 @@
 :root[data-theme='dunkel'] {
   color-scheme: dark;
   --bg: #111318;
-  --surface: #1c2029;
-  --surface-2: #242935;
+  --bg2: #0b0d11;
+  --surface: #1a1e26;
+  --surface-2: #232833;
   --border: #2c323e;
-  --border-strong: #4a5160;
+  --border-strong: #3a4152;
   --text: #e8eaf0;
   --text-muted: #a3aab8;
+  --dim: #8c93a3;
   --accent: #f28c28;
+  --accent2: #ffb347;
   --accent-strong: #ffb060;
   --on-accent: #1a0f04;
-  --success: #4ade80;
-  --danger: #ff6b6b;
+  --success: #34c77b;
+  --success-hell: #8cf5be;
+  --danger: #ff5a5f;
+  --danger-hell: #ffa5a8;
+  --info: #3bc8ff;
   --warning: #facc15;
   /* leere Segmente/Balken */
-  --track: #3a404d;
+  --track: #2c323e;
 
   --fach-deutsch: #7ea6ff;
   --fach-mathe: #5fd59a;
   --fach-englisch: #ff8a80;
-  --fach-spanisch: #ffab5c;
+  --fach-spanisch: #f4d35e;
   --fach-biologie: #9bd96a;
   --fach-religion: #a9b8d6;
   --fach-musik: #ff8fd0;
-  --fach-kunst: #ff9c6e;
-  --fach-powi: #8fd3ff;
+  --fach-kunst: #ff9e7a;
+  --fach-powi: #c9a2ff;
 
   --glow-accent: 0 0 0 3px rgba(242, 140, 40, 0.35), 0 0 18px rgba(242, 140, 40, 0.35);
-  --glow-success: 0 0 0 3px rgba(74, 222, 128, 0.35), 0 0 18px rgba(74, 222, 128, 0.3);
+  --glow-success: 0 0 0 3px rgba(52, 199, 123, 0.35), 0 0 18px rgba(52, 199, 123, 0.3);
   --lift: 0 8px 24px rgba(0, 0, 0, 0.35);
   --schein-arbeit: 0 0 24px rgba(242, 140, 40, 0.18);
+  /* Knöpfe (Neon-HUD): Kante, Fläche, Schrift */
+  --k-rand: #4a5366;
+  --k-flaeche: linear-gradient(180deg, #232833, #1b1f27);
+  --k-schrift: #d6dce6;
+  --k-pri-flaeche: linear-gradient(180deg, #2a1e14, #1a1410);
+  --k-sel-flaeche: linear-gradient(180deg, #232833, #1b1f27);
+  --k-ok-flaeche: linear-gradient(180deg, #123a26, #0c2619);
+  --k-bad-flaeche: linear-gradient(180deg, #3a1416, #260c0e);
+  --k-aus-rand: #3a4152;
+  --k-aus-fuss: #16181d;
+  --k-aus-flaeche: #232833;
+  --k-aus-schrift: #5a6172;
+  --eingabe-grund: #14171e;
 }
 
 :root[data-theme='hell'] {
   color-scheme: light;
-  --bg: #f4f5f7;
+  --bg: #f3f1ec;
+  --bg2: #e6e2da;
   --surface: #ffffff;
-  --surface-2: #eef0f3;
-  --border: #d9dde3;
-  --border-strong: #a9b0bc;
-  --text: #151820;
-  --text-muted: #555c6b;
-  --accent: #c25e00;
-  --accent-strong: #9a4a00;
+  --surface-2: #f4f2ee;
+  --border: #dcd7ce;
+  --border-strong: #c5bfb4;
+  --text: #1c1f26;
+  --text-muted: #565d6b;
+  --dim: #767d8b;
+  --accent: #e0761a;
+  --accent2: #c9620c;
+  --accent-strong: #b8590a;
   --on-accent: #ffffff;
-  --success: #15803d;
-  --danger: #c0262d;
+  --success: #17955a;
+  --success-hell: #127a49;
+  --danger: #d9363c;
+  --danger-hell: #b82b30;
+  --info: #1287c4;
   --warning: #a16207;
-  --track: #d9dde3;
+  --track: #e3ded5;
 
-  --fach-deutsch: #2f6fdf;
-  --fach-mathe: #14905a;
-  --fach-englisch: #d6453d;
-  --fach-spanisch: #b45309;
-  --fach-biologie: #4c8f1d;
-  --fach-religion: #5a6b8c;
-  --fach-musik: #c23c8f;
-  --fach-kunst: #d0531f;
-  --fach-powi: #0f6f99;
+  --fach-deutsch: #3e6cdb;
+  --fach-mathe: #17945a;
+  --fach-englisch: #db4f45;
+  --fach-spanisch: #b08a00;
+  --fach-biologie: #4f9324;
+  --fach-religion: #5e6f96;
+  --fach-musik: #cc3f96;
+  --fach-kunst: #d65e35;
+  --fach-powi: #7d52cc;
 
-  --glow-accent: 0 0 0 3px rgba(194, 94, 0, 0.3), 0 0 14px rgba(194, 94, 0, 0.25);
-  --glow-success: 0 0 0 3px rgba(21, 128, 61, 0.3), 0 0 14px rgba(21, 128, 61, 0.2);
-  --lift: 0 8px 24px rgba(20, 24, 32, 0.14);
-  --schein-arbeit: 0 0 20px rgba(194, 94, 0, 0.12);
+  --glow-accent: 0 0 0 3px rgba(224, 118, 26, 0.3), 0 0 14px rgba(224, 118, 26, 0.25);
+  --glow-success: 0 0 0 3px rgba(23, 149, 90, 0.3), 0 0 14px rgba(23, 149, 90, 0.2);
+  --lift: 0 8px 24px rgba(60, 50, 35, 0.14);
+  --schein-arbeit: 0 0 20px rgba(224, 118, 26, 0.12);
+  --k-rand: #9aa3b2;
+  --k-flaeche: linear-gradient(180deg, #ffffff, #f1eee8);
+  --k-schrift: #2a2f38;
+  --k-pri-flaeche: linear-gradient(180deg, #f59a3e, #e0761a);
+  --k-sel-flaeche: linear-gradient(180deg, #fff4e8, #fbe6d0);
+  --k-ok-flaeche: linear-gradient(180deg, #e6f7ee, #cfefdd);
+  --k-bad-flaeche: linear-gradient(180deg, #fdecec, #f8d6d7);
+  --k-aus-rand: #c9c4bb;
+  --k-aus-fuss: #a9a399;
+  --k-aus-flaeche: #eeebe5;
+  --k-aus-schrift: #a19b91;
+  --eingabe-grund: #fbfaf7;
 }
 
 :root {
@@ -92,6 +129,8 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
+  /* Schnittecken oben links / unten rechts */
+  --cut: 16px;
 
   /* Bewegung */
   --kurve: cubic-bezier(0.2, 0.8, 0.2, 1);

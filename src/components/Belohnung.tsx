@@ -4,6 +4,7 @@ import type { Abzeichen } from '../lib/belohnung';
 import { WOCHENTAGE } from '../lib/kalender';
 import { dauerText } from '../lib/lernzeit';
 import type { Belohnung } from '../lib/useBelohnung';
+import { Knopf } from './Knopf';
 
 const minuten = (ms: number) => Math.floor(ms / 60_000);
 
@@ -61,19 +62,19 @@ export function NeueAbzeichen({ neue, onOk, onAnsehen }: { neue: Abzeichen[]; on
         ))}
       </ul>
       <div className="c-knoepfe">
-        <button type="button" className="knopf haupt" onClick={onOk}>
+        <Knopf type="button" k="pri" onClick={onOk}>
           Super
-        </button>
-        <button
+        </Knopf>
+        <Knopf
           type="button"
-          className="knopf"
+         
           onClick={() => {
             onOk();
             onAnsehen();
           }}
         >
           Alle Abzeichen
-        </button>
+        </Knopf>
       </div>
     </section>
   );

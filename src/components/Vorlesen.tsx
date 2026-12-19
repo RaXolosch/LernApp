@@ -1,6 +1,7 @@
 // Vorlese-Knopf über die Web Speech API des Browsers (auf dem iPad ohne Zusatzkosten).
 import { Icon } from './Icon';
 import { useEffect, useState } from 'react';
+import { Knopf } from './Knopf';
 
 const kannSprechen = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
@@ -56,14 +57,14 @@ export function VorleseKnopf({ text, sprache = 'de-DE', klein = false }: Props) 
   };
 
   return (
-    <button
-      type="button"
-      className={'knopf vorlesen' + (klein ? ' klein' : '') + (spricht ? ' aktiv' : '')}
+    <Knopf
+      k={'nc' + (klein ? ' sm iconly' : '') + (spricht ? ' sel' : '')}
+      className="vorlesen"
       onClick={umschalten}
       aria-label={spricht ? 'Vorlesen stoppen' : 'Vorlesen'}
     >
       <Icon name={spricht ? 'stopp' : 'lautsprecher'} groesse={20} />
       {!klein && <span>{spricht ? 'Stopp' : 'Vorlesen'}</span>}
-    </button>
+    </Knopf>
   );
 }

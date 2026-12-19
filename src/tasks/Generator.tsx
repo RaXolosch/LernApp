@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon';
 import { gleich, leseAntwort, zahlText } from '../lib/mathe/bruch';
 import { erzeuge, ergebnisTeil, ergebnisText, type ErzeugteAufgabe, type Stufe, type Teil } from '../lib/mathe/generatoren';
 import type { GeneratorAufgabe } from '../lib/types';
+import { Knopf } from '../components/Knopf';
 
 type Props = { aufgabe: GeneratorAufgabe; stufe?: Stufe; vorgabe?: ErzeugteAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
 
@@ -99,17 +100,17 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
           aria-label="Ergebnis"
         />
         {!ergebnis && (
-          <button type="submit" className="knopf haupt" disabled={!eingabe.trim()}>
+          <Knopf type="submit" k="pri" disabled={!eingabe.trim()}>
             Prüfen
-          </button>
+          </Knopf>
         )}
       </form>
       {!ergebnis && (
         <div className="rechen-tasten" aria-label="Sonderzeichen">
           {TASTEN.map((t) => (
-            <button key={t} type="button" className="knopf rechen-taste" onClick={() => taste(t === '−' ? '-' : t)}>
+            <Knopf key={t} type="button" className="rechen-taste" onClick={() => taste(t === '−' ? '-' : t)}>
               {t}
-            </button>
+            </Knopf>
           ))}
         </div>
       )}
@@ -129,9 +130,9 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
       {ergebnis && (
         <div className="rechenweg">
           {!wegOffen ? (
-            <button type="button" className="c-neben" onClick={() => setWegOffen(true)}>
+            <Knopf type="button" onClick={() => setWegOffen(true)}>
               <Icon name="auge" className="c-icon-akzent" /> Rechenweg ansehen
-            </button>
+            </Knopf>
           ) : (
             <>
               <p className="c-label">So rechnest du</p>

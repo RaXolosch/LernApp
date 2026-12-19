@@ -6,6 +6,7 @@ import { fachVars } from '../lib/faecher';
 import { tageBis } from '../lib/klassenarbeit';
 import { MONATE, WOCHENTAGE, datumLang, heuteIso, monatsRaster, regelnDerArbeit, themenAusRegeln } from '../lib/kalender';
 import type { Klassenarbeit } from '../lib/types';
+import { Knopf } from '../components/Knopf';
 
 type Props = { profil: Profil; onSpickzettel: (arbeitId: string) => void; onFoto: (arbeitId: string) => void; onZurueck: () => void };
 
@@ -107,9 +108,9 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
     return (
       <main className="seite c-seite schmal fach-thema kalender-formular" style={fachVars(formular.fach)}>
         <header className="c-seiten-kopf">
-          <button type="button" className="c-neben c-icon-knopf" onClick={() => setFormular(null)} aria-label="Abbrechen">
+          <Knopf type="button" k="iconly sm" onClick={() => setFormular(null)} aria-label="Abbrechen">
             <Icon name="zurueck" />
-          </button>
+          </Knopf>
           <div className="c-kopf-text">
             <span className="c-label c-akzent">Kalender</span>
             <h1 className="c-seiten-titel">{formular.id ? 'Arbeit ändern' : 'Arbeit eintragen'}</h1>
@@ -191,48 +192,48 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
             <span className="c-label">Welche Note gab es?</span>
             <div className="noten-wahl">
               {NOTEN.map((n) => (
-                <button
+                <Knopf
                   key={n}
-                  type="button"
-                  className={'knopf note-knopf' + (formular.note === n ? ' haupt' : '')}
+                  k={'sm' + (formular.note === n ? ' sel' : '')}
+                  className="note-knopf"
                   aria-pressed={formular.note === n}
                   onClick={() => setFormular({ ...formular, note: formular.note === n ? undefined : n })}
                 >
                   {n}
-                </button>
+                </Knopf>
               ))}
             </div>
           </section>
         )}
 
         <div className="c-runde-fuss">
-          <button type="button" className="c-neben" onClick={() => setFormular(null)}>
+          <Knopf type="button" onClick={() => setFormular(null)}>
             Abbrechen
-          </button>
-          <button type="button" className="knopf haupt c-fuss-haupt" onClick={speichern} disabled={!kannSpeichern}>
+          </Knopf>
+          <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={speichern} disabled={!kannSpeichern}>
             Speichern
-          </button>
+          </Knopf>
         </div>
         {!kannSpeichern && <p className="feld-hinweis">Wähl mindestens ein Thema aus.</p>}
 
         {formular.id && (
           <section className="zuruecksetzen">
             {!loeschenFragen ? (
-              <button type="button" className="knopf gefahr" onClick={() => setLoeschenFragen(true)}>
+              <Knopf type="button" k="badb" onClick={() => setLoeschenFragen(true)}>
                 Arbeit löschen
-              </button>
+              </Knopf>
             ) : (
               <div className="c-karte c-hinweis" role="alertdialog" aria-label="Arbeit löschen?">
                 <p>
                   <strong>Arbeit wirklich löschen?</strong> Was schon geübt wurde, bleibt erhalten.
                 </p>
                 <div className="knopf-reihe">
-                  <button type="button" className="knopf gefahr" onClick={loeschen}>
+                  <Knopf type="button" k="badb" onClick={loeschen}>
                     Ja, löschen
-                  </button>
-                  <button type="button" className="knopf" onClick={() => setLoeschenFragen(false)} autoFocus>
+                  </Knopf>
+                  <Knopf type="button" onClick={() => setLoeschenFragen(false)} autoFocus>
                     Abbrechen
-                  </button>
+                  </Knopf>
                 </div>
               </div>
             )}
@@ -255,10 +256,10 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
     noteFuer === a.id && (
       <div className="noten-wahl c-noten-wahl" role="group" aria-label="Welche Note gab es?">
         {NOTEN.map((n) => (
-          <button
+          <Knopf
             key={n}
-            type="button"
-            className={'c-neben c-note-knopf' + (a.note === n ? ' an' : '')}
+            k={'sm' + (a.note === n ? ' sel' : '')}
+            className="c-note-knopf"
             aria-pressed={a.note === n}
             onClick={async () => {
               await speichereNote(profil.id, a.id, a.note === n ? undefined : n);
@@ -267,44 +268,44 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
             }}
           >
             {n}
-          </button>
+          </Knopf>
         ))}
       </div>
     );
 
   const noteKnopf = (a: Klassenarbeit) =>
     a.eigen ? (
-      <button type="button" className={a.note ? 'c-leise' : 'c-neben c-akzent-rand'} onClick={() => bearbeiten(a)}>
+      <Knopf k={a.note ? 'nc sm' : 'sel sm'} onClick={() => bearbeiten(a)}>
         {a.note ? `Note ${a.note} · ändern` : 'Note eintragen'}
-      </button>
+      </Knopf>
     ) : (
-      <button type="button" className={a.note ? 'c-leise' : 'c-neben c-akzent-rand'} aria-expanded={noteFuer === a.id} onClick={() => setNoteFuer(noteFuer === a.id ? null : a.id)}>
+      <Knopf k={a.note ? 'nc sm' : 'sel sm'} aria-expanded={noteFuer === a.id} onClick={() => setNoteFuer(noteFuer === a.id ? null : a.id)}>
         {a.note ? `Note ${a.note} · ändern` : 'Note eintragen'}
-      </button>
+      </Knopf>
     );
 
   return (
     <main className="seite c-seite kalender">
       <header className="c-seiten-kopf">
-        <button type="button" className="c-neben c-icon-knopf" onClick={onZurueck} aria-label="Zurück">
+        <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück">
           <Icon name="zurueck" />
-        </button>
+        </Knopf>
         <h1 className="c-seiten-titel">Kalender</h1>
         <div className="c-monat-wahl">
-          <button type="button" className="c-neben c-icon-knopf" onClick={() => blaettern(-1)} aria-label="Voriger Monat">
+          <Knopf type="button" k="iconly sm" onClick={() => blaettern(-1)} aria-label="Voriger Monat">
             <Icon name="zurueck" />
-          </button>
+          </Knopf>
           <h2 className="c-monat-name">
             {MONATE[monat]} {jahr}
           </h2>
-          <button type="button" className="c-neben c-icon-knopf" onClick={() => blaettern(1)} aria-label="Nächster Monat">
+          <Knopf type="button" k="iconly sm" onClick={() => blaettern(1)} aria-label="Nächster Monat">
             <Icon name="zurueck" className="c-gespiegelt" />
-          </button>
+          </Knopf>
         </div>
         <div className="c-kopf-knoepfe">
-          <button type="button" className="knopf haupt" onClick={() => neueArbeit(gewaehlt ?? heute)}>
+          <Knopf type="button" k="pri" onClick={() => neueArbeit(gewaehlt ?? heute)}>
             + Arbeit eintragen
-          </button>
+          </Knopf>
         </div>
       </header>
 
@@ -315,12 +316,12 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
             <strong>„{fotoFrage.titel}“ ist eingetragen.</strong> Möchtest du gleich ein Foto von den Lerninhalten machen?
           </p>
           <div className="knopf-reihe">
-            <button type="button" className="c-neben" onClick={() => onFoto(fotoFrage.id)}>
+            <Knopf type="button" onClick={() => onFoto(fotoFrage.id)}>
               <Icon name="kamera" /> Ja, Foto machen
-            </button>
-            <button type="button" className="c-leise" onClick={() => setFotoFrage(null)}>
+            </Knopf>
+            <Knopf type="button" k="nc" onClick={() => setFotoFrage(null)}>
               Nein, danke
-            </button>
+            </Knopf>
           </div>
         </section>
       )}
@@ -375,9 +376,9 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
             <section className="c-karte">
               <span className="c-label">{datumLang(gewaehlt)}</span>
               <p className="c-muted c-ohne-rand">Keine Arbeit an diesem Tag.</p>
-              <button type="button" className="c-neben" onClick={() => neueArbeit(gewaehlt)}>
+              <Knopf type="button" onClick={() => neueArbeit(gewaehlt)}>
                 + Arbeit am {kurz(gewaehlt)} eintragen
-              </button>
+              </Knopf>
             </section>
           )}
           {tagArbeiten.map((a) => {
@@ -398,20 +399,20 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
                 </span>
                 {a.note && <span className="c-erfolg-zeile">Note {a.note} eingetragen</span>}
                 {kommt && (
-                  <button type="button" className="knopf haupt c-voll" onClick={() => onSpickzettel(a.id)}>
+                  <Knopf type="button" k="pri" className="c-voll" onClick={() => onSpickzettel(a.id)}>
                     Spickzettel
-                  </button>
+                  </Knopf>
                 )}
                 <div className="c-modul-knoepfe">
                   {!kommt && (
-                    <button type="button" className="c-neben" onClick={() => onSpickzettel(a.id)}>
+                    <Knopf type="button" onClick={() => onSpickzettel(a.id)}>
                       Spickzettel
-                    </button>
+                    </Knopf>
                   )}
                   {a.eigen && kommt && (
-                    <button type="button" className="c-neben" onClick={() => bearbeiten(a)}>
+                    <Knopf type="button" onClick={() => bearbeiten(a)}>
                       Bearbeiten
-                    </button>
+                    </Knopf>
                   )}
                   {!kommt && noteKnopf(a)}
                 </div>

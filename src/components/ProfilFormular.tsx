@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BUNDESLAENDER, KLASSEN, SCHULFORMEN } from '../lib/profil';
+import { Knopf } from './Knopf';
 
 export const AVATARE = ['🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🐲', '🚀', '⚽', '🎮', '🎸'];
 
@@ -62,9 +63,9 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
         <span>Klasse</span>
         <div className="klassen-wahl" role="group" aria-label="Klasse">
           {KLASSEN.map((k) => (
-            <button key={k} type="button" className={'c-neben c-note-knopf' + (k === klasse ? ' an' : '')} aria-pressed={k === klasse} onClick={() => setKlasse(k)}>
+            <Knopf key={k} k={'sm' + (k === klasse ? ' sel' : '')} className="c-note-knopf" aria-pressed={k === klasse} onClick={() => setKlasse(k)}>
               {k}
-            </button>
+            </Knopf>
           ))}
         </div>
       </div>
@@ -95,20 +96,20 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
 
       <div className="knopf-reihe">
         {onAbbrechen && (
-          <button type="button" className="c-neben" onClick={onAbbrechen}>
+          <Knopf type="button" onClick={onAbbrechen}>
             Abbrechen
-          </button>
+          </Knopf>
         )}
-        <button type="submit" className="knopf haupt" disabled={!fertig}>
+        <Knopf type="submit" k="pri" disabled={!fertig}>
           {knopf}
-        </button>
+        </Knopf>
       </div>
 
       {onLoeschen && !loeschenFragen && (
         <p className="profil-loeschen">
-          <button type="button" className="c-leise c-gefahr-text" onClick={() => setLoeschenFragen(true)}>
+          <Knopf type="button" k="nc" className="c-gefahr-text" onClick={() => setLoeschenFragen(true)}>
             Profil löschen
-          </button>
+          </Knopf>
         </p>
       )}
       {onLoeschen && loeschenFragen && (
@@ -120,12 +121,12 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
             Dann ist alles weg: Fortschritt, Fehlerheft, Kalender, Noten und Lernzeit. Tipp: Vorher eine Datensicherung machen.
           </p>
           <div className="knopf-reihe">
-            <button type="button" className="knopf gefahr" onClick={onLoeschen}>
+            <Knopf type="button" k="badb" onClick={onLoeschen}>
               Ja, löschen
-            </button>
-            <button type="button" className="c-neben" onClick={() => setLoeschenFragen(false)}>
+            </Knopf>
+            <Knopf type="button" onClick={() => setLoeschenFragen(false)}>
               Nein, behalten
-            </button>
+            </Knopf>
           </div>
         </div>
       )}

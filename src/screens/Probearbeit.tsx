@@ -27,6 +27,7 @@ import {
 import { AufgabeView } from '../tasks/AufgabeView';
 import { useLernzeit } from '../lib/useLernzeit';
 import { uhrText } from '../lib/lernzeit';
+import { Knopf } from '../components/Knopf';
 
 type Props = {
   titel: string;
@@ -192,9 +193,9 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
           <span className="c-label c-akzent">Probearbeit</span>
           <h1 className="c-ueberschrift-gross">Hier gibt es noch keine Aufgaben für eine Probearbeit.</h1>
           <div className="c-knoepfe">
-            <button type="button" className="knopf haupt" onClick={onEnde}>
+            <Knopf type="button" k="pri" onClick={onEnde}>
               Zurück
-            </button>
+            </Knopf>
           </div>
         </section>
       </main>
@@ -206,9 +207,9 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     return (
       <main className="seite c-seite fach-thema" style={fachVars(fach)}>
         <header className="c-seiten-kopf">
-          <button type="button" className="c-neben c-icon-knopf" onClick={() => setAlteAnsicht(null)} aria-label="Zurück">
+          <Knopf type="button" k="iconly sm" onClick={() => setAlteAnsicht(null)} aria-label="Zurück">
             <Icon name="zurueck" />
-          </button>
+          </Knopf>
           <div className="c-kopf-text">
             <span className="c-label c-akzent">Probearbeit · {titel}</span>
             <h1 className="c-seiten-titel">Frühere Probearbeit</h1>
@@ -231,9 +232,9 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     return (
       <main className="seite c-seite fach-thema" style={fachVars(fach)}>
         <header className="c-seiten-kopf">
-          <button type="button" className="c-neben c-icon-knopf" onClick={onEnde} aria-label="Zurück">
+          <Knopf type="button" k="iconly sm" onClick={onEnde} aria-label="Zurück">
             <Icon name="zurueck" />
-          </button>
+          </Knopf>
           <div className="c-kopf-text">
             <span className="c-label c-akzent">Probearbeit · wie in der Schule</span>
             <h1 className="c-seiten-titel">{titel}</h1>
@@ -253,9 +254,9 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
             </ul>
             {!vorrat.reicht && <p className="c-label-text">Für dieses Thema gibt es erst {vorrat.feste} Aufgaben – Probearbeiten können sich deshalb ähneln.</p>}
             <p className="c-text-muted-14">Nimm dir Zeit und lies jede Aufgabe genau. Du kannst nichts kaputt machen!</p>
-            <button
+            <Knopf
               type="button"
-              className="knopf haupt c-fuss-haupt"
+              k="pri" className="c-fuss-haupt"
               onClick={() => {
                 start.current = Date.now();
                 setUhr(Date.now());
@@ -263,7 +264,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
               }}
             >
               Los geht's
-            </button>
+            </Knopf>
           </section>
 
           {frueher.length > 0 && (
@@ -317,12 +318,12 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
               <strong>Probearbeit abbrechen?</strong> Dann gibt es keine Note. Deine Antworten bis hier zählen trotzdem fürs Üben.
             </p>
             <div className="c-knoepfe">
-              <button type="button" className="knopf gefahr" onClick={onEnde}>
+              <Knopf type="button" k="badb" onClick={onEnde}>
                 Ja, abbrechen
-              </button>
-              <button type="button" className="knopf haupt" onClick={() => setAbbrechen(false)} autoFocus>
+              </Knopf>
+              <Knopf type="button" k="pri" onClick={() => setAbbrechen(false)} autoFocus>
                 Weiterschreiben
-              </button>
+              </Knopf>
             </div>
           </section>
         ) : (
@@ -339,12 +340,12 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
         {!abbrechen && (
           <footer className="c-runde-fuss">
             <span className="c-fuss-links">
-              <button type="button" className="c-leise" onClick={() => setAbbrechen(true)}>
+              <Knopf type="button" k="nc" onClick={() => setAbbrechen(true)}>
                 Abbrechen
-              </button>
-              <button type="button" className="c-leise" onClick={ueberspringen}>
+              </Knopf>
+              <Knopf type="button" k="nc" onClick={ueberspringen}>
                 Hatten wir noch nicht
-              </button>
+              </Knopf>
             </span>
           </footer>
         )}
@@ -371,23 +372,23 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
       >
         <footer className="c-runde-fuss">
           <span className="c-fuss-links">
-            <button type="button" className="c-neben" onClick={onEnde}>
+            <Knopf type="button" onClick={onEnde}>
               Fertig
-            </button>
+            </Knopf>
             {onFehlerheft && fehler > 0 && (
-              <button type="button" className="c-neben" onClick={nochmal}>
+              <Knopf type="button" onClick={nochmal}>
                 Neue Probearbeit
-              </button>
+              </Knopf>
             )}
           </span>
           {onFehlerheft && fehler > 0 ? (
-            <button type="button" className="knopf haupt c-fuss-haupt" onClick={onFehlerheft}>
+            <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={onFehlerheft}>
               Fehler üben
-            </button>
+            </Knopf>
           ) : (
-            <button type="button" className="knopf haupt c-fuss-haupt" onClick={nochmal}>
+            <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={nochmal}>
               Neue Probearbeit
-            </button>
+            </Knopf>
           )}
         </footer>
       </ProbeAuswertung>

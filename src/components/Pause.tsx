@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FOKUS, fokusMinuten } from '../lib/fokus';
 import { Icon } from './Icon';
+import { Knopf } from './Knopf';
 
 const TIPPS = [
   'Steh auf und streck dich einmal ganz lang.',
@@ -43,9 +44,9 @@ export function Pause({ onFertig }: Props) {
           {min}:{sek}
         </p>
       ) : (
-        <button type="button" className="knopf haupt c-fuss-haupt" onClick={onFertig} autoFocus>
+        <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={onFertig} autoFocus>
           Weiter lernen <Icon name="zurueck" className="c-gespiegelt" />
-        </button>
+        </Knopf>
       )}
     </main>
   );

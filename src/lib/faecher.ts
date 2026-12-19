@@ -1,26 +1,26 @@
-// Farbe und Symbol pro Fach. Die Farben entsprechen den fach-*-Tokens (src/styles/tokens.css). Ein neues Fach in einem Modul bekommt automatisch
+// Farbe und Symbol pro Fach. Die Farben entsprechen den Fachfarben --f-* der Design-Vorlage (docs/design/design.css). Ein neues Fach in einem Modul bekommt automatisch
 // eine Farbe aus der Ersatz-Palette; für ein eigenes Symbol hier eintragen.
 import type { CSSProperties } from 'react';
 
 export type FachStil = { icon: string; hell: string; dunkel: string };
 
 const FAECHER: Record<string, FachStil> = {
-  deutsch: { icon: '📘', hell: '#2f6fdf', dunkel: '#7ea6ff' },
-  mathe: { icon: '📐', hell: '#14905a', dunkel: '#5fd59a' },
-  englisch: { icon: '🇬🇧', hell: '#d6453d', dunkel: '#ff8a80' },
-  spanisch: { icon: '🇪🇸', hell: '#b45309', dunkel: '#ffab5c' },
-  geschichte: { icon: '🏛️', hell: '#a8770f', dunkel: '#f0c15a' },
-  erdkunde: { icon: '🌍', hell: '#0f8a8a', dunkel: '#5fd3d3' },
-  biologie: { icon: '🌱', hell: '#4c8f1d', dunkel: '#9bd96a' },
-  physik: { icon: '⚡', hell: '#c25e00', dunkel: '#ffab5c' },
+  deutsch: { icon: '📘', hell: '#3e6cdb', dunkel: '#7ea6ff' },
+  mathe: { icon: '📐', hell: '#17945a', dunkel: '#5fd59a' },
+  englisch: { icon: '🇬🇧', hell: '#db4f45', dunkel: '#ff8a80' },
+  spanisch: { icon: '🇪🇸', hell: '#b08a00', dunkel: '#f4d35e' },
+  geschichte: { icon: '🏛️', hell: '#a0672a', dunkel: '#d9a46a' },
+  erdkunde: { icon: '🌍', hell: '#0f8676', dunkel: '#4fc3b0' },
+  biologie: { icon: '🌱', hell: '#4f9324', dunkel: '#9bd96a' },
+  physik: { icon: '⚡', hell: '#1a88bd', dunkel: '#7fd3ff' },
   chemie: { icon: '🧪', hell: '#b8327a', dunkel: '#ff8cc6' },
   informatik: { icon: '💻', hell: '#4659c9', dunkel: '#98a6ff' },
-  musik: { icon: '🎵', hell: '#c23c8f', dunkel: '#ff8fd0' },
-  kunst: { icon: '🎨', hell: '#d0531f', dunkel: '#ff9c6e' },
-  religion: { icon: '🕊️', hell: '#5a6b8c', dunkel: '#a9b8d6' },
-  powi: { icon: '⚖️', hell: '#0f6f99', dunkel: '#8fd3ff' },
-  arbeitslehre: { icon: '🔧', hell: '#6b7a2a', dunkel: '#bccb6a' },
-  sport: { icon: '🏃', hell: '#c2410c', dunkel: '#fb923c' },
+  musik: { icon: '🎵', hell: '#cc3f96', dunkel: '#ff8fd0' },
+  kunst: { icon: '🎨', hell: '#d65e35', dunkel: '#ff9e7a' },
+  religion: { icon: '🕊️', hell: '#5e6f96', dunkel: '#a9b8d6' },
+  powi: { icon: '⚖️', hell: '#7d52cc', dunkel: '#c9a2ff' },
+  arbeitslehre: { icon: '🔧', hell: '#9a7d0a', dunkel: '#e0c45c' },
+  sport: { icon: '🏃', hell: '#5f6a7e', dunkel: '#b8c2d6' },
   franzoesisch: { icon: '🇫🇷', hell: '#2563a8', dunkel: '#7fb2ec' },
   latein: { icon: '🏺', hell: '#8a5a2b', dunkel: '#d9a46c' },
   sachunterricht: { icon: '🔬', hell: '#0f766e', dunkel: '#5eead4' },

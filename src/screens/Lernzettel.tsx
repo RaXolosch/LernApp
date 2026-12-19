@@ -13,6 +13,7 @@ import { FOTO_MAX_KANTE, pruefeImport, zielGroesse } from '../lib/importmodul';
 import { datumLang, heuteIso } from '../lib/kalender';
 import { blattEintrag } from '../lib/blatt';
 import type { Modul } from '../lib/types';
+import { Knopf } from '../components/Knopf';
 
 type Props = { profil: Profil; arbeitId?: string; onModul: (modulId: string) => void; onZurueck: () => void };
 
@@ -213,27 +214,27 @@ export function Lernzettel({ profil, arbeitId, onModul, onZurueck }: Props) {
                   <span className="c-label-text">{regelTitel.get(a.regel)}</span>
                   {AUFGABEN_TEXT(a)}
                 </span>
-                <button
+                <Knopf
                   type="button"
-                  className="c-leise c-icon-knopf"
+                  k="iconly sm nc"
                   onClick={() => ohne(a.id)}
                   disabled={m.aufgaben.length <= 1}
                   aria-label="Aufgabe löschen"
                 >
                   <Icon name="loeschen" />
-                </button>
+                </Knopf>
               </li>
             ))}
           </ul>
         </section>
 
         <div className="knopf-reihe">
-          <button type="button" className="knopf haupt c-fuss-haupt c-links" onClick={speichern}>
+          <Knopf type="button" k="pri" className="c-fuss-haupt c-links" onClick={speichern}>
             <Icon name="speichern" /> Modul speichern
-          </button>
-          <button type="button" className="c-neben" onClick={() => setEntwurf(null)}>
+          </Knopf>
+          <Knopf type="button" onClick={() => setEntwurf(null)}>
             Abbrechen
-          </button>
+          </Knopf>
         </div>
       </main>
     );
@@ -254,9 +255,9 @@ export function Lernzettel({ profil, arbeitId, onModul, onZurueck }: Props) {
             {fotos.map((f, i) => (
               <li key={f.url}>
                 <img src={f.url} alt={`Seite ${i + 1}`} />
-                <button type="button" className="c-leise c-icon-knopf" onClick={() => fotoWeg(i)} aria-label={`Seite ${i + 1} entfernen`}>
+                <Knopf type="button" k="iconly sm nc" onClick={() => fotoWeg(i)} aria-label={`Seite ${i + 1} entfernen`}>
                   <Icon name="kreuz" />
-                </button>
+                </Knopf>
               </li>
             ))}
           </ul>
@@ -275,9 +276,9 @@ export function Lernzettel({ profil, arbeitId, onModul, onZurueck }: Props) {
             />
           </label>
           {fotos.length > 0 && (
-            <button type="button" className="knopf haupt c-fuss-haupt c-links" onClick={senden}>
+            <Knopf type="button" k="pri" className="c-fuss-haupt c-links" onClick={senden}>
               <Icon name="pfeil" /> {fotos.length === 1 ? 'Foto senden' : `${fotos.length} Fotos senden`}
-            </button>
+            </Knopf>
           )}
         </div>
         {meldung && (
@@ -293,9 +294,13 @@ export function Lernzettel({ profil, arbeitId, onModul, onZurueck }: Props) {
       <section className="c-karte">
         <span className="c-label">2 · Fertiges Modul einlesen</span>
         <p className="c-label-text c-ohne-rand">Die Modul-Datei (….json) auswählen. Vor dem Speichern siehst du alles noch einmal.</p>
-        <label className="c-neben sicherung-datei">
-          <Icon name="spickzettel" className="c-icon-akzent" /> Modul-Datei auswählen
-          <input ref={datei} type="file" accept="application/json,.json" onChange={(e) => einlesen(e.target.files?.[0])} />
+        <label className="k nc sicherung-datei">
+          <span className="s b" aria-hidden="true" />
+          <span className="s r" aria-hidden="true" />
+          <span className="s f">
+            <Icon name="spickzettel" className="c-icon-akzent" /> Modul-Datei auswählen
+            <input ref={datei} type="file" accept="application/json,.json" onChange={(e) => einlesen(e.target.files?.[0])} />
+          </span>
         </label>
         {fehler && (
           <p className="sicherung-fehler" role="alert">
@@ -320,17 +325,17 @@ export function Lernzettel({ profil, arbeitId, onModul, onZurueck }: Props) {
               {loeschen?.modulId === e.modulId ? (
                 <span className="lernzettel-loeschen-frage">
                   <span className="c-label-text">Mit Lernstand löschen?</span>
-                  <button type="button" className="knopf gefahr" onClick={() => (leseSchutz() ? setPinFuer(e) : wirklichLoeschen(e))}>
+                  <Knopf type="button" k="badb" onClick={() => (leseSchutz() ? setPinFuer(e) : wirklichLoeschen(e))}>
                     Löschen
-                  </button>
-                  <button type="button" className="c-neben" onClick={() => setLoeschen(null)}>
+                  </Knopf>
+                  <Knopf type="button" onClick={() => setLoeschen(null)}>
                     Nein
-                  </button>
+                  </Knopf>
                 </span>
               ) : (
-                <button type="button" className="c-leise c-icon-knopf" onClick={() => setLoeschen(e)} aria-label={`${e.modul.titel} löschen`}>
+                <Knopf type="button" k="iconly sm nc" onClick={() => setLoeschen(e)} aria-label={`${e.modul.titel} löschen`}>
                   <Icon name="loeschen" />
-                </button>
+                </Knopf>
               )}
             </li>
           ))}

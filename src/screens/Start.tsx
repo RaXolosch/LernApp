@@ -18,6 +18,7 @@ import { leseThemaWahl, setzeThemaWahl, THEMA_REIHE, THEMA_TEXT, type ThemaWahl 
 import type { Klassenarbeit, Modul } from '../lib/types';
 import { useBelohnung } from '../lib/useBelohnung';
 import { AbendCheck } from '../components/AbendCheck';
+import { Knopf } from '../components/Knopf';
 
 type Props = {
   profil: Profil;
@@ -153,22 +154,22 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
         </div>
         <nav className="c-leiste" aria-label="Bereiche">
           {leiste.map((k) => (
-            <button key={k.name} type="button" className="c-neben" onClick={k.onClick} aria-label={k.label}>
+            <Knopf key={k.name} type="button" onClick={k.onClick} aria-label={k.label}>
               <Icon name={k.name} className="c-icon-akzent" />
               <span>{k.text}</span>
               {k.zahl !== undefined && <span className="c-marke">{k.zahl}</span>}
-            </button>
+            </Knopf>
           ))}
           <span className="c-leiste-icons">
-            <button type="button" className="c-neben c-icon-knopf" onClick={themaWechseln} aria-label={`Farben: ${THEMA_TEXT[thema].text}. Tippen zum Wechseln.`}>
+            <Knopf type="button" k="iconly sm" onClick={themaWechseln} aria-label={`Farben: ${THEMA_TEXT[thema].text}. Tippen zum Wechseln.`}>
               <Icon name={THEMA_ICON[thema]} />
-            </button>
-            <button type="button" className="c-leise c-icon-knopf" onClick={onEltern} aria-label="Eltern-Bereich">
+            </Knopf>
+            <Knopf type="button" k="iconly sm nc" onClick={onEltern} aria-label="Eltern-Bereich">
               <Icon name="schloss" />
-            </button>
-            <button type="button" className="c-leise c-icon-knopf c-avatar" onClick={onProfilWechsel} aria-label="Profil wechseln">
+            </Knopf>
+            <Knopf type="button" k="iconly sm nc" className="c-avatar" onClick={onProfilWechsel} aria-label="Profil wechseln">
               {profil.avatar}
-            </button>
+            </Knopf>
           </span>
         </nav>
       </header>
@@ -181,12 +182,12 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
             {profil.schulform === 'Grundschule' && profil.klasse! >= 4 && ' Wenn du die Schule gewechselt hast: Unter „Profil wechseln → Bearbeiten“ kannst du die Schulform ändern.'}
           </p>
           <div className="c-knoepfe">
-            <button type="button" className="knopf haupt" onClick={() => onProfilAendern({ ...profil, klasse: profil.klasse! + 1, schuljahr: schuljahr(jetzt) })}>
+            <Knopf type="button" k="pri" onClick={() => onProfilAendern({ ...profil, klasse: profil.klasse! + 1, schuljahr: schuljahr(jetzt) })}>
               Ja, Klasse {profil.klasse! + 1}
-            </button>
-            <button type="button" className="knopf" onClick={() => onProfilAendern({ ...profil, schuljahr: schuljahr(jetzt) })}>
+            </Knopf>
+            <Knopf type="button" onClick={() => onProfilAendern({ ...profil, schuljahr: schuljahr(jetzt) })}>
               Nein, noch Klasse {profil.klasse}
-            </button>
+            </Knopf>
           </div>
         </section>
       )}
@@ -200,16 +201,16 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
             ))}
           </ul>
           <div className="c-knoepfe">
-            <button
+            <Knopf
               type="button"
-              className="knopf haupt"
+              k="pri"
               onClick={() => {
                 neuigkeitGesehen();
                 setNeu(null);
               }}
             >
               Alles klar
-            </button>
+            </Knopf>
           </div>
         </section>
       )}
@@ -241,10 +242,10 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
               <span className="c-muted">Trag ihn ein – dann siehst du, was du für den nächsten Schultag üben kannst.</span>
             </>
           )}
-          <button type="button" className="c-leise c-klein-knopf" onClick={onStundenplan}>
+          <Knopf type="button" k="sm nc" onClick={onStundenplan}>
             <Icon name="stundenplan" groesse={18} />
             {profil.stundenplan ? 'Stundenplan' : 'Eintragen'}
-          </button>
+          </Knopf>
         </div>
         {schultag && vorschlaege.length > 0 && (
           <div className="c-streifen-zeile">
@@ -302,16 +303,16 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
                 {erledigt ? ' · Tagesplan für heute geschafft' : fokus.length > 0 ? ` · Heute dran: ${fokus.map((f) => f.titel).join(' und ')}` : ''}
               </span>
               <div className="c-knoepfe">
-                <button type="button" className={'knopf' + (erledigt ? '' : ' haupt')} onClick={() => onTagesplan(a.id)}>
+                <Knopf k={erledigt ? '' : 'pri'} onClick={() => onTagesplan(a.id)}>
                   {erledigt ? 'Noch eine Runde' : 'Tagesplan starten'}
-                </button>
-                <button type="button" className={'knopf' + (erledigt ? ' haupt' : '')} onClick={() => onProbe(a.id)}>
+                </Knopf>
+                <Knopf k={erledigt ? 'pri' : ''} onClick={() => onProbe(a.id)}>
                   Probearbeit
-                </button>
+                </Knopf>
                 {spickzettelSichtbar(a, jetzt) && (
-                  <button type="button" className="knopf" onClick={() => onSpickzettel(a.id)}>
+                  <Knopf type="button" onClick={() => onSpickzettel(a.id)}>
                     Spickzettel
-                  </button>
+                  </Knopf>
                 )}
               </div>
             </section>
@@ -389,9 +390,9 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
               <span className="c-label">
                 {offen.fach} · {offen.liste.length} Module
               </span>
-              <button type="button" className="c-leise c-klein-knopf" onClick={() => setOffenesFach(null)}>
+              <Knopf type="button" k="sm nc" onClick={() => setOffenesFach(null)}>
                 Schließen
-              </button>
+              </Knopf>
             </span>
             {offen.liste.map((m) => {
               const s = status[m.id];
@@ -418,14 +419,14 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
       </section>
 
       <footer className="c-fuss">
-        <button type="button" className="c-leise c-klein-knopf" onClick={onSicherung}>
+        <Knopf type="button" k="sm nc" onClick={onSicherung}>
           <Icon name="speichern" groesse={18} />
           Datensicherung
           {sicherungFaellig(letzteSicherung(), jetzt) && <span className="c-akzent-text"> · {letzteSicherung() ? 'mal wieder sichern' : 'noch nie gesichert'}</span>}
-        </button>
-        <button type="button" className="c-leise c-klein-knopf" aria-expanded={alleNeuigkeiten} onClick={() => setAlleNeuigkeiten(!alleNeuigkeiten)}>
+        </Knopf>
+        <Knopf type="button" k="sm nc" aria-expanded={alleNeuigkeiten} onClick={() => setAlleNeuigkeiten(!alleNeuigkeiten)}>
           Version {VERSION} · Was ist neu?
-        </button>
+        </Knopf>
         {alleNeuigkeiten && (
           <div className="c-karte app-neuigkeiten">
             {NEUIGKEITEN.map((n) => (

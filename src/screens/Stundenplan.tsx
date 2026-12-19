@@ -5,6 +5,7 @@ import { SeitenKopf } from '../components/SeitenKopf';
 import type { Profil } from '../lib/db';
 import { fachSchluessel, fachVars } from '../lib/faecher';
 import { fachUmschalten, faecherImPlan, hatFach, SCHULTAGE, SCHULTAGE_KURZ, STANDARD_FAECHER } from '../lib/stundenplan';
+import { Knopf } from '../components/Knopf';
 
 type Props = { profil: Profil; onProfilAendern: (p: Profil) => void; onZurueck: () => void };
 
@@ -88,9 +89,9 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
           <span className="feld-label">Fehlt ein Fach?</span>
           <input className="eingabe" value={neuesFach} onChange={(e) => setNeuesFach(e.target.value)} placeholder="z. B. Darstellendes Spiel" maxLength={30} />
         </label>
-        <button type="submit" className="c-neben" disabled={!neuesFach.trim()}>
+        <Knopf type="submit" disabled={!neuesFach.trim()}>
           Hinzufügen
-        </button>
+        </Knopf>
       </form>
     </main>
   );

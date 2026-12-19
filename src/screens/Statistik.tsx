@@ -8,6 +8,7 @@ import { prozent, quoteProFach, schwierigeRegeln } from '../lib/elternstatistik'
 import { WOCHENTAGE, datumLang } from '../lib/kalender';
 import { dauerText, tagIso, zeitFuerModule, zusammenfassen, type LernEintrag } from '../lib/lernzeit';
 import { useBelohnung } from '../lib/useBelohnung';
+import { Knopf } from '../components/Knopf';
 
 type Props = { profil: Profil; onZurueck: () => void };
 
@@ -90,9 +91,9 @@ export function Statistik({ profil, onZurueck }: Props) {
   return (
     <main className="seite c-seite statistik">
       <header className="c-seiten-kopf">
-        <button type="button" className="c-neben c-icon-knopf" onClick={onZurueck} aria-label="Zurück">
+        <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück">
           <Icon name="zurueck" />
-        </button>
+        </Knopf>
         <div className="c-kopf-text">
           <span className="c-label">Diese Woche</span>
           <h1 className="c-seiten-titel">Statistik</h1>

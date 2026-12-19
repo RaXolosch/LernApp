@@ -37,6 +37,7 @@ import { dauerText, tagIso, zeitFuerModule, type LernEintrag } from '../lib/lern
 import { serieBis, tagesziel, zeitProTag, zielTage } from '../lib/belohnung';
 import { abendSerie, letzteSchulabende } from '../lib/abendcheck';
 import type { Klassenarbeit } from '../lib/types';
+import { Knopf } from '../components/Knopf';
 
 type Props = { profil: Profil; onSicherung: () => void; onZurueck: () => void };
 
@@ -104,9 +105,9 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
 
   const zurueck = (
     <header className="c-seiten-kopf">
-      <button type="button" className="c-neben c-icon-knopf" onClick={onZurueck} aria-label="Zurück zur App">
+      <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück zur App">
         <Icon name="zurueck" />
-      </button>
+      </Knopf>
       {zugang === 'offen' ? (
         <div className="c-kopf-text">
           <span className="c-label">Eltern-Bereich</span>
@@ -146,9 +147,9 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
         <p>Falls ihr die PIN vergesst, kommt ihr mit diesem Code wieder hinein. Er wird nur jetzt angezeigt.</p>
         <p className="ersatz-code">{ersatzCode}</p>
         <p className="feld-hinweis">Am besten aufschreiben und nicht beim iPad aufbewahren.</p>
-        <button type="button" className="knopf haupt c-fuss-haupt" onClick={() => setZugang('offen')}>
+        <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={() => setZugang('offen')}>
           Aufgeschrieben – weiter
-        </button>
+        </Knopf>
       </section>
     );
   } else if (zugang === 'pin' && schutz) {
@@ -169,9 +170,9 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
             } else setFehler('Falsche PIN.');
           }}
         />
-        <button type="button" className="c-leise c-pin-link" onClick={() => setZugang('vergessen')}>
+        <Knopf type="button" k="nc" className="c-pin-link" onClick={() => setZugang('vergessen')}>
           PIN vergessen?
-        </button>
+        </Knopf>
       </>
     );
   } else if (zugang === 'vergessen' && schutz) {
@@ -204,19 +205,19 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
           {fehler ?? ' '}
         </p>
         <div className="knopf-reihe">
-          <button type="submit" className="knopf haupt" disabled={ersatzNormal(ersatzEingabe).length !== 8}>
+          <Knopf type="submit" k="pri" disabled={ersatzNormal(ersatzEingabe).length !== 8}>
             Prüfen
-          </button>
-          <button
+          </Knopf>
+          <Knopf
             type="button"
-            className="knopf"
+           
             onClick={() => {
               setFehler(undefined);
               setZugang('pin');
             }}
           >
             Abbrechen
-          </button>
+          </Knopf>
         </div>
       </form>
     );
@@ -230,9 +231,9 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
             setZugang('offen');
           }}
         />
-        <button type="button" className="c-leise c-pin-link" onClick={() => setZugang('offen')}>
+        <Knopf type="button" k="nc" className="c-pin-link" onClick={() => setZugang('offen')}>
           Abbrechen
-        </button>
+        </Knopf>
       </>
     );
   } else {
@@ -311,12 +312,12 @@ function ElternInhalt({ startProfil, onSicherung, onPinAendern }: { startProfil:
         <section className="c-karte">
           <span className="c-label">Sicherheit und Daten</span>
           <div className="c-knoepfe">
-            <button type="button" className="c-neben" onClick={onPinAendern}>
+            <Knopf type="button" onClick={onPinAendern}>
               <Icon name="schloss" className="c-icon-akzent" /> PIN ändern
-            </button>
-            <button type="button" className="c-neben" onClick={onSicherung}>
+            </Knopf>
+            <Knopf type="button" onClick={onSicherung}>
               <Icon name="speichern" className="c-icon-akzent" /> Datensicherung
-            </button>
+            </Knopf>
           </div>
           <p className="c-label-text c-ohne-rand">Profile bearbeiten oder löschen: auf der Startseite „Profil wechseln“ → „Bearbeiten“.</p>
         </section>
@@ -628,9 +629,9 @@ function ModulZuruecksetzen({ p, antworten, onFertig }: { p: Profil; antworten: 
           </select>
           {modul && !fragen && (
             <div className="knopf-reihe">
-              <button type="button" className="knopf gefahr" onClick={() => setFragen(true)}>
+              <Knopf type="button" k="badb" onClick={() => setFragen(true)}>
                 Zurücksetzen …
-              </button>
+              </Knopf>
             </div>
           )}
           {modul && fragen && (
@@ -639,9 +640,9 @@ function ModulZuruecksetzen({ p, antworten, onFertig }: { p: Profil; antworten: 
                 <strong>Wirklich „{modul.titel}“ zurücksetzen?</strong>
               </p>
               <div className="knopf-reihe">
-                <button
+                <Knopf
                   type="button"
-                  className="knopf gefahr"
+                  k="badb"
                   onClick={async () => {
                     await setzeModulZurueck(p.id, modul.id);
                     setErledigt(modul.titel);
@@ -651,10 +652,10 @@ function ModulZuruecksetzen({ p, antworten, onFertig }: { p: Profil; antworten: 
                   }}
                 >
                   Ja, zurücksetzen
-                </button>
-                <button type="button" className="knopf" onClick={() => setFragen(false)} autoFocus>
+                </Knopf>
+                <Knopf type="button" onClick={() => setFragen(false)} autoFocus>
                   Abbrechen
-                </button>
+                </Knopf>
               </div>
             </div>
           )}
