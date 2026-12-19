@@ -9,7 +9,8 @@ import { blendeAus, kartenFuerModul, speichereAntwort, speichereRunde, type Kart
 import { ladeBelohnung } from '../lib/useBelohnung';
 import { fachVars } from '../lib/faecher';
 import { fokusAktivitaet, fokusLesen, istPauseFaellig, pauseGemacht } from '../lib/fokus';
-import { naechsterZustand, waehleAufgaben, waehleFehlerheft, RUNDEN_LAENGE } from '../lib/lernkartei';
+import { naechsterZustand, waehleAufgaben, waehleFehlerheft, RUNDEN_LAENGE, RUNDEN_LAENGE_GRUNDSCHULE } from '../lib/lernkartei';
+import { istGrundschule } from '../lib/profil';
 import { uhrText } from '../lib/lernzeit';
 import { useLernzeit } from '../lib/useLernzeit';
 import { tagesziel } from '../lib/belohnung';
@@ -25,10 +26,10 @@ import { Knopf } from '../components/Knopf';
 
 
 /** Generator-Aufgaben gehen nie aus: Eine zu kurze Runde wird mit frisch erzeugten aufgefüllt. */
-function auffuellen(auswahl: Aufgabe[], alle: Aufgabe[]): Aufgabe[] {
+function auffuellen(auswahl: Aufgabe[], alle: Aufgabe[], laenge: number): Aufgabe[] {
   const generatoren = alle.filter((a) => a.typ === 'generator');
   const voll = [...auswahl];
-  while (generatoren.length > 0 && voll.length < RUNDEN_LAENGE) {
+  while (generatoren.length > 0 && voll.length < laenge) {
     voll.push(generatoren[Math.floor(Math.random() * generatoren.length)]);
   }
   return voll;
@@ -75,6 +76,9 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   const [uhr, setUhr] = useState(() => Date.now());
   // Lernkartei-Stand während der Runde (Schlüssel "modulId/aufgabeId") – daraus kommt die Stufe der Generator-Aufgaben
   const [karten, setKarten] = useState<Map<string, Karte>>(new Map());
+  // Grundschule: kürzere Runden, Vorlese-Taste bei jeder Aufgabe
+  const grundschule = istGrundschule(profil);
+  const laenge = grundschule ? RUNDEN_LAENGE_GRUNDSCHULE : RUNDEN_LAENGE;
   const [pause, setPause] = useState(false);
   // Beginn der Runde (für die Abzeichen: Tempo, Runden pro Tag)
   const [rundenStart, setRundenStart] = useState(() => Date.now());
@@ -97,25 +101,25 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
       const jetzt = Date.now();
       if (quelle.art === 'thema') {
         const module = quelle.arbeit.module.map((id) => findeModul(id)).filter((m): m is Modul => !!m);
-        setAufgaben(planeThemenrunde(quelle.arbeit, quelle.thema, module, alle, jetzt));
+        setAufgaben(planeThemenrunde(quelle.arbeit, quelle.thema, module, alle, jetzt).slice(0, laenge));
         return;
       }
       if (quelle.art === 'tagesplan') {
         const module = quelle.arbeit.module.map((id) => findeModul(id)).filter((m): m is Modul => !!m);
         setFokus(heutigerFokus(quelle.arbeit, module, alle, jetzt).map((t) => t.titel));
-        setAufgaben(planeTagesrunde(quelle.arbeit, module, alle, jetzt));
+        setAufgaben(planeTagesrunde(quelle.arbeit, module, alle, jetzt).slice(0, laenge));
         return;
       }
       const { modul } = quelle;
       if (quelle.art === 'regel') {
         const nurRegel = sichtbar(modul).filter((a) => a.regel === quelle.regel);
-        setAufgaben(auffuellen(waehleAufgaben(nurRegel, listen[0], RUNDEN_LAENGE, jetzt), nurRegel).map((aufgabe) => ({ modul, aufgabe })));
+        setAufgaben(auffuellen(waehleAufgaben(nurRegel, listen[0], laenge, jetzt), nurRegel, laenge).map((aufgabe) => ({ modul, aufgabe })));
         return;
       }
       const auswahl =
         quelle.art === 'fehlerheft'
-          ? waehleFehlerheft(sichtbar(modul), listen[0], RUNDEN_LAENGE)
-          : auffuellen(waehleAufgaben(sichtbar(modul), listen[0], RUNDEN_LAENGE, jetzt), sichtbar(modul));
+          ? waehleFehlerheft(sichtbar(modul), listen[0], laenge)
+          : auffuellen(waehleAufgaben(sichtbar(modul), listen[0], laenge, jetzt), sichtbar(modul), laenge);
       setAufgaben(auswahl.map((aufgabe) => ({ modul, aufgabe })));
     });
     return () => {
@@ -521,6 +525,11 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
       <div className="c-runde-mitte">
         <section className={'c-karte c-aufgabe-karte' + (ergebnis === null ? '' : ' beantwortet')}>
           {artText && <span className="c-label">{artText}</span>}
+          {grundschule && aufgabe.typ !== 'karteikarte' && (
+            <div className="gs-vorlesen">
+              <VorleseKnopf key={`${runde}-${index}`} text={aufgabeText(aufgabe, erzeugt)} klein />
+            </div>
+          )}
           <div
             key={`${runde}-${index}-${aufgaben.length}`}
             className={'aufgabe-rahmen' + (zeigeLoesung ? ' gesperrt' : ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}

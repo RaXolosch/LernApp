@@ -6,7 +6,8 @@ import { blendeEin, kartenFuerModul, letzteProbe, type ProbeErgebnis, type Profi
 import { fachVars } from '../lib/faecher';
 import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { istVorbei, tageBis } from '../lib/klassenarbeit';
-import { RUNDEN_LAENGE } from '../lib/lernkartei';
+import { RUNDEN_LAENGE, RUNDEN_LAENGE_GRUNDSCHULE } from '../lib/lernkartei';
+import { istGrundschule } from '../lib/profil';
 import { tagIso } from '../lib/lernzeit';
 import type { Modul } from '../lib/types';
 import { Knopf } from '../components/Knopf';
@@ -142,7 +143,7 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
         <aside className="c-modul-rechts">
           <section className="c-karte c-empfohlen" aria-label="Empfohlen">
             <span className="c-label c-akzent">Empfohlen</span>
-            <span className="c-ueberschrift">Runde: {RUNDEN_LAENGE} Aufgaben</span>
+            <span className="c-ueberschrift">Runde: {istGrundschule(profil) ? RUNDEN_LAENGE_GRUNDSCHULE : RUNDEN_LAENGE} Aufgaben</span>
             {empfehlung && <span className="c-text-muted-14">{empfehlung}</span>}
             <Knopf k="pri wide" className="c-voll" onClick={onRunde}>
               Runde starten
@@ -171,9 +172,11 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
             <Knopf k="sm nc" onClick={onMerkzettel}>
               Merkzettel
             </Knopf>
-            <Knopf k="sm nc" onClick={onProbe}>
-              Probearbeit
-            </Knopf>
+            {!istGrundschule(profil) && (
+              <Knopf k="sm nc" onClick={onProbe}>
+                Probearbeit
+              </Knopf>
+            )}
             {status && status.fehler > 0 && (
               <>
                 <Knopf k="sm nc" onClick={onBlatt}>

@@ -5,7 +5,7 @@ import type { Freischaltung } from './lib/abzeichen';
 import { findeKlassenarbeit, findeModul, module as alleModule } from './lib/content';
 import { gruppenAusArbeit, gruppenAusModul } from './lib/probearbeit';
 import { aendereProfil, aktivesProfilId, db, ladeProfilDaten, ordneDateiArbeitenZu, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
-import { angabenVollstaendig, schuljahr } from './lib/profil';
+import { angabenVollstaendig, istGrundschule, schuljahr } from './lib/profil';
 import { ProfilFormular } from './components/ProfilFormular';
 import { Kalender } from './screens/Kalender';
 import { Merkzettel } from './screens/Merkzettel';
@@ -66,6 +66,11 @@ export function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [ansicht, merkzettel]);
+
+  // Grundschul-Modus: etwas größere Schrift bei den Aufgaben (styles in seiten.css, html.gs)
+  useEffect(() => {
+    document.documentElement.classList.toggle('gs', istGrundschule(profil));
+  }, [profil]);
 
   if (profil === undefined) return null;
 

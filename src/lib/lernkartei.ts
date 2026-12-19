@@ -4,6 +4,8 @@
 
 /** Aufgaben pro Übungsrunde */
 export const RUNDEN_LAENGE = 10;
+/** Grundschule: kürzere Runden */
+export const RUNDEN_LAENGE_GRUNDSCHULE = 6;
 
 export const INTERVALL_TAGE = [0, 0, 1, 3, 7, 14]; // Index = Fach
 

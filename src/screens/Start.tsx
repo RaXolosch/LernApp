@@ -1,5 +1,6 @@
 // Startseite (Vorlage docs/design/seiten/01-startseite.html, hochkant ≤ 900 px).
 import { useState, type CSSProperties } from 'react';
+import { istGrundschule } from '../lib/profil';
 import { Icon, type IconName } from '../components/Icon';
 import { TageszielKarte } from '../components/Belohnung';
 import { FachKachel, ModulListe, kartenText, mittel } from '../components/FachKachel';
@@ -297,9 +298,11 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
                     <Icon name="play" groesse={16} />
                     {erledigt ? 'Noch eine Runde' : 'Tagesplan starten'}
                   </Knopf>
-                  <Knopf k={erledigt ? 'pri' : ''} onClick={() => onProbe(arbeit.id)}>
-                    Probearbeit
-                  </Knopf>
+                  {!istGrundschule(profil) && (
+                    <Knopf k={erledigt ? 'pri' : ''} onClick={() => onProbe(arbeit.id)}>
+                      Probearbeit
+                    </Knopf>
+                  )}
                   {spickzettelSichtbar(arbeit, jetzt) && (
                     <Knopf k="iconly" onClick={() => onSpickzettel(arbeit.id)} aria-label="Spickzettel">
                       <Icon name="spickzettel" />

@@ -1,14 +1,23 @@
 import { NAME_MAX } from '../lib/startseite';
 import { useState } from 'react';
-import { BUNDESLAENDER, KLASSEN, SCHULFORMEN } from '../lib/profil';
+import { BUNDESLAENDER, klassenFuer, SCHULFORMEN } from '../lib/profil';
 import { Knopf } from './Knopf';
 import { Icon } from './Icon';
 import { NamensEmblem } from './NamensEmblem';
 
 export const AVATARE = ['🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🐲', '🚀', '⚽', '🎮', '🎸'];
 
-export type ProfilWerte = { name: string; avatar: string; klasse?: number; schulform?: string; bundesland?: string; geburtstag?: string };
-type Gespeichert = Required<Omit<ProfilWerte, 'geburtstag'>> & { geburtstag?: string };
+export type ProfilWerte = {
+  name: string;
+  avatar: string;
+  klasse?: number;
+  schulform?: string;
+  bundesland?: string;
+  geburtstag?: string;
+};
+type Gespeichert = Required<Omit<ProfilWerte, 'geburtstag'>> & {
+  geburtstag?: string;
+};
 
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const TAGE_IM_MONAT = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -44,7 +53,15 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
       className="card profil-formular"
       onSubmit={(e) => {
         e.preventDefault();
-        if (fertig) onSpeichern({ name: name.trim(), avatar, klasse: klasse!, schulform, bundesland, geburtstag });
+        if (fertig)
+          onSpeichern({
+            name: name.trim(),
+            avatar,
+            klasse: klasse!,
+            schulform,
+            bundesland,
+            geburtstag,
+          });
       }}
     >
       <h2 className="disp pf-titel">{titel}</h2>
@@ -73,22 +90,32 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
       </div>
 
       <div>
-        <div className="lbl">Klasse</div>
-        <div className="row pf-chips" role="group" aria-label="Klasse">
-          {KLASSEN.map((k) => (
-            <button key={k} type="button" className={'chip pf-klasse' + (k === klasse ? ' on' : '')} aria-pressed={k === klasse} onClick={() => setKlasse(k)}>
-              {k}
+        <div className="lbl">Schulform</div>
+        <div className="row pf-chips" role="group" aria-label="Schulform">
+          {SCHULFORMEN.map((x) => (
+            <button
+              key={x}
+              type="button"
+              className={'chip' + (x === schulform ? ' on' : '')}
+              aria-pressed={x === schulform}
+              onClick={() => {
+                setSchulform(x);
+                // Klasse passt nicht zur neuen Schulform: neu wählen lassen
+                if (klasse !== undefined && !klassenFuer(x).includes(klasse)) setKlasse(undefined);
+              }}
+            >
+              {x}
             </button>
           ))}
         </div>
       </div>
 
       <div>
-        <div className="lbl">Schulform</div>
-        <div className="row pf-chips" role="group" aria-label="Schulform">
-          {SCHULFORMEN.map((x) => (
-            <button key={x} type="button" className={'chip' + (x === schulform ? ' on' : '')} aria-pressed={x === schulform} onClick={() => setSchulform(x)}>
-              {x}
+        <div className="lbl">Klasse</div>
+        <div className="row pf-chips" role="group" aria-label="Klasse">
+          {klassenFuer(schulform || undefined).map((k) => (
+            <button key={k} type="button" className={'chip pf-klasse' + (k === klasse ? ' on' : '')} aria-pressed={k === klasse} onClick={() => setKlasse(k)}>
+              {k}
             </button>
           ))}
         </div>

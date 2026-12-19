@@ -383,3 +383,7 @@ button.li:last-child { border-bottom: 0; }
 .pw-emblem, .pf-emblem { display: block; }
 .k.pw-kachel > .f .pw-emblem svg { width: 96px; height: auto; }
 .pf-geburtstag { gap: 10px; } .pf-geburtstag .inp { width: auto; min-width: 120px; }
+
+/* Grundschul-Modus (html.gs): Aufgaben etwas größer, Vorlese-Taste oben rechts in der Aufgabenkarte */
+html.gs .aufgabe-rahmen { zoom: 1.15; }
+.gs-vorlesen { display: flex; justify-content: flex-end; margin-bottom: -6px; }

@@ -1,6 +1,7 @@
 // Tagesziel, Serie und Abzeichen eines Profils laden. Neu erreichte Abzeichen werden gleich gespeichert
 // und an die Freischalt-Animation gemeldet (freischalten.ts).
 import { useEffect, useState } from 'react';
+import { istGrundschule } from './profil';
 import { alleArbeiten, module, sichtbareModule } from './content';
 import { besteAbendSerie } from './abendcheck';
 import { abzeichenFuer, aktualisiere, berechneWerte, ungezeigt, type Abzeichen, type AbzeichenStand, type Werte } from './abzeichen';
@@ -67,7 +68,11 @@ export async function ladeBelohnung(profil: Profil): Promise<Belohnung> {
     zielTage: tage,
     besteAbendSerie: besteAbendSerie(abende, profil.stundenplan, profil.bundesland),
   });
-  const liste = abzeichenFuer([...new Set(sichtbar.map((m) => m.fach))], sichtbar.map((m) => m.id));
+  const liste = abzeichenFuer(
+    [...new Set(sichtbar.map((m) => m.fach))],
+    sichtbar.map((m) => m.id),
+    istGrundschule(profil),
+  );
 
   const stand = aktualisiere(alt, liste, werte, jetzt);
   if (JSON.stringify(stand) !== JSON.stringify(alt)) speichereAbzeichen(profil.id, stand);

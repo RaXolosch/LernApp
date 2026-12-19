@@ -35,3 +35,12 @@ test('nur Stoff der eigenen Klasse', () => {
   assert.deepEqual(moduleFuerKlasse(alle, 4), []);
   assert.equal(moduleFuerKlasse(alle, null).length, 3);
 });
+
+test('Klassen passend zur Schulform, Grundschul-Modus', async () => {
+  const { klassenFuer, istGrundschule } = await import('../src/lib/profil.ts');
+  assert.deepEqual(klassenFuer('Grundschule'), [1, 2, 3, 4]);
+  assert.deepEqual(klassenFuer('Realschule'), [5, 6, 7, 8, 9, 10]);
+  assert.equal(klassenFuer('Andere').length, 13);
+  assert.equal(istGrundschule({ klasse: 4, schulform: 'Grundschule' }), true);
+  assert.equal(istGrundschule({ klasse: 7, schulform: 'Gesamtschule' }), false);
+});

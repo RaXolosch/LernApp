@@ -34,6 +34,19 @@ export const BUNDESLAENDER = [
   'Außerhalb Deutschlands',
 ];
 
+/** Welche Klassen gibt es in dieser Schulform? Ohne Schulform (oder Förderschule/Andere) alle. */
+export function klassenFuer(schulform: string | undefined): number[] {
+  if (schulform === 'Grundschule') return KLASSEN.filter((k) => k <= 4);
+  if (schulform === 'Hauptschule / Mittelschule' || schulform === 'Realschule') return KLASSEN.filter((k) => k >= 5 && k <= 10);
+  if (schulform === 'Gymnasium' || schulform === 'Gesamtschule' || schulform === 'Gemeinschafts- / Oberschule') return KLASSEN.filter((k) => k >= 5);
+  return KLASSEN;
+}
+
+/** Grundschul-Modus: kürzere Runden, größere Schrift, keine Probearbeit. */
+export function istGrundschule(p: { klasse?: number; schulform?: string } | null | undefined): boolean {
+  return !!p && (p.schulform === 'Grundschule' || (p.klasse !== undefined && p.klasse <= 4));
+}
+
 /** Die Angaben, die ein Profil über die Schule hat. */
 export type SchulAngaben = { klasse?: number; schulform?: string; bundesland?: string; schuljahr?: number };
 

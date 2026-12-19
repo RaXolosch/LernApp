@@ -360,7 +360,11 @@ export const FACH_DEFS: FachDef[] = [
   { id: 'fach-biologie', fach: 'Biologie', name: 'Forscher', icon: 'leaf', farbe: '#3DAA4A' },
   { id: 'fach-musik', fach: 'Musik', name: 'Taktgeber', icon: 'note', farbe: '#D94BB0' },
   { id: 'fach-erdkunde', fach: 'Erdkunde', name: 'Weltenkenner', icon: 'globe', farbe: '#1E9EC2' },
+  { id: 'fach-sachunterricht', fach: 'Sachunterricht', name: 'Entdecker', icon: 'compass', farbe: '#16A58E' },
 ];
+
+/** In der Grundschule gibt es keine Probearbeit – diese Abzeichen fallen dort weg. */
+export const NICHT_IN_GRUNDSCHULE = ['erste-probe', 'probe-bestanden', 'vorbereitung-komplett'];
 
 const ERSATZ_FARBEN = ['#C2731E', '#5A6BE0', '#1E9E8A', '#B8457E', '#7A8A1E', '#3E8EDE', '#9B5BD6'];
 
@@ -408,7 +412,7 @@ export function tierVon(a: Abzeichen, stufe: number): Stufe {
  * Alle Abzeichen für ein Profil: die festen und ein Fach-Abzeichen für jedes Fach mit Lernstoff.
  * `faecher` = Fächer, für die es Module gibt; `modulIds` = sichtbare Module (für Kommakönig).
  */
-export function abzeichenFuer(faecher: string[], modulIds: string[]): Abzeichen[] {
+export function abzeichenFuer(faecher: string[], modulIds: string[], grundschule = false): Abzeichen[] {
   const fach: Abzeichen[] = [];
   const bekannt = new Set(FACH_DEFS.filter((d) => !d.modul).map((d) => d.fach));
   for (const d of FACH_DEFS) if (d.modul ? modulIds.includes(d.modul) : faecher.includes(d.fach)) fach.push(fachAbzeichen(d));
@@ -429,7 +433,7 @@ export function abzeichenFuer(faecher: string[], modulIds: string[]): Abzeichen[
     (w) => fach.filter((a) => stufeVon(a, a.wert(w)) >= 3).length,
     { einheit: ' Fächer' },
   );
-  const liste = [...FESTE_ABZEICHEN];
+  const liste = FESTE_ABZEICHEN.filter((a) => !grundschule || !NICHT_IN_GRUNDSCHULE.includes(a.id));
   const vorLeistung = liste.findIndex((a) => a.gruppe === 'Leistung');
   liste.splice(vorLeistung, 0, ...fach);
   liste.splice(
