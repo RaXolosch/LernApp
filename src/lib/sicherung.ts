@@ -32,7 +32,7 @@ const istObjekt = (x: unknown): x is Record<string, unknown> => typeof x === 'ob
 
 /** Prüft eine eingelesene Datei. Unbekannte Tabellen werden ignoriert, fehlende bleiben leer. */
 export function pruefeSicherung(roh: unknown, bekannteTabellen: string[]): PruefErgebnis {
-  if (!istObjekt(roh) || roh.app !== APP) return { ok: false, fehler: 'Das ist keine Sicherung der Lern-App.' };
+  if (!istObjekt(roh) || roh.app !== APP) return { ok: false, fehler: 'Das ist keine Sicherung von Questlog.' };
   if (typeof roh.format !== 'number' || roh.format > SICHERUNG_FORMAT)
     return { ok: false, fehler: 'Diese Sicherung stammt von einer neueren App-Version. Bitte zuerst die App aktualisieren.' };
   if (typeof roh.erstellt !== 'number' || !istObjekt(roh.tabellen)) return { ok: false, fehler: 'Die Sicherung ist unvollständig oder beschädigt.' };

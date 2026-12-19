@@ -77,7 +77,7 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
     <main className="seite c-seite schmal profil-seite">
       <header className="card hdr">
         <div className="t">
-          <div className="cap o ell">Lern-App</div>
+          <div className="cap o ell">Questlog</div>
           <h1 className="ell">Wer lernt heute?</h1>
         </div>
       </header>

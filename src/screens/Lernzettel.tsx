@@ -89,7 +89,7 @@ export function Lernzettel({ profil, arbeitId, onModul, onZurueck }: Props) {
     setMeldung('');
     const name = (i: number) => `lernzettel-${heute}-${i + 1}.jpg`;
     const dateien = fotos.map((f, i) => new File([f.blob], name(i), { type: 'image/jpeg' }));
-    const text = zuArbeit ? `Lernzettel für „${zuArbeit.titel}“ am ${datumLang(zuArbeit.datum)}` : 'Lernzettel für die Lern-App';
+    const text = zuArbeit ? `Lernzettel für „${zuArbeit.titel}“ am ${datumLang(zuArbeit.datum)}` : 'Lernzettel für Questlog';
     if (navigator.canShare?.({ files: dateien })) {
       try {
         await navigator.share({ files: dateien, title: 'Lernzettel', text });

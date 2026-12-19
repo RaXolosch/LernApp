@@ -58,7 +58,7 @@ export function Datensicherung({ onZurueck }: Props) {
       // iPad/iPhone: Teilen-Menü („In Dateien sichern“, iCloud, AirDrop). Sonst normaler Download.
       if (navigator.canShare?.({ files: [file] })) {
         try {
-          await navigator.share({ files: [file], title: 'Lern-App Sicherung' });
+          await navigator.share({ files: [file], title: 'Questlog-Sicherung' });
         } catch (e) {
           if ((e as Error).name === 'AbortError') return; // abgebrochen – nichts gesichert
           throw e;

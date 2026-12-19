@@ -14,9 +14,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Lern-App',
-        short_name: 'Lernen',
-        description: 'Üben für die 7. Klasse',
+        name: 'Questlog',
+        short_name: 'Questlog',
+        description: 'Lernen wie ein Held – üben für die Schule',
         lang: 'de',
         display: 'standalone',
         orientation: 'any',
@@ -26,6 +26,7 @@ export default defineConfig({
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' },
         ],
       },
       workbox: {

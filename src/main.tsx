@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { Startbildschirm } from './components/Startbildschirm';
 import { starteThema } from './lib/thema';
 // Schriften lokal (offline): Oxanium für Titel, Zahlen, Buttons – Inter für Text. Nur lateinische Zeichen.
 import '@fontsource/oxanium/latin-500.css';
@@ -16,11 +17,13 @@ import './styles.css';
 import './styles/hud.css';
 import './styles/seiten.css';
 import './styles/abzeichen.css';
+import './styles/startbildschirm.css';
 
 starteThema();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
+    <Startbildschirm />
   </StrictMode>,
 );
