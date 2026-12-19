@@ -12,10 +12,14 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Questlog</title>
     <script>
-      // Hell/Dunkel sofort setzen, damit nichts aufblitzt (Logik wie in src/lib/thema.ts)
+      // Hell/Dunkel sofort setzen, damit nichts aufblitzt (Logik wie themaFuer in src/lib/thema.ts):
+      // erst die Wahl des aktiven Profils, dann die des Geräts, sonst Dunkel
       (function () {
         var w = null;
-        try { w = localStorage.getItem('lernapp.thema'); } catch (e) {}
+        try {
+          var id = localStorage.getItem('lernapp.aktivesProfil');
+          w = (id && localStorage.getItem('lernapp.thema.' + id)) || localStorage.getItem('lernapp.thema');
+        } catch (e) {}
         // Standard ist Dunkel; "auto" folgt dem iPad
         var dunkel = w !== 'hell' && (w !== 'auto' || window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('light', !dunkel);

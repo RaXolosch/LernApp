@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { Startbildschirm } from './components/Startbildschirm';
+import { aktivesProfilId } from './lib/db';
 import { starteThema } from './lib/thema';
 // Schriften lokal (offline): Oxanium für Titel, Zahlen, Buttons – Inter für Text. Nur lateinische Zeichen.
 import '@fontsource/oxanium/latin-500.css';
@@ -19,7 +20,7 @@ import './styles/seiten.css';
 import './styles/abzeichen.css';
 import './styles/startbildschirm.css';
 
-starteThema();
+starteThema(aktivesProfilId());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

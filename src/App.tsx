@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FreischaltSchicht } from './components/Freischalten';
+import { themaFuerProfil } from './lib/thema';
 import type { Freischaltung } from './lib/abzeichen';
 import { findeKlassenarbeit, findeModul, module as alleModule } from './lib/content';
 import { gruppenAusArbeit, gruppenAusModul } from './lib/probearbeit';
@@ -76,6 +77,7 @@ export function App() {
         onGewaehlt={async (p) => {
           await ladeProfilDaten(p.id);
           setzeAktivesProfil(p.id);
+          themaFuerProfil(p.id);
           setProfil(p);
           setAnsicht({ name: 'start' });
         }}
@@ -213,6 +215,7 @@ export function App() {
         onProfilAendern={profilAendern}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);
+          themaFuerProfil(null);
           setProfil(null);
         }}
       />

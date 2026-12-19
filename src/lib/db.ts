@@ -397,7 +397,7 @@ export async function loescheProfil(profilId: number) {
   const weg: string[] = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k?.startsWith(`lernapp.tagesplan.${profilId}.`) || k === abzeichenKey(profilId)) weg.push(k);
+    if (k?.startsWith(`lernapp.tagesplan.${profilId}.`) || k === abzeichenKey(profilId) || k === `lernapp.thema.${profilId}`) weg.push(k);
   }
   for (const k of weg) localStorage.removeItem(k);
   if (aktivesProfilId() === profilId) setzeAktivesProfil(null);
