@@ -608,3 +608,13 @@ export async function speicherDauerhaft(): Promise<boolean | null> {
     return null;
   }
 }
+
+/** Note für ein beliebiges Kind setzen (Eltern-Bereich). Lädt danach die Arbeiten des angemeldeten Kindes neu,
+ *  damit die App nicht die Arbeiten des anderen Kindes zeigt. */
+export async function setzeNoteFuer(profilId: number, aktivId: number, arbeit: Klassenarbeit, note: number | undefined) {
+  if (arbeit.eigen) {
+    const { eigen: _, ...rest } = arbeit;
+    await db.arbeiten.put({ ...rest, note, eigen: true, profilId });
+  } else await db.noten.put(note === undefined ? { profilId, arbeitId: arbeit.id } : { profilId, arbeitId: arbeit.id, note });
+  await Promise.all([ladeArbeiten(aktivId), ladeNoten(aktivId)]);
+}

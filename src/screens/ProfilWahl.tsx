@@ -6,6 +6,7 @@ import { leseSchutz } from '../lib/elternpin';
 import { aendereProfil, db, loescheProfil, type Profil } from '../lib/db';
 import { schuljahr } from '../lib/profil';
 import { Knopf } from '../components/Knopf';
+import { NamensEmblem } from '../components/NamensEmblem';
 
 type Props = { onGewaehlt: (p: Profil) => void; onSicherung: () => void };
 
@@ -74,29 +75,37 @@ export function ProfilWahl({ onGewaehlt, onSicherung }: Props) {
 
   return (
     <main className="seite c-seite schmal profil-seite">
-      <header className="c-kopf-text">
-        <span className="c-label">Lern-App</span>
-        <h1 className="c-seiten-titel">Wer lernt heute?</h1>
+      <header className="card hdr">
+        <div className="t">
+          <div className="cap o ell">Lern-App</div>
+          <h1 className="ell">Wer lernt heute?</h1>
+        </div>
       </header>
       {!neu && (
         <>
           <div className="profil-liste">
             {profile.map((p) => (
               <div key={p.id} className="profil-eintrag">
-                <button type="button" className="profil-karte" onClick={() => onGewaehlt(p)}>
-                  <span className="avatar">{p.avatar}</span>
-                  <span className="profil-name">{p.name}</span>
-                  {p.klasse !== undefined && <span className="c-label">Klasse {p.klasse}</span>}
-                </button>
-                <Knopf type="button" k="nc" className="profil-bearbeiten" aria-label={`${p.name} bearbeiten`} onClick={() => setBearbeiten(p)}>
-                  Bearbeiten
+                <Knopf k="tile" className="pw-kachel" onClick={() => onGewaehlt(p)}>
+                  <span className="pw-emblem" aria-hidden="true">
+                    <NamensEmblem name={p.name} />
+                  </span>
+                  <span className="pw-name ell">
+                    <span aria-hidden="true">{p.avatar}</span> {p.name}
+                  </span>
+                  {p.klasse !== undefined && <span className="cap">Klasse {p.klasse}</span>}
+                </Knopf>
+                <Knopf k="sm nc" aria-label={`${p.name} bearbeiten`} onClick={() => setBearbeiten(p)}>
+                  <Icon name="stift" /> Bearbeiten
                 </Knopf>
               </div>
             ))}
           </div>
-          <Knopf type="button" className="profil-neu" onClick={() => setNeu(true)}>
-            + Neues Profil
-          </Knopf>
+          <div className="row">
+            <Knopf k="sm" onClick={() => setNeu(true)}>
+              <Icon name="plus" /> Neues Profil
+            </Knopf>
+          </div>
         </>
       )}
       {neu && (

@@ -127,7 +127,7 @@ export function App() {
   } else if (ansicht.name === 'stundenplan') {
     inhalt = <StundenplanSeite profil={profil} onProfilAendern={profilAendern} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'eltern') {
-    inhalt = <Eltern profil={profil} onSicherung={() => setAnsicht({ name: 'sicherung' })} onZurueck={() => setAnsicht({ name: 'start' })} />;
+    inhalt = <Eltern profil={profil} onSicherung={() => setAnsicht({ name: 'sicherung' })} onZurueck={() => setAnsicht({ name: 'start' })} onProfilAendern={profilAendern} />;
   } else if (ansicht.name === 'abzeichen') {
     inhalt = <AbzeichenSeite profil={profil} onProfilAendern={profilAendern} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'noten') {

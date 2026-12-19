@@ -2,6 +2,8 @@ import { NAME_MAX } from '../lib/startseite';
 import { useState } from 'react';
 import { BUNDESLAENDER, KLASSEN, SCHULFORMEN } from '../lib/profil';
 import { Knopf } from './Knopf';
+import { Icon } from './Icon';
+import { NamensEmblem } from './NamensEmblem';
 
 export const AVATARE = ['🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🐲', '🚀', '⚽', '🎮', '🎸'];
 
@@ -31,61 +33,62 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
 
   return (
     <form
-      className="c-karte profil-formular"
+      className="card profil-formular"
       onSubmit={(e) => {
         e.preventDefault();
         if (fertig) onSpeichern({ name: name.trim(), avatar, klasse: klasse!, schulform, bundesland });
       }}
     >
-      <h2 className="c-ueberschrift">{titel}</h2>
-      {hinweis && <p className="c-text-muted-14 c-ohne-rand">{hinweis}</p>}
+      <h2 className="disp pf-titel">{titel}</h2>
+      {hinweis && <p className="small muted">{hinweis}</p>}
 
-      <label className="feld">
-        <span>Spitzname (max. {NAME_MAX} Zeichen)</span>
-        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={NAME_MAX} autoComplete="off" placeholder="z. B. Blitz" />
-      </label>
-      <p className="hinweis">Bitte keinen echten Namen – ein Spitzname reicht.</p>
-
-      <div className="avatar-wahl" role="group" aria-label="Avatar">
-        {AVATARE.map((a) => (
-          <button
-            key={a}
-            type="button"
-            className={'avatar-knopf' + (a === avatar ? ' aktiv' : '')}
-            onClick={() => setAvatar(a)}
-            aria-pressed={a === avatar}
-          >
-            {a}
-          </button>
-        ))}
+      <div className="row pf-oben">
+        <span className="pf-emblem" aria-hidden="true">
+          <NamensEmblem name={name || '?'} />
+        </span>
+        <label className="grow">
+          <span className="lbl">Spitzname (max. {NAME_MAX} Zeichen)</span>
+          <input className="inp" value={name} onChange={(e) => setName(e.target.value)} maxLength={NAME_MAX} autoComplete="off" placeholder="z. B. Blitz" />
+          <span className="small dim pf-hinweis">Steht im Namens-Abzeichen und in der Begrüßung. Bitte keinen echten Namen – ein Spitzname reicht.</span>
+        </label>
       </div>
 
-      <div className="feld">
-        <span>Klasse</span>
-        <div className="klassen-wahl" role="group" aria-label="Klasse">
-          {KLASSEN.map((k) => (
-            <Knopf key={k} k={'sm' + (k === klasse ? ' sel' : '')} className="c-note-knopf" aria-pressed={k === klasse} onClick={() => setKlasse(k)}>
-              {k}
-            </Knopf>
+      <div>
+        <div className="lbl">Avatar</div>
+        <div className="row pf-chips" role="group" aria-label="Avatar">
+          {AVATARE.map((x) => (
+            <button key={x} type="button" className={'chip pf-avatar' + (x === avatar ? ' on' : '')} onClick={() => setAvatar(x)} aria-pressed={x === avatar}>
+              {x}
+            </button>
           ))}
         </div>
       </div>
 
-      <label className="feld">
-        <span>Schulform</span>
-        <select value={schulform} onChange={(e) => setSchulform(e.target.value)}>
-          <option value="" disabled>
-            Bitte wählen …
-          </option>
-          {SCHULFORMEN.map((s) => (
-            <option key={s}>{s}</option>
+      <div>
+        <div className="lbl">Klasse</div>
+        <div className="row pf-chips" role="group" aria-label="Klasse">
+          {KLASSEN.map((k) => (
+            <button key={k} type="button" className={'chip pf-klasse' + (k === klasse ? ' on' : '')} aria-pressed={k === klasse} onClick={() => setKlasse(k)}>
+              {k}
+            </button>
           ))}
-        </select>
-      </label>
+        </div>
+      </div>
 
-      <label className="feld">
-        <span>Bundesland</span>
-        <select value={bundesland} onChange={(e) => setBundesland(e.target.value)}>
+      <div>
+        <div className="lbl">Schulform</div>
+        <div className="row pf-chips" role="group" aria-label="Schulform">
+          {SCHULFORMEN.map((x) => (
+            <button key={x} type="button" className={'chip' + (x === schulform ? ' on' : '')} aria-pressed={x === schulform} onClick={() => setSchulform(x)}>
+              {x}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <label>
+        <span className="lbl">Bundesland</span>
+        <select className="inp" value={bundesland} onChange={(e) => setBundesland(e.target.value)}>
           <option value="" disabled>
             Bitte wählen …
           </option>
@@ -95,20 +98,23 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
         </select>
       </label>
 
-      <div className="knopf-reihe">
+      <div className="row pf-fuss">
         {onAbbrechen && (
-          <Knopf type="button" onClick={onAbbrechen}>
+          <Knopf k="sm" onClick={onAbbrechen}>
             Abbrechen
           </Knopf>
         )}
+        <span className="sp" />
         <Knopf type="submit" k="pri" disabled={!fertig}>
           {knopf}
+          <Icon name="weiter" />
         </Knopf>
       </div>
 
       {onLoeschen && !loeschenFragen && (
         <p className="profil-loeschen">
-          <Knopf type="button" k="nc" className="c-gefahr-text" onClick={() => setLoeschenFragen(true)}>
+          <Knopf k="sm nc badb" onClick={() => setLoeschenFragen(true)}>
+            <Icon name="loeschen" />
             Profil löschen
           </Knopf>
         </p>

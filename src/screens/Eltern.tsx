@@ -5,8 +5,11 @@ import { PinFeld } from '../components/PinFeld';
 import { findeModul, module as alleModule } from '../lib/content';
 import {
   alleAntworten,
+  aendereProfil,
   arbeitenVon,
   db,
+  letzteSicherung,
+  setzeNoteFuer,
   erledigteAbende,
   ersterAbend,
   lernzeitEintraege,
@@ -36,10 +39,13 @@ import { datumLang } from '../lib/kalender';
 import { dauerText, tagIso, zeitFuerModule, type LernEintrag } from '../lib/lernzeit';
 import { serieBis, tagesziel, zeitProTag, zielTage } from '../lib/belohnung';
 import { abendSerie, letzteSchulabende } from '../lib/abendcheck';
+import { gesamtSchnitt, notenProFach, schnittText } from '../lib/notenschnitt';
+import { ProfilFormular } from '../components/ProfilFormular';
+import { schuljahr } from '../lib/profil';
 import type { Klassenarbeit } from '../lib/types';
 import { Knopf } from '../components/Knopf';
 
-type Props = { profil: Profil; onSicherung: () => void; onZurueck: () => void };
+type Props = { profil: Profil; onSicherung: () => void; onZurueck: () => void; onProfilAendern?: (p: Profil) => void };
 
 const TAG = 86_400_000;
 
@@ -83,7 +89,7 @@ function PinNeu({ titel, onFertig }: { titel: string; onFertig: (pin: string) =>
 
 type Zugang = 'pin' | 'vergessen' | 'neu' | 'code' | 'offen' | 'aendern';
 
-export function Eltern({ profil, onSicherung, onZurueck }: Props) {
+export function Eltern({ profil, onSicherung, onZurueck, onProfilAendern }: Props) {
   const [schutz, setSchutz] = useState<ElternSchutz | null>(() => leseSchutz());
   const [zugang, setZugang] = useState<Zugang>(() => (leseSchutz() ? 'pin' : 'neu'));
   const [fehler, setFehler] = useState<string>();
@@ -104,19 +110,12 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
   };
 
   const zurueck = (
-    <header className="c-seiten-kopf">
-      <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück zur App">
-        <Icon name="zurueck" />
+    <div className="row">
+      <Knopf k="sm nc" onClick={onZurueck}>
+        <Icon name="zurueck" groesse={18} />
+        Zurück zur App
       </Knopf>
-      {zugang === 'offen' ? (
-        <div className="c-kopf-text">
-          <span className="c-label">Eltern-Bereich</span>
-          <h1 className="c-seiten-titel">Übersicht</h1>
-        </div>
-      ) : (
-        <span className="c-label-text">Zurück zur App</span>
-      )}
-    </header>
+    </div>
   );
 
   let inhalt;
@@ -237,12 +236,14 @@ export function Eltern({ profil, onSicherung, onZurueck }: Props) {
       </>
     );
   } else {
-    inhalt = <ElternInhalt startProfil={profil} onSicherung={onSicherung} onPinAendern={() => setZugang('aendern')} />;
+    inhalt = (
+      <ElternInhalt startProfil={profil} onSicherung={onSicherung} onPinAendern={() => setZugang('aendern')} onSperren={onZurueck} onProfilAendern={onProfilAendern} />
+    );
   }
 
   return (
     <main className="seite c-seite eltern-seite">
-      {zurueck}
+      {zugang !== 'offen' && zurueck}
       {inhalt}
     </main>
   );
@@ -260,16 +261,32 @@ type Daten = {
   ersterAbend?: string;
 };
 
-function ElternInhalt({ startProfil, onSicherung, onPinAendern }: { startProfil: Profil; onSicherung: () => void; onPinAendern: () => void }) {
+const REITER = ['Übersicht', 'Noten', 'Arbeiten', 'Profile', 'Daten'] as const;
+type Reiter = (typeof REITER)[number];
+
+function ElternInhalt({
+  startProfil,
+  onSicherung,
+  onPinAendern,
+  onSperren,
+  onProfilAendern,
+}: {
+  startProfil: Profil;
+  onSicherung: () => void;
+  onPinAendern: () => void;
+  onSperren: () => void;
+  onProfilAendern?: (p: Profil) => void;
+}) {
   const [profile, setProfile] = useState<Profil[]>([]);
   const [p, setP] = useState<Profil>(startProfil);
   const [daten, setDaten] = useState<Daten | null>(null);
   const [neuLaden, setNeuLaden] = useState(0);
   const [tagGewaehlt, setTagGewaehlt] = useState<number | null>(null);
+  const [reiter, setReiter] = useState<Reiter>('Übersicht');
 
   useEffect(() => {
     db.profile.toArray().then(setProfile);
-  }, []);
+  }, [neuLaden]);
 
   useEffect(() => {
     let aktiv = true;
@@ -282,57 +299,108 @@ function ElternInhalt({ startProfil, onSicherung, onPinAendern }: { startProfil:
   }, [p, neuLaden]);
   // Daten eines anderen Kindes nicht kurz anzeigen, während die neuen laden
   const d = daten?.profilId === p.id ? daten : null;
+  const neu = () => setNeuLaden((n) => n + 1);
+
+  const reiterKnoepfe = (
+    <>
+      {REITER.map((r) => (
+        <Knopf key={r} k={'sm nc' + (r === reiter ? ' sel' : '')} aria-pressed={r === reiter} onClick={() => setReiter(r)}>
+          {r}
+        </Knopf>
+      ))}
+    </>
+  );
 
   return (
     <>
+      <header className="card hdr c-seiten-kopf el-kopf">
+        <Knopf k="sm nc" onClick={onSperren}>
+          <Icon name="zurueck" groesse={18} />
+          Zurück
+        </Knopf>
+        <div className="t">
+          <div className="cap ell">Eltern-Bereich · {p.name}</div>
+          <h1 className="ell">{reiter === 'Daten' ? 'Daten & Sicherung' : reiter}</h1>
+        </div>
+        <div className="acts">
+          <div className="row pq el-reiter" role="group" aria-label="Bereich">
+            {reiterKnoepfe}
+          </div>
+          <Knopf k="sm nc" onClick={onSperren} aria-label="Sperren">
+            <Icon name="schloss" />
+            <span className="lab">Sperren</span>
+          </Knopf>
+        </div>
+      </header>
+      <div className="ph row el-reiter el-reiter-unten" role="group" aria-label="Bereich">
+        {reiterKnoepfe}
+      </div>
+
       {profile.length > 1 && (
-        <div className="c-umschalter c-kinder" role="group" aria-label="Kind auswählen">
+        <div className="row el-kinder" role="group" aria-label="Kind auswählen">
           {profile.map((x) => (
-            <button key={x.id} type="button" className={x.id === p.id ? 'an' : ''} aria-pressed={x.id === p.id} onClick={() => {
+            <button
+              key={x.id}
+              type="button"
+              className={'chip' + (x.id === p.id ? ' on' : '')}
+              aria-pressed={x.id === p.id}
+              onClick={() => {
                 setP(x);
                 setTagGewaehlt(null);
-              }}>
-              {x.avatar} {x.name}
+              }}
+            >
+              <span aria-hidden="true">{x.avatar}</span> {x.name}
             </button>
           ))}
         </div>
       )}
 
-      {d ? (
-        <Uebersicht p={p} d={d} tagGewaehlt={tagGewaehlt} onTag={setTagGewaehlt} />
+      {!d ? (
+        <p className="muted">Lädt …</p>
+      ) : reiter === 'Übersicht' ? (
+        <>
+          <Uebersicht p={p} d={d} tagGewaehlt={tagGewaehlt} onTag={setTagGewaehlt} onReiter={setReiter} />
+          <section className="card el-einstellungen">
+            <div className="cap">Einstellungen</div>
+            <FokusEinstellung />
+            <TippEinstellung />
+            <div className="row el-knoepfe">
+              <Knopf k="sm" onClick={onPinAendern}>
+                <Icon name="schloss" /> PIN ändern
+              </Knopf>
+              <Knopf k="sm" onClick={onSicherung}>
+                <Icon name="speichern" /> Jetzt sichern
+              </Knopf>
+            </div>
+          </section>
+        </>
+      ) : reiter === 'Noten' ? (
+        <NotenReiter p={p} aktivId={startProfil.id} arbeiten={d.arbeiten} onGeaendert={neu} />
+      ) : reiter === 'Arbeiten' ? (
+        <ArbeitenReiter d={d} />
+      ) : reiter === 'Profile' ? (
+        <ProfileReiter
+          profile={profile}
+          aktivId={startProfil.id}
+          onGeaendert={(x) => {
+            if (x && x.id === startProfil.id) onProfilAendern?.(x);
+            if (x && x.id === p.id) setP(x);
+            neu();
+          }}
+        />
       ) : (
-        <p className="c-muted">Lädt …</p>
+        <DatenReiter p={p} d={d} onSicherung={onSicherung} onFertig={neu} />
       )}
-
-      <h2 className="c-ueberschrift-h2">Einstellungen</h2>
-      <div className="c-eltern-raster">
-        <FokusEinstellung />
-        <TippEinstellung />
-        {d && <ModulZuruecksetzen key={p.id} p={p} antworten={d.antworten} onFertig={() => setNeuLaden((n) => n + 1)} />}
-        <section className="c-karte">
-          <span className="c-label">Sicherheit und Daten</span>
-          <div className="c-knoepfe">
-            <Knopf type="button" onClick={onPinAendern}>
-              <Icon name="schloss" className="c-icon-akzent" /> PIN ändern
-            </Knopf>
-            <Knopf type="button" onClick={onSicherung}>
-              <Icon name="speichern" className="c-icon-akzent" /> Datensicherung
-            </Knopf>
-          </div>
-          <p className="c-label-text c-ohne-rand">Profile bearbeiten oder löschen: auf der Startseite „Profil wechseln“ → „Bearbeiten“.</p>
-        </section>
-      </div>
     </>
   );
 }
 
-function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewaehlt: number | null; onTag: (i: number) => void }) {
+function Uebersicht({ p, d, tagGewaehlt, onTag, onReiter }: { p: Profil; d: Daten; tagGewaehlt: number | null; onTag: (i: number) => void; onReiter: (r: Reiter) => void }) {
   const jetzt = Date.now();
   const heute = tagIso(jetzt);
   const proTag = zeitProTag(d.eintraege);
   const tage = letzteTage(proTag, heute, 14);
   const woche = tage.slice(-7).reduce((s, t) => s + t.ms, 0);
-  const geuebteTage = tage.filter((t) => t.ms > 0).length;
   const serie = serieBis(
     zielTage(proTag, (tag) => tagesziel(p, tag)),
     heute,
@@ -346,34 +414,35 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
   const schwer = schwierigeRegeln(d.antworten, seit30);
   const gesamtQuote = faecher.reduce((s, [, q]) => ({ richtig: s.richtig + q.richtig, gesamt: s.gesamt + q.gesamt }), { richtig: 0, gesamt: 0 });
 
-  const kommend = d.arbeiten.filter((a) => a.datum >= heute);
-  const benotet = d.arbeiten.filter((a) => a.datum < heute && typeof a.note === 'number').reverse();
-  const ab14 = tagIso(jetzt - 14 * TAG);
+  const offen = d.arbeiten.filter((a) => a.datum < heute && typeof a.note !== 'number');
+  const sicherung = letzteSicherung();
 
   return (
     <>
-      <div className="c-stat-kacheln">
-        <section className="c-karte c-stat-kachel">
-          <span className="c-label">Diese 7 Tage</span>
-          <span className="c-stat-wert">{dauerText(woche)}</span>
-          <span className="c-label-text">Lernzeit</span>
+      <div className="g4 el-kacheln">
+        <section className="card tight">
+          <div className="cap">Diese Woche</div>
+          <div className="num ell">{dauerText(woche)}</div>
+          <div className="small dim">
+            an {tage.slice(-7).filter((t) => t.ms > 0).length} von 7 Tagen gelernt · Serie {serie.laenge}
+          </div>
         </section>
-        <section className="c-karte c-stat-kachel">
-          <span className="c-label">Richtig</span>
-          <span className="c-stat-wert">{gesamtQuote.gesamt ? `${prozent(gesamtQuote)} %` : '–'}</span>
-          <span className="c-label-text">ohne Hilfe, letzte 30 Tage</span>
+        <section className="card tight">
+          <div className="cap">Richtig</div>
+          <div className="num ell ok">{gesamtQuote.gesamt ? `${prozent(gesamtQuote)} %` : '–'}</div>
+          <div className="small dim">ohne Hilfe, letzte 30 Tage</div>
         </section>
-        <section className="c-karte c-stat-kachel">
-          <span className="c-label">Übungstage</span>
-          <span className="c-stat-wert">{geuebteTage} von 14</span>
-          <span className="c-label-text">letzte 14 Tage</span>
-        </section>
-        <section className="c-karte c-stat-kachel">
-          <span className="c-label">Serie</span>
-          <span className="c-stat-wert">
-            <span className="c-akzent-text">{serie.laenge}</span> <span className="c-stat-einheit">{serie.laenge === 1 ? 'Tag' : 'Tage'}</span>
-          </span>
-          <span className="c-label-text">Ziel {tagesziel(p, heute)} Min. pro Tag</span>
+        <button type="button" className={'card tight el-kachel-knopf' + (offen.length ? ' hot' : '')} onClick={() => onReiter('Noten')}>
+          <div className={'cap' + (offen.length ? ' o' : '')}>Zu erledigen</div>
+          <div className="num ell">{offen.length === 0 ? 'Alles erledigt' : offen.length === 1 ? '1 Note' : `${offen.length} Noten`}</div>
+          <div className="small dim ell">{offen[0] ? `${offen[0].fach} vom ${kurzDatum(offen[0].datum)}` : 'keine Note offen'}</div>
+        </button>
+        <section className="card tight">
+          <div className="cap">Sicherung</div>
+          <div className="num ell">{sicherung ? vorTagen(sicherung, jetzt) : 'noch nie'}</div>
+          <div className={'small ' + (!sicherung || jetzt - sicherung > 7 * TAG ? 'o' : 'dim')}>
+            {!sicherung || jetzt - sicherung > 7 * TAG ? 'bald neu sichern' : 'alles gut'}
+          </div>
         </section>
       </div>
 
@@ -453,44 +522,6 @@ function Uebersicht({ p, d, tagGewaehlt, onTag }: { p: Profil; d: Daten; tagGewa
 
       <AbendUebersicht p={p} abende={d.abende} erster={d.ersterAbend} heute={heute} />
 
-      <section className="c-karte">
-        <span className="c-label">Klassenarbeiten</span>
-        {kommend.length === 0 && benotet.length === 0 && <p className="feld-hinweis">Noch keine Arbeiten im Kalender eingetragen.</p>}
-        {kommend.map((a) => {
-          const ms = zeitFuerModule(d.eintraege, a.module, ab14);
-          return (
-            <p key={a.id} className="eltern-arbeit">
-              <span>
-                <strong>{a.titel}</strong> · {datumLang(a.datum)}
-              </span>
-              <span className="feld-hinweis">{ms > 0 ? `in 14 Tagen ${dauerText(ms)} geübt` : 'noch nicht geübt'}</span>
-            </p>
-          );
-        })}
-        {benotet.map((a) => (
-          <p key={a.id} className="eltern-arbeit">
-            <span>
-              {a.titel} · {datumLang(a.datum)}
-            </span>
-            <strong>Note {a.note}</strong>
-          </p>
-        ))}
-        {d.probe.length > 0 && (
-          <>
-            <span className="c-label">Letzte Probearbeiten</span>
-            {d.probe.slice(0, 5).map((x) => (
-              <p key={x.id} className="eltern-arbeit">
-                <span>
-                  {x.titel ?? probeTitel(x.ziel)} · {new Date(x.zeit).toLocaleDateString('de-DE')}
-                </span>
-                <span>
-                  {x.richtig}/{x.gesamt} · <strong>Note {x.note}</strong>
-                </span>
-              </p>
-            ))}
-          </>
-        )}
-      </section>
       </div>
     </>
   );
@@ -540,15 +571,17 @@ function probeTitel(ziel: string): string {
 function FokusEinstellung() {
   const [min, setMin] = useState(fokusMinuten());
   return (
-    <section className="c-karte">
-      <span className="c-label">Fokus-Timer</span>
-      <p className="c-label-text c-ohne-rand">Nach so vielen Minuten Üben kommt eine kurze Pause (2 Min). Gilt für dieses Gerät.</p>
-      <div className="c-umschalter" role="group" aria-label="Minuten bis zur Pause">
+    <div className="el-zeile">
+      <div className="grow">
+        <div className="el-zeile-titel">Fokus-Timer</div>
+        <div className="small dim">Nach so vielen Minuten Üben kommt eine kurze Pause (2 Min). Gilt für dieses Gerät.</div>
+      </div>
+      <div className="row el-chips" role="group" aria-label="Minuten bis zur Pause">
         {FOKUS_AUSWAHL.map((n) => (
           <button
             key={n}
             type="button"
-            className={min === n ? 'an' : ''}
+            className={'chip' + (min === n ? ' on' : '')}
             aria-pressed={min === n}
             onClick={() => {
               setzeFokusMinuten(n);
@@ -559,24 +592,24 @@ function FokusEinstellung() {
           </button>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
 function TippEinstellung() {
   const [s, setS] = useState(tippWarten());
   return (
-    <section className="c-karte">
-      <span className="c-label">Tipps</span>
-      <p className="c-label-text c-ohne-rand">
-        Erst selbst nachdenken: So lange muss eine Aufgabe offen sein, bevor es den ersten Tipp gibt. Jeder weitere Tipp und die Lösung kommen nach der Hälfte der Zeit. Gilt für dieses Gerät.
-      </p>
-      <div className="c-umschalter" role="group" aria-label="Wartezeit bis zum ersten Tipp">
+    <div className="el-zeile">
+      <div className="grow">
+        <div className="el-zeile-titel">Erster Tipp nach</div>
+        <div className="small dim">So lange muss eine Aufgabe offen sein, bevor es den ersten Tipp gibt. Mit Tipp zählt eine Antwort halb. Gilt für dieses Gerät.</div>
+      </div>
+      <div className="row el-chips" role="group" aria-label="Wartezeit bis zum ersten Tipp">
         {TIPP_WARTEN_AUSWAHL.map((n) => (
           <button
             key={n}
             type="button"
-            className={s === n ? 'an' : ''}
+            className={'chip' + (s === n ? ' on' : '')}
             aria-pressed={s === n}
             onClick={() => {
               setzeTippWarten(n);
@@ -587,7 +620,7 @@ function TippEinstellung() {
           </button>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -600,18 +633,18 @@ function ModulZuruecksetzen({ p, antworten, onFertig }: { p: Profil; antworten: 
   const modul = findeModul(modulId);
 
   return (
-    <section className="c-karte">
-      <span className="c-label">Modul zurücksetzen</span>
-      <p className="c-label-text c-ohne-rand">
+    <section className="card badc">
+      <div className="cap bad">Modul zurücksetzen</div>
+      <p className="small muted">
         Löscht Fortschritt, Fehlerheft, Lernzeit und Probearbeiten eines Themas für {p.avatar} {p.name}. Kann nicht rückgängig gemacht werden.
       </p>
-      {erledigt && <p className="c-erfolg-zeile c-ohne-rand">„{erledigt}“ wurde zurückgesetzt.</p>}
+      {erledigt && <p className="small ok">„{erledigt}“ wurde zurückgesetzt.</p>}
       {auswahl.length === 0 ? (
         <p>Noch kein Thema geübt.</p>
       ) : (
         <>
           <select
-            className="eingabe"
+            className="inp"
             value={modulId}
             onChange={(e) => {
               setModulId(e.target.value);
@@ -629,7 +662,7 @@ function ModulZuruecksetzen({ p, antworten, onFertig }: { p: Profil; antworten: 
           </select>
           {modul && !fragen && (
             <div className="knopf-reihe">
-              <Knopf type="button" k="badb" onClick={() => setFragen(true)}>
+              <Knopf k="sm nc badb" onClick={() => setFragen(true)}>
                 Zurücksetzen …
               </Knopf>
             </div>
@@ -662,5 +695,307 @@ function ModulZuruecksetzen({ p, antworten, onFertig }: { p: Profil; antworten: 
         </>
       )}
     </section>
+  );
+}
+
+// ---------- Hilfen ----------
+
+const kurzDatum = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+const WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const wtDatum = (iso: string) => {
+  const [j, m, t] = iso.split('-').map(Number);
+  return `${WT[new Date(j, m - 1, t).getDay()]} ${kurzDatum(iso)}`;
+};
+
+function vorTagen(zeit: number, jetzt: number): string {
+  const tage = Math.floor((new Date(jetzt).setHours(0, 0, 0, 0) - new Date(zeit).setHours(0, 0, 0, 0)) / TAG);
+  return tage <= 0 ? 'heute' : tage === 1 ? 'gestern' : `vor ${tage} Tagen`;
+}
+
+function wannText(iso: string, heute: string): string {
+  const [j, m, t] = iso.split('-').map(Number);
+  const [hj, hm, ht] = heute.split('-').map(Number);
+  const tage = Math.round((new Date(j, m - 1, t).getTime() - new Date(hj, hm - 1, ht).getTime()) / TAG);
+  return tage === 0 ? 'heute' : tage === 1 ? 'morgen' : tage > 1 ? `in ${tage} Tagen` : 'geschrieben';
+}
+
+// ---------- Reiter „Noten“ ----------
+
+function NotenReiter({ p, aktivId, arbeiten, onGeaendert }: { p: Profil; aktivId: number; arbeiten: Klassenarbeit[]; onGeaendert: () => void }) {
+  const heute = tagIso(Date.now());
+  const faecher = notenProFach(arbeiten, heute);
+  const gesamt = gesamtSchnitt(faecher);
+  const offen = arbeiten.filter((a) => a.datum < heute && typeof a.note !== 'number');
+  const [waehlen, setWaehlen] = useState<string | null>(null);
+
+  const setzen = async (a: Klassenarbeit, note: number | undefined) => {
+    await setzeNoteFuer(p.id, aktivId, a, note);
+    setWaehlen(null);
+    onGeaendert();
+  };
+
+  const notenWahl = (a: Klassenarbeit) => (
+    <div className="row el-notenwahl" role="group" aria-label={`Note für ${a.titel}`}>
+      {[1, 2, 3, 4, 5, 6].map((n) => (
+        <Knopf key={n} k={'sm el-notenknopf' + (a.note === n ? ' sel' : '')} aria-pressed={a.note === n} onClick={() => setzen(a, n)}>
+          {n}
+        </Knopf>
+      ))}
+      {typeof a.note === 'number' && (
+        <Knopf k="sm nc" onClick={() => setzen(a, undefined)}>
+          Löschen
+        </Knopf>
+      )}
+    </div>
+  );
+
+  if (faecher.length === 0)
+    return (
+      <section className="card leer">
+        <div className="cap">Noch keine Noten</div>
+        <p className="muted">Sobald {p.name} eine Arbeit im Kalender eingetragen und geschrieben hat, kann hier die Note eingetragen werden.</p>
+      </section>
+    );
+
+  return (
+    <div className="side el-noten">
+      <section className="card" aria-label="Noten pro Fach">
+        <div className="el-noten-tabelle">
+          <span className="cap">Fach</span>
+          <span className="cap">Noten (Klassenarbeiten)</span>
+          <span className="cap el-rechts">Schnitt</span>
+          {faecher.map((f) => (
+            <div key={f.fach} className="el-noten-zeile fach-thema" style={fachVars(f.fach)}>
+              <span className="row el-fach">
+                <i className="fdot" />
+                <span className="ell">{f.fach}</span>
+              </span>
+              <span className="row el-notenliste">
+                {f.arbeiten.map((a) =>
+                  typeof a.note === 'number' ? (
+                    <button key={a.id} type="button" className="tag el-note" title={`${a.titel} · ${kurzDatum(a.datum)}`} onClick={() => setWaehlen(waehlen === a.id ? null : a.id)}>
+                      {a.note}
+                    </button>
+                  ) : (
+                    <button key={a.id} type="button" className="tag el-offen" onClick={() => setWaehlen(waehlen === a.id ? null : a.id)}>
+                      offen
+                    </button>
+                  ),
+                )}
+              </span>
+              <span className="num el-rechts el-schnitt">{schnittText(f.schnitt)}</span>
+              {f.arbeiten.map((a) => waehlen === a.id && <div key={a.id} className="el-wahl-zeile">{a.titel} · {kurzDatum(a.datum)}{notenWahl(a)}</div>)}
+            </div>
+          ))}
+        </div>
+      </section>
+      <div className="col">
+        <section className="card">
+          <div className="cap">Gesamtschnitt</div>
+          <div className="big">{schnittText(gesamt.schnitt)}</div>
+          <div className="small dim">aus {gesamt.anzahl} {gesamt.anzahl === 1 ? 'Note' : 'Noten'}</div>
+        </section>
+        {offen.length > 0 && (
+          <section className="card hot">
+            <div className="cap o">Offen</div>
+            {offen.map((a) => (
+              <div key={a.id} className="el-offen-eintrag">
+                <div className="small">
+                  {a.fach} · Arbeit vom {kurzDatum(a.datum)}
+                </div>
+                {notenWahl(a)}
+              </div>
+            ))}
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---------- Reiter „Arbeiten“ ----------
+
+function ArbeitenReiter({ d }: { d: Daten }) {
+  const heute = tagIso(Date.now());
+  const [filter, setFilter] = useState<'an' | 'ge' | 'alle'>('alle');
+  const anstehend = d.arbeiten.filter((a) => a.datum >= heute);
+  const geschrieben = d.arbeiten.filter((a) => a.datum < heute).reverse();
+  const liste = filter === 'an' ? anstehend : filter === 'ge' ? geschrieben : [...anstehend, ...geschrieben];
+  const ab14 = tagIso(Date.now() - 14 * TAG);
+
+  return (
+    <>
+      <div className="row el-filter">
+        <button type="button" className={'chip' + (filter === 'an' ? ' on' : '')} aria-pressed={filter === 'an'} onClick={() => setFilter('an')}>
+          Anstehend {anstehend.length}
+        </button>
+        <button type="button" className={'chip' + (filter === 'ge' ? ' on' : '')} aria-pressed={filter === 'ge'} onClick={() => setFilter('ge')}>
+          Geschrieben {geschrieben.length}
+        </button>
+        <button type="button" className={'chip' + (filter === 'alle' ? ' on' : '')} aria-pressed={filter === 'alle'} onClick={() => setFilter('alle')}>
+          Alle
+        </button>
+        <span className="sp" />
+        <span className="small dim pq">Eintragen und ändern: im Kalender des Kindes</span>
+      </div>
+      <section className="card" aria-label="Klassenarbeiten">
+        {liste.length === 0 && <p className="muted">Noch keine Arbeiten im Kalender eingetragen.</p>}
+        {liste.map((a) => {
+          const kommt = a.datum >= heute;
+          const ms = zeitFuerModule(d.eintraege, a.module, ab14);
+          return (
+            <div key={a.id} className="li el-arbeit fach-thema" style={fachVars(a.fach)}>
+              <span className="el-datum small">{wtDatum(a.datum)}</span>
+              <span className="row el-fach">
+                <i className="fdot" />
+                <span className="ell">{a.fach}</span>
+              </span>
+              <span className="grow ell small muted">{a.titel}</span>
+              <span className={'small ' + (kommt ? 'o' : 'dim')}>{wannText(a.datum, heute)}</span>
+              <span className={'small el-status ' + (kommt ? (ms > 0 ? 'ok' : 'dim') : typeof a.note === 'number' ? 'ok' : 'o')}>
+                {kommt ? (ms > 0 ? `${dauerText(ms)} geübt` : 'noch nicht geübt') : typeof a.note === 'number' ? `Note ${a.note}` : 'Note offen'}
+              </span>
+            </div>
+          );
+        })}
+      </section>
+      {d.probe.length > 0 && (
+        <section className="card">
+          <div className="cap">Letzte Probearbeiten</div>
+          {d.probe.slice(0, 5).map((x) => (
+            <div key={x.id} className="li">
+              <span className="grow ell">{x.titel ?? probeTitel(x.ziel)}</span>
+              <span className="small dim">{new Date(x.zeit).toLocaleDateString('de-DE')}</span>
+              <span className="small">
+                {x.richtig}/{x.gesamt} · <strong>Note {x.note}</strong>
+              </span>
+            </div>
+          ))}
+        </section>
+      )}
+    </>
+  );
+}
+
+// ---------- Reiter „Profile“ ----------
+
+function ProfileReiter({ profile, aktivId, onGeaendert }: { profile: Profil[]; aktivId: number; onGeaendert: (p?: Profil) => void }) {
+  const [bearbeiten, setBearbeiten] = useState<Profil | null>(null);
+  const [neu, setNeu] = useState(false);
+
+  if (bearbeiten)
+    return (
+      <ProfilFormular
+        key={bearbeiten.id}
+        titel={`${bearbeiten.name} bearbeiten`}
+        start={bearbeiten}
+        knopf="Speichern"
+        onSpeichern={async (w) => {
+          const klasseNeu = w.klasse !== bearbeiten.klasse;
+          const x = { ...bearbeiten, ...w, schuljahr: klasseNeu ? schuljahr(Date.now()) : bearbeiten.schuljahr };
+          await aendereProfil(x);
+          setBearbeiten(null);
+          onGeaendert(x);
+        }}
+        onAbbrechen={() => setBearbeiten(null)}
+      />
+    );
+  if (neu)
+    return (
+      <ProfilFormular
+        titel="Weiteres Kind"
+        hinweis="Jedes Kind bekommt eigene Fächer, Abzeichen und Statistiken."
+        knopf="Profil anlegen"
+        onSpeichern={async (w) => {
+          await db.profile.add({ ...w, erstellt: Date.now(), schuljahr: schuljahr(Date.now()) } as Profil);
+          setNeu(false);
+          onGeaendert();
+        }}
+        onAbbrechen={() => setNeu(false)}
+      />
+    );
+
+  return (
+    <>
+      <div className="g2 el-profile">
+        {profile.map((x) => (
+          <section key={x.id} className={'card' + (x.id === aktivId ? ' hot' : '')}>
+            <div className="row el-profil-kopf">
+              <span className="el-avatar" aria-hidden="true">
+                {x.avatar}
+              </span>
+              <div className="grow">
+                <h2 className="disp ell el-profil-name">{x.name}</h2>
+                <div className="small dim ell">
+                  {[x.klasse !== undefined ? `Klasse ${x.klasse}` : null, x.schulform, x.bundesland].filter(Boolean).join(' · ')}
+                </div>
+              </div>
+              {x.id === aktivId && <span className="tag el-aktiv">aktiv</span>}
+            </div>
+            <div className="li">
+              <span className="grow muted">Tagesziel</span>
+              <span>{tagesziel(x, tagIso(Date.now()))} Min.</span>
+            </div>
+            <div className="li">
+              <span className="grow muted">Stundenplan</span>
+              <span className={x.stundenplan?.some((t) => t.length) ? 'ok' : 'dim'}>{x.stundenplan?.some((t) => t.length) ? 'eingetragen ✓' : 'fehlt noch'}</span>
+            </div>
+            <div className="row">
+              <Knopf k="sm" onClick={() => setBearbeiten(x)}>
+                <Icon name="stift" /> Bearbeiten
+              </Knopf>
+            </div>
+          </section>
+        ))}
+        <section className="card el-neu">
+          <div className="cap">Weiteres Kind hinzufügen</div>
+          <p className="small muted">Jedes Kind bekommt eigene Fächer, Abzeichen und Statistiken.</p>
+          <div className="row">
+            <Knopf k="sm" onClick={() => setNeu(true)}>
+              <Icon name="plus" /> Profil anlegen
+            </Knopf>
+          </div>
+        </section>
+      </div>
+      <p className="small dim">
+        Profile bleiben nur auf diesem iPad. Für ein zweites iPad: Sicherung im Reiter „Daten“ speichern und dort einspielen. Löschen geht über „Profil wechseln“ → „Bearbeiten“.
+      </p>
+    </>
+  );
+}
+
+// ---------- Reiter „Daten“ ----------
+
+function DatenReiter({ p, d, onSicherung, onFertig }: { p: Profil; d: Daten; onSicherung: () => void; onFertig: () => void }) {
+  const sicherung = letzteSicherung();
+  const jetzt = Date.now();
+  const [speicher, setSpeicher] = useState<string | null>(null);
+  useEffect(() => {
+    navigator.storage?.estimate?.().then((e) => {
+      if (e.usage !== undefined) setSpeicher(`${(e.usage / 1024 / 1024).toFixed(1).replace('.', ',')} MB`);
+    });
+  }, []);
+
+  return (
+    <>
+      <div className="g2 el-daten">
+        <section className="card">
+          <div className="cap">Sicherung</div>
+          <div className="num">{sicherung ? vorTagen(sicherung, jetzt) : 'noch nie'}</div>
+          {sicherung && <div className="small dim">{new Date(sicherung).toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</div>}
+          <p className="small muted">Enthält Fortschritt, Abzeichen, Noten, Arbeiten und Einstellungen aller Kinder. Dort kann man eine Sicherung auch wieder einspielen.</p>
+          <div className="row">
+            <Knopf k="sm" onClick={onSicherung}>
+              <Icon name="speichern" /> Sichern oder einspielen
+            </Knopf>
+          </div>
+          <p className="small dim">Tipp: einmal pro Woche sichern. Die Datei landet in „Dateien“ auf dem iPad.</p>
+        </section>
+        <ModulZuruecksetzen key={p.id} p={p} antworten={d.antworten} onFertig={onFertig} />
+      </div>
+      <p className="small dim">
+        {speicher ? `Speicher: ${speicher} · ` : ''}Fotos werden nie gespeichert, nur übertragen.
+      </p>
+    </>
   );
 }

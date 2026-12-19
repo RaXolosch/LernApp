@@ -31,10 +31,10 @@ export function PinFeld({ titel, hinweis, fehler, gesperrt, onFertig }: { titel:
   return (
     <section className="pin-karte" aria-label={titel}>
       <span className="pin-schloss" aria-hidden="true">
-        <Icon name="schloss" groesse={22} />
+        <Icon name="schloss" groesse={30} />
       </span>
       <h2>{titel}</h2>
-      {hinweis && <p className="c-text-muted-14">{hinweis}</p>}
+      {hinweis && <p className="muted">{hinweis}</p>}
       <div className="pin-punkte" aria-label={`${pin.length} von ${PIN_LAENGE} Ziffern`}>
         {Array.from({ length: PIN_LAENGE }, (_, i) => (
           <span key={i} className={'pin-punkt' + (i < pin.length ? ' voll' : '')} />
@@ -54,7 +54,7 @@ export function PinFeld({ titel, hinweis, fehler, gesperrt, onFertig }: { titel:
           0
         </Knopf>
         <Knopf type="button" k="nc" className="pin-taste" onClick={() => setPin((a) => a.slice(0, -1))} aria-label="Löschen" disabled={gesperrt}>
-          <Icon name="loeschen" groesse={26} />
+          <Icon name="zurueck" groesse={22} />
         </Knopf>
       </div>
     </section>

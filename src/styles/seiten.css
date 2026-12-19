@@ -290,3 +290,95 @@ button.li:last-child { border-bottom: 0; }
 .noten-fach .fdot { --c: var(--akzent); }
 .noten-titel { font-size: 18px; margin: 2px 0; color: var(--text); }
 .noten-seite .abschnitt h2 { margin: 0; }
+
+/* ===== Eltern: PIN (Vorlage 18) ===== */
+.pin-karte { max-width: 340px; margin: 40px auto 0; gap: 10px; }
+.pin-karte h2 { font-size: 26px; line-height: 1.2; }
+.pin-schloss { width: auto; height: auto; background: none; border: 0; color: var(--accent); filter: drop-shadow(0 0 10px rgba(242, 140, 40, .6)); }
+.pin-punkte { gap: 10px; margin: 6px 0 0; }
+.pin-punkt { width: 18px; height: 20px; border: 0; background: var(--line2); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.pin-punkt.voll { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.pin-tasten { display: grid; grid-template-columns: repeat(3, 96px); gap: 12px; width: auto; justify-content: center; }
+.pin-taste.k > .f { min-height: 62px; font-size: 26px; padding: 0; }
+.pin-fehler { min-height: 20px; color: var(--bad); font-size: 14px; }
+.pin-hinweis-unten { text-align: center; }
+
+/* ===== Eltern-Bereich (Vorlagen 19–23) ===== */
+.eltern-seite { gap: 16px; }
+.el-kopf { flex-wrap: nowrap; }
+.el-reiter { gap: 6px; flex-wrap: nowrap; }
+.el-reiter-unten { overflow-x: auto; padding-bottom: 4px; }
+.el-kinder { gap: 6px; flex-wrap: wrap; }
+.el-kinder .chip { min-height: 44px; }
+.el-kacheln .card.tight { gap: 4px; min-width: 0; }
+.el-kacheln .num { font-size: 22px; }
+.el-kachel-knopf { text-align: left; font: inherit; color: inherit; cursor: pointer; border: 0; }
+.el-einstellungen { gap: 0; }
+.el-zeile { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.el-zeile-titel { font-weight: 600; }
+.el-chips { gap: 6px; flex-wrap: wrap; }
+.el-chips .chip { min-height: 44px; }
+.el-knoepfe { gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.el-noten { --st: minmax(0, 1fr) 300px; align-items: start; }
+.el-noten-tabelle { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr) 70px; gap: 0 12px; align-items: center; }
+.el-noten-tabelle > .cap { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.el-noten-zeile { display: contents; }
+.el-noten-zeile > * { padding: 10px 0; border-bottom: 1px solid var(--line); min-height: 48px; }
+.el-fach { gap: 8px; min-width: 0; }
+.el-fach .fdot { --c: var(--akzent); }
+.el-notenliste { gap: 6px; flex-wrap: wrap; }
+.tag.el-note, .tag.el-offen { font-size: 13px; padding: 4px 9px; min-height: 30px; cursor: pointer; background: none; }
+.tag.el-note { --c: var(--akzent); }
+.tag.el-offen { --c: var(--accent); }
+.el-rechts { text-align: right; justify-content: flex-end; }
+.el-schnitt { font-size: 20px; display: flex; align-items: center; }
+.el-wahl-zeile { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.el-notenwahl { gap: 6px; flex-wrap: wrap; }
+.el-offen-eintrag { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.el-offen-eintrag:last-child { border-bottom: 0; }
+.el-filter { gap: 6px; flex-wrap: wrap; align-items: center; }
+.el-filter .chip { min-height: 44px; }
+.el-arbeit { gap: 14px; }
+.el-datum { width: 72px; flex: none; color: var(--muted); }
+.el-arbeit .el-fach { width: 130px; flex: none; }
+.el-status { width: 130px; flex: none; text-align: right; }
+.el-profile { align-items: start; }
+.el-profil-kopf { gap: 12px; }
+.el-avatar { font-size: 34px; line-height: 1; }
+.el-profil-name { font-size: 22px; margin: 0; color: var(--text); }
+.tag.el-aktiv { --c: var(--ok); }
+.el-neu { border-style: dashed; }
+.el-daten { align-items: start; }
+.card.leer { align-items: flex-start; }
+@media (max-width: 900px) {
+  .el-noten { --st: minmax(0, 1fr); }
+  .el-arbeit { flex-wrap: wrap; row-gap: 4px; }
+  .el-arbeit .grow { flex-basis: 100%; order: 5; }
+  .el-status { width: auto; }
+}
+@media (max-width: 560px) { .el-kacheln { grid-template-columns: 1fr 1fr; } }
+.k.el-notenknopf > .f { min-width: 44px; padding: 0 10px; }
+
+/* ===== Profil anlegen / bearbeiten (Vorlage 28) ===== */
+.profil-formular { gap: 16px; max-width: 720px; }
+.pf-titel { font-size: 24px; margin: 0; color: var(--text); }
+.pf-oben { gap: 16px; align-items: flex-start; }
+.pf-emblem { width: 92px; flex: none; }
+.pf-oben label { display: block; min-width: 0; }
+.pf-oben .lbl, .profil-formular label > .lbl { display: block; }
+.pf-hinweis { display: block; margin-top: 6px; }
+.pf-chips { gap: 6px; flex-wrap: wrap; }
+.pf-chips .chip { min-height: 44px; }
+.chip.pf-avatar { font-size: 22px; padding: 4px 10px; }
+.chip.pf-klasse { min-width: 48px; justify-content: center; font-family: var(--font-display); font-weight: 700; }
+.pf-fuss { gap: 12px; margin-top: 4px; }
+
+/* ===== Profilauswahl ===== */
+.profil-seite .profil-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.profil-seite .profil-eintrag { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.k.pw-kachel > .f { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 18px 12px; }
+.pw-emblem { width: 96px; }
+.pw-name { font: 700 20px var(--font-display); color: var(--text); max-width: 100%; }
+.pw-emblem svg, .pf-emblem svg { width: 100%; height: auto; display: block; }
+.pw-emblem, .pf-emblem { display: block; }
+.k.pw-kachel > .f .pw-emblem svg { width: 96px; height: auto; }
