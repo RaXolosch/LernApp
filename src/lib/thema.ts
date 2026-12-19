@@ -12,7 +12,7 @@ export function leseThemaWahl(): ThemaWahl {
 
 function anwenden(wahl: ThemaWahl) {
   const dunkel = wahl === 'dunkel' || (wahl === 'auto' && dunkelAbfrage().matches);
-  document.documentElement.dataset.theme = dunkel ? 'dunkel' : 'hell';
+  document.documentElement.classList.toggle('light', !dunkel);
 }
 
 export function setzeThemaWahl(wahl: ThemaWahl) {

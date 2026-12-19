@@ -20,10 +20,12 @@ import { AbzeichenSeite } from './screens/Abzeichen';
 import { Eltern } from './screens/Eltern';
 import { StundenplanSeite } from './screens/Stundenplan';
 import { Lernzettel } from './screens/Lernzettel';
+import { AlleFaecher } from './screens/AlleFaecher';
 
 type Ansicht =
   | { name: 'start' }
   | { name: 'kalender' }
+  | { name: 'faecher' }
   | { name: 'statistik' }
   | { name: 'noten' }
   | { name: 'abzeichen' }
@@ -118,6 +120,8 @@ export function App() {
         onZurueck={() => setAnsicht(ansicht.arbeitId ? { name: 'kalender' } : { name: 'start' })}
       />
     );
+  } else if (ansicht.name === 'faecher') {
+    inhalt = <AlleFaecher profil={profil} onModul={(modulId) => setAnsicht({ name: 'modul', modulId })} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'sicherung') {
     inhalt = <Datensicherung onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'stundenplan') {
@@ -203,6 +207,7 @@ export function App() {
         onStundenplan={() => setAnsicht({ name: 'stundenplan' })}
         onSicherung={() => setAnsicht({ name: 'sicherung' })}
         onLernzettel={() => setAnsicht({ name: 'lernzettel' })}
+        onAlleFaecher={() => setAnsicht({ name: 'faecher' })}
         onProfilAendern={profilAendern}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);

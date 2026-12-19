@@ -15,28 +15,37 @@ export function TageszielKarte({ b, heute, onAbzeichen }: { b: Belohnung; heute:
   const serie = b.serie.laenge;
   const max = Math.max(...b.woche.map((t) => t.ms), 1);
   return (
-    <button type="button" className="c-karte c-tagesziel" onClick={onAbzeichen} aria-label={`Tagesziel: ${min} von ${b.ziel} Minuten, Serie ${serie} Tage. Abzeichen ansehen`}>
-      <span className="c-label">Tagesziel</span>
-      <span className="c-ziel-zeile">
-        <span className="c-zahl">{min}</span>
-        <span className="c-muted">von {b.ziel} Min.</span>
-        {anteil >= 1 && <span className="c-geschafft">geschafft</span>}
+    <button type="button" className="card c-tagesziel st-ziel" onClick={onAbzeichen} aria-label={`Tagesziel: ${min} von ${b.ziel} Minuten, Serie ${serie} Tage. Abzeichen ansehen`}>
+      <span className="cap">Tagesziel</span>
+      <span className="row st-ziel-zeile">
+        <span className="disp st-ziel-zahl">{min}</span>
+        <span className="muted">von {b.ziel} Min.</span>
+        {anteil >= 1 && <span className="tag ok sp">geschafft</span>}
       </span>
-      <span className="c-segmente vier" aria-hidden="true">
+      <span className="segs" aria-hidden="true">
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className={i < segmente ? 'an' : ''} />
+          <i key={i} className={i < segmente ? 'on' : ''} />
         ))}
       </span>
-      <span className="c-serie-zeile">
-        <span className="c-serie-zahl">{serie}</span>
-        <span>{serie === 1 ? 'Tag' : 'Tage'} Serie</span>
-        {serie > 0 && <span className="c-klein c-rechts">{b.serie.freierTagVerbraucht ? 'freier Tag genutzt' : '1 freier Tag übrig'}</span>}
-      </span>
-      <span className="c-woche" aria-hidden="true">
-        {b.woche.map((t, i) => (
-          <span key={t.datum} className="c-woche-tag" title={`${WOCHENTAGE[i]}: ${t.ms ? dauerText(t.ms) : '–'}`}>
-            <span className={'c-woche-balken' + (t.datum === heute ? ' heute' : '')} style={{ height: t.ms > 0 ? `${Math.max(8, (t.ms / max) * 100)}%` : '4%' }} />
+      <span className="st-serie">
+        <span className={'st-serie-icon' + (serie > 0 ? ' an' : '')} aria-hidden="true">
+          <Icon name="flamme" groesse={30} />
+        </span>
+        <span className="st-serie-text">
+          <span className="disp st-serie-titel">
+            {serie} {serie === 1 ? 'Tag' : 'Tage'} Serie
           </span>
+          <span className="small muted">{serie === 0 ? 'Lern heute, dann geht’s los' : b.serie.freierTagVerbraucht ? 'Freier Tag diese Woche genutzt' : '1 freier Tag übrig'}</span>
+        </span>
+      </span>
+      <span className="st-bars" aria-hidden="true">
+        {b.woche.map((t, i) => (
+          <i
+            key={t.datum}
+            className={t.datum === heute ? 'on' : ''}
+            title={`${WOCHENTAGE[i]}: ${t.ms ? dauerText(t.ms) : '–'}`}
+            style={{ height: t.ms > 0 ? `${Math.max(12, (t.ms / max) * 100)}%` : '8%' }}
+          />
         ))}
       </span>
     </button>

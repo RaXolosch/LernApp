@@ -123,6 +123,16 @@ const PFADE: Record<string, ReactNode> = {
       <path d="M3 9h18M9 9v12M15 9v12" />
     </>
   ),
+  flamme: <path d="M12 3c.5 3 4.5 5 4.5 10a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.6 2.2-4.4.2 1.8.9 2.9 2 3.1C12.3 9.400 11 7 12 3z" />,
+  raster: (
+    <>
+      <rect x="4" y="4" width="7" height="7" />
+      <rect x="13" y="4" width="7" height="7" />
+      <rect x="4" y="13" width="7" height="7" />
+      <rect x="13" y="13" width="7" height="7" />
+    </>
+  ),
+  wechseln: <path d="M7 7h11l-3-3M17 17H6l3 3" />,
 };
 
 export type IconName = keyof typeof PFADE;

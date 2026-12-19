@@ -1,22 +1,24 @@
-// Startseite im Design C (Vorlage docs/design/vorlagen/01-startseite, hochkant 02, hell 03).
-import { useEffect, useState } from 'react';
+// Startseite (Vorlage docs/design/seiten/01-startseite.html, hochkant ≤ 900 px).
+import { useState, type CSSProperties } from 'react';
 import { Icon, type IconName } from '../components/Icon';
 import { NeueAbzeichen, TageszielKarte } from '../components/Belohnung';
-import { sichtbar } from '../lib/ausgeblendet';
-import { alleArbeiten, findeModul, modulFehler, module, nachFach } from '../lib/content';
-import { alleKarten, letzteSicherung, type Karte, type Profil } from '../lib/db';
+import { FachKachel, ModulListe, kartenText, mittel } from '../components/FachKachel';
+import { NamensEmblem } from '../components/NamensEmblem';
+import { alleArbeiten, findeModul, modulFehler, nachFach } from '../lib/content';
+import { letzteSicherung, type Profil } from '../lib/db';
 import { fachSchluessel, fachVars } from '../lib/faecher';
-import { modulStatus, type ModulStatus } from '../lib/fortschritt';
 import { istVorbei, noteFehlt, spickzettelSichtbar, tageBis } from '../lib/klassenarbeit';
 import { tagIso } from '../lib/lernzeit';
 import { NEUIGKEITEN, VERSION, neuigkeitGesehen, ungeseheneNeuigkeit } from '../lib/neuigkeiten';
 import { neuesSchuljahr, schuljahr } from '../lib/profil';
 import { sicherungFaellig } from '../lib/sicherung';
+import { begrenze, begruessung, kalenderwoche, nameGroesse } from '../lib/startseite';
 import { naechsterSchultag, vorschlagFuerFach } from '../lib/stundenplan';
-import { countdownSichtbar, heuteErledigt, heutigerFokus, kartenSchluessel, type KartenAlle } from '../lib/tagesplan';
-import { leseThemaWahl, setzeThemaWahl, THEMA_REIHE, THEMA_TEXT, type ThemaWahl } from '../lib/thema';
+import { countdownSichtbar, heuteErledigt, heutigerFokus } from '../lib/tagesplan';
+import { setzeThemaWahl } from '../lib/thema';
 import type { Klassenarbeit, Modul } from '../lib/types';
 import { useBelohnung } from '../lib/useBelohnung';
+import { useModulStatus } from '../lib/useModulStatus';
 import { AbendCheck } from '../components/AbendCheck';
 import { Knopf } from '../components/Knopf';
 
@@ -35,20 +37,17 @@ type Props = {
   onStundenplan: () => void;
   onLernzettel: () => void;
   onSicherung: () => void;
+  onAlleFaecher: () => void;
   onProfilAendern: (p: Profil) => void;
   onProfilWechsel: () => void;
 };
 
-const THEMA_ICON: Record<ThemaWahl, IconName> = { dunkel: 'mond', hell: 'sonne', auto: 'automatisch' };
+/** Höchstens so viele Fach-Kacheln auf der Startseite, der Rest über „Alle Fächer“ */
+const KACHELN_MAX = 7;
 
-function datumKopf(jetzt: number): string {
-  const d = new Date(jetzt);
-  return `${d.toLocaleDateString('de-DE', { weekday: 'long' })} · ${d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })}`;
-}
-
-function wochentag(iso: string): string {
+function wochentag(iso: string, lang = false): string {
   const [j, m, t] = iso.split('-').map(Number);
-  return new Date(j, m - 1, t).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'numeric' });
+  return new Date(j, m - 1, t).toLocaleDateString('de-DE', lang ? { weekday: 'long', day: 'numeric', month: 'numeric' } : { weekday: 'long' });
 }
 
 function vorTagen(zeit: number, jetzt: number): string {
@@ -56,23 +55,11 @@ function vorTagen(zeit: number, jetzt: number): string {
   return tage <= 0 ? 'zuletzt heute' : tage === 1 ? 'zuletzt gestern' : `zuletzt vor ${tage} Tagen`;
 }
 
-const karten = (n: number) => `${n} ${n === 1 ? 'Karte' : 'Karten'}`;
+const fachFarbe = (fach: string) => fachVars(fach) as CSSProperties;
 
-function arbeitWann(tage: number): string {
-  return tage === 0 ? 'Arbeit heute' : tage === 1 ? 'Arbeit morgen' : `Arbeit in ${tage} Tagen`;
-}
-
-/** Mittlerer Lernstand (0..1) der geübten Module, null wenn noch keins geübt */
-function mittel(module: Modul[], status: Record<string, ModulStatus>): number | null {
-  const werte = module.map((m) => status[m.id]?.lernstand).filter((x): x is number => typeof x === 'number');
-  return werte.length ? werte.reduce((a, b) => a + b, 0) / werte.length : null;
-}
-
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onEltern, onStundenplan, onLernzettel, onSicherung, onProfilAendern, onProfilWechsel }: Props) {
-  const [status, setStatus] = useState<Record<string, ModulStatus>>({});
-  const [kartenAlle, setKartenAlle] = useState<KartenAlle | null>(null);
-  const [zuletzt, setZuletzt] = useState<{ modulId: string; zeit: number } | null>(null);
-  const [thema, setThema] = useState<ThemaWahl>(leseThemaWahl);
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onEltern, onStundenplan, onLernzettel, onSicherung, onAlleFaecher, onProfilAendern, onProfilWechsel }: Props) {
+  const { status, kartenAlle, zuletzt } = useModulStatus(profil.id);
+  const [hell, setHell] = useState(() => document.documentElement.classList.contains('light'));
   const [neu, setNeu] = useState(ungeseheneNeuigkeit);
   const [alleNeuigkeiten, setAlleNeuigkeiten] = useState(false);
   const [offenesFach, setOffenesFach] = useState<string | null>(null);
@@ -80,58 +67,45 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
   const { belohnung, gesehen } = useBelohnung(profil, belohnungNeu);
 
   const themaWechseln = () => {
-    const naechstes = THEMA_REIHE[(THEMA_REIHE.indexOf(thema) + 1) % THEMA_REIHE.length];
-    setzeThemaWahl(naechstes);
-    setThema(naechstes);
+    setzeThemaWahl(hell ? 'dunkel' : 'hell');
+    setHell(!hell);
   };
 
-  useEffect(() => {
-    alleKarten(profil.id).then((karten) => {
-      const proModul = new Map<string, Map<string, Karte>>();
-      let letzte: Karte | null = null;
-      for (const k of karten) {
-        if (!proModul.has(k.modulId)) proModul.set(k.modulId, new Map());
-        proModul.get(k.modulId)!.set(k.aufgabeId, k);
-        if (!letzte || k.zuletzt > letzte.zuletzt) letzte = k;
-      }
-      const jetzt = Date.now();
-      const s: Record<string, ModulStatus> = {};
-      for (const m of module) s[m.id] = modulStatus(m, proModul.get(m.id) ?? new Map(), jetzt);
-      setStatus(s);
-      setKartenAlle(new Map(karten.map((k) => [kartenSchluessel(k.modulId, k.aufgabeId), k])));
-      setZuletzt(letzte && findeModul(letzte.modulId) ? { modulId: letzte.modulId, zeit: letzte.zuletzt } : null);
-    });
-  }, [profil.id]);
-
   const jetzt = Date.now();
+  const d = new Date(jetzt);
   const heute = tagIso(jetzt);
   const faecher = nachFach();
   const eigeneModule = faecher.flatMap(([, liste]) => liste);
   const weiter = zuletzt ? findeModul(zuletzt.modulId) : undefined;
   const klassenarbeiten = alleArbeiten();
-  const spickzettel = klassenarbeiten.filter((a) => spickzettelSichtbar(a, jetzt));
   const anstehend = klassenarbeiten.filter((a) => countdownSichtbar(a, jetzt));
   const kommend = klassenarbeiten.filter((a) => a.datum >= heute && !istVorbei(a, jetzt));
   const notenFehlen = klassenarbeiten.filter((a) => noteFehlt(a, jetzt)).length;
   const schultag = naechsterSchultag(profil.stundenplan, jetzt);
-  const wtag = (new Date(jetzt).getDay() + 6) % 7;
+  const wtag = (d.getDay() + 6) % 7;
   const heuteFaecher = profil.stundenplan && wtag < 5 ? profil.stundenplan[wtag] : null;
+  const arbeit = anstehend[0];
 
   // Fächer: mit der nächsten Arbeit zuerst
   const naechsteArbeit = (fach: string): Klassenarbeit | undefined => kommend.find((a) => fachSchluessel(a.fach) === fachSchluessel(fach));
   const faecherSortiert = faecher
     .map(([fach, liste], i) => ({ fach, liste, i, arbeit: naechsteArbeit(fach) }))
     .sort((a, b) => (a.arbeit ? tageBis(a.arbeit.datum, jetzt) : 9999) - (b.arbeit ? tageBis(b.arbeit.datum, jetzt) : 9999) || a.i - b.i);
+  const zuViele = faecherSortiert.length > KACHELN_MAX + 1;
+  const kacheln = zuViele ? faecherSortiert.slice(0, KACHELN_MAX) : faecherSortiert;
   const offen = faecherSortiert.find((f) => f.fach === offenesFach);
 
   const vorschlaege = schultag
     ? schultag.faecher.map((f) => vorschlagFuerFach(f, eigeneModule, status)).filter((m, i, a): m is Modul => !!m && a.indexOf(m) === i)
     : [];
+  const countdowns = begrenze(kommend, 3);
+  const stunden = begrenze(heuteFaecher ?? [], 3);
+  const serie = belohnung?.serie.laenge ?? 0;
+  const neueAbzeichen = belohnung?.neue.length ?? 0;
 
   const leiste: { name: IconName; text: string; onClick: () => void; zahl?: number; label?: string }[] = [
     { name: 'kalender', text: 'Kalender', onClick: onKalender, zahl: kommend.length || undefined, label: kommend.length ? `Kalender, ${kommend.length} anstehende Arbeiten` : undefined },
     { name: 'statistik', text: 'Statistik', onClick: onStatistik },
-    ...(spickzettel.length ? [{ name: 'spickzettel' as IconName, text: 'Spickzettel', onClick: () => onSpickzettel(spickzettel[0].id) }] : []),
     {
       name: 'noten',
       text: 'Noten',
@@ -139,40 +113,33 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
       zahl: notenFehlen || undefined,
       label: notenFehlen ? `Noten – bei ${notenFehlen} ${notenFehlen === 1 ? 'Arbeit fehlt' : 'Arbeiten fehlt'} noch die Note` : undefined,
     },
-    { name: 'abzeichen', text: 'Abzeichen', onClick: onAbzeichen },
-    { name: 'kamera', text: 'Lernzettel', onClick: onLernzettel, label: 'Lernzettel fotografieren und eigene Module' },
+    { name: 'abzeichen', text: 'Abzeichen', onClick: onAbzeichen, zahl: neueAbzeichen || undefined, label: neueAbzeichen ? `Abzeichen, ${neueAbzeichen} neu` : undefined },
+    { name: 'kamera', text: 'Foto', onClick: onLernzettel, label: 'Lernzettel fotografieren und eigene Module' },
+    { name: hell ? 'mond' : 'sonne', text: hell ? 'Dunkel' : 'Hell', onClick: themaWechseln, label: hell ? 'Auf dunkle Farben umschalten' : 'Auf helle Farben umschalten' },
+    { name: 'schloss', text: 'Eltern', onClick: onEltern, label: 'Eltern-Bereich' },
   ];
 
   return (
-    <main className="seite c-start">
-      <header className="c-kopf">
-        <div className="c-kopf-text">
-          <span className="c-label">{datumKopf(jetzt)}</span>
-          <h1 className="c-titel">
-            {weiter ? 'Willkommen zurück' : 'Hallo'}, {profil.name}
-          </h1>
+    <main className="seite c-start st">
+      <div className="st-top">
+        <div className="st-dd" aria-label={`Heute ist ${d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}`}>
+          <div className="st-dd-d" aria-hidden="true">{d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2).toUpperCase()}</div>
+          <div className="st-dd-r" aria-hidden="true">
+            <b>{d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })}</b>
+            <span>
+              KW {kalenderwoche(jetzt)} · {d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}
+            </span>
+          </div>
         </div>
-        <nav className="c-leiste" aria-label="Bereiche">
+        <nav className="st-navs" aria-label="Bereiche">
           {leiste.map((k) => (
-            <Knopf key={k.name} type="button" onClick={k.onClick} aria-label={k.label}>
-              <Icon name={k.name} className="c-icon-akzent" />
-              <span>{k.text}</span>
-              {k.zahl !== undefined && <span className="c-marke">{k.zahl}</span>}
+            <Knopf key={k.text} className="nav" onClick={k.onClick} aria-label={k.label} marke={k.zahl}>
+              <Icon name={k.name} groesse={18} />
+              {k.text}
             </Knopf>
           ))}
-          <span className="c-leiste-icons">
-            <Knopf type="button" k="iconly sm" onClick={themaWechseln} aria-label={`Farben: ${THEMA_TEXT[thema].text}. Tippen zum Wechseln.`}>
-              <Icon name={THEMA_ICON[thema]} />
-            </Knopf>
-            <Knopf type="button" k="iconly sm nc" onClick={onEltern} aria-label="Eltern-Bereich">
-              <Icon name="schloss" />
-            </Knopf>
-            <Knopf type="button" k="iconly sm nc" className="c-avatar" onClick={onProfilWechsel} aria-label="Profil wechseln">
-              {profil.avatar}
-            </Knopf>
-          </span>
         </nav>
-      </header>
+      </div>
 
       {neuesSchuljahr(profil, jetzt) && (
         <section className="c-karte c-hinweis" aria-label="Neues Schuljahr">
@@ -182,12 +149,10 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
             {profil.schulform === 'Grundschule' && profil.klasse! >= 4 && ' Wenn du die Schule gewechselt hast: Unter „Profil wechseln → Bearbeiten“ kannst du die Schulform ändern.'}
           </p>
           <div className="c-knoepfe">
-            <Knopf type="button" k="pri" onClick={() => onProfilAendern({ ...profil, klasse: profil.klasse! + 1, schuljahr: schuljahr(jetzt) })}>
+            <Knopf k="pri" onClick={() => onProfilAendern({ ...profil, klasse: profil.klasse! + 1, schuljahr: schuljahr(jetzt) })}>
               Ja, Klasse {profil.klasse! + 1}
             </Knopf>
-            <Knopf type="button" onClick={() => onProfilAendern({ ...profil, schuljahr: schuljahr(jetzt) })}>
-              Nein, noch Klasse {profil.klasse}
-            </Knopf>
+            <Knopf onClick={() => onProfilAendern({ ...profil, schuljahr: schuljahr(jetzt) })}>Nein, noch Klasse {profil.klasse}</Knopf>
           </div>
         </section>
       )}
@@ -202,7 +167,6 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
           </ul>
           <div className="c-knoepfe">
             <Knopf
-              type="button"
               k="pri"
               onClick={() => {
                 neuigkeitGesehen();
@@ -217,214 +181,217 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
 
       {belohnung && belohnung.neue.length > 0 && <NeueAbzeichen neue={belohnung.neue} onOk={gesehen} onAnsehen={onAbzeichen} />}
 
-      <AbendCheck profil={profil} jetzt={jetzt} onProfilAendern={onProfilAendern} onFertig={() => setBelohnungNeu((n) => n + 1)} />
-
-      {/* Stundenplan: heute und Vorschläge für den nächsten Schultag */}
-      <section className="c-streifen" aria-label="Stundenplan">
-        <div className="c-streifen-zeile">
-          {profil.stundenplan ? (
-            <>
-              <span className="c-label">Heute</span>
-              {heuteFaecher && heuteFaecher.length > 0 ? (
-                heuteFaecher.map((f) => (
-                  <span key={f} className="c-tag-fach fach-thema" style={fachVars(f)}>
-                    <span className="c-quadrat" />
-                    {f}
-                  </span>
-                ))
-              ) : (
-                <span className="c-muted">schulfrei</span>
-              )}
-            </>
-          ) : (
-            <>
-              <span className="c-label">Stundenplan</span>
-              <span className="c-muted">Trag ihn ein – dann siehst du, was du für den nächsten Schultag üben kannst.</span>
-            </>
-          )}
-          <Knopf type="button" k="sm nc" onClick={onStundenplan}>
-            <Icon name="stundenplan" groesse={18} />
-            {profil.stundenplan ? 'Stundenplan' : 'Eintragen'}
-          </Knopf>
+      <section className="card st-gc" aria-label="Begrüßung">
+        <div className="st-embw">
+          <NamensEmblem name={profil.name} />
         </div>
-        {schultag && vorschlaege.length > 0 && (
-          <div className="c-streifen-zeile">
-            <span className="c-akzent-text">{schultag.wann}: {schultag.faecher.join(', ')} – kurz üben?</span>
-            <span className="c-vorschlaege">
-              {vorschlaege.map((m) => {
-                const st = status[m.id];
-                const info = st && st.faellig > 0 ? `${st.faellig} fällig` : st?.lernstand == null ? 'neu' : `${Math.round(st.lernstand * 100)} %`;
+        <div className="st-gtxt">
+          <div className="cap o">{begruessung(d.getHours())}</div>
+          <div className="st-name-zeile">
+            <div className={'st-greet ' + nameGroesse(profil.name)}>{profil.name}</div>
+            <Knopf k="xs nc iconly" className="st-wechseln" onClick={onProfilWechsel} aria-label="Profil wechseln">
+              <Icon name="wechseln" groesse={16} />
+            </Knopf>
+          </div>
+          <div className="st-gsub ell">
+            Schön, dass du da bist{serie > 0 && ` · ${serie} ${serie === 1 ? 'Tag' : 'Tage'} Serie`}
+          </div>
+        </div>
+        <div className="st-mid">
+          <div className="cap">Nächste Arbeiten</div>
+          {kommend.length === 0 ? (
+            <div className="st-none">Keine Arbeit eingetragen</div>
+          ) : (
+            <div className="st-cds">
+              {countdowns.sichtbar.map((a) => {
+                const tage = tageBis(a.datum, jetzt);
                 return (
-                  <button key={m.id} type="button" className="c-vorschlag fach-thema" style={fachVars(m.fach)} onClick={() => onRunde(m.id)}>
-                    <span className="c-quadrat" />
-                    <span className="c-vorschlag-titel">{m.titel}</span>
-                    <span className="c-klein c-muted">{info}</span>
-                    <Icon name="play" groesse={16} className="c-icon-akzent" />
-                  </button>
+                  <div key={a.id} className={'st-cd fach-thema' + (tage <= 4 ? ' hot' : '')} style={fachFarbe(a.fach)} title={`${a.fach}: ${a.titel}`}>
+                    <b>{tage}</b>
+                    <span>{a.fach}</span>
+                    <i>{tage === 1 ? 'Tag' : 'Tage'}</i>
+                  </div>
                 );
               })}
-            </span>
+              {countdowns.mehr > 0 && <span className="tag st-mehr">+{countdowns.mehr}</span>}
+            </div>
+          )}
+        </div>
+        <div className="st-today">
+          <div className="row st-today-kopf">
+            <span className="cap">Heute</span>
+            {profil.stundenplan && (
+              <Knopf k="xs nc iconly" onClick={onStundenplan} aria-label="Stundenplan ansehen oder ändern">
+                <Icon name="stundenplan" groesse={16} />
+              </Knopf>
+            )}
           </div>
-        )}
-      </section>
-
-      <div className="c-oben">
-        {anstehend.map((a) => {
-          const tage = tageBis(a.datum, jetzt);
-          const erledigt = heuteErledigt(profil.id, a.id, jetzt);
-          const mods = a.module.map((id) => findeModul(id)).filter((m): m is Modul => !!m);
-          const fokus = kartenAlle ? heutigerFokus(a, mods, kartenAlle, jetzt) : [];
-          const vorbereitung = Math.round((mittel(mods, status) ?? 0) * 5);
-          return (
-            <section key={a.id} className="c-karte c-arbeit" aria-label={`Nächste Arbeit: ${a.titel}`}>
-              <span className="c-label c-akzent">Nächste Arbeit</span>
-              <div className="c-arbeit-kopf">
-                {tage <= 1 ? (
-                  <span className="c-countdown c-countdown-wort">{tage === 0 ? 'Heute' : 'Morgen'}</span>
-                ) : (
-                  <span className="c-countdown" aria-label={`noch ${tage} Tage`}>
-                    {String(tage).padStart(2, '0')}
-                  </span>
-                )}
-                <span className="c-arbeit-text">
-                  <span className="c-arbeit-fach">{a.fach}</span>
-                  <span className="c-muted">
-                    {a.titel} · {wochentag(a.datum)}
-                  </span>
+          {!profil.stundenplan ? (
+            <Knopf k="xs" onClick={onStundenplan}>
+              <Icon name="stundenplan" groesse={16} />
+              Stundenplan eintragen
+            </Knopf>
+          ) : (
+            <div className="st-t2i">
+              {stunden.sichtbar.length === 0 && <span className="muted">schulfrei</span>}
+              {stunden.sichtbar.map((f, i) => (
+                <span key={f + i} className="fach-thema" style={fachFarbe(f)}>
+                  <i className="st-sq" />
+                  {f}
                 </span>
-              </div>
-              <span className="c-segmente fuenf" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <span key={i} className={i < vorbereitung ? 'an' : ''} />
+              ))}
+              {stunden.mehr > 0 && <span className="tag st-mehr">+{stunden.mehr}</span>}
+            </div>
+          )}
+          {schultag && vorschlaege.length > 0 && (
+            <div className="hint st-hint">
+              <span className="ell">
+                {schultag.wann}: {schultag.faecher.slice(0, 3).join(', ')}
+                {schultag.faecher.length > 3 ? ' …' : ''} – kurz üben?
+              </span>
+              <span className="st-vorschlaege">
+                {vorschlaege.slice(0, 2).map((m) => (
+                  <Knopf key={m.id} k="xs" className="fach-thema" style={fachFarbe(m.fach)} onClick={() => onRunde(m.id)} aria-label={`${m.titel} üben`}>
+                    <i className="st-sq" />
+                    <span className="ell">{m.titel}</span>
+                  </Knopf>
                 ))}
               </span>
-              <span className="c-label-text">
-                Vorbereitung: {vorbereitung} von 5
-                {erledigt ? ' · Tagesplan für heute geschafft' : fokus.length > 0 ? ` · Heute dran: ${fokus.map((f) => f.titel).join(' und ')}` : ''}
-              </span>
-              <div className="c-knoepfe">
-                <Knopf k={erledigt ? '' : 'pri'} onClick={() => onTagesplan(a.id)}>
-                  {erledigt ? 'Noch eine Runde' : 'Tagesplan starten'}
-                </Knopf>
-                <Knopf k={erledigt ? 'pri' : ''} onClick={() => onProbe(a.id)}>
-                  Probearbeit
-                </Knopf>
-                {spickzettelSichtbar(a, jetzt) && (
-                  <Knopf type="button" onClick={() => onSpickzettel(a.id)}>
-                    Spickzettel
+            </div>
+          )}
+        </div>
+      </section>
+
+      <AbendCheck profil={profil} jetzt={jetzt} onProfilAendern={onProfilAendern} onFertig={() => setBelohnungNeu((n) => n + 1)} />
+
+      <div className={'st-r3' + (arbeit ? '' : ' ohne-arbeit') + (weiter ? '' : ' ohne-weiter')}>
+        {arbeit &&
+          (() => {
+            const mods = arbeit.module.map((id) => findeModul(id)).filter((m): m is Modul => !!m);
+            const erledigt = heuteErledigt(profil.id, arbeit.id, jetzt);
+            const fokus = kartenAlle ? heutigerFokus(arbeit, mods, kartenAlle, jetzt) : [];
+            const vorbereitung = Math.round((mittel(mods, status) ?? 0) * 5);
+            const tage = tageBis(arbeit.datum, jetzt);
+            const wann = tage === 0 ? 'heute' : tage === 1 ? 'morgen' : `am ${wochentag(arbeit.datum)}`;
+            return (
+              <section className="card hot st-arbeit" aria-label={`Nächste Arbeit: ${arbeit.titel}`}>
+                <div className="cap o ell">
+                  Vorbereitung · {arbeit.fach}-Arbeit {wann}
+                </div>
+                <div className="col st-arbeit-text">
+                  <span className="disp clamp2 st-arbeit-titel">{arbeit.titel}</span>
+                  <span className="ell muted small">
+                    {wochentag(arbeit.datum, true)}
+                    {arbeit.themen.length > 0 && ` · ${arbeit.themen.length} ${arbeit.themen.length === 1 ? 'Thema' : 'Themen'}`}
+                  </span>
+                </div>
+                <div className="segs" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <i key={i} className={i < vorbereitung ? 'on' : ''} />
+                  ))}
+                </div>
+                <div className="small muted clamp2">
+                  Vorbereitung: {vorbereitung} von 5
+                  {erledigt ? ' · Tagesplan für heute geschafft' : fokus.length > 0 ? ` · Heute dran: ${fokus.map((f) => f.titel).join(' und ')}` : ''}
+                </div>
+                <div className="row st-arbeit-knoepfe">
+                  <Knopf k={'grow' + (erledigt ? '' : ' pri')} onClick={() => onTagesplan(arbeit.id)}>
+                    <Icon name="play" groesse={16} />
+                    {erledigt ? 'Noch eine Runde' : 'Tagesplan starten'}
                   </Knopf>
-                )}
-              </div>
-            </section>
-          );
-        })}
+                  <Knopf k={erledigt ? 'pri' : ''} onClick={() => onProbe(arbeit.id)}>
+                    Probearbeit
+                  </Knopf>
+                  {spickzettelSichtbar(arbeit, jetzt) && (
+                    <Knopf k="iconly" onClick={() => onSpickzettel(arbeit.id)} aria-label="Spickzettel">
+                      <Icon name="spickzettel" />
+                    </Knopf>
+                  )}
+                </div>
+              </section>
+            );
+          })()}
 
         {weiter && zuletzt && (
-          <section className="c-karte c-weiter fach-thema" style={fachVars(weiter.fach)} aria-label="Weiterlernen">
-            <span className="c-label">Weiterlernen</span>
-            <span className="c-ueberschrift">{weiter.titel}</span>
-            <span className="c-label-text">
+          <section className="card st-weiter fach-thema" style={fachFarbe(weiter.fach)} aria-label="Weiterlernen">
+            <div className="cap">Weiterlernen</div>
+            <div className="disp clamp2 st-weiter-titel">{weiter.titel}</div>
+            <div className="small muted ell">
               {weiter.fach} · {vorTagen(zuletzt.zeit, jetzt)}
-            </span>
-            <span className="c-zeile-zwischen c-label-text">
+            </div>
+            <div className="row small muted">
               <span>Fortschritt</span>
-              <span className="c-fach-zahl">{Math.round((status[weiter.id]?.lernstand ?? 0) * 100)} %</span>
-            </span>
-            <span className="c-balken" aria-hidden="true">
-              <span style={{ width: `${(status[weiter.id]?.lernstand ?? 0) * 100}%` }} />
-            </span>
-            <span className="c-text-klein">
-              {(status[weiter.id]?.faellig ?? 0) > 0 ? `Dazu fällig: ${karten(status[weiter.id]!.faellig)} aus der Lernkartei` : 'Gerade nichts fällig – weiter mit neuen Aufgaben'}
-            </span>
-            <button type="button" className="c-weiter-knopf" onClick={() => onRunde(weiter.id)}>
-              Weiter
-            </button>
+              <span className="sp disp st-akzent">{Math.round((status[weiter.id]?.lernstand ?? 0) * 100)} %</span>
+            </div>
+            <div className="segs st-akzent-segs" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <i key={i} className={i < Math.round((status[weiter.id]?.lernstand ?? 0) * 5) ? 'on' : ''} />
+              ))}
+            </div>
+            <div className="small">
+              {(status[weiter.id]?.faellig ?? 0) > 0 ? (
+                <>
+                  Dazu fällig: <b className="o3">{kartenText(status[weiter.id]!.faellig)}</b> aus der Lernkartei
+                </>
+              ) : (
+                'Gerade nichts fällig – weiter mit neuen Aufgaben'
+              )}
+            </div>
+            <div className="st-weiter-knopf">
+              <Knopf onClick={() => onRunde(weiter.id)}>
+                Weiter
+                <Icon name="pfeil" groesse={16} />
+              </Knopf>
+            </div>
           </section>
         )}
 
         {belohnung && <TageszielKarte b={belohnung} heute={heute} onAbzeichen={onAbzeichen} />}
       </div>
 
-      <section className="c-faecher" aria-label="Fächer">
-        <div className="c-zeile-zwischen">
-          <h2 className="c-ueberschrift-h2">Fächer</h2>
-          {kommend.length > 0 && faecherSortiert.length > 1 && <span className="c-label-text">Sortiert nach: nächste Arbeit</span>}
+      <section className="st-faecher" aria-label="Fächer">
+        <div className="row st-faecher-kopf">
+          <h2>Fächer</h2>
+          {kommend.length > 0 && faecherSortiert.length > 1 && <span className="small dim sp">Sortiert nach: nächste Arbeit</span>}
         </div>
 
-        {faecher.length === 0 && <p className="c-karte">Für Klasse {profil.klasse} gibt es noch keine Themen – die kommen bald!</p>}
+        {faecher.length === 0 && <p className="card">Für Klasse {profil.klasse} gibt es noch keine Themen – die kommen bald!</p>}
 
-        <div className="c-fach-raster">
-          {faecherSortiert.map(({ fach, liste, arbeit }) => {
-            const wert = mittel(liste, status);
-            const faellig = liste.reduce((s, m) => s + (status[m.id]?.faellig ?? 0), 0);
-            const tage = arbeit ? tageBis(arbeit.datum, jetzt) : null;
-            const info = [`${liste.length} ${liste.length === 1 ? 'Modul' : 'Module'}`, tage !== null ? arbeitWann(tage) : liste.length === 1 ? liste[0].titel : ''].filter(Boolean).join(' · ');
-            return (
-              <button
-                key={fach}
-                type="button"
-                className={'c-fach fach-thema' + (offenesFach === fach ? ' offen' : '')}
-                style={fachVars(fach)}
-                aria-expanded={liste.length > 1 ? offenesFach === fach : undefined}
-                onClick={() => (liste.length === 1 ? onModul(liste[0].id) : setOffenesFach(offenesFach === fach ? null : fach))}
-              >
-                <span className="c-zeile-zwischen">
-                  <span className="c-fach-name">{fach}</span>
-                  {wert === null ? <span className="c-neu">NEU</span> : <span className="c-fach-zahl">{Math.round(wert * 100)} %</span>}
-                </span>
-                <span className="c-label-text">{info}</span>
-                <span className={'c-label-text' + (faellig > 0 ? ' c-akzent-text' : '')}>{faellig > 0 ? `${karten(faellig)} fällig` : 'nichts fällig'}</span>
-                {wert !== null && (
-                  <span className="c-balken unten" aria-hidden="true">
-                    <span style={{ width: `${wert * 100}%` }} />
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {offen && (
-          <section className="c-karte c-modul-liste fach-thema" style={fachVars(offen.fach)} aria-label={`Module in ${offen.fach}`}>
-            <span className="c-zeile-zwischen">
-              <span className="c-label">
-                {offen.fach} · {offen.liste.length} Module
+        <div className="st-fgrid">
+          {kacheln.map(({ fach, liste, arbeit: a }) => (
+            <FachKachel
+              key={fach}
+              fach={fach}
+              liste={liste}
+              status={status}
+              arbeit={a}
+              jetzt={jetzt}
+              offen={offenesFach === fach}
+              onClick={() => (liste.length === 1 ? onModul(liste[0].id) : setOffenesFach(offenesFach === fach ? null : fach))}
+            />
+          ))}
+          {faecher.length > 0 && (
+            <Knopf k="tile" className="st-alle" onClick={onAlleFaecher}>
+              <Icon name="raster" groesse={28} />
+              <span className="disp st-alle-titel">Alle Fächer</span>
+              <span className="small muted">
+                {faecherSortiert.length} {faecherSortiert.length === 1 ? 'Fach' : 'Fächer'}
+                {zuViele ? ` · ${faecherSortiert.length - KACHELN_MAX} weitere` : ''}
               </span>
-              <Knopf type="button" k="sm nc" onClick={() => setOffenesFach(null)}>
-                Schließen
-              </Knopf>
-            </span>
-            {offen.liste.map((m) => {
-              const s = status[m.id];
-              return (
-                <button key={m.id} type="button" className="c-modul" onClick={() => onModul(m.id)}>
-                  <span className="c-modul-text">
-                    <span className="c-modul-titel">{m.titel}</span>
-                    <span className="c-label-text">
-                      {m.regeln.length} Regeln · {sichtbar(m).length} Aufgaben
-                      {s && s.faellig > 0 && <span className="c-akzent-text"> · {s.faellig} fällig</span>}
-                    </span>
-                  </span>
-                  <span className="c-modul-stand">
-                    {s?.lernstand == null ? <span className="c-neu">NEU</span> : <span className="c-fach-zahl">{Math.round(s.lernstand * 100)} %</span>}
-                    <span className="c-balken" aria-hidden="true">
-                      <span style={{ width: `${(s?.lernstand ?? 0) * 100}%` }} />
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </section>
-        )}
+            </Knopf>
+          )}
+        </div>
+
+        {offen && <ModulListe fach={offen.fach} liste={offen.liste} status={status} onModul={onModul} onSchliessen={() => setOffenesFach(null)} />}
       </section>
 
       <footer className="c-fuss">
-        <Knopf type="button" k="sm nc" onClick={onSicherung}>
+        <Knopf k="sm nc" onClick={onSicherung}>
           <Icon name="speichern" groesse={18} />
           Datensicherung
           {sicherungFaellig(letzteSicherung(), jetzt) && <span className="c-akzent-text"> · {letzteSicherung() ? 'mal wieder sichern' : 'noch nie gesichert'}</span>}
         </Knopf>
-        <Knopf type="button" k="sm nc" aria-expanded={alleNeuigkeiten} onClick={() => setAlleNeuigkeiten(!alleNeuigkeiten)}>
+        <Knopf k="sm nc" aria-expanded={alleNeuigkeiten} onClick={() => setAlleNeuigkeiten(!alleNeuigkeiten)}>
           Version {VERSION} · Was ist neu?
         </Knopf>
         {alleNeuigkeiten && (

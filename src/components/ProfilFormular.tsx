@@ -1,3 +1,4 @@
+import { NAME_MAX } from '../lib/startseite';
 import { useState } from 'react';
 import { BUNDESLAENDER, KLASSEN, SCHULFORMEN } from '../lib/profil';
 import { Knopf } from './Knopf';
@@ -40,8 +41,8 @@ export function ProfilFormular({ start, titel, hinweis, knopf, onSpeichern, onAb
       {hinweis && <p className="c-text-muted-14 c-ohne-rand">{hinweis}</p>}
 
       <label className="feld">
-        <span>Spitzname</span>
-        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} autoComplete="off" placeholder="z. B. Blitz" />
+        <span>Spitzname (max. {NAME_MAX} Zeichen)</span>
+        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={NAME_MAX} autoComplete="off" placeholder="z. B. Blitz" />
       </label>
       <p className="hinweis">Bitte keinen echten Namen – ein Spitzname reicht.</p>
 

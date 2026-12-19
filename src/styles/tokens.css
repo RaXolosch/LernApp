@@ -1,9 +1,9 @@
 /* Design-System „Neon-HUD“ (Design C, Vorlage docs/design/design.css – nur lokal).
-   Dunkel ist der Standard; Hell über data-theme="hell" (Schalter in src/lib/thema.ts).
+   Dunkel ist der Standard; Hell über die Klasse light am <html> (Schalter in src/lib/thema.ts).
    Neue Seiten nutzen nur diese Variablen – keine eigenen Hex-Werte. */
 
-:root,
-:root[data-theme='dunkel'] {
+
+:root {
   color-scheme: dark;
   --bg: #111318;
   --bg2: #0b0d11;
@@ -56,7 +56,7 @@
   --eingabe-grund: #14171e;
 }
 
-:root[data-theme='hell'] {
+html.light {
   color-scheme: light;
   --bg: #f3f1ec;
   --bg2: #e6e2da;

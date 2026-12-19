@@ -23,7 +23,7 @@
 
 /* Alles mit Fach-Farbe: --fach-hell/--fach-dunkel kommen aus fachVars() */
 .fach-thema { --akzent: var(--fach-dunkel); }
-:root[data-theme='hell'] .fach-thema { --akzent: var(--fach-hell); }
+html.light .fach-thema { --akzent: var(--fach-hell); }
 :root, .fach-thema {
   --akzent-hell: color-mix(in srgb, var(--akzent) 14%, var(--surface));
   --akzent-mittel: color-mix(in srgb, var(--akzent) 30%, var(--surface));
@@ -91,7 +91,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--font-display);
   font-weight: 700;
 }
-:root[data-theme='hell'] .knopf.haupt { background: linear-gradient(180deg, var(--accent), var(--accent-strong)); }
+html.light .knopf.haupt { background: linear-gradient(180deg, var(--accent), var(--accent-strong)); }
 .knopf.haupt:hover:not(:disabled), .knopf.haupt:focus-visible { box-shadow: var(--glow-accent); }
 .knopf.gefahr { background: transparent; border-color: var(--danger); color: var(--danger); }
 .knopf.gross { min-height: 60px; padding: 0.6rem 1.5rem; font-size: 1.05rem; }
@@ -499,7 +499,7 @@ button { font: inherit; color: inherit; }
 .blatt-loesungen ol { padding-left: 1.6rem; }
 
 @media print {
-  :root, :root[data-theme='dunkel'] {
+  :root {
     color-scheme: light; --bg: #fff; --karte: #fff; --text: #000; --text-leise: #444; --rand: #ccc;
   }
   body { background: #fff !important; color: #000 !important; }
@@ -974,7 +974,7 @@ button { font: inherit; color: inherit; }
 .c-label { font-size: var(--fs-label); line-height: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .c-akzent { color: var(--accent); }
 .c-akzent-text { color: var(--accent-strong); }
-:root[data-theme='hell'] .c-akzent-text { color: var(--accent); }
+html.light .c-akzent-text { color: var(--accent); }
 .c-muted { color: var(--text-muted); }
 .c-klein { font-size: var(--fs-klein); line-height: 16px; }
 .c-label-text { font-size: var(--fs-label); line-height: 18px; color: var(--text-muted); }
@@ -1070,7 +1070,7 @@ button { font: inherit; color: inherit; }
 .c-geschafft { margin-left: auto; font-size: var(--fs-label); font-weight: 600; color: var(--success); }
 .c-serie-zeile { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-top: 4px; }
 .c-serie-zahl { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--accent-strong); }
-:root[data-theme='hell'] .c-serie-zahl { color: var(--accent); }
+html.light .c-serie-zahl { color: var(--accent); }
 .c-woche { display: flex; align-items: flex-end; gap: 6px; height: 46px; margin-top: auto; }
 .c-woche-tag { flex: 1; height: 100%; display: flex; align-items: flex-end; }
 .c-woche-balken { display: block; width: 100%; background: var(--track); }
@@ -1368,10 +1368,9 @@ button { font: inherit; color: inherit; }
 }
 .c-seite.schmal { max-width: 760px; }
 .c-seiten-kopf { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
-.c-seiten-kopf .c-kopf-text { flex: 1; min-width: 0; }
 .c-seiten-titel { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 700; }
 .c-kopf-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
-.c-kopf-knoepfe .knopf { min-height: 46px; }
+.card.hdr.c-seiten-kopf { flex-wrap: nowrap; }
 .c-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .c-karte h2, .c-karte h3 { margin: 0; }
 @media (max-width: 1000px) {
@@ -1497,7 +1496,7 @@ button { font: inherit; color: inherit; }
 .c-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .c-chip { padding: 3px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 13px; line-height: 18px; }
 .c-akzent-rand { border-color: var(--accent) !important; color: var(--accent-strong); }
-:root[data-theme='hell'] .c-akzent-rand { color: var(--accent); }
+html.light .c-akzent-rand { color: var(--accent); }
 .c-noten-wahl { display: flex; gap: 6px; flex-wrap: wrap; }
 .c-note-knopf { width: 48px; padding: 0; font-family: var(--font-display); font-weight: 700; font-size: 18px; }
 .c-note-knopf.an { border-color: var(--accent); color: var(--accent); box-shadow: var(--glow-accent); }
@@ -1746,8 +1745,6 @@ button { font: inherit; color: inherit; }
 .karteikarte-dreh { align-items: center; justify-content: center; }
 .c-fuss-haupt.c-links { margin-left: 0; }
 @media (max-width: 1000px) {
-  .c-seiten-kopf .c-kopf-text { flex: 1 1 calc(100% - 80px); }
-  .c-seiten-kopf .c-kopf-knoepfe { flex: 1 1 100%; margin-left: 0; }
 }
 .abzeichen-neu-icon { color: var(--accent); display: inline-flex; font-size: 0; }
 
