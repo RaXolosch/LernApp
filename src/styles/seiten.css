@@ -209,3 +209,84 @@ html.light .ms-prozent { text-shadow: none; }
   .card.hdr.c-seiten-kopf { flex-wrap: wrap; }
   .card.hdr .acts { flex-wrap: wrap; }
 }
+
+/* ===== Kalender (Vorlage 12) ===== */
+.kal-kopf .acts { gap: 12px; }
+.kal-monat { gap: 6px; }
+.kal-monat-name { font-size: 18px; min-width: 150px; text-align: center; margin: 0; }
+.kal-spalten { --st: minmax(0, 1fr) 330px; align-items: start; }
+.kal-links { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.kal-wochentage, .kal-raster { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.kal-wochentage .cap { text-align: center; }
+.kal-raster { grid-auto-rows: minmax(76px, auto); }
+.k.kal-tag { --h: 5px; --c: 10px; min-height: 76px; }
+.k.kal-tag > .f { --c: 9px; padding: 6px 8px; gap: 3px; align-items: flex-start; justify-content: flex-start; flex-direction: column; text-transform: none; }
+.kal-zahl { font: 700 18px var(--font-display, Oxanium); }
+.k.kal-tag.we > .f { opacity: .6; }
+.k.kal-tag.heute { --rimc: var(--accent); --glow: rgba(242, 140, 40, .4); }
+.k.kal-tag.heute .kal-zahl { color: var(--accent); }
+.k.kal-tag.gewaehlt { --rimc: var(--akzent, var(--accent2)); --glow: color-mix(in srgb, var(--akzent, var(--accent2)) 50%, transparent); }
+.k.kal-tag.gewaehlt .kal-zahl { color: var(--akzent, var(--accent2)); }
+.kal-fach { --c: var(--akzent); font-size: 10px; padding: 1px 5px; letter-spacing: .04em; }
+.kal-gelernt { display: block; width: 16px; height: 3px; background: var(--accent); margin-top: auto; box-shadow: 0 0 6px var(--accent); }
+.kal-legende { gap: 16px; margin: 0; }
+.kal-legende span { display: inline-flex; align-items: center; gap: 6px; }
+.kal-legende .fdot { --c: var(--akzent); }
+.kal-legende .kal-gelernt { margin: 0; }
+.kal-rechts { gap: 14px; min-width: 0; }
+.kal-titel { font-size: 22px; font-weight: 700; margin: 0; color: var(--text); }
+.kal-themen { flex-wrap: wrap; gap: 6px; }
+.kal-themen .tag.more { --c: var(--accent2); }
+.kal-knoepfe { gap: 8px; }
+.kal-knoepfe:empty { display: none; }
+button.li { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 44px; }
+button.li:last-child { border-bottom: 0; }
+.kal-zeile .fdot { --c: var(--akzent); }
+.kal-link { background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 44px; padding: 0; }
+.kal-foto-frage .row { gap: 10px; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .kal-kopf { flex-wrap: wrap; }
+  .kal-kopf .acts { width: 100%; justify-content: space-between; }
+  .kal-raster { grid-auto-rows: minmax(84px, auto); }
+}
+@media (max-width: 560px) {
+  .kal-kopf .acts .lab { display: none; }
+  .kal-raster, .kal-wochentage { gap: 4px; }
+  .kal-fach { font-size: 9px; padding: 1px 3px; }
+}
+
+/* ===== Arbeit eintragen (Vorlage 13) ===== */
+.ae-karte { gap: 16px; }
+.ae-faecher { flex-wrap: wrap; gap: 6px; }
+.ae-faecher .chip { min-height: 44px; font: 600 14px var(--font-sans); }
+.ae-faecher .fdot { --c: var(--akzent); }
+.ae-felder label { display: block; min-width: 0; }
+.ae-felder .lbl { display: block; }
+.lbl { font: 600 13px var(--font-sans); color: var(--muted); margin-bottom: 6px; }
+.kalender-themen { gap: 10px; }
+.kalender-themen .small { margin: 0; }
+.ae-fuss { gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+@media (max-width: 560px) { .ae-felder { grid-template-columns: 1fr; } }
+
+/* ===== Stundenplan (Vorlage 16) – ohne Zeiten, Räume, Lehrkräfte ===== */
+.sp-karte { padding: 14px; }
+.sp-woche { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.sp-tag { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sp-tagname { text-align: center; padding: 4px 0; }
+.card.sp-fach {
+  --bc: color-mix(in srgb, var(--akzent) 55%, transparent);
+  background: color-mix(in srgb, var(--akzent) 12%, var(--surface));
+  padding: 10px 10px !important; min-height: 48px; justify-content: center;
+}
+.sp-fach .ell { font-weight: 600; color: var(--akzent); }
+.sp-tag.heute .card.sp-fach { --bc: var(--accent); filter: drop-shadow(0 0 8px rgba(242, 140, 40, .35)); }
+.fach-hinzu { flex-direction: row; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.fach-hinzu label { flex: 1 1 220px; }
+.fach-hinzu .lbl { display: block; }
+@media (max-width: 560px) { .card.sp-fach { padding: 8px 6px !important; } .sp-fach .ell { font-size: 13px; } }
+
+/* ===== Noten (Kind) ===== */
+.noten-fach { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.noten-fach .fdot { --c: var(--akzent); }
+.noten-titel { font-size: 18px; margin: 2px 0; color: var(--text); }
+.noten-seite .abschnitt h2 { margin: 0; }

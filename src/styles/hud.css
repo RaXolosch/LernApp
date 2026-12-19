@@ -190,6 +190,7 @@ html.light .k.badb { --rimc: var(--danger); --glow: rgba(217, 54, 60, 0.35); }
 html.light .k.tile > .f { color: var(--text); }
 
 /* ---------- Eingaben mit Schnittecken ---------- */
+.inp,
 .eingabe,
 .feld input,
 .feld select,
@@ -202,11 +203,15 @@ html.light .k.tile > .f { color: var(--text); }
   box-shadow: inset 0 0 0 1px var(--bcx);
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
+.inp:focus,
+.inp.foc,
 .eingabe:focus,
 .feld input:focus,
 .feld select:focus,
 .feld textarea:focus,
 .c-eingabe:focus { --bcx: var(--accent); box-shadow: inset 0 0 0 1px var(--bcx), inset 0 0 12px rgba(242, 140, 40, 0.15) !important; outline: none; }
+
+.inp { display: block; width: 100%; min-height: 48px; color: var(--text); font: 500 16px var(--font-sans); padding: 12px 14px; border: 0; }
 
 /* ---------- Kleine Bausteine ---------- */
 .c-marke { border-radius: 0; clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); box-shadow: 0 0 10px var(--accent); }

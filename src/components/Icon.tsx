@@ -68,6 +68,9 @@ const PFADE: Record<string, ReactNode> = {
   play: <path d="M7 4l13 8-13 8z" />,
   pfeil: <path d="M5 12h14M13 6l6 6-6 6" />,
   zurueck: <path d="M15 5l-7 7 7 7" />,
+  weiter: <path d="M9 5l7 7-7 7" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  stift: <path d="M4 20h4L19 9l-4-4L4 16z" />,
   lautsprecher: (
     <>
       <path d="M4 9h4l5-4v14l-5-4H4z" />

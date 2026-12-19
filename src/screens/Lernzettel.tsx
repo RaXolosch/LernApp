@@ -263,7 +263,10 @@ export function Lernzettel({ profil, arbeitId, onModul, onZurueck }: Props) {
           </ul>
         )}
         <div className="knopf-reihe">
-          <label className={'sicherung-datei ' + (fotos.length ? 'c-neben' : 'knopf haupt c-fuss-haupt c-links')}>
+          <label className={'k sicherung-datei ' + (fotos.length ? 'nc' : 'pri')}>
+            <span className="s b" aria-hidden="true" />
+            <span className="s r" aria-hidden="true" />
+            <span className="s f">
             <Icon name="kamera" /> {verkleinert ? 'Einen Moment …' : fotos.length ? 'Weitere Seite' : 'Foto aufnehmen'}
             <input
               ref={kamera}
@@ -274,9 +277,10 @@ export function Lernzettel({ profil, arbeitId, onModul, onZurueck }: Props) {
               disabled={verkleinert}
               onChange={(e) => fotoDazu(e.target.files)}
             />
+            </span>
           </label>
           {fotos.length > 0 && (
-            <Knopf type="button" k="pri" className="c-fuss-haupt c-links" onClick={senden}>
+            <Knopf k="pri" onClick={senden}>
               <Icon name="pfeil" /> {fotos.length === 1 ? 'Foto senden' : `${fotos.length} Fotos senden`}
             </Knopf>
           )}

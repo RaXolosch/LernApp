@@ -72,8 +72,8 @@ export function Noten({ profil, onZurueck }: Props) {
       <article key={a.id} className="c-karte noten-arbeit fach-thema" style={fachVars(a.fach)}>
         <div className="noten-arbeit-kopf">
           <div>
-            <span className="c-label c-akzent">{a.fach}</span>
-            <h3 className="c-modul-titel">{a.titel}</h3>
+            <span className="cap ell noten-fach"><i className="fdot" /> {a.fach}</span>
+            <h3 className="disp noten-titel ell">{a.titel}</h3>
             <p className="c-label-text c-ohne-rand">
               geschrieben am {datumLang(a.datum)}
               {p !== undefined && ` · letzte Probearbeit: ${p}`}
@@ -103,7 +103,7 @@ export function Noten({ profil, onZurueck }: Props) {
   return (
     <main className="seite c-seite schmal noten-seite">
       <SeitenKopf label="Klassenarbeiten" titel="Noten" onZurueck={onZurueck} />
-      <p className="c-text-muted-14 c-ohne-rand">Trag die Note ein, sobald die Arbeit zurück ist – ganz in Ruhe, auch eine Woche später.</p>
+      <p className="small muted">Trag die Note ein, sobald die Arbeit zurück ist – ganz in Ruhe, auch eine Woche später.</p>
 
       {geschrieben.length === 0 && <p className="c-karte c-muted">Noch keine Arbeit geschrieben. Arbeiten trägst du im Kalender ein.</p>}
 
@@ -111,8 +111,8 @@ export function Noten({ profil, onZurueck }: Props) {
         <section className="noten-schnitt" aria-label="Durchschnitt pro Fach">
           {[...proFach.entries()].map(([fach, noten]) => (
             <div key={fach} className="c-karte c-stat-kachel noten-schnitt-fach fach-thema" style={fachVars(fach)}>
-              <span className="c-label c-akzent">{fach}</span>
-              <strong className="c-stat-wert">Ø {schnittText(noten)}</strong>
+              <span className="cap ell noten-fach"><i className="fdot" /> {fach}</span>
+              <strong className="num">Ø {schnittText(noten)}</strong>
               <span className="c-label-text">
                 {noten.length} {noten.length === 1 ? 'Arbeit' : 'Arbeiten'}
               </span>
@@ -123,14 +123,14 @@ export function Noten({ profil, onZurueck }: Props) {
 
       {ohneNote.length > 0 && (
         <section>
-          <h2 className="c-ueberschrift-h2">Note fehlt noch</h2>
+          <div className="abschnitt"><h2 className="cap o">Note fehlt noch</h2></div>
           {ohneNote.map(zeile)}
         </section>
       )}
 
       {mitNote.length > 0 && (
         <section>
-          <h2 className="c-ueberschrift-h2">Eingetragen</h2>
+          <div className="abschnitt"><h2 className="cap">Eingetragen</h2></div>
           {mitNote.map(zeile)}
         </section>
       )}

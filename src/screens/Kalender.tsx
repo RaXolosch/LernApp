@@ -107,59 +107,65 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
 
     return (
       <main className="seite c-seite schmal fach-thema kalender-formular" style={fachVars(formular.fach)}>
-        <header className="c-seiten-kopf">
-          <Knopf type="button" k="iconly sm" onClick={() => setFormular(null)} aria-label="Abbrechen">
-            <Icon name="zurueck" />
+        <header className="card hdr c-seiten-kopf">
+          <Knopf k="sm nc" onClick={() => setFormular(null)}>
+            <Icon name="zurueck" groesse={18} />
+            Zurück
           </Knopf>
-          <div className="c-kopf-text">
-            <span className="c-label c-akzent">Kalender</span>
-            <h1 className="c-seiten-titel">{formular.id ? 'Arbeit ändern' : 'Arbeit eintragen'}</h1>
+          <div className="t">
+            <div className="cap o ell">Kalender</div>
+            <h1 className="ell">{formular.id ? 'Arbeit ändern' : 'Arbeit eintragen'}</h1>
           </div>
         </header>
-        <section className="c-karte c-formular">
-
-        <label className="feld">
-          <span className="feld-label">Fach</span>
-          <select
-            value={formular.fach}
-            onChange={(e) => setFormular({ ...formular, fach: e.target.value, regeln: new Set() })}
-          >
-            {(formular.fach && !faecher.includes(formular.fach) ? [formular.fach, ...faecher] : faecher).map((f) => (
-              <option key={f} value={f}>
-                {f}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="feld">
-          <span className="feld-label">Datum</span>
-          <input type="date" value={formular.datum} onChange={(e) => setFormular({ ...formular, datum: e.target.value })} />
-        </label>
-
-        <label className="feld">
-          <span className="feld-label">Name (freiwillig)</span>
-          <input
-            type="text"
-            value={formular.titel}
-            placeholder={`Klassenarbeit ${formular.fach}`}
-            onChange={(e) => setFormular({ ...formular, titel: e.target.value })}
-          />
-        </label>
-
+        <section className="card ae-karte">
+          <div>
+            <div className="lbl">Fach</div>
+            <div className="row ae-faecher" role="radiogroup" aria-label="Fach">
+              {(formular.fach && !faecher.includes(formular.fach) ? [formular.fach, ...faecher] : faecher).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  role="radio"
+                  aria-checked={formular.fach === f}
+                  className={'chip fach-thema' + (formular.fach === f ? ' on' : '')}
+                  style={fachVars(f)}
+                  onClick={() => f !== formular.fach && setFormular({ ...formular, fach: f, regeln: new Set() })}
+                >
+                  <i className="fdot" />
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="g2 ae-felder">
+            <label>
+              <span className="lbl">Datum</span>
+              <input className="inp" type="date" value={formular.datum} onChange={(e) => setFormular({ ...formular, datum: e.target.value })} />
+            </label>
+            <label>
+              <span className="lbl">Name (freiwillig)</span>
+              <input
+                className="inp"
+                type="text"
+                value={formular.titel}
+                placeholder={`Klassenarbeit ${formular.fach}`}
+                onChange={(e) => setFormular({ ...formular, titel: e.target.value })}
+              />
+            </label>
+          </div>
         </section>
-        <section className="kalender-themen">
-          <h2 className="c-ueberschrift-h2">Was kommt dran?</h2>
+        <section className="col kalender-themen">
+          <div className="abschnitt"><span className="cap">Was kommt dran?</span></div>
           {fachModule.length > 0 ? (
-            <p className="feld-hinweis">Hak die Themen an. Daraus entstehen Spickzettel, Tagesplan und Probearbeit.</p>
+            <p className="small dim">Hak die Themen an. Daraus entstehen Spickzettel, Tagesplan und Probearbeit.</p>
           ) : (
-            <p className="c-karte">Für deine Klasse gibt es hier noch keine Themen – deshalb kann man noch keine Arbeit eintragen. Die Themen kommen bald!</p>
+            <p className="card">Für deine Klasse gibt es hier noch keine Themen – deshalb kann man noch keine Arbeit eintragen. Die Themen kommen bald!</p>
           )}
           {fachModule.map((m) => {
             const alle = m.regeln.map((r) => `${m.id}/${r.id}`);
             const an = alle.filter((s) => formular.regeln.has(s)).length;
             return (
-              <div key={m.id} className="c-karte kalender-modul">
+              <div key={m.id} className="card tight kalender-modul">
                 <label className="haken haken-modul">
                   <input
                     type="checkbox"
@@ -188,8 +194,8 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
         </section>
 
         {formular.id && vorbei && (
-          <section className="c-karte kalender-note">
-            <span className="c-label">Welche Note gab es?</span>
+          <section className="card kalender-note">
+            <div className="cap">Welche Note gab es?</div>
             <div className="noten-wahl">
               {NOTEN.map((n) => (
                 <Knopf
@@ -206,32 +212,34 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
           </section>
         )}
 
-        <div className="c-runde-fuss">
-          <Knopf type="button" onClick={() => setFormular(null)}>
+        <div className="row ae-fuss">
+          <Knopf k="sm" onClick={() => setFormular(null)}>
             Abbrechen
           </Knopf>
-          <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={speichern} disabled={!kannSpeichern}>
-            Speichern
+          <span className="sp" />
+          {!kannSpeichern && <span className="small dim">Wähl mindestens ein Thema aus.</span>}
+          <Knopf k="pri" onClick={speichern} disabled={!kannSpeichern}>
+            <Icon name="haken" /> Speichern
           </Knopf>
         </div>
-        {!kannSpeichern && <p className="feld-hinweis">Wähl mindestens ein Thema aus.</p>}
 
         {formular.id && (
           <section className="zuruecksetzen">
             {!loeschenFragen ? (
-              <Knopf type="button" k="badb" onClick={() => setLoeschenFragen(true)}>
+              <Knopf k="sm nc badb" onClick={() => setLoeschenFragen(true)}>
+                <Icon name="loeschen" />
                 Arbeit löschen
               </Knopf>
             ) : (
-              <div className="c-karte c-hinweis" role="alertdialog" aria-label="Arbeit löschen?">
+              <div className="card badc" role="alertdialog" aria-label="Arbeit löschen?">
                 <p>
                   <strong>Arbeit wirklich löschen?</strong> Was schon geübt wurde, bleibt erhalten.
                 </p>
-                <div className="knopf-reihe">
-                  <Knopf type="button" k="badb" onClick={loeschen}>
+                <div className="row">
+                  <Knopf k="sm badb" onClick={loeschen}>
                     Ja, löschen
                   </Knopf>
-                  <Knopf type="button" onClick={() => setLoeschenFragen(false)} autoFocus>
+                  <Knopf k="sm" onClick={() => setLoeschenFragen(false)} autoFocus>
                     Abbrechen
                   </Knopf>
                 </div>
@@ -275,144 +283,166 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
 
   const noteKnopf = (a: Klassenarbeit) =>
     a.eigen ? (
-      <Knopf k={a.note ? 'nc sm' : 'sel sm'} onClick={() => bearbeiten(a)}>
+      <Knopf k={a.note ? 'nc xs' : 'xs'} onClick={() => bearbeiten(a)}>
         {a.note ? `Note ${a.note} · ändern` : 'Note eintragen'}
       </Knopf>
     ) : (
-      <Knopf k={a.note ? 'nc sm' : 'sel sm'} aria-expanded={noteFuer === a.id} onClick={() => setNoteFuer(noteFuer === a.id ? null : a.id)}>
+      <Knopf k={a.note ? 'nc xs' : 'xs'} aria-expanded={noteFuer === a.id} onClick={() => setNoteFuer(noteFuer === a.id ? null : a.id)}>
         {a.note ? `Note ${a.note} · ändern` : 'Note eintragen'}
       </Knopf>
     );
 
   return (
     <main className="seite c-seite kalender">
-      <header className="card hdr c-seiten-kopf">
+      <header className="card hdr c-seiten-kopf kal-kopf">
         <Knopf k="sm nc" onClick={onZurueck}>
           <Icon name="zurueck" groesse={18} />
           Zurück
         </Knopf>
-        <h1 className="ell">Kalender</h1>
-        <div className="c-monat-wahl">
-          <Knopf type="button" k="iconly sm" onClick={() => blaettern(-1)} aria-label="Voriger Monat">
-            <Icon name="zurueck" />
-          </Knopf>
-          <h2 className="c-monat-name">
-            {MONATE[monat]} {jahr}
-          </h2>
-          <Knopf type="button" k="iconly sm" onClick={() => blaettern(1)} aria-label="Nächster Monat">
-            <Icon name="zurueck" className="c-gespiegelt" />
-          </Knopf>
+        <div className="t">
+          <h1 className="ell">Kalender</h1>
         </div>
         <div className="acts">
-          <Knopf type="button" k="pri" onClick={() => neueArbeit(gewaehlt ?? heute)}>
-            + Arbeit eintragen
+          <div className="row kal-monat">
+            <Knopf k="iconly sm" onClick={() => blaettern(-1)} aria-label="Voriger Monat">
+              <Icon name="zurueck" />
+            </Knopf>
+            <h2 className="disp kal-monat-name">
+              {MONATE[monat]} {jahr}
+            </h2>
+            <Knopf k="iconly sm" onClick={() => blaettern(1)} aria-label="Nächster Monat">
+              <Icon name="weiter" />
+            </Knopf>
+          </div>
+          <Knopf k="pri" onClick={() => neueArbeit(gewaehlt ?? heute)} aria-label="Arbeit eintragen">
+            <Icon name="plus" />
+            <span className="lab">Arbeit eintragen</span>
           </Knopf>
         </div>
       </header>
 
       {fotoFrage && (
-        <section className="c-karte c-hinweis kalender-foto-frage fach-thema" style={fachVars(fotoFrage.fach)} role="status">
-          <Icon name="kamera" className="c-icon-akzent" />
-          <p className="c-ohne-rand">
-            <strong>„{fotoFrage.titel}“ ist eingetragen.</strong> Möchtest du gleich ein Foto von den Lerninhalten machen?
-          </p>
-          <div className="knopf-reihe">
-            <Knopf type="button" onClick={() => onFoto(fotoFrage.id)}>
+        <section className="card hot fach-thema kal-foto-frage" style={fachVars(fotoFrage.fach)} role="status">
+          <div className="row">
+            <Icon name="kamera" />
+            <p className="grow">
+              <strong>„{fotoFrage.titel}“ ist eingetragen.</strong> Möchtest du gleich ein Foto von den Lerninhalten machen?
+            </p>
+          </div>
+          <div className="row">
+            <Knopf k="sm" onClick={() => onFoto(fotoFrage.id)}>
               <Icon name="kamera" /> Ja, Foto machen
             </Knopf>
-            <Knopf type="button" k="nc" onClick={() => setFotoFrage(null)}>
+            <Knopf k="sm nc" onClick={() => setFotoFrage(null)}>
               Nein, danke
             </Knopf>
           </div>
         </section>
       )}
 
-      <div className="c-kalender-spalten">
-        <div className="c-kalender-links">
-          <div className="c-kalender-raster" role="grid">
+      <div className="side kal-spalten">
+        <div className="kal-links">
+          <div className="kal-wochentage" aria-hidden="true">
             {WOCHENTAGE.map((w) => (
-              <span key={w} className="c-label c-wochentag" role="columnheader">
+              <span key={w} className="cap">
                 {w}
               </span>
             ))}
+          </div>
+          <div className="kal-raster" role="grid" aria-label={`${MONATE[monat]} ${jahr}`}>
             {monatsRaster(jahr, monat)
               .flat()
               .map((iso, i) => {
                 if (!iso) return <span key={`leer-${i}`} />;
                 const liste = proTag.get(iso) ?? [];
-                let k = 'c-tag';
+                const wt = (i % 7) + 1;
+                let k = 'tile kal-tag';
+                if (wt >= 6) k += ' we';
+                if (iso === heute) k += ' heute';
                 if (iso === gewaehlt) k += ' gewaehlt';
                 if (iso < heute) k += ' vorbei';
                 const tag = Number(iso.slice(8));
                 const name = `${tag}. ${MONATE[monat]}${liste.length ? ', ' + liste.map((a) => a.titel).join(', ') : ''}${lernTage.has(iso) ? ', geübt' : ''}`;
                 return (
-                  <button key={iso} type="button" className={k} onClick={() => setGewaehlt(iso)} aria-label={name} aria-pressed={iso === gewaehlt}>
-                    <span className={'c-tag-zahl' + (iso === heute ? ' heute' : '')}>{tag}</span>
-                    {liste.map((a) => (
-                      <span key={a.id} className={'c-tag-arbeit fach-thema' + (iso < heute ? ' vorbei' : '')} style={fachVars(a.fach)} aria-hidden="true">
-                        <span className="c-quadrat" />
-                        {a.fach}
+                  <Knopf
+                    key={iso}
+                    k={k}
+                    className={liste[0] ? 'fach-thema' : ''}
+                    style={liste[0] ? fachVars(liste[0].fach) : undefined}
+                    onClick={() => setGewaehlt(iso)}
+                    aria-label={name}
+                    aria-pressed={iso === gewaehlt}
+                  >
+                    <span className="kal-zahl">{tag}</span>
+                    {iso === heute && liste.length === 0 && <span className="small o">heute</span>}
+                    {liste.slice(0, 2).map((a) => (
+                      <span key={a.id} className="tag fach-thema kal-fach" style={fachVars(a.fach)} aria-hidden="true">
+                        {a.fach.slice(0, 3)}
                       </span>
                     ))}
-                    {lernTage.has(iso) && <span className="c-tag-gelernt" aria-hidden="true" />}
-                  </button>
+                    {liste.length > 2 && <span className="small dim">+{liste.length - 2}</span>}
+                    {lernTage.has(iso) && <i className="kal-gelernt" aria-hidden="true" />}
+                  </Knopf>
                 );
               })}
           </div>
-          <p className="c-kalender-legende c-klein c-muted">
-            <span>
-              <span className="c-quadrat" style={{ background: 'var(--fach-deutsch)' }} /> Arbeit (Fachfarbe)
+          <p className="row small dim kal-legende">
+            <span className="fach-thema" style={fachVars('Deutsch')}>
+              <i className="fdot" /> Arbeit (Fachfarbe)
             </span>
             <span>
-              <span className="c-quadrat" style={{ background: 'var(--border-strong)' }} /> geschrieben
-            </span>
-            <span>
-              <span className="c-strich" /> gelernt
+              <i className="kal-gelernt" /> gelernt
             </span>
           </p>
         </div>
 
-        <aside className="c-kalender-rechts">
+        <aside className="col kal-rechts">
           {gewaehlt && tagArbeiten.length === 0 && (
-            <section className="c-karte">
-              <span className="c-label">{datumLang(gewaehlt)}</span>
-              <p className="c-muted c-ohne-rand">Keine Arbeit an diesem Tag.</p>
-              <Knopf type="button" onClick={() => neueArbeit(gewaehlt)}>
-                + Arbeit am {kurz(gewaehlt)} eintragen
+            <section className="card">
+              <div className="cap">{datumLang(gewaehlt)}</div>
+              <p className="muted">Keine Arbeit an diesem Tag.</p>
+              <Knopf k="sm" onClick={() => neueArbeit(gewaehlt)}>
+                <Icon name="plus" /> Arbeit am {kurz(gewaehlt)} eintragen
               </Knopf>
             </section>
           )}
           {tagArbeiten.map((a) => {
             const kommt = a.datum >= heute;
             return (
-              <section key={a.id} className={'c-karte c-tag-karte fach-thema' + (kommt ? ' kommt' : '')} style={fachVars(a.fach)} aria-label={a.titel}>
-                <span className={'c-label' + (kommt ? ' c-akzent' : '')}>
+              <section key={a.id} className={'card fach-thema kal-arbeit' + (kommt ? ' hot' : '')} style={fachVars(a.fach)} aria-label={a.titel}>
+                <div className={'cap ell' + (kommt ? ' o' : '')}>
                   {datumLang(a.datum)} · {wann(a.datum)}
-                </span>
-                <span className="c-ueberschrift">{a.titel}</span>
-                <span className="c-label-text">{a.fach} · Themen</span>
-                <span className="c-chips">
-                  {a.themen.map((t) => (
-                    <span key={t.titel} className="c-chip">
+                </div>
+                <h2 className="disp kal-titel clamp2">{a.titel}</h2>
+                <div className="cap">{a.fach} · Themen</div>
+                <div className="row kal-themen">
+                  {a.themen.slice(0, 4).map((t) => (
+                    <span key={t.titel} className="tag">
                       {t.titel}
                     </span>
                   ))}
-                </span>
-                {a.note && <span className="c-erfolg-zeile">Note {a.note} eingetragen</span>}
+                  {a.themen.length > 4 && <span className="tag more">+{a.themen.length - 4}</span>}
+                </div>
+                {a.note && <div className="small ok">Note {a.note} eingetragen ✓</div>}
                 {kommt && (
-                  <Knopf type="button" k="pri" className="c-voll" onClick={() => onSpickzettel(a.id)}>
-                    Spickzettel
+                  <Knopf k="pri wide" onClick={() => onSpickzettel(a.id)}>
+                    <Icon name="spickzettel" /> Spickzettel
                   </Knopf>
                 )}
-                <div className="c-modul-knoepfe">
+                <div className="g2 kal-knoepfe">
                   {!kommt && (
-                    <Knopf type="button" onClick={() => onSpickzettel(a.id)}>
-                      Spickzettel
+                    <Knopf k="sm" onClick={() => onSpickzettel(a.id)}>
+                      <Icon name="spickzettel" /> Spickzettel
+                    </Knopf>
+                  )}
+                  {kommt && (
+                    <Knopf k="sm" onClick={() => onFoto(a.id)}>
+                      <Icon name="kamera" /> Foto
                     </Knopf>
                   )}
                   {a.eigen && kommt && (
-                    <Knopf type="button" onClick={() => bearbeiten(a)}>
-                      Bearbeiten
+                    <Knopf k="sm" onClick={() => bearbeiten(a)}>
+                      <Icon name="stift" /> Bearbeiten
                     </Knopf>
                   )}
                   {!kommt && noteKnopf(a)}
@@ -423,36 +453,38 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
           })}
 
           {demnaechst.length > 0 && (
-            <section className="c-karte c-liste-karte" aria-label="Demnächst">
-              <span className="c-label">Demnächst</span>
-              {demnaechst.map((a) => (
-                <button key={a.id} type="button" className="c-liste-zeile fach-thema" style={fachVars(a.fach)} onClick={() => zeigeTag(a.datum)}>
-                  <span className="c-quadrat" />
-                  <span className="c-liste-text">
-                    {a.titel}
-                    <span className="c-label-text">
+            <section className="card" aria-label="Demnächst">
+              <div className="cap">Demnächst</div>
+              <div>
+                {demnaechst.map((a) => (
+                  <button key={a.id} type="button" className="li kal-zeile fach-thema" style={fachVars(a.fach)} onClick={() => zeigeTag(a.datum)}>
+                    <i className="fdot" />
+                    <span className="grow ell">{a.titel}</span>
+                    <span className="small dim">
                       {kurz(a.datum)} · {wann(a.datum)}
                     </span>
-                  </span>
-                </button>
-              ))}
+                  </button>
+                ))}
+              </div>
             </section>
           )}
 
           {geschrieben.length > 0 && (
-            <section className="c-karte c-liste-karte" aria-label="Geschrieben">
-              <span className="c-label">Geschrieben</span>
-              {geschrieben.map((a) => (
-                <div key={a.id} className="c-geschrieben">
-                  <div className="c-liste-zeile-statisch">
-                    <button type="button" className="c-link" onClick={() => zeigeTag(a.datum)}>
-                      {a.fach} · {kurz(a.datum)}
-                    </button>
-                    {noteKnopf(a)}
+            <section className="card" aria-label="Geschrieben">
+              <div className="cap">Geschrieben</div>
+              <div>
+                {geschrieben.map((a) => (
+                  <div key={a.id}>
+                    <div className="li">
+                      <button type="button" className="grow ell kal-link" onClick={() => zeigeTag(a.datum)}>
+                        {a.fach} · {kurz(a.datum)}
+                      </button>
+                      {noteKnopf(a)}
+                    </div>
+                    {noteWahl(a)}
                   </div>
-                  {noteWahl(a)}
-                </div>
-              ))}
+                ))}
+              </div>
             </section>
           )}
         </aside>

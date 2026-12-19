@@ -15,6 +15,9 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
   // Reihenfolge beim Öffnen festlegen, damit beim Antippen keine Zeile verrutscht
   const [anfang] = useState(() => [...faecherImPlan(plan), ...STANDARD_FAECHER]);
   const [neuesFach, setNeuesFach] = useState('');
+  // Wochenansicht wie in der Vorlage; ohne eingetragene Fächer gleich zum Bearbeiten
+  const [bearbeiten, setBearbeiten] = useState(() => faecherImPlan(plan).length === 0);
+  const heuteTag = new Date().getDay() - 1; // 0 = Montag … 4 = Freitag
 
   // Erst die Fächer aus dem Plan (beim Öffnen), dann die übrigen Standardfächer, dann selbst hinzugefügte
   const zeilen: string[] = [];
@@ -29,14 +32,51 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
 
   const umschalten = (tag: number, fach: string) => onProfilAendern({ ...profil, stundenplan: fachUmschalten(plan, tag, fach) });
 
+  if (!bearbeiten) {
+    return (
+      <main className="seite c-seite stundenplan-seite">
+        <SeitenKopf label="Schulwoche" titel="Mein Stundenplan" onZurueck={onZurueck}>
+          <Knopf k="sm" onClick={() => setBearbeiten(true)} aria-label="Stundenplan bearbeiten">
+            <Icon name="stift" />
+            <span className="lab">Bearbeiten</span>
+          </Knopf>
+        </SeitenKopf>
+        <section className="card sp-karte" aria-label="Fächer pro Tag">
+          <div className="sp-woche">
+            {SCHULTAGE.map((tagName, tag) => (
+              <div key={tagName} className={'sp-tag' + (tag === heuteTag ? ' heute' : '')} aria-label={tagName}>
+                <span className={'cap sp-tagname' + (tag === heuteTag ? ' o' : '')}>
+                  {SCHULTAGE_KURZ[tag]}
+                  {tag === heuteTag && ' · heute'}
+                </span>
+                {(plan?.[tag] ?? []).map((fach, i) => (
+                  <div key={fach + i} className="card tight sp-fach fach-thema" style={fachVars(fach)}>
+                    <span className="ell">{fach}</span>
+                  </div>
+                ))}
+                {(plan?.[tag] ?? []).length === 0 && <span className="small dim">frei</span>}
+              </div>
+            ))}
+          </div>
+        </section>
+        <p className="small dim">Die Startseite zeigt dir, was du für den nächsten Schultag üben kannst.</p>
+      </main>
+    );
+  }
+
   return (
     <main className="seite c-seite schmal stundenplan-seite">
-      <SeitenKopf label="Schulwoche" titel="Mein Stundenplan" onZurueck={onZurueck} />
-      <p className="c-text-muted-14 c-ohne-rand">
+      <SeitenKopf label="Schulwoche" titel="Stundenplan bearbeiten" onZurueck={onZurueck}>
+        <Knopf k="sm sel" onClick={() => setBearbeiten(false)} disabled={faecherImPlan(plan).length === 0} aria-label="Fertig">
+          <Icon name="haken" />
+          <span className="lab">Fertig</span>
+        </Knopf>
+      </SeitenKopf>
+      <p className="small muted">
         Tipp an, an welchen Tagen du welches Fach hast. Dann zeigt dir die Startseite, was du für den nächsten Schultag üben kannst.
       </p>
 
-      <div className="c-karte c-plan-karte">
+      <div className="card c-plan-karte">
       <table className="stundenplan-tabelle">
         <thead>
           <tr>
@@ -77,7 +117,7 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
       </div>
 
       <form
-        className="c-karte fach-hinzu"
+        className="card fach-hinzu"
         onSubmit={(e) => {
           e.preventDefault();
           const f = neuesFach.trim().slice(0, 30);
@@ -86,10 +126,11 @@ export function StundenplanSeite({ profil, onProfilAendern, onZurueck }: Props) 
         }}
       >
         <label>
-          <span className="feld-label">Fehlt ein Fach?</span>
-          <input className="eingabe" value={neuesFach} onChange={(e) => setNeuesFach(e.target.value)} placeholder="z. B. Darstellendes Spiel" maxLength={30} />
+          <span className="lbl">Fehlt ein Fach?</span>
+          <input className="inp" value={neuesFach} onChange={(e) => setNeuesFach(e.target.value)} placeholder="z. B. Darstellendes Spiel" maxLength={30} />
         </label>
-        <Knopf type="submit" disabled={!neuesFach.trim()}>
+        <Knopf type="submit" k="sm" disabled={!neuesFach.trim()}>
+          <Icon name="plus" />
           Hinzufügen
         </Knopf>
       </form>
