@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Knopf } from '../components/Knopf';
 import { Icon } from '../components/Icon';
 import { Notenzeile } from '../components/Notenzeile';
 import type { RichtigFalschAufgabe } from '../lib/types';
@@ -15,9 +16,9 @@ export function RichtigFalsch({ aufgabe, onAntwort }: Props) {
   };
 
   const klasse = (wert: boolean) => {
-    if (gewaehlt === null) return 'option';
-    if (wert === aufgabe.richtig) return 'option richtig';
-    return wert === gewaehlt ? 'option falsch' : 'option blass';
+    if (gewaehlt === null) return 'nc wide';
+    if (wert === aufgabe.richtig) return 'okb wide';
+    return wert === gewaehlt ? 'badb wide' : 'nc wide blass';
   };
 
   return (
@@ -26,12 +27,12 @@ export function RichtigFalsch({ aufgabe, onAntwort }: Props) {
       {aufgabe.noten && <Notenzeile bild={aufgabe.noten} />}
       <p className="frage">{aufgabe.aussage}</p>
       <div className="optionen zwei">
-        <button type="button" className={klasse(true)} onClick={() => waehlen(true)} disabled={gewaehlt !== null}>
+        <Knopf k={klasse(true)} className="antwort" onClick={() => waehlen(true)} aria-disabled={gewaehlt !== null}>
           <Icon name="haken" /> Richtig
-        </button>
-        <button type="button" className={klasse(false)} onClick={() => waehlen(false)} disabled={gewaehlt !== null}>
+        </Knopf>
+        <Knopf k={klasse(false)} className="antwort" onClick={() => waehlen(false)} aria-disabled={gewaehlt !== null}>
           <Icon name="kreuz" /> Falsch
-        </button>
+        </Knopf>
       </div>
     </div>
   );

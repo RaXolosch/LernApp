@@ -206,13 +206,14 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     const d = new Date(alteAnsicht.zeit);
     return (
       <main className="seite c-seite fach-thema" style={fachVars(fach)}>
-        <header className="c-seiten-kopf">
-          <Knopf type="button" k="iconly sm" onClick={() => setAlteAnsicht(null)} aria-label="Zurück">
-            <Icon name="zurueck" />
+        <header className="card hdr c-seiten-kopf">
+          <Knopf k="sm nc" onClick={() => setAlteAnsicht(null)}>
+            <Icon name="zurueck" groesse={18} />
+            Zurück
           </Knopf>
-          <div className="c-kopf-text">
-            <span className="c-label c-akzent">Probearbeit · {titel}</span>
-            <h1 className="c-seiten-titel">Frühere Probearbeit</h1>
+          <div className="t">
+            <span className="cap o ell">Probearbeit · {titel}</span>
+            <h1 className="ell">Frühere Probearbeit</h1>
           </div>
         </header>
         <ProbeAuswertung
@@ -231,13 +232,14 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     const vorrat = vorratReicht(gruppen);
     return (
       <main className="seite c-seite fach-thema" style={fachVars(fach)}>
-        <header className="c-seiten-kopf">
-          <Knopf type="button" k="iconly sm" onClick={onEnde} aria-label="Zurück">
-            <Icon name="zurueck" />
+        <header className="card hdr c-seiten-kopf">
+          <Knopf k="sm nc" onClick={onEnde}>
+            <Icon name="zurueck" groesse={18} />
+            Zurück
           </Knopf>
-          <div className="c-kopf-text">
-            <span className="c-label c-akzent">Probearbeit · wie in der Schule</span>
-            <h1 className="c-seiten-titel">{titel}</h1>
+          <div className="t">
+            <span className="cap o ell">Probearbeit · wie in der Schule</span>
+            <h1 className="ell">{titel}</h1>
           </div>
         </header>
 
@@ -293,12 +295,12 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     const p = aufgaben[index];
     return (
       <main className="seite c-runde fach-thema" style={fachVars(fach)}>
-        <header className="c-runde-kopf">
-          <div className="c-kopf-text c-probe-name">
-            <span className="c-label c-akzent">Probearbeit · wie in der Schule</span>
-            <h1 className="c-seiten-titel">{titel}</h1>
+        <header className="card hdr rd-kopf">
+          <div className="t c-probe-name">
+            <div className="cap o ell">Probearbeit · wie in der Schule</div>
+            <h1 className="ell">{titel}</h1>
           </div>
-          <span className="c-uhr c-probe-uhr" aria-label={`Bisher ${uhrText(uhr - start.current)}`}>
+          <span className="tag rd-uhr sp" aria-label={`Bisher ${uhrText(uhr - start.current)}`}>
             <Icon name="uhr" groesse={18} className="c-icon-akzent" />
             {uhrText(uhr - start.current)}
           </span>
@@ -358,9 +360,11 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
 
   return (
     <main className="seite c-seite fach-thema" style={fachVars(fach)}>
-      <header className="c-kopf-text">
-        <span className="c-label c-akzent">Probearbeit · {titel}</span>
-        <h1 className="c-seiten-titel">Abgegeben</h1>
+      <header className="card hdr">
+        <div className="t">
+          <div className="cap o ell">Probearbeit · {titel}</div>
+          <h1 className="ell">Abgegeben</h1>
+        </div>
       </header>
       <ProbeAuswertung
         note={auswertung.note}

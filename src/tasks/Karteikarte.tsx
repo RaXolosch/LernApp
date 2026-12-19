@@ -33,22 +33,12 @@ export function Karteikarte({ aufgabe, onAntwort }: Props) {
       )}
       {umgedreht && (
         <div className="optionen zwei">
-          <button
-            type="button"
-            className={'option' + (bewertet === true ? ' richtig' : bewertet === false ? ' blass' : '')}
-            onClick={() => bewerten(true)}
-            disabled={bewertet !== null}
-          >
+          <Knopf k={bewertet === true ? 'okb wide' : bewertet === false ? 'nc wide blass' : 'nc wide'} className="antwort" onClick={() => bewerten(true)} aria-disabled={bewertet !== null}>
             <Icon name="haken" /> Gewusst
-          </button>
-          <button
-            type="button"
-            className={'option' + (bewertet === false ? ' falsch' : bewertet === true ? ' blass' : '')}
-            onClick={() => bewerten(false)}
-            disabled={bewertet !== null}
-          >
+          </Knopf>
+          <Knopf k={bewertet === false ? 'badb wide' : bewertet === true ? 'nc wide blass' : 'nc wide'} className="antwort" onClick={() => bewerten(false)} aria-disabled={bewertet !== null}>
             <Icon name="kreuz" /> Nicht gewusst
-          </button>
+          </Knopf>
         </div>
       )}
     </div>

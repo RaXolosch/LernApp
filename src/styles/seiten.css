@@ -156,3 +156,56 @@ html.light .fach-kachel .pct { text-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   .emb-ring, .st-cd.hot { animation: none; }
 }
+
+/* ==========================================================
+   Modulseite (03-modulseite.html)
+   ========================================================== */
+.ms-kopf .cap { color: var(--akzent); }
+.ms-prozent { font-size: 28px; color: var(--akzent); text-shadow: 0 0 10px var(--akzent); }
+.ms-prozent-text { max-width: 80px; line-height: 1.2; }
+html.light .ms-prozent { text-shadow: none; }
+.ms-knoepfe { gap: 10px; }
+.c-modulseite .c-regel { border-bottom: 1px solid var(--line); }
+.c-modulseite .c-regel:last-child { border-bottom: 0; }
+
+/* ==========================================================
+   Runde (04-runde-aufgabe, 05-runde-falsch, 06-runde-geschafft)
+   ========================================================== */
+.card.hdr.rd-kopf, .card.hdr.rd-ergebnis-kopf { flex-wrap: nowrap; }
+.rd-name { flex: 0 1 260px !important; }
+.rd-kopf h1 { font-size: 20px; }
+.rd-fach { color: var(--akzent); }
+.rd-fortschritt { display: flex; flex-direction: column; gap: 6px; min-width: 140px; }
+.rd-segs { gap: 4px; }
+.rd-segs i.gut { --c: var(--ok); }
+.rd-segs i.halb { --c: var(--warning); }
+.rd-segs i.schlecht { --c: var(--bad); }
+.rd-segs i.aktuell { background: transparent; box-shadow: inset 0 0 0 1px var(--accent); }
+.rd-zaehler { gap: 8px; }
+.rd-uhr { --c: var(--accent); font-size: 15px; padding: 6px 10px; }
+.c-geschafft-karte .rd-segs i { height: 8px; }
+@media (max-width: 900px) {
+  .card.hdr.rd-kopf { flex-wrap: wrap; }
+  .rd-name { flex: 1 1 200px !important; }
+  .rd-fortschritt { order: 5; flex: 1 1 100%; }
+}
+/* Antwort-Knöpfe in Aufgaben (A/B/C/D wie in 04-runde-aufgabe) */
+.optionen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.k.antwort > .f { justify-content: flex-start; text-align: left; text-transform: none; letter-spacing: 0; font: 600 17px/1.3 var(--font-sans); padding: 12px 18px; min-height: 60px; gap: 12px; }
+.optionen.zwei .k.antwort > .f { justify-content: center; }
+.antwort-marke { --c: var(--line2); flex: none; color: var(--muted); }
+.k.okb .antwort-marke, .k.badb .antwort-marke { color: var(--c); }
+.k.okb .antwort-marke { --c: var(--ok); }
+.k.badb .antwort-marke { --c: var(--bad); }
+.antwort-text { min-width: 0; }
+.k.antwort[aria-disabled='true'] { cursor: default; }
+.k.antwort.blass { opacity: 0.55; }
+@media (max-width: 560px) { .optionen { grid-template-columns: minmax(0, 1fr); } }
+
+/* Seitenköpfe: Label als eigene Zeile, hochkant umbrechen */
+.hdr .t > .cap { display: block; }
+.hdr .t > .c-label-text { display: block; margin-top: 2px; }
+@media (max-width: 900px) {
+  .card.hdr.c-seiten-kopf { flex-wrap: wrap; }
+  .card.hdr .acts { flex-wrap: wrap; }
+}

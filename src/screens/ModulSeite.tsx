@@ -1,6 +1,5 @@
-// Modulseite im Design C (Vorlage docs/design/vorlagen/07-modulseite).
+// Modulseite (Vorlage docs/design/seiten/03-modulseite.html).
 import { useEffect, useState } from 'react';
-import { Icon } from '../components/Icon';
 import { anzahlAusgeblendet, sichtbar } from '../lib/ausgeblendet';
 import { alleArbeiten } from '../lib/content';
 import { blendeEin, kartenFuerModul, letzteProbe, type ProbeErgebnis, type Profil } from '../lib/db';
@@ -11,6 +10,7 @@ import { RUNDEN_LAENGE } from '../lib/lernkartei';
 import { tagIso } from '../lib/lernzeit';
 import type { Modul } from '../lib/types';
 import { Knopf } from '../components/Knopf';
+import { SeitenKopf } from '../components/SeitenKopf';
 
 type Props = {
   modul: Modul;
@@ -35,7 +35,7 @@ function standFarbe(wert: number | null): string {
   return 'var(--danger)';
 }
 
-const KARTEI_FARBEN = ['var(--danger)', 'var(--warning)', 'var(--accent)', 'var(--fach-deutsch)', 'var(--success)'];
+const KARTEI_FARBEN = ['var(--danger)', 'var(--warning)', 'var(--accent)', 'var(--info)', 'var(--success)'];
 
 export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBlatt, onProbe, onMerkzettel, onZurueck }: Props) {
   const [status, setStatus] = useState<ModulStatus | null>(null);
@@ -81,25 +81,19 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
 
   return (
     <main className="seite fach-thema c-modulseite" style={fachVars(modul.fach)}>
-      <header className="c-modul-kopf">
-        <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück">
-          <Icon name="zurueck" />
-        </Knopf>
-        <div className="c-kopf-text">
-          <span className="c-label c-fach-label">
-            {modul.fach}
-            {modul.eigen && ' · Eigenes Modul'}
-            {arbeitTage !== null && ` · Arbeit ${arbeitTage === 0 ? 'heute' : arbeitTage === 1 ? 'morgen' : `in ${arbeitTage} Tagen`}`}
-          </span>
-          <h1 className="c-modul-titel-gross">{modul.titel}</h1>
-        </div>
+      <SeitenKopf
+        label={`${modul.fach}${modul.eigen ? ' · Eigenes Modul' : ''}${arbeitTage !== null ? ` · Arbeit ${arbeitTage === 0 ? 'heute' : arbeitTage === 1 ? 'morgen' : `in ${arbeitTage} Tagen`}` : ''}`}
+        titel={modul.titel}
+        onZurueck={onZurueck}
+        className="ms-kopf"
+      >
         {status && (
-          <div className="c-modul-stand-gross">
-            <span className="c-modul-prozent">{status.lernstand === null ? '–' : `${Math.round(status.lernstand * 100)} %`}</span>
-            <span className="c-label-text">{status.lernstand === null ? 'noch nicht geübt' : 'Lernstand'}</span>
-          </div>
+          <>
+            <span className="disp ms-prozent">{status.lernstand === null ? '–' : `${Math.round(status.lernstand * 100)} %`}</span>
+            <span className="small muted lab ms-prozent-text">{status.lernstand === null ? 'noch nicht geübt' : 'sicher beherrscht'}</span>
+          </>
         )}
-      </header>
+      </SeitenKopf>
 
       <div className="c-modul-spalten">
         <section className="c-karte c-regeln" aria-label="Regeln">
@@ -124,7 +118,7 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
                   {wert === null ? '–' : `${Math.round(wert * 100)} %`}
                 </span>
                 {ueben ? (
-                  <Knopf type="button" className="c-regel-ueben" onClick={() => onRegel(r.id)} aria-label={`Nur ${r.titel} üben`}>
+                  <Knopf k="sm" className="c-regel-ueben" onClick={() => onRegel(r.id)} aria-label={`Nur ${r.titel} üben`}>
                     Üben
                   </Knopf>
                 ) : (
@@ -150,7 +144,7 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
             <span className="c-label c-akzent">Empfohlen</span>
             <span className="c-ueberschrift">Runde: {RUNDEN_LAENGE} Aufgaben</span>
             {empfehlung && <span className="c-text-muted-14">{empfehlung}</span>}
-            <Knopf type="button" k="pri" className="c-voll" onClick={onRunde}>
+            <Knopf k="pri wide" className="c-voll" onClick={onRunde}>
               Runde starten
             </Knopf>
           </section>
@@ -173,20 +167,20 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
             </div>
           </section>
 
-          <div className="c-modul-knoepfe">
-            <Knopf type="button" onClick={onMerkzettel}>
+          <div className="g2 ms-knoepfe">
+            <Knopf k="sm nc" onClick={onMerkzettel}>
               Merkzettel
             </Knopf>
-            <Knopf type="button" onClick={onProbe}>
+            <Knopf k="sm nc" onClick={onProbe}>
               Probearbeit
             </Knopf>
             {status && status.fehler > 0 && (
               <>
-                <Knopf type="button" onClick={onBlatt}>
+                <Knopf k="sm nc" onClick={onBlatt}>
                   Übungsblatt
                 </Knopf>
-                <Knopf type="button" onClick={onFehlerheft}>
-                  Fehlerheft <span className="c-marke">{status.fehler}</span>
+                <Knopf k="sm nc" onClick={onFehlerheft} marke={status.fehler}>
+                  Fehlerheft
                 </Knopf>
               </>
             )}

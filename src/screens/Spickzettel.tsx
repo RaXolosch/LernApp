@@ -38,22 +38,23 @@ export function Spickzettel({ arbeit, profil, onProbe, onTagesplan, onThema, onZ
 
   return (
     <main className="seite c-seite fach-thema" style={fachVars(arbeit.fach)}>
-      <header className="c-seiten-kopf">
-        <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück">
-          <Icon name="zurueck" />
+      <header className="card hdr c-seiten-kopf">
+        <Knopf k="sm nc" onClick={onZurueck}>
+          <Icon name="zurueck" groesse={18} />
+          Zurück
         </Knopf>
-        <div className="c-kopf-text">
-          <span className="c-label c-akzent">
+        <div className="t">
+          <span className="cap o ell">
             Spickzettel · {arbeit.fach} · {datum}
           </span>
-          <h1 className="c-seiten-titel">{arbeit.titel}</h1>
+          <h1 className="ell">{arbeit.titel}</h1>
           <span className="c-label-text">
             Die Arbeit ist {wannText(arbeit, jetzt)}
             {geuebt > 0 && ` · dafür schon ${dauerText(geuebt)} geübt`}
             {probe && ` · letzte Probearbeit: Note ${probe.note} (${probe.richtig} von ${probe.gesamt} richtig)`}
           </span>
         </div>
-        <div className="c-kopf-knoepfe">
+        <div className="acts">
           <Knopf type="button" onClick={onProbe}>
             {probe ? 'Probearbeit noch mal' : 'Probearbeit'}
           </Knopf>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Knopf } from '../components/Knopf';
 import { Notenzeile } from '../components/Notenzeile';
 import type { AuswahlAufgabe } from '../lib/types';
 import { mischen } from '../lib/zufall';
@@ -21,18 +22,19 @@ export function Auswahl({ aufgabe, onAntwort }: Props) {
       {aufgabe.noten && <Notenzeile bild={aufgabe.noten} />}
       <p className="frage">{aufgabe.frage}</p>
       <div className="optionen">
-        {reihe.map((i) => {
+        {reihe.map((i, n) => {
           const opt = aufgabe.optionen[i];
-          let klasse = 'option';
+          let k = 'nc wide';
           if (gewaehlt !== null) {
-            if (i === aufgabe.richtig) klasse += ' richtig';
-            else if (i === gewaehlt) klasse += ' falsch';
-            else klasse += ' blass';
+            if (i === aufgabe.richtig) k = 'okb wide';
+            else if (i === gewaehlt) k = 'badb wide';
+            else k += ' blass';
           }
           return (
-            <button key={i} type="button" className={klasse} onClick={() => waehlen(i)} disabled={gewaehlt !== null}>
-              {opt}
-            </button>
+            <Knopf key={i} k={k} className="antwort" onClick={() => waehlen(i)} aria-disabled={gewaehlt !== null}>
+              <span className="tag antwort-marke">{'ABCD'[n]}</span>
+              <span className="antwort-text">{opt}</span>
+            </Knopf>
           );
         })}
       </div>

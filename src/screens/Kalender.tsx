@@ -286,11 +286,12 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
 
   return (
     <main className="seite c-seite kalender">
-      <header className="c-seiten-kopf">
-        <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück">
-          <Icon name="zurueck" />
+      <header className="card hdr c-seiten-kopf">
+        <Knopf k="sm nc" onClick={onZurueck}>
+          <Icon name="zurueck" groesse={18} />
+          Zurück
         </Knopf>
-        <h1 className="c-seiten-titel">Kalender</h1>
+        <h1 className="ell">Kalender</h1>
         <div className="c-monat-wahl">
           <Knopf type="button" k="iconly sm" onClick={() => blaettern(-1)} aria-label="Voriger Monat">
             <Icon name="zurueck" />
@@ -302,7 +303,7 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
             <Icon name="zurueck" className="c-gespiegelt" />
           </Knopf>
         </div>
-        <div className="c-kopf-knoepfe">
+        <div className="acts">
           <Knopf type="button" k="pri" onClick={() => neueArbeit(gewaehlt ?? heute)}>
             + Arbeit eintragen
           </Knopf>

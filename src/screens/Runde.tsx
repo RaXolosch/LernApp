@@ -284,9 +284,9 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     return i === index && !fertig ? 'aktuell' : '';
   };
   const segmente = (
-    <span className="c-runde-segmente" aria-hidden="true">
+    <span className="segs rd-segs" aria-hidden="true">
       {aufgaben.map((_, i) => (
-        <span key={i} className={segmentKlasse(i)} />
+        <i key={i} className={segmentKlasse(i) + (segmentKlasse(i) && segmentKlasse(i) !== 'aktuell' ? ' on' : '')} />
       ))}
     </span>
   );
@@ -315,11 +315,13 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     return (
       <main className="seite fach-thema c-runde c-ergebnis" style={fachVars(fach)}>
         {prozent === 100 && <Konfetti />}
-        <header className="c-kopf-text">
-          <span className="c-label c-fach-label">
-            {fach} · {titel}
-          </span>
-          <h1 className="c-runde-titel">Runde beendet</h1>
+        <header className="card hdr rd-ergebnis-kopf">
+          <div className="t">
+            <div className="cap ell rd-fach">
+              {fach} · {titel}
+            </div>
+            <h1>Runde beendet</h1>
+          </div>
         </header>
 
         <div className="c-ergebnis-oben">
@@ -447,27 +449,30 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
 
   return (
     <main className="seite fach-thema c-runde" style={fachVars(fach)}>
-      <header className="c-runde-kopf">
-        <Knopf type="button" k="iconly sm" onClick={onEnde} aria-label="Runde beenden">
-          <Icon name="zurueck" />
+      <header className="card hdr rd-kopf">
+        <Knopf k="sm nc" onClick={onEnde} aria-label="Runde beenden und zurück">
+          <Icon name="zurueck" groesse={18} />
+          Zurück
         </Knopf>
-        <div className="c-kopf-text c-runde-name">
-          <span className="c-label c-fach-label">{fach}</span>
-          <span className="c-runde-titel">{titel}</span>
+        <div className="t rd-name">
+          <div className="cap ell rd-fach">{fach}</div>
+          <h1 className="ell">{titel}</h1>
         </div>
-        <div className="c-fortschritt" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
+        <div className="grow rd-fortschritt" aria-label={`Aufgabe ${index + 1} von ${aufgaben.length}`}>
           {segmente}
-          <span className="c-zeile-zwischen c-klein c-muted">
+          <span className="row small dim rd-zaehler">
             <span>
               Aufgabe {index + 1} von {aufgaben.length}
             </span>
-            {ergebnisse.length > 0 && <span>{zaehlerText}</span>}
+            {ergebnisse.length > 0 && <span className="sp">{zaehlerText}</span>}
           </span>
         </div>
-        <span className="c-uhr" title="Heute gelernt (nur aktive Zeit)" aria-label={`Heute gelernt: ${uhrText(lernzeit.heuteMs)}`}>
-          <Icon name="uhr" groesse={18} className="c-icon-akzent" />
-          {uhrText(lernzeit.heuteMs)}
-        </span>
+        <div className="acts">
+          <span className="tag rd-uhr" title="Heute gelernt (nur aktive Zeit)" aria-label={`Heute gelernt: ${uhrText(lernzeit.heuteMs)}`}>
+            <Icon name="uhr" groesse={16} />
+            {uhrText(lernzeit.heuteMs)}
+          </span>
+        </div>
       </header>
 
       <div className="c-runde-mitte">
@@ -498,7 +503,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
               </section>
             )}
             {tipp < hinweise.length && (
-              <Knopf type="button" className="c-voll" disabled={tippIn > 0} onClick={() => naechsteStufe((tipp + 1) as TippStufe)}>
+              <Knopf k="sm wide" className="c-voll" disabled={tippIn > 0} onClick={() => naechsteStufe((tipp + 1) as TippStufe)}>
                 <Icon name="tipp" className="c-icon-akzent" />
                 {tipp === 0 ? 'Tipp' : 'Noch einen Tipp'}
                 {tippIn > 0 && <span className="c-muted"> in {tippIn} s</span>}
@@ -507,7 +512,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
             {aufgabe.typ !== 'karteikarte' && tipp > 0 && tipp >= hinweise.length && (
               <Knopf
                 type="button"
-                k="nc" className="c-voll"
+                k="sm wide nc" className="c-voll"
                 disabled={tippIn > 0}
                 onClick={() => {
                   setTipp(3);
@@ -582,17 +587,17 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
       <footer className="c-runde-fuss">
         <span className="c-fuss-links">
           {ergebnis === null && (
-            <Knopf type="button" k="nc" onClick={ueberspringen}>
+            <Knopf k="sm nc" onClick={ueberspringen}>
               Hatten wir noch nicht
             </Knopf>
           )}
           {ergebnis === false && regel?.anders && !anders && (
-            <Knopf type="button" onClick={() => setAnders(true)}>
+            <Knopf k="sm nc" onClick={() => setAnders(true)}>
               Erklär's mir anders
             </Knopf>
           )}
           {ergebnis === false && (
-            <Knopf type="button" k="nc" onClick={() => onMerkzettel(aktuell.modul.id)}>
+            <Knopf k="sm nc" onClick={() => onMerkzettel(aktuell.modul.id)}>
               Merkzettel
             </Knopf>
           )}
@@ -600,6 +605,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         {ergebnis !== null && (
           <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={weiter} autoFocus>
             {index + 1 >= aufgaben.length ? 'Ergebnis' : 'Weiter'}
+            <Icon name="pfeil" groesse={18} />
           </Knopf>
         )}
       </footer>

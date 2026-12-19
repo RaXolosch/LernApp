@@ -90,13 +90,14 @@ export function Statistik({ profil, onZurueck }: Props) {
 
   return (
     <main className="seite c-seite statistik">
-      <header className="c-seiten-kopf">
-        <Knopf type="button" k="iconly sm" onClick={onZurueck} aria-label="Zurück">
-          <Icon name="zurueck" />
+      <header className="card hdr c-seiten-kopf">
+        <Knopf k="sm nc" onClick={onZurueck}>
+          <Icon name="zurueck" groesse={18} />
+          Zurück
         </Knopf>
-        <div className="c-kopf-text">
-          <span className="c-label">Diese Woche</span>
-          <h1 className="c-seiten-titel">Statistik</h1>
+        <div className="t">
+          <span className="cap ell">Diese Woche</span>
+          <h1 className="ell">Statistik</h1>
         </div>
       </header>
 
