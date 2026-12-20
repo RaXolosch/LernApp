@@ -1,6 +1,7 @@
 // Modul-Lader: findet automatisch jede JSON-Datei unter src/content/
 // und jede Klassenarbeit unter material/klassenarbeiten/.
 import { pruefeAlle, pruefeKlassenarbeiten } from './validate';
+import type { Buch } from './buecher';
 import type { Klassenarbeit, Modul } from './types';
 import { moduleFuerKlasse } from './profil';
 
@@ -12,6 +13,14 @@ const ergebnis = pruefeAlle(
 
 if (ergebnis.fehler.length > 0) {
   console.warn('Fehlerhafte Module wurden übersprungen:\n' + ergebnis.fehler.join('\n'));
+}
+
+// Schulbücher: nur Inhaltsverzeichnisse (Kapitel, Themen, Seiten) für die Zuordnung „Wochenplan-Seiten → Thema“
+const buchDateien = import.meta.glob('../buecher/*.json', { eager: true, import: 'default' });
+export const buecher = Object.values(buchDateien).flat() as Buch[];
+/** Bücher für eine Klasse */
+export function buecherFuer(klasse: number | undefined): Buch[] {
+  return buecher.filter((b) => b.klasse === klasse);
 }
 
 const arbeitDateien = import.meta.glob('../../material/klassenarbeiten/*.json', { eager: true, import: 'default' });

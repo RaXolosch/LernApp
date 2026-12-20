@@ -392,3 +392,13 @@ html.gs .aufgabe-rahmen { zoom: 1.15; }
 .wc-sterne { display: inline-flex; gap: 4px; color: var(--track); }
 .wc-sterne .an { color: var(--gold); fill: currentColor; }
 .wc-sterne-klein { color: var(--gold); letter-spacing: -1px; font-size: 14px; }
+
+/* Grundschule: Wochenplan der Schule (Startseite und Eltern-Bereich) */
+.st-woche { margin-top: 16px; }
+.st-woche-liste, .wp-liste { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.st-woche-zeile { align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.st-woche-zeile:first-child { border-top: 0; }
+.st-woche-zeile .grow { display: flex; flex-direction: column; min-width: 0; }
+.st-woche-titel { font-weight: 600; }
+.wp-karte .inp { width: 100%; margin: 8px 0; }
+.wp-vorschau { display: grid; gap: 6px; margin-bottom: 8px; }

@@ -5,7 +5,8 @@ import { Icon, type IconName } from '../components/Icon';
 import { TageszielKarte } from '../components/Belohnung';
 import { FachKachel, ModulListe, kartenText, mittel } from '../components/FachKachel';
 import { NamensEmblem } from '../components/NamensEmblem';
-import { alleArbeiten, findeModul, modulFehler, nachFach } from '../lib/content';
+import { alleArbeiten, buecherFuer, findeModul, modulFehler, nachFach } from '../lib/content';
+import { leseSeiten, themenFuerSeiten, wochenplanAktiv } from '../lib/buecher';
 import { letzteSicherung, type Profil } from '../lib/db';
 import { fachSchluessel, fachVars } from '../lib/faecher';
 import { istVorbei, noteFehlt, spickzettelSichtbar, tageBis } from '../lib/klassenarbeit';
@@ -352,6 +353,8 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
         {belohnung && <TageszielKarte b={belohnung} heute={heute} onAbzeichen={onAbzeichen} />}
       </div>
 
+      {wochenplanAktiv(profil.wochenplan?.datum, heute) && <DieseWoche text={profil.wochenplan!.text} klasse={profil.klasse} onModul={onModul} />}
+
       <section className="st-faecher" aria-label="Fächer">
         <div className="row st-faecher-kopf">
           <h2>Fächer</h2>
@@ -433,5 +436,35 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
         </details>
       )}
     </main>
+  );
+}
+
+/** Grundschule: Themen aus dem Wochenplan der Schule, mit einem Knopf zum passenden Übungsmodul. */
+function DieseWoche({ text, klasse, onModul }: { text: string; klasse?: number; onModul: (modulId: string) => void }) {
+  const treffer = themenFuerSeiten(buecherFuer(klasse), leseSeiten(text));
+  if (treffer.length === 0) return null;
+  return (
+    <section className="card st-woche" aria-label="Diese Woche in der Schule">
+      <div className="cap">Diese Woche in der Schule</div>
+      <ul className="st-woche-liste">
+        {treffer.map(({ buch, thema }) => {
+          const modul = thema.module.map((id) => findeModul(id)).find((m) => !!m);
+          return (
+            <li key={buch.id + thema.titel} className="row st-woche-zeile fach-thema" style={fachVars(buch.fach)}>
+              <span className="grow">
+                <span className="small dim">{buch.fach}</span>
+                <span className="st-woche-titel">{thema.titel}</span>
+              </span>
+              {modul && (
+                <Knopf k="sm" onClick={() => onModul(modul.id)}>
+                  Üben
+                  <Icon name="pfeil" groesse={16} />
+                </Knopf>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

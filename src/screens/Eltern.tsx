@@ -35,7 +35,9 @@ import { letzteTage, prozent, quoteProFach, schwierigeRegeln } from '../lib/elte
 import { fachVars } from '../lib/faecher';
 import { FOKUS_AUSWAHL, fokusMinuten, setzeFokusMinuten } from '../lib/fokus';
 import { setzeTippWarten, TIPP_WARTEN_AUSWAHL, tippWarten } from '../lib/tipps';
-import { datumLang } from '../lib/kalender';
+import { datumLang, heuteIso } from '../lib/kalender';
+import { buecherFuer } from '../lib/content';
+import { leseSeiten, themenFuerSeiten, unbekannteKuerzel, wochenplanAktiv } from '../lib/buecher';
 import { dauerText, tagIso, zeitFuerModule, type LernEintrag } from '../lib/lernzeit';
 import { serieBis, tagesziel, zeitProTag, zielTage } from '../lib/belohnung';
 import { abendSerie, letzteSchulabende } from '../lib/abendcheck';
@@ -43,7 +45,7 @@ import { istSchulfrei } from '../lib/ferien';
 import { setzeTon, tonAn } from '../lib/freischalten';
 import { gesamtSchnitt, notenProFach, schnittText } from '../lib/notenschnitt';
 import { ProfilFormular } from '../components/ProfilFormular';
-import { schuljahr } from '../lib/profil';
+import { istGrundschule, schuljahr } from '../lib/profil';
 import type { Klassenarbeit } from '../lib/types';
 import { Knopf } from '../components/Knopf';
 
@@ -362,6 +364,17 @@ function ElternInhalt({
       ) : reiter === 'Übersicht' ? (
         <>
           <Uebersicht p={p} d={d} tagGewaehlt={tagGewaehlt} onTag={setTagGewaehlt} onReiter={setReiter} />
+          {istGrundschule(p) && (
+            <WochenplanEingabe
+              key={p.id}
+              p={p}
+              onGespeichert={(x) => {
+                if (x.id === startProfil.id) onProfilAendern?.(x);
+                setP(x);
+                neu();
+              }}
+            />
+          )}
           <section className="card el-einstellungen">
             <div className="cap">Einstellungen</div>
             <FokusEinstellung />
@@ -569,7 +582,88 @@ function AbendUebersicht({ p, abende, erster, heute }: { p: Profil; abende: Set<
 
 function probeTitel(ziel: string): string {
   const [art, id] = ziel.split(':');
-  return art === 'modul' ? (findeModul(id)?.titel ?? id) : 'Klassenarbeit';
+  return art === 'modul' ? (findeModul(id)?.titel ?? id) : art === 'woche' ? 'Wochen-Check' : 'Klassenarbeit';
+}
+
+/** Grundschule: Seiten aus dem Wochenplan eintragen – die App ordnet sie den Themen im Buch zu. */
+function WochenplanEingabe({ p, onGespeichert }: { p: Profil; onGespeichert: (p: Profil) => void }) {
+  const [text, setText] = useState(p.wochenplan?.text ?? '');
+  const buecher = buecherFuer(p.klasse);
+  const angaben = leseSeiten(text);
+  const treffer = themenFuerSeiten(buecher, angaben);
+  const unbekannt = unbekannteKuerzel(buecher, angaben);
+  const heute = heuteIso(Date.now());
+  const aktiv = wochenplanAktiv(p.wochenplan?.datum, heute);
+  const kuerzel = buecher.flatMap((b) => Object.entries(b.kuerzel).map(([k, name]) => `${k} = ${name} ${b.fach}`));
+  const speichern = async (wochenplan?: Profil['wochenplan']) => {
+    const neu = { ...p, wochenplan };
+    await aendereProfil(neu);
+    onGespeichert(neu);
+  };
+
+  return (
+    <section className="card wp-karte" aria-label="Wochenplan der Schule">
+      <div className="cap">Wochenplan der Schule</div>
+      <p className="small muted">
+        Tragen Sie die Seiten aus dem Wochenplan ein. {p.name} sieht dann eine Woche lang auf der Startseite, welche Themen dran sind, und kann sie gleich üben.
+      </p>
+      {buecher.length === 0 ? (
+        <p className="small dim">Für Klasse {p.klasse} sind noch keine Schulbücher hinterlegt.</p>
+      ) : (
+        <>
+          <p className="small dim">Kürzel: {kuerzel.join(' · ')}</p>
+          <input
+            className="inp"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="z. B. MB S. 56–59, AH 33, F&F S. 52"
+            autoComplete="off"
+            autoCorrect="off"
+            aria-label="Seiten aus dem Wochenplan"
+          />
+          {text.trim() && (
+            <div className="wp-vorschau">
+              {treffer.length === 0 ? (
+                <span className="small dim">Noch kein Thema erkannt – Kürzel und Seitenzahl angeben, z. B. „MB 56“.</span>
+              ) : (
+                <ul className="wp-liste">
+                  {treffer.map(({ buch, thema }) => (
+                    <li key={buch.id + thema.titel}>
+                      <span className="small dim">{buch.fach} · </span>
+                      {thema.titel}
+                      {thema.module.length === 0 && <span className="small dim"> (noch kein Übungsmodul)</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {unbekannt.length > 0 && <span className="small dim">Unbekanntes Kürzel: {unbekannt.join(', ')}</span>}
+            </div>
+          )}
+          <div className="row el-knoepfe">
+            <Knopf k="sm" disabled={!text.trim() || treffer.length === 0} onClick={() => void speichern({ text: text.trim(), datum: heute })}>
+              <Icon name="speichern" /> Speichern
+            </Knopf>
+            {p.wochenplan && (
+              <Knopf
+                k="sm nc"
+                onClick={() => {
+                  setText('');
+                  void speichern(undefined);
+                }}
+              >
+                Entfernen
+              </Knopf>
+            )}
+            {p.wochenplan && (
+              <span className="small dim">
+                Eingetragen am {datumLang(p.wochenplan.datum)} · {aktiv ? 'wird angezeigt' : 'abgelaufen'}
+              </span>
+            )}
+          </div>
+        </>
+      )}
+    </section>
+  );
 }
 
 function FokusEinstellung() {

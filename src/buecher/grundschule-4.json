@@ -1,0 +1,1384 @@
+[
+  {
+    "id": "denken-und-rechnen-4",
+    "fach": "Mathe",
+    "klasse": 4,
+    "titel": "Denken und Rechnen 4",
+    "kuerzel": {
+      "MB": "Schulbuch",
+      "AH": "Arbeitsheft"
+    },
+    "themen": [
+      {
+        "kapitel": "Wiederholung",
+        "titel": "Sachrechnen – Ferien",
+        "seiten": {
+          "MB": [
+            4,
+            5
+          ],
+          "AH": [
+            1,
+            1
+          ]
+        },
+        "module": [
+          "mathe-sachaufgaben-4"
+        ]
+      },
+      {
+        "kapitel": "Wiederholung",
+        "titel": "Addieren",
+        "seiten": {
+          "MB": [
+            6,
+            7
+          ],
+          "AH": [
+            2,
+            2
+          ]
+        },
+        "module": [
+          "mathe-kopfrechnen-4"
+        ]
+      },
+      {
+        "kapitel": "Wiederholung",
+        "titel": "Subtrahieren",
+        "seiten": {
+          "MB": [
+            8,
+            9
+          ],
+          "AH": [
+            3,
+            3
+          ]
+        },
+        "module": [
+          "mathe-kopfrechnen-4"
+        ]
+      },
+      {
+        "kapitel": "Wiederholung",
+        "titel": "Multiplizieren, Dividieren",
+        "seiten": {
+          "MB": [
+            10,
+            11
+          ],
+          "AH": [
+            4,
+            4
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Wiederholung",
+        "titel": "Halbschriftlich multiplizieren und dividieren",
+        "seiten": {
+          "MB": [
+            12,
+            12
+          ],
+          "AH": [
+            5,
+            5
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Wiederholung",
+        "titel": "Punktrechnung vor Strichrechnung, Rechnen mit Klammern",
+        "seiten": {
+          "MB": [
+            13,
+            14
+          ],
+          "AH": [
+            6,
+            7
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Wiederholung",
+        "titel": "Sachrechnen – Preistabellen",
+        "seiten": {
+          "MB": [
+            15,
+            15
+          ],
+          "AH": [
+            8,
+            8
+          ]
+        },
+        "module": [
+          "mathe-sachaufgaben-4"
+        ]
+      },
+      {
+        "kapitel": "Zahlenraum bis 1 Million",
+        "titel": "Zahldarstellung, Stellenwerttafel",
+        "seiten": {
+          "MB": [
+            16,
+            18
+          ],
+          "AH": [
+            9,
+            10
+          ]
+        },
+        "module": [
+          "mathe-zahlenraum-4"
+        ]
+      },
+      {
+        "kapitel": "Zahlenraum bis 1 Million",
+        "titel": "Zahlen lesen, Zahlvorstellung",
+        "seiten": {
+          "MB": [
+            19,
+            20
+          ],
+          "AH": [
+            10,
+            10
+          ]
+        },
+        "module": [
+          "mathe-zahlenraum-4"
+        ]
+      },
+      {
+        "kapitel": "Zahlenraum bis 1 Million",
+        "titel": "Zahlenkarten und Zahlwörter",
+        "seiten": {
+          "MB": [
+            21,
+            22
+          ],
+          "AH": [
+            11,
+            12
+          ]
+        },
+        "module": [
+          "mathe-zahlenraum-4"
+        ]
+      },
+      {
+        "kapitel": "Zahlenraum bis 1 Million",
+        "titel": "Plättchen in der Stellenwerttafel",
+        "seiten": {
+          "MB": [
+            23,
+            23
+          ],
+          "AH": [
+            13,
+            13
+          ]
+        },
+        "module": [
+          "mathe-zahlenraum-4"
+        ]
+      },
+      {
+        "kapitel": "Zahlenraum bis 1 Million",
+        "titel": "Der Zahlenstrahl",
+        "seiten": {
+          "MB": [
+            24,
+            25
+          ],
+          "AH": [
+            14,
+            16
+          ]
+        },
+        "module": [
+          "mathe-zahlenraum-4"
+        ]
+      },
+      {
+        "kapitel": "Zahlenraum bis 1 Million",
+        "titel": "Große Zahlen vergleichen und ordnen",
+        "seiten": {
+          "MB": [
+            26,
+            26
+          ],
+          "AH": [
+            17,
+            17
+          ]
+        },
+        "module": [
+          "mathe-zahlenraum-4"
+        ]
+      },
+      {
+        "kapitel": "Daten und Zufall",
+        "titel": "Zufall und Wahrscheinlichkeit – Socken ziehen",
+        "seiten": {
+          "MB": [
+            27,
+            27
+          ],
+          "AH": [
+            19,
+            19
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Daten und Zufall",
+        "titel": "Runden – Einwohnerzahlen",
+        "seiten": {
+          "MB": [
+            28,
+            29
+          ],
+          "AH": [
+            20,
+            20
+          ]
+        },
+        "module": [
+          "mathe-zahlenraum-4"
+        ]
+      },
+      {
+        "kapitel": "Daten und Zufall",
+        "titel": "Schaubilder, Säulendiagramme",
+        "seiten": {
+          "MB": [
+            30,
+            30
+          ],
+          "AH": [
+            21,
+            21
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Daten und Zufall",
+        "titel": "Balkendiagramme",
+        "seiten": {
+          "MB": [
+            31,
+            31
+          ],
+          "AH": [
+            21,
+            21
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Daten und Zufall",
+        "titel": "Das kann ich schon",
+        "seiten": {
+          "MB": [
+            32,
+            32
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Geraden und Vierecke",
+        "titel": "Senkrechte Geraden, rechter Winkel",
+        "seiten": {
+          "MB": [
+            33,
+            34
+          ],
+          "AH": [
+            22,
+            22
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Geraden und Vierecke",
+        "titel": "Parallele Geraden, Rechteck",
+        "seiten": {
+          "MB": [
+            35,
+            35
+          ],
+          "AH": [
+            23,
+            23
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Geraden und Vierecke",
+        "titel": "Parallelogramm, Trapez, Raute",
+        "seiten": {
+          "MB": [
+            36,
+            37
+          ],
+          "AH": [
+            23,
+            24
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Geraden und Vierecke",
+        "titel": "Vierecke – Zusammenhänge",
+        "seiten": {
+          "MB": [
+            38,
+            38
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Geraden und Vierecke",
+        "titel": "Kreise zeichnen, Drehsymmetrie",
+        "seiten": {
+          "MB": [
+            39,
+            40
+          ],
+          "AH": [
+            25,
+            25
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Rechnen im Zahlenraum bis 1 Million",
+        "titel": "Im Kopf addieren und subtrahieren",
+        "seiten": {
+          "MB": [
+            41,
+            41
+          ],
+          "AH": [
+            26,
+            26
+          ]
+        },
+        "module": [
+          "mathe-kopfrechnen-4"
+        ]
+      },
+      {
+        "kapitel": "Rechnen im Zahlenraum bis 1 Million",
+        "titel": "Halbschriftlich und schriftlich addieren und subtrahieren",
+        "seiten": {
+          "MB": [
+            42,
+            43
+          ],
+          "AH": [
+            27,
+            27
+          ]
+        },
+        "module": [
+          "mathe-kopfrechnen-4"
+        ]
+      },
+      {
+        "kapitel": "Rechnen im Zahlenraum bis 1 Million",
+        "titel": "Flexibel addieren und subtrahieren",
+        "seiten": {
+          "MB": [
+            44,
+            44
+          ]
+        },
+        "module": [
+          "mathe-kopfrechnen-4"
+        ]
+      },
+      {
+        "kapitel": "Rechnen im Zahlenraum bis 1 Million",
+        "titel": "Multiplizieren",
+        "seiten": {
+          "MB": [
+            45,
+            46
+          ],
+          "AH": [
+            28,
+            28
+          ]
+        },
+        "module": [
+          "mathe-multiplizieren-4"
+        ]
+      },
+      {
+        "kapitel": "Rechnen im Zahlenraum bis 1 Million",
+        "titel": "Flexibel multiplizieren",
+        "seiten": {
+          "MB": [
+            47,
+            47
+          ],
+          "AH": [
+            28,
+            28
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Rechnen im Zahlenraum bis 1 Million",
+        "titel": "Dividieren",
+        "seiten": {
+          "MB": [
+            48,
+            49
+          ],
+          "AH": [
+            29,
+            29
+          ]
+        },
+        "module": [
+          "mathe-kopfrechnen-4"
+        ]
+      },
+      {
+        "kapitel": "Rechnen im Zahlenraum bis 1 Million",
+        "titel": "Flexibel dividieren",
+        "seiten": {
+          "MB": [
+            50,
+            50
+          ],
+          "AH": [
+            29,
+            29
+          ]
+        },
+        "module": [
+          "mathe-kopfrechnen-4"
+        ]
+      },
+      {
+        "kapitel": "Zufall und Sachrechnen",
+        "titel": "Zufall und Wahrscheinlichkeit – Lose ziehen",
+        "seiten": {
+          "MB": [
+            51,
+            51
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Zufall und Sachrechnen",
+        "titel": "Sachrechnen – Tipps zum Lösen (Tabelle, Skizze)",
+        "seiten": {
+          "MB": [
+            52,
+            53
+          ],
+          "AH": [
+            30,
+            31
+          ]
+        },
+        "module": [
+          "mathe-sachaufgaben-4"
+        ]
+      },
+      {
+        "kapitel": "Zufall und Sachrechnen",
+        "titel": "Sachrechnen – Aufgabenvariationen",
+        "seiten": {
+          "MB": [
+            54,
+            54
+          ],
+          "AH": [
+            32,
+            32
+          ]
+        },
+        "module": [
+          "mathe-sachaufgaben-4"
+        ]
+      },
+      {
+        "kapitel": "Zufall und Sachrechnen",
+        "titel": "Das kann ich schon",
+        "seiten": {
+          "MB": [
+            55,
+            55
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Schriftlich multiplizieren",
+        "titel": "Schriftlich multiplizieren",
+        "seiten": {
+          "MB": [
+            56,
+            57
+          ],
+          "AH": [
+            33,
+            33
+          ]
+        },
+        "module": [
+          "mathe-multiplizieren-4"
+        ]
+      },
+      {
+        "kapitel": "Schriftlich multiplizieren",
+        "titel": "Schriftlich multiplizieren mit mehrstelligen Zahlen",
+        "seiten": {
+          "MB": [
+            58,
+            59
+          ],
+          "AH": [
+            34,
+            36
+          ]
+        },
+        "module": [
+          "mathe-multiplizieren-4"
+        ]
+      },
+      {
+        "kapitel": "Schriftlich multiplizieren",
+        "titel": "Flexibel multiplizieren",
+        "seiten": {
+          "MB": [
+            60,
+            60
+          ],
+          "AH": [
+            37,
+            37
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Schriftlich multiplizieren",
+        "titel": "Schriftlich multiplizieren mit Kommazahlen",
+        "seiten": {
+          "MB": [
+            61,
+            61
+          ],
+          "AH": [
+            38,
+            38
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Schriftlich multiplizieren",
+        "titel": "Sachrechnen – Schriftlich multiplizieren",
+        "seiten": {
+          "MB": [
+            62,
+            62
+          ],
+          "AH": [
+            39,
+            39
+          ]
+        },
+        "module": [
+          "mathe-multiplizieren-4",
+          "mathe-sachaufgaben-4"
+        ]
+      },
+      {
+        "kapitel": "Schriftlich multiplizieren",
+        "titel": "Wiederholung",
+        "seiten": {
+          "MB": [
+            63,
+            63
+          ],
+          "AH": [
+            40,
+            40
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Längen",
+        "titel": "Kilometer und Meter – Komma- und Bruchschreibweise, Rechnen",
+        "seiten": {
+          "MB": [
+            64,
+            65
+          ],
+          "AH": [
+            41,
+            41
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Längen",
+        "titel": "Meter, Dezimeter, Zentimeter, Millimeter, Größenvorstellungen",
+        "seiten": {
+          "MB": [
+            66,
+            67
+          ],
+          "AH": [
+            42,
+            43
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Längen",
+        "titel": "Fermi – Stau auf der Autobahn",
+        "seiten": {
+          "MB": [
+            68,
+            68
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Längen",
+        "titel": "Das kann ich schon",
+        "seiten": {
+          "MB": [
+            69,
+            69
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Fläche und Umfang",
+        "titel": "Flächeninhalt – Das Meterquadrat",
+        "seiten": {
+          "MB": [
+            70,
+            70
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Fläche und Umfang",
+        "titel": "Der Umfang",
+        "seiten": {
+          "MB": [
+            71,
+            71
+          ],
+          "AH": [
+            44,
+            44
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Fläche und Umfang",
+        "titel": "ANNA-Zahlen",
+        "seiten": {
+          "MB": [
+            72,
+            72
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Schriftlich dividieren",
+        "titel": "Anzahl der Stellen",
+        "seiten": {
+          "MB": [
+            73,
+            74
+          ],
+          "AH": [
+            45,
+            46
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Schriftlich dividieren",
+        "titel": "Überschlagen, Nullen",
+        "seiten": {
+          "MB": [
+            75,
+            76
+          ],
+          "AH": [
+            47,
+            48
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Schriftlich dividieren",
+        "titel": "Rest, Kommazahlen",
+        "seiten": {
+          "MB": [
+            77,
+            78
+          ],
+          "AH": [
+            49,
+            50
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Vielfache und Teiler",
+        "titel": "Der Taschenrechner – Vielfache und Teiler",
+        "seiten": {
+          "MB": [
+            79,
+            80
+          ],
+          "AH": [
+            51,
+            51
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Vielfache und Teiler",
+        "titel": "Teilbarkeitsregeln, Primzahlen",
+        "seiten": {
+          "MB": [
+            81,
+            82
+          ],
+          "AH": [
+            52,
+            53
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Daten, Häufigkeit und Wahrscheinlichkeit",
+        "titel": "Zufall und Wahrscheinlichkeit – Kreisel",
+        "seiten": {
+          "MB": [
+            83,
+            83
+          ],
+          "AH": [
+            54,
+            54
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Daten, Häufigkeit und Wahrscheinlichkeit",
+        "titel": "Daten und Häufigkeiten – Kreisdiagramme",
+        "seiten": {
+          "MB": [
+            84,
+            85
+          ],
+          "AH": [
+            55,
+            55
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Daten, Häufigkeit und Wahrscheinlichkeit",
+        "titel": "Das kann ich schon",
+        "seiten": {
+          "MB": [
+            86,
+            86
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Gewichte/Massen und Sachrechnen",
+        "titel": "Kilogramm und Tonne, Kommaschreibweise",
+        "seiten": {
+          "MB": [
+            87,
+            88
+          ],
+          "AH": [
+            56,
+            57
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Gewichte/Massen und Sachrechnen",
+        "titel": "Kilogramm und Gramm, Kommaschreibweise",
+        "seiten": {
+          "MB": [
+            89,
+            89
+          ],
+          "AH": [
+            58,
+            58
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Gewichte/Massen und Sachrechnen",
+        "titel": "Bruchschreibweise, Rechnen mit Gewichten/Massen",
+        "seiten": {
+          "MB": [
+            90,
+            90
+          ],
+          "AH": [
+            58,
+            58
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Gewichte/Massen und Sachrechnen",
+        "titel": "Sachrechnen – Zuckerverbrauch",
+        "seiten": {
+          "MB": [
+            91,
+            91
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Körper",
+        "titel": "Der Soma-Würfel",
+        "seiten": {
+          "MB": [
+            92,
+            92
+          ],
+          "AH": [
+            59,
+            59
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Körper",
+        "titel": "Schrägbilder zeichnen",
+        "seiten": {
+          "MB": [
+            93,
+            93
+          ],
+          "AH": [
+            60,
+            60
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Körper",
+        "titel": "Quadernetze, Quader kippen",
+        "seiten": {
+          "MB": [
+            94,
+            96
+          ],
+          "AH": [
+            61,
+            61
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie: Körper",
+        "titel": "Wiederholung",
+        "seiten": {
+          "MB": [
+            97,
+            97
+          ],
+          "AH": [
+            62,
+            62
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Rauminhalt (Volumen)",
+        "titel": "Liter und Milliliter, Kommaschreibweise",
+        "seiten": {
+          "MB": [
+            98,
+            99
+          ],
+          "AH": [
+            63,
+            63
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Rauminhalt (Volumen)",
+        "titel": "Wasserverbrauch, Zentimeterwürfel",
+        "seiten": {
+          "MB": [
+            100,
+            101
+          ],
+          "AH": [
+            64,
+            64
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Rauminhalt (Volumen)",
+        "titel": "Das kann ich schon",
+        "seiten": {
+          "MB": [
+            102,
+            102
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Zeit, Sachrechnen, Operatives Rechnen",
+        "titel": "Entdeckungen am Zahlenfeld",
+        "seiten": {
+          "MB": [
+            103,
+            103
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Zeit, Sachrechnen, Operatives Rechnen",
+        "titel": "Zeit – Zeitleiste",
+        "seiten": {
+          "MB": [
+            104,
+            104
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Zeit, Sachrechnen, Operatives Rechnen",
+        "titel": "Zeit – Minute und Sekunde, Fahrpläne",
+        "seiten": {
+          "MB": [
+            105,
+            105
+          ],
+          "AH": [
+            65,
+            65
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Zeit, Sachrechnen, Operatives Rechnen",
+        "titel": "Zeit – Fahrpläne",
+        "seiten": {
+          "MB": [
+            106,
+            106
+          ],
+          "AH": [
+            66,
+            66
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Zeit, Sachrechnen, Operatives Rechnen",
+        "titel": "Sachrechnen – Zeit",
+        "seiten": {
+          "MB": [
+            107,
+            107
+          ],
+          "AH": [
+            66,
+            66
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie, Operatives Rechnen",
+        "titel": "Maßstab – Vergrößern, Verkleinern",
+        "seiten": {
+          "MB": [
+            108,
+            109
+          ],
+          "AH": [
+            67,
+            67
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie, Operatives Rechnen",
+        "titel": "Maßstab – Grundriss, Stadtplan",
+        "seiten": {
+          "MB": [
+            110,
+            111
+          ],
+          "AH": [
+            68,
+            68
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie, Operatives Rechnen",
+        "titel": "Zahlenfolgen – Fibonacci",
+        "seiten": {
+          "MB": [
+            112,
+            112
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Geometrie, Operatives Rechnen",
+        "titel": "Wiederholung",
+        "seiten": {
+          "MB": [
+            113,
+            113
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Kombinationen, Geometrie",
+        "titel": "Kombinationen – Baumdiagramm, Tabelle",
+        "seiten": {
+          "MB": [
+            114,
+            115
+          ],
+          "AH": [
+            69,
+            69
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Kombinationen, Geometrie",
+        "titel": "Kopfgeometrie – Figuren zusammensetzen, Faltschnitte",
+        "seiten": {
+          "MB": [
+            116,
+            117
+          ],
+          "AH": [
+            70,
+            70
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Kombinationen, Geometrie",
+        "titel": "Parkettieren",
+        "seiten": {
+          "MB": [
+            118,
+            118
+          ],
+          "AH": [
+            71,
+            71
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Kombinationen, Geometrie",
+        "titel": "Das kann ich schon",
+        "seiten": {
+          "MB": [
+            119,
+            119
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Programmieren",
+        "titel": "Das Zweiersystem – Binärsystem",
+        "seiten": {
+          "MB": [
+            120,
+            121
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Programmieren",
+        "titel": "Digitale Datenmengen",
+        "seiten": {
+          "MB": [
+            122,
+            123
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Programmieren",
+        "titel": "Programmieren",
+        "seiten": {
+          "MB": [
+            124,
+            125
+          ]
+        },
+        "module": []
+      }
+    ]
+  },
+  {
+    "id": "flex-und-flora-4",
+    "fach": "Deutsch",
+    "klasse": 4,
+    "titel": "Flex und Flora 4 – Richtig schreiben",
+    "kuerzel": {
+      "F&F": "Flex und Flora"
+    },
+    "themen": [
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Gut starten",
+        "seiten": {
+          "F&F": [
+            4,
+            9
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Mit dem Wörterbuch arbeiten",
+        "seiten": {
+          "F&F": [
+            10,
+            15
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Wörter mit schwierigen Stellen üben",
+        "seiten": {
+          "F&F": [
+            16,
+            19
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Wörter mit silbentrennendem h",
+        "seiten": {
+          "F&F": [
+            20,
+            23
+          ]
+        },
+        "module": [
+          "deutsch-rechtschreiben-4"
+        ]
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Nomen mit Wortbausteinen großschreiben",
+        "seiten": {
+          "F&F": [
+            24,
+            27
+          ]
+        },
+        "module": [
+          "deutsch-wortbausteine-4"
+        ]
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Ableiten und Verlängern",
+        "seiten": {
+          "F&F": [
+            28,
+            33
+          ]
+        },
+        "module": [
+          "deutsch-rechtschreiben-4"
+        ]
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Auf die Großschreibung achten",
+        "seiten": {
+          "F&F": [
+            34,
+            37
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Wörter trennen",
+        "seiten": {
+          "F&F": [
+            38,
+            41
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Wörter mit ss, s und ß unterscheiden",
+        "seiten": {
+          "F&F": [
+            42,
+            45
+          ]
+        },
+        "module": [
+          "deutsch-rechtschreiben-4"
+        ]
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Ähnliche Wörter unterscheiden",
+        "seiten": {
+          "F&F": [
+            46,
+            49
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Wörter mit Wortbausteinen am Anfang und am Ende",
+        "seiten": {
+          "F&F": [
+            50,
+            55
+          ]
+        },
+        "module": [
+          "deutsch-wortbausteine-4"
+        ]
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Rechtschreibstrategien und Regeln nutzen",
+        "seiten": {
+          "F&F": [
+            56,
+            61
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Häufige Wörter und Wörterliste",
+        "seiten": {
+          "F&F": [
+            62,
+            72
+          ]
+        },
+        "module": []
+      },
+      {
+        "kapitel": "Flex und Flora 4",
+        "titel": "Das kann ich jetzt",
+        "seiten": {
+          "F&F": [
+            73,
+            73
+          ]
+        },
+        "module": []
+      }
+    ]
+  }
+]
