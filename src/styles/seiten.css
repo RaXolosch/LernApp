@@ -387,3 +387,8 @@ button.li:last-child { border-bottom: 0; }
 /* Grundschul-Modus (html.gs): Aufgaben etwas größer, Vorlese-Taste oben rechts in der Aufgabenkarte */
 html.gs .aufgabe-rahmen { zoom: 1.15; }
 .gs-vorlesen { display: flex; justify-content: flex-end; margin-bottom: -6px; }
+
+/* Wochen-Check: Sterne statt Note */
+.wc-sterne { display: inline-flex; gap: 4px; color: var(--track); }
+.wc-sterne .an { color: var(--gold); fill: currentColor; }
+.wc-sterne-klein { color: var(--gold); letter-spacing: -1px; font-size: 14px; }

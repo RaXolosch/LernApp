@@ -39,6 +39,8 @@ type Props = {
   onLernzettel: () => void;
   onSicherung: () => void;
   onAlleFaecher: () => void;
+  /** Nur Grundschule: Wochen-Check statt Probearbeit */
+  onWochenCheck?: () => void;
   onProfilAendern: (p: Profil) => void;
   onProfilWechsel: () => void;
 };
@@ -58,7 +60,7 @@ function vorTagen(zeit: number, jetzt: number): string {
 
 const fachFarbe = (fach: string) => fachVars(fach) as CSSProperties;
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onEltern, onStundenplan, onLernzettel, onSicherung, onAlleFaecher, onProfilAendern, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onEltern, onStundenplan, onLernzettel, onSicherung, onAlleFaecher, onWochenCheck, onProfilAendern, onProfilWechsel }: Props) {
   const { status, kartenAlle, zuletzt } = useModulStatus(profil.id);
   const [hell, setHell] = useState(() => document.documentElement.classList.contains('light'));
   const [neu, setNeu] = useState(ungeseheneNeuigkeit);
@@ -371,6 +373,13 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
               onClick={() => (liste.length === 1 ? onModul(liste[0].id) : setOffenesFach(offenesFach === fach ? null : fach))}
             />
           ))}
+          {faecher.length > 0 && onWochenCheck && (
+            <Knopf k="tile" className="st-alle" onClick={onWochenCheck}>
+              <Icon name="stern" groesse={28} />
+              <span className="disp st-alle-titel">Wochen-Check</span>
+              <span className="small muted">Was kannst du schon?</span>
+            </Knopf>
+          )}
           {faecher.length > 0 && (
             <Knopf k="tile" className="st-alle" onClick={onAlleFaecher}>
               <Icon name="raster" groesse={28} />

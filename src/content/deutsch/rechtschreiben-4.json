@@ -1,0 +1,399 @@
+{
+  "id": "deutsch-rechtschreiben-4",
+  "fach": "Deutsch",
+  "titel": "Ableiten, Verlängern, s-Laute",
+  "klasse": 4,
+  "merkzettel": "# Ableiten, Verlängern, s-Laute\nMit drei Tricks findest du die richtige Schreibweise: verlängern, ableiten und genau auf den Vokal hören.\n\n## Verlängern\nAm Wortende klingen b, d, g oft wie p, t, k. Verlängere das Wort (Mehrzahl, Steigern oder ein e anhängen) – dann hörst du, was du schreiben musst.\n\n**Beispiel:** Hund → Hunde · Berg → Berge · lieb → lieber\n\n**Merkspruch:** Verlängern – dann hörst du es.\n\n## Ableiten: ä und äu\nHörst du e oder eu, kann es auch ä oder äu sein. Suche ein verwandtes Wort mit a oder au – gibt es eins, schreibst du ä bzw. äu.\n\n**Beispiel:** Hände → Hand · Bäume → Baum · kälter → kalt\n\n## ss nach kurzem Vokal\nKlingt der Vokal vor dem s-Laut kurz, schreibst du ss.\n\n**Beispiel:** Fluss, Kissen, essen, Schloss\n\n## ß nach langem Vokal\nNach einem langen Vokal oder nach ei, au, eu schreibst du den scharfen s-Laut als ß.\n\n**Beispiel:** Straße, Fuß, groß, heiß, draußen\n\n**Merkspruch:** Lang oder ei, au, eu – dann kommt das ß herbei.\n\n## Summendes s\nSummt das s, wenn du das Wort verlängerst, schreibst du ein einfaches s.\n\n**Beispiel:** Haus → Häuser · Gras → Gräser · Glas → Gläser",
+  "regeln": [
+    {
+      "id": "verlaengern",
+      "titel": "Verlängern",
+      "text": "Am Wortende klingen b, d, g oft wie p, t, k. Verlängere das Wort (Mehrzahl, Steigern oder ein e anhängen) – dann hörst du, was du schreiben musst.",
+      "beispiel": "Hund → Hunde · Berg → Berge · lieb → lieber",
+      "merkspruch": "Verlängern – dann hörst du es."
+    },
+    {
+      "id": "ableiten",
+      "titel": "Ableiten: ä und äu",
+      "text": "Hörst du e oder eu, kann es auch ä oder äu sein. Suche ein verwandtes Wort mit a oder au – gibt es eins, schreibst du ä bzw. äu.",
+      "beispiel": "Hände → Hand · Bäume → Baum · kälter → kalt"
+    },
+    {
+      "id": "ss",
+      "titel": "ss nach kurzem Vokal",
+      "text": "Klingt der Vokal vor dem s-Laut kurz, schreibst du ss.",
+      "beispiel": "Fluss, Kissen, essen, Schloss"
+    },
+    {
+      "id": "sz",
+      "titel": "ß nach langem Vokal",
+      "text": "Nach einem langen Vokal oder nach ei, au, eu schreibst du den scharfen s-Laut als ß.",
+      "beispiel": "Straße, Fuß, groß, heiß, draußen",
+      "merkspruch": "Lang oder ei, au, eu – dann kommt das ß herbei."
+    },
+    {
+      "id": "s",
+      "titel": "Summendes s",
+      "text": "Summt das s, wenn du das Wort verlängerst, schreibst du ein einfaches s.",
+      "beispiel": "Haus → Häuser · Gras → Gräser · Glas → Gläser"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "auswahl",
+      "regel": "verlaengern",
+      "frage": "Welches Wort ist richtig geschrieben?",
+      "optionen": [
+        "Hund",
+        "Hunt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Verlängern: die Hunde – man hört ein d."
+    },
+    {
+      "id": "a2",
+      "typ": "luecke",
+      "regel": "verlaengern",
+      "frage": "Der Ber_ ist hoch. g oder k?",
+      "loesungen": [
+        "g",
+        "Berg"
+      ],
+      "erklaerung": "Verlängern: die Berge – man hört ein g."
+    },
+    {
+      "id": "a3",
+      "typ": "luecke",
+      "regel": "verlaengern",
+      "frage": "Mein Hund ist lie_. b oder p?",
+      "loesungen": [
+        "b",
+        "lieb"
+      ],
+      "erklaerung": "Steigern: lieber – man hört ein b."
+    },
+    {
+      "id": "a4",
+      "typ": "auswahl",
+      "regel": "verlaengern",
+      "frage": "Wie findest du heraus, ob „Kor_“ mit b oder p endet?",
+      "optionen": [
+        "Ich verlängere: die Körbe",
+        "Ich spreche es lauter",
+        "Ich rate"
+      ],
+      "richtig": 0,
+      "erklaerung": "Beim Verlängern hört man das b deutlich: Körbe → Korb."
+    },
+    {
+      "id": "a5",
+      "typ": "zuordnen",
+      "regel": "verlaengern",
+      "frage": "Welche Verlängerung gehört dazu?",
+      "paare": [
+        [
+          "Wald",
+          "Wälder"
+        ],
+        [
+          "Zug",
+          "Züge"
+        ],
+        [
+          "Kalb",
+          "Kälber"
+        ],
+        [
+          "Rad",
+          "Räder"
+        ]
+      ],
+      "erklaerung": "In der Mehrzahl hört man d, g und b deutlich."
+    },
+    {
+      "id": "a6",
+      "typ": "richtigfalsch",
+      "regel": "verlaengern",
+      "aussage": "„Zwerk“ ist richtig geschrieben.",
+      "richtig": false,
+      "erklaerung": "die Zwerge → der Zwerg, mit g."
+    },
+    {
+      "id": "a7",
+      "typ": "luecke",
+      "regel": "verlaengern",
+      "frage": "Die Körbe stehen im Flur. Einer davon heißt: der ___",
+      "loesungen": [
+        "Korb"
+      ],
+      "erklaerung": "Körbe → Korb, mit b."
+    },
+    {
+      "id": "a8",
+      "typ": "auswahl",
+      "regel": "verlaengern",
+      "frage": "Welches Wort ist richtig geschrieben?",
+      "optionen": [
+        "Geld",
+        "Gelt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Verlängern: die Gelder → Geld mit d."
+    },
+    {
+      "id": "a9",
+      "typ": "auswahl",
+      "regel": "ableiten",
+      "frage": "Welches Wort ist richtig geschrieben?",
+      "optionen": [
+        "Bäume",
+        "Beume"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bäume kommt von Baum – darum äu."
+    },
+    {
+      "id": "a10",
+      "typ": "luecke",
+      "regel": "ableiten",
+      "frage": "Ich wasche mir die H_nde. (Hand) – ä oder e?",
+      "loesungen": [
+        "ä",
+        "Hände"
+      ],
+      "erklaerung": "Hände kommt von Hand → ä."
+    },
+    {
+      "id": "a11",
+      "typ": "auswahl",
+      "regel": "ableiten",
+      "frage": "Welches Wort schreibt man mit äu, weil es von einem Wort mit au kommt?",
+      "optionen": [
+        "Häuser",
+        "Leute",
+        "Freunde",
+        "heute"
+      ],
+      "richtig": 0,
+      "erklaerung": "Häuser kommt von Haus. Zu Leute, Freunde und heute gibt es kein Wort mit au."
+    },
+    {
+      "id": "a12",
+      "typ": "zuordnen",
+      "regel": "ableiten",
+      "frage": "Welches verwandte Wort steckt darin?",
+      "paare": [
+        [
+          "Gläser",
+          "Glas"
+        ],
+        [
+          "Mäuse",
+          "Maus"
+        ],
+        [
+          "Äpfel",
+          "Apfel"
+        ],
+        [
+          "Länder",
+          "Land"
+        ]
+      ],
+      "erklaerung": "Mit a oder au im verwandten Wort schreibt man ä oder äu."
+    },
+    {
+      "id": "a13",
+      "typ": "richtigfalsch",
+      "regel": "ableiten",
+      "aussage": "„kälter“ schreibt man mit ä, weil es von „kalt“ kommt.",
+      "richtig": true,
+      "erklaerung": "kalt → kälter."
+    },
+    {
+      "id": "a14",
+      "typ": "auswahl",
+      "regel": "ableiten",
+      "frage": "Welches Wort ist FALSCH geschrieben?",
+      "optionen": [
+        "Bäcker",
+        "Fänster",
+        "Gläser",
+        "Hemd"
+      ],
+      "richtig": 1,
+      "erklaerung": "Zu Fenster gibt es kein verwandtes Wort mit a – also mit e."
+    },
+    {
+      "id": "a15",
+      "typ": "luecke",
+      "regel": "ableiten",
+      "frage": "Heute Nacht hatte ich schöne Tr__me. (Traum) – äu oder eu?",
+      "loesungen": [
+        "äu",
+        "Träume"
+      ],
+      "erklaerung": "Träume kommt von Traum → äu."
+    },
+    {
+      "id": "a16",
+      "typ": "auswahl",
+      "regel": "ss",
+      "frage": "Welches Wort ist richtig geschrieben?",
+      "optionen": [
+        "Fluss",
+        "Fluß"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das u ist kurz → ss."
+    },
+    {
+      "id": "a17",
+      "typ": "luecke",
+      "regel": "ss",
+      "frage": "Wir e__en zu Mittag. ss oder ß?",
+      "loesungen": [
+        "ss",
+        "essen"
+      ],
+      "erklaerung": "Das e ist kurz → ss."
+    },
+    {
+      "id": "a18",
+      "typ": "auswahl",
+      "regel": "ss",
+      "frage": "Nach einem kurzen Vokal schreibst du den scharfen s-Laut als …",
+      "optionen": [
+        "ss",
+        "ß",
+        "s"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kurzer Vokal → ss: Kuss, Wasser, Tasse."
+    },
+    {
+      "id": "a19",
+      "typ": "richtigfalsch",
+      "regel": "ss",
+      "aussage": "„Kissen“ schreibt man mit ss, weil das i kurz ist.",
+      "richtig": true,
+      "erklaerung": "Kurzes i → ss."
+    },
+    {
+      "id": "a20",
+      "typ": "luecke",
+      "regel": "ss",
+      "frage": "Schneid das Brot mit dem Me__er. ss oder ß?",
+      "loesungen": [
+        "ss",
+        "Messer"
+      ],
+      "erklaerung": "Das e ist kurz → ss."
+    },
+    {
+      "id": "a21",
+      "typ": "auswahl",
+      "regel": "sz",
+      "frage": "Welches Wort ist richtig geschrieben?",
+      "optionen": [
+        "Straße",
+        "Strasse"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das a ist lang → ß."
+    },
+    {
+      "id": "a22",
+      "typ": "luecke",
+      "regel": "sz",
+      "frage": "Der Tee ist hei_. ss oder ß?",
+      "loesungen": [
+        "ß",
+        "heiß"
+      ],
+      "erklaerung": "Nach ei schreibt man ß."
+    },
+    {
+      "id": "a23",
+      "typ": "auswahl",
+      "regel": "sz",
+      "frage": "Nach ei, au oder eu schreibst du den scharfen s-Laut als …",
+      "optionen": [
+        "ß",
+        "ss"
+      ],
+      "richtig": 0,
+      "erklaerung": "heißen, draußen, äußern – immer ß."
+    },
+    {
+      "id": "a24",
+      "typ": "auswahl",
+      "regel": "sz",
+      "frage": "Welcher Satz ist richtig geschrieben?",
+      "optionen": [
+        "Der Ball ist groß.",
+        "Der Ball ist gross."
+      ],
+      "richtig": 0,
+      "erklaerung": "Das o ist lang → ß."
+    },
+    {
+      "id": "a25",
+      "typ": "zuordnen",
+      "regel": "sz",
+      "frage": "Wie schreibt man das Wort?",
+      "paare": [
+        [
+          "Fu_ (langes u)",
+          "Fuß"
+        ],
+        [
+          "Ku_ (kurzes u)",
+          "Kuss"
+        ],
+        [
+          "Gra_ (die Gräser)",
+          "Gras"
+        ],
+        [
+          "Schlo_ (kurzes o)",
+          "Schloss"
+        ]
+      ],
+      "erklaerung": "Lang → ß, kurz → ss, summendes s beim Verlängern → s."
+    },
+    {
+      "id": "a26",
+      "typ": "richtigfalsch",
+      "regel": "s",
+      "aussage": "„Gras“ schreibt man mit ß.",
+      "richtig": false,
+      "erklaerung": "Verlängern: die Gräser – das s summt. Also einfaches s."
+    },
+    {
+      "id": "a27",
+      "typ": "luecke",
+      "regel": "s",
+      "frage": "Wir wohnen in einem großen Hau_. (die Häuser)",
+      "loesungen": [
+        "s",
+        "Haus"
+      ],
+      "erklaerung": "Häuser – das s summt → Haus mit s."
+    },
+    {
+      "id": "a28",
+      "typ": "auswahl",
+      "regel": "s",
+      "frage": "Wie prüfst du, ob „Gla_“ mit s oder ß geschrieben wird?",
+      "optionen": [
+        "Ich verlängere: die Gläser – das s summt",
+        "Ich zähle die Buchstaben",
+        "ß ist immer richtig"
+      ],
+      "richtig": 0,
+      "erklaerung": "Summt das s in der Verlängerung, schreibt man s: Glas."
+    }
+  ]
+}

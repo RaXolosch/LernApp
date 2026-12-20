@@ -31,6 +31,11 @@ export function gruppenAusModul(modul: Modul): ProbeGruppe[] {
   }));
 }
 
+/** Wochen-Check: ein Thema pro Modul. */
+export function gruppenAusModulen(module: Modul[]): ProbeGruppe[] {
+  return module.map((modul) => ({ titel: modul.titel, aufgaben: sichtbar(modul).filter(passtInProbe).map((aufgabe) => ({ modul, aufgabe })) }));
+}
+
 export function gruppenAusArbeit(arbeit: Klassenarbeit, module: Modul[]): ProbeGruppe[] {
   const dabei = module.filter((m) => arbeit.module.includes(m.id));
   return arbeit.themen.map((t) => ({

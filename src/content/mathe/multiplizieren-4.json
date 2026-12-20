@@ -1,0 +1,151 @@
+{
+  "id": "mathe-multiplizieren-4",
+  "fach": "Mathe",
+  "titel": "Schriftlich multiplizieren",
+  "klasse": 4,
+  "merkzettel": "# Schriftlich multiplizieren\nGroße Malaufgaben rechnest du Stelle für Stelle – mit einer einstelligen oder einer zweistelligen Zahl.\n\n## Mal einstellige Zahl\nSchreib die Aufgabe nebeneinander. Nimm jede Ziffer von rechts nach links mal und zähl den gemerkten Übertrag dazu.\n\n**Beispiel:** 183 · 8: 8 · 3 = 24 → schreibe 4, merke 2; 8 · 8 + 2 = 66 …\n\n**Merkspruch:** Malnehmen, Merkzahl dazu, weiter nach links.\n\n## Mal zweistellige Zahl\nRechne zuerst mal die Zehner, dann mal die Einer. Die beiden Teilergebnisse stehen untereinander – zum Schluss addierst du sie.\n\n**Beispiel:** 164 · 28 = 164 · 20 + 164 · 8 = 3 280 + 1 312 = 4 592\n\n## Überschlag\nRunde die Zahlen vorher grob und rechne im Kopf. So merkst du, ob dein Ergebnis ungefähr stimmen kann.\n\n**Beispiel:** 183 · 8 ≈ 200 · 8 = 1 600 → 1 464 passt",
+  "regeln": [
+    {
+      "id": "einstellig",
+      "titel": "Mal einstellige Zahl",
+      "text": "Schreib die Aufgabe nebeneinander. Nimm jede Ziffer von rechts nach links mal und zähl den gemerkten Übertrag dazu.",
+      "beispiel": "183 · 8: 8 · 3 = 24 → schreibe 4, merke 2; 8 · 8 + 2 = 66 …",
+      "merkspruch": "Malnehmen, Merkzahl dazu, weiter nach links."
+    },
+    {
+      "id": "zweistellig",
+      "titel": "Mal zweistellige Zahl",
+      "text": "Rechne zuerst mal die Zehner, dann mal die Einer. Die beiden Teilergebnisse stehen untereinander – zum Schluss addierst du sie.",
+      "beispiel": "164 · 28 = 164 · 20 + 164 · 8 = 3 280 + 1 312 = 4 592"
+    },
+    {
+      "id": "ueberschlag",
+      "titel": "Überschlag",
+      "text": "Runde die Zahlen vorher grob und rechne im Kopf. So merkst du, ob dein Ergebnis ungefähr stimmen kann.",
+      "beispiel": "183 · 8 ≈ 200 · 8 = 1 600 → 1 464 passt"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "generator",
+      "regel": "einstellig",
+      "art": "schriftlich-multiplizieren"
+    },
+    {
+      "id": "a2",
+      "typ": "generator",
+      "regel": "einstellig",
+      "art": "schriftlich-multiplizieren"
+    },
+    {
+      "id": "a3",
+      "typ": "generator",
+      "regel": "einstellig",
+      "art": "schriftlich-multiplizieren"
+    },
+    {
+      "id": "a4",
+      "typ": "generator",
+      "regel": "zweistellig",
+      "art": "schriftlich-multiplizieren"
+    },
+    {
+      "id": "a5",
+      "typ": "generator",
+      "regel": "zweistellig",
+      "art": "schriftlich-multiplizieren"
+    },
+    {
+      "id": "a6",
+      "typ": "luecke",
+      "regel": "einstellig",
+      "frage": "214 · 3 = ___",
+      "loesungen": [
+        "642"
+      ],
+      "erklaerung": "3 · 4 = 12 → schreibe 2, merke 1; 3 · 1 + 1 = 4; 3 · 2 = 6 → 642."
+    },
+    {
+      "id": "a7",
+      "typ": "auswahl",
+      "regel": "einstellig",
+      "frage": "Bei 47 · 6 rechnest du zuerst 6 · 7 = 42. Was schreibst du, was merkst du?",
+      "optionen": [
+        "schreibe 2, merke 4",
+        "schreibe 4, merke 2",
+        "schreibe 42",
+        "schreibe 7, merke 6"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Einer (2) schreibst du hin, die Zehner (4) merkst du für die nächste Stelle."
+    },
+    {
+      "id": "a8",
+      "typ": "richtigfalsch",
+      "regel": "einstellig",
+      "aussage": "Beim schriftlichen Multiplizieren fängt man links an.",
+      "richtig": false,
+      "erklaerung": "Wie beim Addieren: rechts anfangen, bei den Einern."
+    },
+    {
+      "id": "a9",
+      "typ": "luecke",
+      "regel": "zweistellig",
+      "frage": "120 · 25 = 120 · 20 + 120 · 5 = 2 400 + ___ ",
+      "loesungen": [
+        "600"
+      ],
+      "erklaerung": "120 · 5 = 600. Zusammen 2 400 + 600 = 3 000."
+    },
+    {
+      "id": "a10",
+      "typ": "auswahl",
+      "regel": "zweistellig",
+      "frage": "Wie zerlegst du 316 · 24?",
+      "optionen": [
+        "316 · 20 + 316 · 4",
+        "316 · 2 + 316 · 4",
+        "300 · 24 + 16",
+        "316 + 24"
+      ],
+      "richtig": 0,
+      "erklaerung": "24 = 20 + 4. Also einmal mal 20 und einmal mal 4, dann addieren."
+    },
+    {
+      "id": "a11",
+      "typ": "auswahl",
+      "regel": "ueberschlag",
+      "frage": "Welcher Überschlag passt zu 489 · 7?",
+      "optionen": [
+        "500 · 7 = 3 500",
+        "400 · 7 = 2 800",
+        "489 · 10 = 4 890",
+        "50 · 7 = 350"
+      ],
+      "richtig": 0,
+      "erklaerung": "489 liegt nah bei 500. 500 · 7 = 3 500 – das Ergebnis muss etwas kleiner sein."
+    },
+    {
+      "id": "a12",
+      "typ": "richtigfalsch",
+      "regel": "ueberschlag",
+      "aussage": "Bei 312 · 6 kann das Ergebnis nicht 18 720 sein.",
+      "richtig": true,
+      "erklaerung": "Überschlag: 300 · 6 = 1 800. 18 720 ist zehnmal zu groß – da ist eine Stelle verrutscht."
+    },
+    {
+      "id": "a13",
+      "typ": "auswahl",
+      "regel": "ueberschlag",
+      "frage": "Leon rechnet 198 · 5 und bekommt 990. Stimmt das ungefähr?",
+      "optionen": [
+        "Ja, denn 200 · 5 = 1 000",
+        "Nein, es müsste etwa 100 sein",
+        "Nein, es müsste etwa 10 000 sein"
+      ],
+      "richtig": 0,
+      "erklaerung": "198 ≈ 200, 200 · 5 = 1 000. 990 liegt ganz nah dran."
+    }
+  ]
+}

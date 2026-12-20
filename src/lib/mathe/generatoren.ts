@@ -18,6 +18,9 @@ export const GENERATOR_ARTEN = [
   'schriftlich-subtrahieren',
   'platzhalter',
   'dividieren-nullen',
+  'schriftlich-multiplizieren',
+  'runden',
+  'stellenwerte',
 ] as const;
 export type GeneratorArt = (typeof GENERATOR_ARTEN)[number];
 
@@ -571,6 +574,94 @@ function dividierenNullen(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
   };
 }
 
+function schriftlichMultiplizieren(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  // Stufe 1: dreistellig · einstellig · Stufe 2: vier-/fünfstellig · einstellig · Stufe 3: dreistellig · zweistellig
+  const a = stufe === 1 ? zahl(zufall, 102, 989) : stufe === 2 ? zahl(zufall, 1012, 49989) : zahl(zufall, 102, 989);
+  const b = stufe === 3 ? zahl(zufall, 12, 49) : zahl(zufall, 3, 9);
+  const r = a * b;
+  const weg: Teil[][] = [];
+  if (b < 10) {
+    weg.push([`Multipliziere jede Ziffer von ${gz3(a)} mit ${b}, von rechts nach links.`]);
+    let ue = 0;
+    for (let s = 0; s < stellenZahl(a); s++) {
+      const p = ziffer(a, s) * b + ue;
+      const letzte = s === stellenZahl(a) - 1;
+      weg.push([`${STELLEN[s]}: ${b} · ${ziffer(a, s)}${ue ? ` + ${ue} (gemerkt)` : ''} = ${p}${!letzte && p >= 10 ? ` → schreibe ${p % 10}, merke ${Math.floor(p / 10)}` : ''}`]);
+      ue = Math.floor(p / 10);
+    }
+  } else {
+    const z = Math.floor(b / 10) * 10;
+    const e = b % 10;
+    weg.push(['Erst mit den Zehnern, dann mit den Einern malnehmen, zum Schluss addieren.']);
+    weg.push([`${gz3(a)} · ${z} = ${gz3(a * z)}`]);
+    if (e > 0) weg.push([`${gz3(a)} · ${e} = ${gz3(a * e)}`]);
+    if (e > 0) weg.push([`${gz3(a * z)} + ${gz3(a * e)} = ${gz3(r)}`]);
+  }
+  weg.push([`Überschlag: etwa ${gz3(Math.round(a / 10 ** (stellenZahl(a) - 1)) * 10 ** (stellenZahl(a) - 1))} · ${b < 10 ? b : Math.round(b / 10) * 10} – passt das Ergebnis ungefähr?`]);
+  return {
+    anweisung: 'Rechne schriftlich.',
+    frage: [`${gz3(a)} · ${b} =`],
+    ergebnis: bruch(r),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: weg,
+  };
+}
+
+const RUNDEN_STELLE = ['Zehner', 'Hunderter', 'Tausender', 'Zehntausender', 'Hunderttausender'];
+
+function runden(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  // Stufe 1: vierstellig auf Zehner/Hunderter · Stufe 2: sechsstellig auf Tausender · Stufe 3: auf Zehn-/Hunderttausender, oft mit 5 oder 9 an der Entscheidungsstelle
+  const stelle = stufe === 1 ? zahl(zufall, 1, 2) : stufe === 2 ? 3 : zahl(zufall, 4, 5);
+  let x = stufe === 1 ? zahl(zufall, 1001, 9989) : zahl(zufall, 100001, 989999);
+  if (stufe === 3 && zufall() < 0.5) {
+    // Ziffer rechts neben der Rundungsstelle auf 5 setzen
+    const d = ziffer(x, stelle - 1);
+    x += (5 - d) * 10 ** (stelle - 1);
+  }
+  const einheit = 10 ** stelle;
+  const r = Math.round(x / einheit) * einheit;
+  const entscheider = ziffer(x, stelle - 1);
+  return {
+    anweisung: `Runde auf ${RUNDEN_STELLE[stelle - 1]}.`,
+    frage: [`${gz3(x)} ≈`],
+    ergebnis: bruch(r),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: [
+      [`Schau auf die Ziffer rechts neben den ${RUNDEN_STELLE[stelle - 1]}n: ${entscheider}`],
+      [entscheider >= 5 ? `${entscheider} ist 5 oder mehr → aufrunden` : `${entscheider} ist kleiner als 5 → abrunden`],
+      [`${gz3(x)} ≈ ${gz3(r)}`],
+    ],
+  };
+}
+
+const KUERZEL = ['E', 'Z', 'H', 'T', 'ZT', 'HT'];
+
+function stellenwerte(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const stellen = stufe === 1 ? 4 : 6;
+  const ziffern = Array.from({ length: stellen }, (_, i) => (i === stellen - 1 ? zahl(zufall, 1, 9) : zahl(zufall, 0, 9)));
+  // Stufe 2–3: ein paar Nullen, damit man genau hinschauen muss
+  if (stufe >= 2) ziffern[zahl(zufall, 0, stellen - 2)] = 0;
+  if (stufe === 3) ziffern[zahl(zufall, 0, stellen - 2)] = 0;
+  const x = ziffern.reduce((s, d, i) => s + d * 10 ** i, 0);
+  // Stufe 3: Reihenfolge gemischt, Nullen weggelassen
+  let teile = ziffern.map((d, i) => ({ d, i })).reverse();
+  if (stufe === 3) teile = teile.filter((t) => t.d > 0).sort(() => zufall() - 0.5);
+  const frage = teile.map((t) => `${t.d} ${KUERZEL[t.i]}`).join('  ');
+  return {
+    anweisung: 'Wie heißt die Zahl? (HT = Hunderttausender, ZT = Zehntausender, T, H, Z, E)',
+    frage: [frage],
+    ergebnis: bruch(x),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: [
+      [ziffern.map((d, i) => ({ d, i })).reverse().map((t) => `${KUERZEL[t.i]}: ${t.d}`).join(' · ')],
+      [`Zusammen: ${gz3(x)}${stufe === 3 ? ' – fehlende Stellen bekommen eine 0' : ''}`],
+    ],
+  };
+}
+
 // ---------- Auswahl ----------
 
 export function erzeuge(e: GeneratorEinstellung, stufe: Stufe, zufall: Zufall = Math.random): ErzeugteAufgabe {
@@ -604,6 +695,12 @@ export function erzeuge(e: GeneratorEinstellung, stufe: Stufe, zufall: Zufall = 
       return platzhalter(stufe, zufall);
     case 'dividieren-nullen':
       return dividierenNullen(stufe, zufall);
+    case 'schriftlich-multiplizieren':
+      return schriftlichMultiplizieren(stufe, zufall);
+    case 'runden':
+      return runden(stufe, zufall);
+    case 'stellenwerte':
+      return stellenwerte(stufe, zufall);
   }
 }
 

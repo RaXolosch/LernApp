@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FreischaltSchicht } from './components/Freischalten';
+import { WochenCheck } from './screens/WochenCheck';
 import { themaFuerProfil } from './lib/thema';
 import type { Freischaltung } from './lib/abzeichen';
 import { findeKlassenarbeit, findeModul, module as alleModule } from './lib/content';
@@ -42,7 +43,8 @@ type Ansicht =
   | { name: 'thema'; arbeitId: string; thema: number }
   | { name: 'blatt'; modulId: string }
   | { name: 'spickzettel'; arbeitId: string }
-  | { name: 'probe'; quelle: 'modul' | 'arbeit'; id: string };
+  | { name: 'probe'; quelle: 'modul' | 'arbeit'; id: string }
+  | { name: 'wochencheck' };
 
 export function App() {
   const [profil, setProfil] = useState<Profil | null | undefined>(undefined);
@@ -152,6 +154,8 @@ export function App() {
         onZurueck={() => setAnsicht({ name: 'start' })}
       />
     );
+  } else if (ansicht.name === 'wochencheck') {
+    inhalt = <WochenCheck profil={profil} onEnde={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'probe' && (probeModul || probeArbeit)) {
     const zurueck = () =>
       setAnsicht(probeModul ? { name: 'modul', modulId: probeModul.id } : { name: 'spickzettel', arbeitId: probeArbeit!.id });
@@ -217,6 +221,7 @@ export function App() {
         onSicherung={() => setAnsicht({ name: 'sicherung' })}
         onLernzettel={() => setAnsicht({ name: 'lernzettel' })}
         onAlleFaecher={() => setAnsicht({ name: 'faecher' })}
+        onWochenCheck={istGrundschule(profil) ? () => setAnsicht({ name: 'wochencheck' }) : undefined}
         onProfilAendern={profilAendern}
         onProfilWechsel={() => {
           setzeAktivesProfil(null);

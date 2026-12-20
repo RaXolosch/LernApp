@@ -4,6 +4,7 @@ import { NOTEN_SCHLUESSEL, NOTEN_TEXT, prozentFuer, wackelt, type ThemaErgebnis 
 import { Konfetti } from './Feier';
 import { Icon } from './Icon';
 import { Notenzeile } from './Notenzeile';
+import { STERNE_TEXT } from '../lib/wochencheck';
 
 type Props = {
   note: number;
@@ -17,6 +18,8 @@ type Props = {
   /** Hinweis unter den Fehlern, z. B. „stehen jetzt im Fehlerheft“ */
   fehlerHinweis?: string;
   children?: ReactNode;
+  /** Wochen-Check (Grundschule): 1–3 Sterne statt Note, kein Notenschlüssel */
+  sterne?: 1 | 2 | 3;
 };
 
 /** Ergebnis pro Thema aus den Zeilen; die schwächsten zuerst. */
@@ -32,7 +35,7 @@ function themenAus(zeilen: ProbeZeile[]): ThemaErgebnis[] {
 }
 
 /** Auswertung einer Probearbeit: Note, Themen, jede Aufgabe mit eigener Antwort und Lösung. */
-export function ProbeAuswertung({ note, zeilen, minuten, uebersprungen = 0, datum, feiern, fehlerHinweis, children }: Props) {
+export function ProbeAuswertung({ note, zeilen, minuten, uebersprungen = 0, datum, feiern, fehlerHinweis, children, sterne }: Props) {
   const richtig = zeilen.filter((z) => z.richtig).length;
   const fehler = zeilen.length - richtig;
   // Bei Fehlern zuerst nur die Fehler zeigen – darum geht es beim Nachbesprechen
@@ -43,12 +46,20 @@ export function ProbeAuswertung({ note, zeilen, minuten, uebersprungen = 0, datu
 
   return (
     <>
-      {feiern && note <= 2 && <Konfetti />}
+      {feiern && (sterne ? sterne === 3 : note <= 2) && <Konfetti />}
       <div className="c-ergebnis-oben">
-        <section className="c-karte c-geschafft-karte" aria-label={`Note ${note}`}>
-          <span className="c-label c-akzent">{datum ?? 'Deine Note'}</span>
+        <section className="c-karte c-geschafft-karte" aria-label={sterne ? `${sterne} von 3 Sternen` : `Note ${note}`}>
+          <span className="c-label c-akzent">{datum ?? (sterne ? 'Dein Ergebnis' : 'Deine Note')}</span>
           <span className="c-ergebnis-zeile">
-            <span className="c-ergebnis-zahl">{note}</span>
+            {sterne ? (
+              <span className="wc-sterne" aria-hidden="true">
+                {[1, 2, 3].map((n) => (
+                  <Icon key={n} name="stern" groesse={34} className={n <= sterne ? 'an' : ''} />
+                ))}
+              </span>
+            ) : (
+              <span className="c-ergebnis-zahl">{note}</span>
+            )}
             <span className="c-muted">
               {richtig} von {zeilen.length} richtig · {prozentFuer(richtig, zeilen.length)} %
               {minuten ? ` · in ${minuten} ${minuten === 1 ? 'Minute' : 'Minuten'}` : ''}
@@ -59,10 +70,10 @@ export function ProbeAuswertung({ note, zeilen, minuten, uebersprungen = 0, datu
               <span key={i} className={z.richtig ? 'gut' : 'schlecht'} />
             ))}
           </span>
-          <span className="c-text-muted-14">{NOTEN_TEXT[note]}</span>
+          <span className="c-text-muted-14">{sterne ? STERNE_TEXT[sterne] : NOTEN_TEXT[note]}</span>
           {uebersprungen > 0 && (
             <span className="c-label-text">
-              {uebersprungen === 1 ? '1 Aufgabe' : `${uebersprungen} Aufgaben`} übersprungen („Hatten wir noch nicht“) – zählt nicht zur Note.
+              {uebersprungen === 1 ? '1 Aufgabe' : `${uebersprungen} Aufgaben`} übersprungen („Hatten wir noch nicht“){sterne ? '.' : ' – zählt nicht zur Note.'}
             </span>
           )}
         </section>
@@ -140,9 +151,9 @@ export function ProbeAuswertung({ note, zeilen, minuten, uebersprungen = 0, datu
 
       {children}
 
-      <p className="c-klein c-muted">
+      {!sterne && <p className="c-klein c-muted">
         Notenschlüssel: {NOTEN_SCHLUESSEL.slice(0, 5).map(([ab, n]) => `${n} ab ${ab} %`).join(' · ')} · darunter 6. Deine Lehrkraft rechnet vielleicht etwas anders.
-      </p>
+      </p>}
     </>
   );
 }

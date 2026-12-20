@@ -127,6 +127,7 @@ const PFADE: Record<string, ReactNode> = {
     </>
   ),
   flamme: <path d="M12 3c.5 3 4.5 5 4.5 10a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.6 2.2-4.4.2 1.8.9 2.9 2 3.1C12.3 9.400 11 7 12 3z" />,
+  stern: <polygon points="12 2.5 15 8.6 21.7 9.6 16.8 14.3 18 21 12 17.8 6 21 7.2 14.3 2.3 9.6 9 8.6 12 2.5" />,
   raster: (
     <>
       <rect x="4" y="4" width="7" height="7" />

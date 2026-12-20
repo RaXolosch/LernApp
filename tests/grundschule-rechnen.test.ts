@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { leseAntwort } from '../src/lib/mathe/bruch.ts';
 import { erzeuge, ergebnisText, type GeneratorArt } from '../src/lib/mathe/generatoren.ts';
 
-const ARTEN: GeneratorArt[] = ['kopf-plusminus', 'schriftlich-addieren', 'schriftlich-subtrahieren', 'platzhalter', 'dividieren-nullen'];
+const ARTEN: GeneratorArt[] = ['kopf-plusminus', 'schriftlich-addieren', 'schriftlich-subtrahieren', 'platzhalter', 'dividieren-nullen', 'schriftlich-multiplizieren'];
 
 /** Rechnet einen Ausdruck wie „529 000 + 8 000“ aus (nur ganze Zahlen, + − · :). */
 function rechne(text: string): number {
@@ -58,4 +58,32 @@ test('Große Zahlen mit Leerzeichen werden verstanden', () => {
   assert.equal(leseAntwort('1.250.000')?.wert.z, 1250000);
   assert.equal(leseAntwort('2,5')?.wert.n, 2); // Komma bleibt Dezimal
   assert.equal(leseAntwort('1 1/2')?.wert.z, 3); // gemischte Zahl bleibt
+});
+
+test('Runden: richtig gerundet, nie mehr als eine halbe Stelle daneben', () => {
+  for (const stufe of [1, 2, 3] as const)
+    for (let i = 0; i < 400; i++) {
+      const g = erzeuge({ art: 'runden' }, stufe);
+      const x = Number(String(g.frage[0]).replace(/\u202F/g, '').replace(' ≈', ''));
+      const stelle = ['Zehner', 'Hunderter', 'Tausender', 'Zehntausender', 'Hunderttausender'].findIndex((n) => g.anweisung.includes(`auf ${n}.`)) + 1;
+      assert.ok(stelle > 0, g.anweisung);
+      const e = 10 ** stelle;
+      assert.equal(g.ergebnis.z % e, 0);
+      assert.ok(Math.abs(g.ergebnis.z - x) * 2 <= e, `${x} → ${g.ergebnis.z}`);
+      if ((x % e) * 2 === e) assert.ok(g.ergebnis.z > x, 'genau die Hälfte wird aufgerundet');
+      assert.equal(leseAntwort(ergebnisText(g))?.wert.z, g.ergebnis.z);
+    }
+});
+
+test('Stellenwerte: Ziffern ergeben die Zahl', () => {
+  const wert: Record<string, number> = { E: 1, Z: 10, H: 100, T: 1000, ZT: 10000, HT: 100000 };
+  for (const stufe of [1, 2, 3] as const)
+    for (let i = 0; i < 300; i++) {
+      const g = erzeuge({ art: 'stellenwerte' }, stufe);
+      const summe = String(g.frage[0]).split(/\s{2}/).reduce((s, teil) => {
+        const [d, k] = teil.split(' ');
+        return s + Number(d) * wert[k];
+      }, 0);
+      assert.equal(summe, g.ergebnis.z, String(g.frage[0]));
+    }
 });

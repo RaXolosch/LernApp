@@ -1,0 +1,244 @@
+{
+  "id": "mathe-zahlenraum-4",
+  "fach": "Mathe",
+  "titel": "Zahlenraum bis 1 Million",
+  "klasse": 4,
+  "merkzettel": "# Zahlenraum bis 1 Million\nGroße Zahlen lesen, schreiben, vergleichen und runden.\n\n## Stellenwerttafel\nJede Stelle hat einen Wert: Einer (E), Zehner (Z), Hunderter (H), Tausender (T), Zehntausender (ZT), Hunderttausender (HT). Eine leere Stelle bekommt eine 0.\n\n**Beispiel:** 4 HT 0 ZT 3 T 5 H 0 Z 7 E = 403 507\n\n## Große Zahlen lesen und schreiben\nGliedere die Zahl von rechts in Dreiergruppen. Die linke Gruppe sind die Tausender: erst die Tausender lesen, dann den Rest.\n\n**Beispiel:** 340 500 = dreihundertvierzigtausendfünfhundert\n\n**Merkspruch:** Von rechts in Dreierschritten – dann liest sich jede Zahl.\n\n## Nachbarzahlen und Zahlenstrahl\nDer Vorgänger ist 1 kleiner, der Nachfolger 1 größer. Auf dem Zahlenstrahl werden die Zahlen nach rechts größer.\n\n**Beispiel:** Vorgänger von 100 000 ist 99 999, Nachfolger ist 100 001\n\n## Runden\nSchau auf die Ziffer rechts neben der Stelle, auf die du rundest. Bei 0, 1, 2, 3, 4 rundest du ab, bei 5, 6, 7, 8, 9 rundest du auf.\n\n**Beispiel:** 438 562 auf Tausender: Ziffer daneben ist 5 → 439 000\n\n**Merkspruch:** Ab 5 geht es nach oben.\n\n## Zahlen vergleichen\nMehr Stellen heißt größere Zahl. Bei gleich vielen Stellen vergleichst du von links Stelle für Stelle.\n\n**Beispiel:** 508 999 < 510 000, weil 0 ZT < 1 ZT",
+  "regeln": [
+    {
+      "id": "stellenwert",
+      "titel": "Stellenwerttafel",
+      "text": "Jede Stelle hat einen Wert: Einer (E), Zehner (Z), Hunderter (H), Tausender (T), Zehntausender (ZT), Hunderttausender (HT). Eine leere Stelle bekommt eine 0.",
+      "beispiel": "4 HT 0 ZT 3 T 5 H 0 Z 7 E = 403 507"
+    },
+    {
+      "id": "lesen",
+      "titel": "Große Zahlen lesen und schreiben",
+      "text": "Gliedere die Zahl von rechts in Dreiergruppen. Die linke Gruppe sind die Tausender: erst die Tausender lesen, dann den Rest.",
+      "beispiel": "340 500 = dreihundertvierzigtausendfünfhundert",
+      "merkspruch": "Von rechts in Dreierschritten – dann liest sich jede Zahl."
+    },
+    {
+      "id": "nachbarn",
+      "titel": "Nachbarzahlen und Zahlenstrahl",
+      "text": "Der Vorgänger ist 1 kleiner, der Nachfolger 1 größer. Auf dem Zahlenstrahl werden die Zahlen nach rechts größer.",
+      "beispiel": "Vorgänger von 100 000 ist 99 999, Nachfolger ist 100 001"
+    },
+    {
+      "id": "runden",
+      "titel": "Runden",
+      "text": "Schau auf die Ziffer rechts neben der Stelle, auf die du rundest. Bei 0, 1, 2, 3, 4 rundest du ab, bei 5, 6, 7, 8, 9 rundest du auf.",
+      "beispiel": "438 562 auf Tausender: Ziffer daneben ist 5 → 439 000",
+      "merkspruch": "Ab 5 geht es nach oben."
+    },
+    {
+      "id": "vergleichen",
+      "titel": "Zahlen vergleichen",
+      "text": "Mehr Stellen heißt größere Zahl. Bei gleich vielen Stellen vergleichst du von links Stelle für Stelle.",
+      "beispiel": "508 999 < 510 000, weil 0 ZT < 1 ZT"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "generator",
+      "regel": "stellenwert",
+      "art": "stellenwerte"
+    },
+    {
+      "id": "a2",
+      "typ": "generator",
+      "regel": "stellenwert",
+      "art": "stellenwerte"
+    },
+    {
+      "id": "a3",
+      "typ": "generator",
+      "regel": "runden",
+      "art": "runden"
+    },
+    {
+      "id": "a4",
+      "typ": "generator",
+      "regel": "runden",
+      "art": "runden"
+    },
+    {
+      "id": "a5",
+      "typ": "generator",
+      "regel": "runden",
+      "art": "runden"
+    },
+    {
+      "id": "a6",
+      "typ": "luecke",
+      "regel": "lesen",
+      "frage": "Schreib als Zahl: dreihundertvierzigtausendfünfhundert",
+      "loesungen": [
+        "340500",
+        "340 500"
+      ],
+      "erklaerung": "dreihundertvierzigtausend = 340 000, dazu fünfhundert → 340 500."
+    },
+    {
+      "id": "a7",
+      "typ": "luecke",
+      "regel": "lesen",
+      "frage": "Schreib als Zahl: siebenhunderttausendzwölf",
+      "loesungen": [
+        "700012",
+        "700 012"
+      ],
+      "erklaerung": "700 000 + 12 = 700 012. Die leeren Stellen bekommen Nullen."
+    },
+    {
+      "id": "a8",
+      "typ": "auswahl",
+      "regel": "lesen",
+      "frage": "Wie liest man 65 080?",
+      "optionen": [
+        "fünfundsechzigtausendachtzig",
+        "sechshundertfünfzigtausendachtzig",
+        "fünfundsechzigtausendachthundert",
+        "sechsundfünfzigtausendachtzig"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dreiergruppen: 65 | 080 → fünfundsechzigtausend und achtzig."
+    },
+    {
+      "id": "a9",
+      "typ": "richtigfalsch",
+      "regel": "stellenwert",
+      "aussage": "Eine Million hat sechs Nullen: 1 000 000.",
+      "richtig": true,
+      "erklaerung": "Eine Million = 1 000 000 = tausend Tausender."
+    },
+    {
+      "id": "a10",
+      "typ": "auswahl",
+      "regel": "stellenwert",
+      "frage": "Welchen Wert hat die 7 in 472 018?",
+      "optionen": [
+        "70 000",
+        "7 000",
+        "700",
+        "7"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die 7 steht an der Zehntausender-Stelle: 7 ZT = 70 000."
+    },
+    {
+      "id": "a11",
+      "typ": "luecke",
+      "regel": "nachbarn",
+      "frage": "Der Nachfolger von 99 999 heißt ___",
+      "loesungen": [
+        "100000",
+        "100 000"
+      ],
+      "erklaerung": "99 999 + 1 = 100 000."
+    },
+    {
+      "id": "a12",
+      "typ": "luecke",
+      "regel": "nachbarn",
+      "frage": "Der Vorgänger von 250 000 heißt ___",
+      "loesungen": [
+        "249999",
+        "249 999"
+      ],
+      "erklaerung": "250 000 − 1 = 249 999."
+    },
+    {
+      "id": "a13",
+      "typ": "auswahl",
+      "regel": "nachbarn",
+      "frage": "Auf einem Zahlenstrahl liegt 0 links und 1 000 000 rechts. Welche Zahl liegt genau in der Mitte?",
+      "optionen": [
+        "500 000",
+        "100 000",
+        "50 000",
+        "5 000 000"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Hälfte von 1 000 000 ist 500 000."
+    },
+    {
+      "id": "a14",
+      "typ": "zuordnen",
+      "regel": "runden",
+      "frage": "Runde 386 452 auf …",
+      "paare": [
+        [
+          "Zehner",
+          "386 450"
+        ],
+        [
+          "Hunderter",
+          "386 500"
+        ],
+        [
+          "Tausender",
+          "386 000"
+        ],
+        [
+          "Zehntausender",
+          "390 000"
+        ],
+        [
+          "Hunderttausender",
+          "400 000"
+        ]
+      ],
+      "erklaerung": "Jedes Mal auf die Ziffer rechts neben der Rundungsstelle schauen."
+    },
+    {
+      "id": "a15",
+      "typ": "richtigfalsch",
+      "regel": "runden",
+      "aussage": "45 500 auf Tausender gerundet ist 45 000.",
+      "richtig": false,
+      "erklaerung": "Rechts neben den Tausendern steht eine 5 → aufrunden: 46 000."
+    },
+    {
+      "id": "a16",
+      "typ": "auswahl",
+      "regel": "vergleichen",
+      "frage": "Welches Zeichen passt? 508 999 ☐ 510 000",
+      "optionen": [
+        "<",
+        ">",
+        "="
+      ],
+      "richtig": 0,
+      "erklaerung": "Von links vergleichen: 5 = 5, dann 0 ZT < 1 ZT. Also ist 508 999 kleiner."
+    },
+    {
+      "id": "a17",
+      "typ": "ordnen",
+      "regel": "vergleichen",
+      "frage": "Ordne von klein nach groß.",
+      "teile": [
+        "9 999",
+        "90 009",
+        "99 000",
+        "900 000"
+      ],
+      "erklaerung": "Erst nach der Anzahl der Stellen, dann von links vergleichen."
+    },
+    {
+      "id": "a18",
+      "typ": "auswahl",
+      "regel": "vergleichen",
+      "frage": "Welche Zahl ist die größte?",
+      "optionen": [
+        "701 000",
+        "710 000",
+        "700 100",
+        "700 999"
+      ],
+      "richtig": 1,
+      "erklaerung": "Alle haben 7 HT. Bei den Zehntausendern hat 710 000 die 1, die anderen 0."
+    }
+  ]
+}
