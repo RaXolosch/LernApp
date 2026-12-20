@@ -1,0 +1,444 @@
+{
+  "id": "deutsch-wortbausteine-4",
+  "fach": "Deutsch",
+  "titel": "Wortbausteine",
+  "klasse": 4,
+  "merkzettel": "# Wortbausteine\nViele Wörter sind aus Bausteinen gebaut: vorne eine Vorsilbe, in der Mitte der Wortstamm, hinten eine Endung. Die Endung verrät oft, ob du groß oder klein schreibst.\n\n## Bausteine am Anfang\nVorsilben wie ver-, vor-, be-, ent-, er- und zer- stehen vor dem Wortstamm. Sie verändern, was ein Wort bedeutet.\n\n**Beispiel:** laufen → verlaufen, vorlaufen · reißen → zerreißen\n\n**Merkspruch:** Vorne dran – neuer Sinn.\n\n## Nomen-Endungen: groß\nMit -ung, -heit, -keit, -nis, -schaft und -tum wird ein Wort zum Nomen. Nomen schreibst du groß.\n\n**Beispiel:** frei → die Freiheit · wohnen → die Wohnung · Freund → die Freundschaft\n\n**Merkspruch:** ung, heit, keit, nis, schaft, tum – da schreib ich groß, ganz ohne Ruhm.\n\n## Adjektiv-Endungen: klein\nMit -lich, -ig und -bar wird ein Wort zum Adjektiv. Adjektive schreibst du klein.\n\n**Beispiel:** Freund → freundlich · Sonne → sonnig · essen → essbar\n\n## Der Wortstamm\nDer Wortstamm ist der Kern eines Wortes. Wörter mit demselben Stamm gehören zu einer Wortfamilie. Aus a kann ä werden, aus au kann äu werden.\n\n**Beispiel:** fahren, Fahrer, Abfahrt, gefährlich → fahr / fähr\n\n## Bausteine zusammensetzen\nVorsilbe + Stamm + Endung ergeben ein Wort. Dabei bleibt jeder Buchstabe erhalten – auch wenn zwei gleiche zusammentreffen.\n\n**Beispiel:** ver + reisen = verreisen · Ent + deck + ung = Entdeckung",
+  "regeln": [
+    {
+      "id": "vorsilben",
+      "titel": "Bausteine am Anfang",
+      "text": "Vorsilben wie ver-, vor-, be-, ent-, er- und zer- stehen vor dem Wortstamm. Sie verändern, was ein Wort bedeutet.",
+      "beispiel": "laufen → verlaufen, vorlaufen · reißen → zerreißen",
+      "merkspruch": "Vorne dran – neuer Sinn."
+    },
+    {
+      "id": "nomen",
+      "titel": "Nomen-Endungen: groß",
+      "text": "Mit -ung, -heit, -keit, -nis, -schaft und -tum wird ein Wort zum Nomen. Nomen schreibst du groß.",
+      "beispiel": "frei → die Freiheit · wohnen → die Wohnung · Freund → die Freundschaft",
+      "merkspruch": "ung, heit, keit, nis, schaft, tum – da schreib ich groß, ganz ohne Ruhm."
+    },
+    {
+      "id": "adjektive",
+      "titel": "Adjektiv-Endungen: klein",
+      "text": "Mit -lich, -ig und -bar wird ein Wort zum Adjektiv. Adjektive schreibst du klein.",
+      "beispiel": "Freund → freundlich · Sonne → sonnig · essen → essbar"
+    },
+    {
+      "id": "stamm",
+      "titel": "Der Wortstamm",
+      "text": "Der Wortstamm ist der Kern eines Wortes. Wörter mit demselben Stamm gehören zu einer Wortfamilie. Aus a kann ä werden, aus au kann äu werden.",
+      "beispiel": "fahren, Fahrer, Abfahrt, gefährlich → fahr / fähr"
+    },
+    {
+      "id": "zusammen",
+      "titel": "Bausteine zusammensetzen",
+      "text": "Vorsilbe + Stamm + Endung ergeben ein Wort. Dabei bleibt jeder Buchstabe erhalten – auch wenn zwei gleiche zusammentreffen.",
+      "beispiel": "ver + reisen = verreisen · Ent + deck + ung = Entdeckung"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "auswahl",
+      "regel": "vorsilben",
+      "frage": "Welche Vorsilbe passt? Ich habe meinen Schlüssel ___loren.",
+      "optionen": [
+        "ver",
+        "be",
+        "ent",
+        "zer"
+      ],
+      "richtig": 0,
+      "erklaerung": "verlieren → verloren."
+    },
+    {
+      "id": "a2",
+      "typ": "luecke",
+      "regel": "vorsilben",
+      "frage": "Das Glas ist heruntergefallen und ___brochen. (Vorsilbe)",
+      "loesungen": [
+        "zer",
+        "zerbrochen"
+      ],
+      "erklaerung": "zer- heißt: in Stücke. Das Glas ist zerbrochen."
+    },
+    {
+      "id": "a3",
+      "typ": "auswahl",
+      "regel": "vorsilben",
+      "frage": "Welche Vorsilbe passt? Der Hund ist aus dem Garten ___wischt.",
+      "optionen": [
+        "vor",
+        "ent",
+        "be",
+        "er"
+      ],
+      "richtig": 1,
+      "erklaerung": "ent- heißt oft: weg. Der Hund ist entwischt."
+    },
+    {
+      "id": "a4",
+      "typ": "luecke",
+      "regel": "vorsilben",
+      "frage": "Wir müssen das Regal an der Wand ___festigen. (Vorsilbe)",
+      "loesungen": [
+        "be",
+        "befestigen"
+      ],
+      "erklaerung": "befestigen = fest machen."
+    },
+    {
+      "id": "a5",
+      "typ": "auswahl",
+      "regel": "vorsilben",
+      "frage": "Welches Wort hat die Vorsilbe vor-?",
+      "optionen": [
+        "Vogel",
+        "Vorhang",
+        "Vase",
+        "Vulkan"
+      ],
+      "richtig": 1,
+      "erklaerung": "Vor-hang: Der Hang hängt vor dem Fenster. Bei Vogel ist „Vo“ keine Vorsilbe."
+    },
+    {
+      "id": "a6",
+      "typ": "richtigfalsch",
+      "regel": "vorsilben",
+      "aussage": "In „erzählen“ steckt die Vorsilbe er-.",
+      "richtig": true,
+      "erklaerung": "er + zählen = erzählen."
+    },
+    {
+      "id": "a7",
+      "typ": "zuordnen",
+      "regel": "vorsilben",
+      "frage": "Was bedeutet das Wort?",
+      "paare": [
+        [
+          "zerreißen",
+          "in Stücke reißen"
+        ],
+        [
+          "vorlesen",
+          "laut für andere lesen"
+        ],
+        [
+          "entdecken",
+          "etwas Neues finden"
+        ],
+        [
+          "bemalen",
+          "Farbe auf etwas bringen"
+        ]
+      ],
+      "erklaerung": "Die Vorsilbe verändert die Bedeutung des Verbs."
+    },
+    {
+      "id": "a8",
+      "typ": "luecke",
+      "regel": "nomen",
+      "frage": "frei + heit → die ___",
+      "loesungen": [
+        "Freiheit",
+        "die Freiheit"
+      ],
+      "erklaerung": "Mit -heit wird „frei“ zum Nomen: die Freiheit – groß!"
+    },
+    {
+      "id": "a9",
+      "typ": "luecke",
+      "regel": "nomen",
+      "frage": "wohnen + ung → die ___",
+      "loesungen": [
+        "Wohnung",
+        "die Wohnung"
+      ],
+      "erklaerung": "Vom Verb bleibt der Stamm „wohn“, dazu -ung: die Wohnung."
+    },
+    {
+      "id": "a10",
+      "typ": "luecke",
+      "regel": "nomen",
+      "frage": "sauber + keit → die ___",
+      "loesungen": [
+        "Sauberkeit",
+        "die Sauberkeit"
+      ],
+      "erklaerung": "die Sauberkeit – ein Nomen, also groß."
+    },
+    {
+      "id": "a11",
+      "typ": "luecke",
+      "regel": "nomen",
+      "frage": "hindern + nis → das ___",
+      "loesungen": [
+        "Hindernis",
+        "das Hindernis"
+      ],
+      "erklaerung": "Stamm „hinder“ + -nis = das Hindernis."
+    },
+    {
+      "id": "a12",
+      "typ": "luecke",
+      "regel": "nomen",
+      "frage": "Freund + schaft → die ___",
+      "loesungen": [
+        "Freundschaft",
+        "die Freundschaft"
+      ],
+      "erklaerung": "die Freundschaft – mit -schaft immer groß."
+    },
+    {
+      "id": "a13",
+      "typ": "luecke",
+      "regel": "nomen",
+      "frage": "reich + tum → der ___",
+      "loesungen": [
+        "Reichtum",
+        "der Reichtum"
+      ],
+      "erklaerung": "der Reichtum – mit -tum ein Nomen."
+    },
+    {
+      "id": "a14",
+      "typ": "auswahl",
+      "regel": "nomen",
+      "frage": "Welche Endung macht aus „krank“ ein Nomen?",
+      "optionen": [
+        "-heit",
+        "-lich",
+        "-bar",
+        "-ig"
+      ],
+      "richtig": 0,
+      "erklaerung": "die Krankheit. -lich, -bar und -ig machen Adjektive."
+    },
+    {
+      "id": "a15",
+      "typ": "auswahl",
+      "regel": "nomen",
+      "frage": "Welcher Satz ist richtig geschrieben?",
+      "optionen": [
+        "Wir warten auf die Erlaubnis.",
+        "Wir warten auf die erlaubnis."
+      ],
+      "richtig": 0,
+      "erklaerung": "Erlaubnis endet auf -nis → Nomen → groß."
+    },
+    {
+      "id": "a16",
+      "typ": "auswahl",
+      "regel": "nomen",
+      "frage": "Welcher Satz ist richtig geschrieben?",
+      "optionen": [
+        "Die beiden zeigen viel freundschaft.",
+        "Die beiden zeigen viel Freundschaft."
+      ],
+      "richtig": 1,
+      "erklaerung": "Freundschaft endet auf -schaft → Nomen → groß."
+    },
+    {
+      "id": "a17",
+      "typ": "auswahl",
+      "regel": "nomen",
+      "frage": "Welcher Satz ist richtig geschrieben?",
+      "optionen": [
+        "Ich mag die Dunkelheit nicht.",
+        "Ich mag die dunkelheit nicht."
+      ],
+      "richtig": 0,
+      "erklaerung": "Dunkelheit endet auf -heit → groß."
+    },
+    {
+      "id": "a18",
+      "typ": "auswahl",
+      "regel": "adjektive",
+      "frage": "Welcher Satz ist richtig geschrieben?",
+      "optionen": [
+        "Das Spiel war spannend und lustig.",
+        "Das Spiel war spannend und Lustig."
+      ],
+      "richtig": 0,
+      "erklaerung": "lustig endet auf -ig → Adjektiv → klein."
+    },
+    {
+      "id": "a19",
+      "typ": "auswahl",
+      "regel": "adjektive",
+      "frage": "Welcher Satz ist richtig geschrieben?",
+      "optionen": [
+        "Der Hund ist sehr Freundlich.",
+        "Der Hund ist sehr freundlich."
+      ],
+      "richtig": 1,
+      "erklaerung": "freundlich endet auf -lich → Adjektiv → klein."
+    },
+    {
+      "id": "a20",
+      "typ": "auswahl",
+      "regel": "adjektive",
+      "frage": "Welche Endung passt? Die Straße ist glatt und gefähr___.",
+      "optionen": [
+        "-lich",
+        "-ung",
+        "-nis",
+        "-heit"
+      ],
+      "richtig": 0,
+      "erklaerung": "gefährlich – ein Adjektiv, es beschreibt die Straße."
+    },
+    {
+      "id": "a21",
+      "typ": "luecke",
+      "regel": "adjektive",
+      "frage": "Sonne + ig → ___",
+      "loesungen": [
+        "sonnig"
+      ],
+      "erklaerung": "sonnig – ein Adjektiv, also klein."
+    },
+    {
+      "id": "a22",
+      "typ": "luecke",
+      "regel": "adjektive",
+      "frage": "Was man essen kann, ist ess___. (Endung)",
+      "loesungen": [
+        "bar",
+        "essbar"
+      ],
+      "erklaerung": "-bar heißt: man kann es tun. essbar, waschbar, lesbar."
+    },
+    {
+      "id": "a23",
+      "typ": "richtigfalsch",
+      "regel": "nomen",
+      "aussage": "Wörter mit -ung, -heit und -keit am Ende schreibt man groß.",
+      "richtig": true,
+      "erklaerung": "Diese Endungen machen Nomen – und Nomen schreibt man groß."
+    },
+    {
+      "id": "a24",
+      "typ": "richtigfalsch",
+      "regel": "adjektive",
+      "aussage": "Wörter mit -lich und -ig am Ende schreibt man groß.",
+      "richtig": false,
+      "erklaerung": "-lich und -ig machen Adjektive. Die schreibt man klein: fröhlich, mutig."
+    },
+    {
+      "id": "a25",
+      "typ": "zuordnen",
+      "regel": "nomen",
+      "frage": "Welches Nomen gehört dazu?",
+      "paare": [
+        [
+          "frech",
+          "Frechheit"
+        ],
+        [
+          "ändern",
+          "Änderung"
+        ],
+        [
+          "Feind",
+          "Feindschaft"
+        ],
+        [
+          "geheim",
+          "Geheimnis"
+        ],
+        [
+          "ehrlich",
+          "Ehrlichkeit"
+        ]
+      ],
+      "erklaerung": "Mit -heit, -ung, -schaft, -nis und -keit werden Nomen daraus."
+    },
+    {
+      "id": "a26",
+      "typ": "auswahl",
+      "regel": "stamm",
+      "frage": "Was ist der Wortstamm von „Verkäuferin“?",
+      "optionen": [
+        "kauf / käuf",
+        "ver",
+        "in",
+        "Verkä"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ver-käuf-er-in: Der Stamm ist „käuf“, verwandt mit „kaufen“."
+    },
+    {
+      "id": "a27",
+      "typ": "auswahl",
+      "regel": "stamm",
+      "frage": "Welches Wort gehört NICHT zur Wortfamilie „fahren“?",
+      "optionen": [
+        "Fahrrad",
+        "Abfahrt",
+        "Farbe",
+        "gefährlich"
+      ],
+      "richtig": 2,
+      "erklaerung": "Farbe hat den Stamm „farb“ – das hat mit fahren nichts zu tun."
+    },
+    {
+      "id": "a28",
+      "typ": "luecke",
+      "regel": "stamm",
+      "frage": "Wie heißt der Wortstamm von „unglücklich“?",
+      "loesungen": [
+        "glück"
+      ],
+      "erklaerung": "un-glück-lich: „un“ vorne, „lich“ hinten, in der Mitte der Stamm „glück“."
+    },
+    {
+      "id": "a29",
+      "typ": "ordnen",
+      "regel": "zusammen",
+      "frage": "Setz die Bausteine zu einem Wort zusammen.",
+      "teile": [
+        "Er",
+        "leb",
+        "nis"
+      ],
+      "erklaerung": "Er + leb + nis = Erlebnis."
+    },
+    {
+      "id": "a30",
+      "typ": "ordnen",
+      "regel": "zusammen",
+      "frage": "Setz die Bausteine zu einem Wort zusammen.",
+      "teile": [
+        "Ent",
+        "deck",
+        "ung"
+      ],
+      "erklaerung": "Ent + deck + ung = Entdeckung."
+    },
+    {
+      "id": "a31",
+      "typ": "auswahl",
+      "regel": "zusammen",
+      "frage": "Welches Wort hat einen Baustein am Anfang UND am Ende?",
+      "optionen": [
+        "Bewegung",
+        "Garten",
+        "Tisch",
+        "laufen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Be-weg-ung: Vorsilbe be-, Stamm weg, Endung -ung."
+    },
+    {
+      "id": "a32",
+      "typ": "richtigfalsch",
+      "regel": "zusammen",
+      "aussage": "„ver“ und „reisen“ ergibt „verreisen“ – mit zwei r.",
+      "richtig": true,
+      "erklaerung": "Kein Buchstabe fällt weg: ver + reisen = verreisen."
+    }
+  ]
+}

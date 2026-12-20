@@ -45,7 +45,7 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
     if (ergebnis || !eingabe.trim()) return;
     const gelesen = leseAntwort(eingabe);
     if (!gelesen) {
-      setWarnung('Das ist keine Zahl. Schreib z. B. 3/4, −5 oder 2,5.');
+      setWarnung(g.gross ? 'Das ist keine Zahl. Schreib z. B. 4500 oder 4 500.' : 'Das ist keine Zahl. Schreib z. B. 3/4, −5 oder 2,5.');
       return;
     }
     const richtig = gleich(gelesen.wert, g.ergebnis);
@@ -94,9 +94,9 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
           autoCorrect="off"
           autoCapitalize="none"
           spellCheck={false}
-          inputMode="text"
+          inputMode={g.gross ? 'numeric' : 'text'}
           enterKeyHint="done"
-          placeholder={PLATZHALTER[g.eingabe]}
+          placeholder={g.gross ? 'Ergebnis' : PLATZHALTER[g.eingabe]}
           aria-label="Ergebnis"
         />
         {!ergebnis && (
@@ -105,7 +105,7 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
           </Knopf>
         )}
       </form>
-      {!ergebnis && (
+      {!ergebnis && !g.gross && (
         <div className="rechen-tasten" aria-label="Sonderzeichen">
           {TASTEN.map((t) => (
             <Knopf key={t} type="button" className="rechen-taste" onClick={() => taste(t === '−' ? '-' : t)}>

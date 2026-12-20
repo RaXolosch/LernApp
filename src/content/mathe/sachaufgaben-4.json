@@ -1,0 +1,372 @@
+{
+  "id": "mathe-sachaufgaben-4",
+  "fach": "Mathe",
+  "titel": "Sachaufgaben lösen",
+  "klasse": 4,
+  "merkzettel": "# Sachaufgaben lösen\nSachaufgaben sind Rechenaufgaben in einer kleinen Geschichte. Mit festen Schritten findest du immer einen Weg.\n\n## Frage und Angaben finden\nLies die Aufgabe zweimal. Was wird gefragt? Markiere die Zahlen, die du brauchst. Manche Angaben sind überflüssig.\n\n**Beispiel:** Ein Bauer ist 52 Jahre alt und hat 3 Felder mit je 40 Bäumen. → Das Alter brauchst du nicht.\n\n## Mit einer Tabelle lösen\nWenn sich zwei Größen gleichmäßig ändern, hilft eine Tabelle: links die eine Größe, rechts die andere. Schritt für Schritt weiterrechnen.\n\n**Beispiel:** 1 Ticket → 7 € · 2 Tickets → 14 € · 6 Tickets → 42 €\n\n## Mit einer Skizze lösen\nMal die Aufgabe einfach auf: Striche, Kästchen, Pfeile. Schön muss es nicht sein, nur richtig.\n\n**Beispiel:** Zaun 12 m, alle 3 m ein Pfosten: |—|—|—|—| → 5 Pfosten\n\n## Rechnen und antworten\nSchreib die Rechnung auf und rechne. Zum Schluss kommt ein Antwortsatz mit Einheit (€, m, kg, min …).\n\n**Beispiel:** 3 · 2 € + 4 € = 10 € → Sie bezahlt 10 €.\n\n**Merkspruch:** Frage – Skizze – Rechnung – Antwort.\n\n## Aufgaben verändern\nWas passiert, wenn sich eine Zahl in der Aufgabe ändert? Überleg zuerst: wird das Ergebnis größer oder kleiner? Dann rechne neu.\n\n**Beispiel:** 20 Murmeln für 4 Kinder → je 5. Für 5 Kinder → je 4.",
+  "regeln": [
+    {
+      "id": "frage",
+      "titel": "Frage und Angaben finden",
+      "text": "Lies die Aufgabe zweimal. Was wird gefragt? Markiere die Zahlen, die du brauchst. Manche Angaben sind überflüssig.",
+      "beispiel": "Ein Bauer ist 52 Jahre alt und hat 3 Felder mit je 40 Bäumen. → Das Alter brauchst du nicht."
+    },
+    {
+      "id": "tabelle",
+      "titel": "Mit einer Tabelle lösen",
+      "text": "Wenn sich zwei Größen gleichmäßig ändern, hilft eine Tabelle: links die eine Größe, rechts die andere. Schritt für Schritt weiterrechnen.",
+      "beispiel": "1 Ticket → 7 € · 2 Tickets → 14 € · 6 Tickets → 42 €"
+    },
+    {
+      "id": "skizze",
+      "titel": "Mit einer Skizze lösen",
+      "text": "Mal die Aufgabe einfach auf: Striche, Kästchen, Pfeile. Schön muss es nicht sein, nur richtig.",
+      "beispiel": "Zaun 12 m, alle 3 m ein Pfosten: |—|—|—|—| → 5 Pfosten"
+    },
+    {
+      "id": "antwort",
+      "titel": "Rechnen und antworten",
+      "text": "Schreib die Rechnung auf und rechne. Zum Schluss kommt ein Antwortsatz mit Einheit (€, m, kg, min …).",
+      "beispiel": "3 · 2 € + 4 € = 10 € → Sie bezahlt 10 €.",
+      "merkspruch": "Frage – Skizze – Rechnung – Antwort."
+    },
+    {
+      "id": "variation",
+      "titel": "Aufgaben verändern",
+      "text": "Was passiert, wenn sich eine Zahl in der Aufgabe ändert? Überleg zuerst: wird das Ergebnis größer oder kleiner? Dann rechne neu.",
+      "beispiel": "20 Murmeln für 4 Kinder → je 5. Für 5 Kinder → je 4."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "ordnen",
+      "regel": "antwort",
+      "frage": "Bring die Schritte zum Lösen einer Sachaufgabe in die richtige Reihenfolge.",
+      "teile": [
+        "Frage finden",
+        "Wichtige Zahlen markieren",
+        "Tabelle oder Skizze machen",
+        "Rechnen",
+        "Antwortsatz schreiben"
+      ],
+      "erklaerung": "Erst verstehen, dann rechnen, zum Schluss antworten."
+    },
+    {
+      "id": "a2",
+      "typ": "luecke",
+      "regel": "antwort",
+      "frage": "Mia kauft 3 Hefte zu je 2 € und einen Stift für 4 €. Wie viel bezahlt sie?",
+      "loesungen": [
+        "10 €"
+      ],
+      "erklaerung": "3 · 2 € = 6 €, dazu 4 € → 10 €. Antwort: Sie bezahlt 10 €.",
+      "tipps": [
+        "Rechne zuerst, was die Hefte zusammen kosten.",
+        "3 · 2 € = 6 €. Jetzt noch den Stift dazu."
+      ]
+    },
+    {
+      "id": "a3",
+      "typ": "luecke",
+      "regel": "tabelle",
+      "frage": "Ein Kinoticket kostet 7 €. Wie viel kosten 6 Tickets?",
+      "loesungen": [
+        "42 €"
+      ],
+      "erklaerung": "Tabelle: 1 → 7 €, 2 → 14 €, 3 → 21 € … 6 → 42 €. Oder: 6 · 7 € = 42 €."
+    },
+    {
+      "id": "a4",
+      "typ": "luecke",
+      "regel": "tabelle",
+      "frage": "Ein Bus fährt alle 15 Minuten. Der erste fährt um 8:00 Uhr. Wann fährt der vierte Bus?",
+      "loesungen": [
+        "8:45",
+        "8.45",
+        "8:45 Uhr",
+        "8.45 Uhr"
+      ],
+      "erklaerung": "1. Bus 8:00, 2. Bus 8:15, 3. Bus 8:30, 4. Bus 8:45 Uhr.",
+      "tipps": [
+        "Mach eine Tabelle: Bus 1, Bus 2, Bus 3, Bus 4.",
+        "Bus 1 um 8:00, Bus 2 um 8:15 … immer 15 Minuten dazu."
+      ]
+    },
+    {
+      "id": "a5",
+      "typ": "luecke",
+      "regel": "skizze",
+      "frage": "Ein Zaun ist 12 m lang. Alle 3 m steht ein Pfosten – auch am Anfang und am Ende. Wie viele Pfosten sind es?",
+      "loesungen": [
+        "5",
+        "5 Pfosten"
+      ],
+      "erklaerung": "Skizze: |—|—|—|—| → 4 Abstände, aber 5 Pfosten.",
+      "tipps": [
+        "Mal den Zaun auf: ein Strich für jeden Pfosten.",
+        "12 m : 3 m = 4 Abstände. Zählt man die Pfosten, ist es einer mehr."
+      ]
+    },
+    {
+      "id": "a6",
+      "typ": "auswahl",
+      "regel": "frage",
+      "frage": "Im Regal stehen 8 Reihen mit je 12 Büchern. Welche Rechnung passt?",
+      "optionen": [
+        "8 + 12",
+        "8 · 12",
+        "12 − 8",
+        "12 : 8"
+      ],
+      "richtig": 1,
+      "erklaerung": "„je“ heißt: jede Reihe hat 12 Bücher. 8 Reihen → 8 · 12 = 96 Bücher."
+    },
+    {
+      "id": "a7",
+      "typ": "auswahl",
+      "regel": "frage",
+      "frage": "Ein Paket wiegt 4 kg. Ein zweites ist 3 kg schwerer. Welche Frage kannst du mit diesen Angaben beantworten?",
+      "optionen": [
+        "Wie schwer sind beide zusammen?",
+        "Wie teuer ist das Porto?",
+        "Wann kommen die Pakete an?"
+      ],
+      "richtig": 0,
+      "erklaerung": "Nur das Gewicht steht in der Aufgabe. Preis und Zeit fehlen."
+    },
+    {
+      "id": "a8",
+      "typ": "luecke",
+      "regel": "skizze",
+      "frage": "Ein Paket wiegt 4 kg. Ein zweites ist 3 kg schwerer. Wie schwer sind beide zusammen?",
+      "loesungen": [
+        "11 kg"
+      ],
+      "erklaerung": "Zweites Paket: 4 kg + 3 kg = 7 kg. Zusammen: 4 kg + 7 kg = 11 kg.",
+      "tipps": [
+        "Rechne zuerst aus, wie schwer das zweite Paket ist.",
+        "Das zweite wiegt 7 kg. Jetzt beide zusammenzählen."
+      ]
+    },
+    {
+      "id": "a9",
+      "typ": "richtigfalsch",
+      "regel": "antwort",
+      "aussage": "Im Antwortsatz kann man die Einheit weglassen.",
+      "richtig": false,
+      "erklaerung": "Die Einheit gehört dazu: 10 € ist etwas anderes als 10 m."
+    },
+    {
+      "id": "a10",
+      "typ": "luecke",
+      "regel": "antwort",
+      "frage": "Opa ist 68 Jahre alt, Tom ist 9. Wie viele Jahre ist Opa älter?",
+      "loesungen": [
+        "59",
+        "59 Jahre"
+      ],
+      "erklaerung": "„älter als“ → Unterschied → minus: 68 − 9 = 59 Jahre."
+    },
+    {
+      "id": "a11",
+      "typ": "luecke",
+      "regel": "tabelle",
+      "frage": "3 Kugeln Eis kosten 4,50 €. Wie viel kostet 1 Kugel?",
+      "loesungen": [
+        "1,50 €"
+      ],
+      "erklaerung": "Tabelle: 3 Kugeln → 4,50 €, 1 Kugel → 4,50 € : 3 = 1,50 €."
+    },
+    {
+      "id": "a12",
+      "typ": "luecke",
+      "regel": "variation",
+      "frage": "3 Kugeln Eis kosten 4,50 €. Was kosten 6 Kugeln?",
+      "loesungen": [
+        "9 €"
+      ],
+      "erklaerung": "Doppelt so viele Kugeln → doppelter Preis: 2 · 4,50 € = 9 €."
+    },
+    {
+      "id": "a13",
+      "typ": "auswahl",
+      "regel": "variation",
+      "frage": "4 Kinder teilen 20 Murmeln gerecht, jedes bekommt 5. Was ändert sich, wenn ein fünftes Kind dazukommt?",
+      "optionen": [
+        "Jedes bekommt 4 Murmeln.",
+        "Jedes bekommt 6 Murmeln.",
+        "Es bleibt bei 5 Murmeln.",
+        "Jedes bekommt 25 Murmeln."
+      ],
+      "richtig": 0,
+      "erklaerung": "Mehr Kinder → jedes bekommt weniger: 20 : 5 = 4."
+    },
+    {
+      "id": "a14",
+      "typ": "richtigfalsch",
+      "regel": "variation",
+      "aussage": "Ein Heft kostet 2 €. Kauft man doppelt so viele Hefte, muss man auch doppelt so viel bezahlen.",
+      "richtig": true,
+      "erklaerung": "Ja: Jedes Heft kostet gleich viel. Doppelte Menge → doppelter Preis."
+    },
+    {
+      "id": "a15",
+      "typ": "auswahl",
+      "regel": "variation",
+      "frage": "24 Kinder fahren mit Autos, in jedes passen 4 Kinder – das sind 6 Autos. Wie viele Autos braucht man, wenn nur 3 Kinder in ein Auto passen?",
+      "optionen": [
+        "8 Autos",
+        "4 Autos",
+        "6 Autos",
+        "7 Autos"
+      ],
+      "richtig": 0,
+      "erklaerung": "Weniger Kinder pro Auto → mehr Autos: 24 : 3 = 8."
+    },
+    {
+      "id": "a16",
+      "typ": "luecke",
+      "regel": "skizze",
+      "frage": "Der Schulweg ist 800 m lang. Ben ist schon 350 m gegangen. Wie weit hat er noch?",
+      "loesungen": [
+        "450 m",
+        "450 Meter"
+      ],
+      "erklaerung": "Skizze: ganzer Weg 800 m, davon 350 m geschafft. 800 m − 350 m = 450 m."
+    },
+    {
+      "id": "a17",
+      "typ": "luecke",
+      "regel": "antwort",
+      "frage": "Ein Schwimmbecken ist 25 m lang. Emma schwimmt 8 Bahnen. Wie viele Meter schwimmt sie?",
+      "loesungen": [
+        "200 m",
+        "200 Meter"
+      ],
+      "erklaerung": "8 · 25 m = 200 m."
+    },
+    {
+      "id": "a18",
+      "typ": "luecke",
+      "regel": "skizze",
+      "frage": "Ein Film beginnt um 15:30 Uhr und dauert 95 Minuten. Wann ist er zu Ende?",
+      "loesungen": [
+        "17:05",
+        "17.05",
+        "17:05 Uhr",
+        "17.05 Uhr"
+      ],
+      "erklaerung": "95 min = 1 h 35 min. 15:30 + 1 h = 16:30, + 30 min = 17:00, + 5 min = 17:05 Uhr.",
+      "tipps": [
+        "Mach aus 95 Minuten Stunden und Minuten.",
+        "95 min = 1 Stunde und 35 Minuten."
+      ]
+    },
+    {
+      "id": "a19",
+      "typ": "luecke",
+      "regel": "antwort",
+      "frage": "Ole hat 20 €. Er kauft ein Buch für 12,50 €. Wie viel Geld bleibt übrig?",
+      "loesungen": [
+        "7,50 €"
+      ],
+      "erklaerung": "20 € − 12,50 € = 7,50 €. Tipp: von 12,50 € bis 13 € sind 0,50 €, bis 20 € noch 7 €."
+    },
+    {
+      "id": "a20",
+      "typ": "luecke",
+      "regel": "tabelle",
+      "frage": "Eine Kuh gibt am Tag 25 Liter Milch. Wie viel ist das in einer Woche?",
+      "loesungen": [
+        "175 l",
+        "175 Liter"
+      ],
+      "erklaerung": "Eine Woche hat 7 Tage: 7 · 25 l = 175 l."
+    },
+    {
+      "id": "a21",
+      "typ": "auswahl",
+      "regel": "frage",
+      "frage": "Ein Bauer hat 3 Felder. Auf jedem stehen 40 Apfelbäume. Der Bauer ist 52 Jahre alt. Wie viele Apfelbäume hat er? – Welche Angabe brauchst du NICHT?",
+      "optionen": [
+        "3 Felder",
+        "40 Apfelbäume",
+        "52 Jahre"
+      ],
+      "richtig": 2,
+      "erklaerung": "Das Alter hat mit den Bäumen nichts zu tun. Gerechnet wird 3 · 40."
+    },
+    {
+      "id": "a22",
+      "typ": "luecke",
+      "regel": "frage",
+      "frage": "Ein Bauer hat 3 Felder mit je 40 Apfelbäumen. Wie viele Apfelbäume sind es zusammen?",
+      "loesungen": [
+        "120",
+        "120 Apfelbäume",
+        "120 Bäume"
+      ],
+      "erklaerung": "3 · 40 = 120 Apfelbäume."
+    },
+    {
+      "id": "a23",
+      "typ": "zuordnen",
+      "regel": "frage",
+      "frage": "Welche Rechnung passt zur Aufgabe?",
+      "paare": [
+        [
+          "5 Tüten mit je 6 Bonbons",
+          "5 · 6"
+        ],
+        [
+          "30 Bonbons gerecht an 5 Kinder",
+          "30 : 5"
+        ],
+        [
+          "30 Bonbons, 6 werden gegessen",
+          "30 − 6"
+        ],
+        [
+          "30 Bonbons, 5 kommen dazu",
+          "30 + 5"
+        ]
+      ],
+      "erklaerung": "„je“ → mal, „gerecht verteilen“ → geteilt, „weg“ → minus, „dazu“ → plus."
+    },
+    {
+      "id": "a24",
+      "typ": "luecke",
+      "regel": "variation",
+      "frage": "Ein Zug hat 6 Wagen mit je 80 Plätzen. Wie viele Plätze sind es, wenn 2 Wagen angehängt werden?",
+      "loesungen": [
+        "640",
+        "640 Plätze"
+      ],
+      "erklaerung": "Jetzt 8 Wagen: 8 · 80 = 640 Plätze."
+    },
+    {
+      "id": "a25",
+      "typ": "richtigfalsch",
+      "regel": "skizze",
+      "aussage": "Bei einer Skizze kommt es vor allem darauf an, dass sie schön gemalt ist.",
+      "richtig": false,
+      "erklaerung": "Eine Skizze soll dir beim Denken helfen. Striche und Kästchen reichen."
+    },
+    {
+      "id": "a26",
+      "typ": "luecke",
+      "regel": "tabelle",
+      "frage": "Für 2 Kuchen braucht man 6 Eier. Wie viele Eier braucht man für 5 Kuchen?",
+      "loesungen": [
+        "15",
+        "15 Eier"
+      ],
+      "erklaerung": "Tabelle: 2 Kuchen → 6 Eier, 1 Kuchen → 3 Eier, 5 Kuchen → 15 Eier.",
+      "tipps": [
+        "Rechne zuerst aus, wie viele Eier 1 Kuchen braucht.",
+        "1 Kuchen braucht 3 Eier. Jetzt mal 5."
+      ]
+    }
+  ]
+}

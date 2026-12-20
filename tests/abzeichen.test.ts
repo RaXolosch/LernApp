@@ -176,3 +176,14 @@ test('Nach der Umstellung zählen nur fertige Runden', () => {
   const w = berechneWerte(leer({ jetzt: umstellung + 7_200_000, alteRundenBis: umstellung, lernzeit: [lz(10), lz(13)] }));
   assert.equal(w.runden, 1); // nur die alte von 10 Uhr, die abgebrochene von 13 Uhr nicht
 });
+
+test('Grundschule: keine Probearbeits-Abzeichen, sonst alles wie bisher', async () => {
+  const { abzeichenFuer, NICHT_IN_GRUNDSCHULE } = await import('../src/lib/abzeichen.ts');
+  const normal = abzeichenFuer(['Deutsch', 'Mathe'], []).map((a) => a.id);
+  const gs = abzeichenFuer(['Deutsch', 'Mathe'], [], true).map((a) => a.id);
+  for (const id of NICHT_IN_GRUNDSCHULE) {
+    assert.ok(normal.includes(id), id);
+    assert.ok(!gs.includes(id), id);
+  }
+  assert.equal(normal.length - gs.length, NICHT_IN_GRUNDSCHULE.length);
+});

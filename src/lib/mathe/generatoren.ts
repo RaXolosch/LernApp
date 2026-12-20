@@ -12,6 +12,12 @@ export const GENERATOR_ARTEN = [
   'grundwert',
   'prozentsatz',
   'gleichungen',
+  // Grundschule Klasse 4
+  'kopf-plusminus',
+  'schriftlich-addieren',
+  'schriftlich-subtrahieren',
+  'platzhalter',
+  'dividieren-nullen',
 ] as const;
 export type GeneratorArt = (typeof GENERATOR_ARTEN)[number];
 
@@ -27,6 +33,8 @@ export type ErzeugteAufgabe = {
   /** Wie die Antwort aussieht – für den Platzhalter im Eingabefeld */
   eingabe: 'bruch' | 'zahl' | 'x';
   rechenweg: Teil[][];
+  /** Große Zahlen in der Lösung mit Leerzeichen gliedern (529 000) */
+  gross?: boolean;
 };
 
 export type GeneratorEinstellung = { art: GeneratorArt; nenner?: [number, number] };
@@ -375,6 +383,194 @@ function gleichungen(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
   return { anweisung: 'Löse die Gleichung. Gib x an.', frage: [frage], ergebnis: bruch(x), eingabe: 'x', rechenweg: weg };
 }
 
+// ---------- Grundschule: Kopfrechnen und schriftliches Rechnen ----------
+
+/** Zahl in Dreiergruppen: 529 000 (schmales, festes Leerzeichen) */
+export const gz3 = (x: number) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F');
+const STELLEN = ['Einer', 'Zehner', 'Hunderter', 'Tausender', 'Zehntausender', 'Hunderttausender', 'Millionen'];
+const ziffer = (x: number, stelle: number) => Math.floor(x / 10 ** stelle) % 10;
+const stellenZahl = (x: number) => String(x).length;
+
+function kopfPlusMinus(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  // Stufe 1: 4 300 + 500 · Stufe 2: 529 000 + 8 000 · Stufe 3: über die nächste Stufe hinweg (395 000 + 7 000, 1 204 000 − 9 000)
+  const einheit = stufe === 1 ? 100 : 1000;
+  let a: number;
+  let c: number;
+  const plus = zufall() < 0.5;
+  if (stufe === 1) {
+    a = 100 * zahl(zufall, 11, 98);
+    c = 100 * zahl(zufall, 1, 9);
+  } else if (stufe === 2) {
+    a = 1000 * zahl(zufall, 101, 989);
+    c = 1000 * zahl(zufall, 1, 9);
+    // ohne Übergang
+    const e = (a / 1000) % 10;
+    if (plus && e + c / 1000 > 9) a -= 1000 * (e + c / 1000 - 9);
+    if (!plus && e < c / 1000) a += 1000 * (c / 1000 - e);
+  } else {
+    c = 1000 * zahl(zufall, 2, 9);
+    a = 1000 * (10 * zahl(zufall, 10, 129) + (plus ? zahl(zufall, 10 - c / 1000, 9) : zahl(zufall, 0, c / 1000 - 1)));
+  }
+  const r = plus ? a + c : a - c;
+  const zeichen = plus ? ' + ' : ' − ';
+  const kurz = (x: number) => x / einheit;
+  const name = einheit === 100 ? 'Hunderter' : 'Tausender';
+  return {
+    anweisung: 'Rechne im Kopf.',
+    frage: [`${gz3(a)}${zeichen}${gz3(c)} =`],
+    ergebnis: bruch(r),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: [
+      [`In ${name} denken: ${kurz(a)}${zeichen}${kurz(c)} = ${kurz(r)}`],
+      [`${kurz(r)} ${name} = ${gz3(r)}`],
+    ],
+  };
+}
+
+function schriftlichAddieren(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const n = stufe === 3 ? 3 : 2;
+  const [min, max] = stufe === 1 ? [1000, 9999] : stufe === 2 ? [10000, 499999] : [100000, 329999];
+  const zahlen = Array.from({ length: n }, () => zahl(zufall, min, max));
+  const summe = zahlen.reduce((s, x) => s + x, 0);
+  const weg: Teil[][] = [['Stellengerecht untereinander schreiben, dann von rechts nach links addieren.']];
+  let uebertrag = 0;
+  for (let s = 0; s < stellenZahl(summe); s++) {
+    const ziffern = zahlen.map((x) => ziffer(x, s)).filter((d, i) => d > 0 || zahlen[i] >= 10 ** s);
+    const sum = ziffern.reduce((a, d) => a + d, 0) + uebertrag;
+    const teile = [...ziffern.map(String), ...(uebertrag ? [`${uebertrag} (gemerkt)`] : [])];
+    if (teile.length === 0) break;
+    const neu = Math.floor(sum / 10);
+    weg.push([`${STELLEN[s]}: ${teile.join(' + ')} = ${sum}${neu > 0 && s < stellenZahl(summe) - 1 ? ` → schreibe ${sum % 10}, merke ${neu}` : ''}`]);
+    uebertrag = neu;
+  }
+  return {
+    anweisung: 'Rechne schriftlich. Schreib die Zahlen untereinander.',
+    frage: [zahlen.map(gz3).join(' + ') + ' ='],
+    ergebnis: bruch(summe),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: weg,
+  };
+}
+
+function schriftlichSubtrahieren(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  let a: number;
+  if (stufe === 1) a = zahl(zufall, 2000, 9999);
+  else if (stufe === 2) a = zahl(zufall, 20000, 999999);
+  else a = 100000 * zahl(zufall, 2, 9) + (zufall() < 0.5 ? 0 : 1000 * zahl(zufall, 1, 9)); // viele Nullen: 600 000, 704 000
+  const b = zahl(zufall, Math.floor(a / 10), a - 1);
+  const r = a - b;
+  const weg: Teil[][] = [['Untereinander schreiben. Von rechts nach links ergänzen: von der unteren bis zur oberen Ziffer.']];
+  let ue = 0;
+  for (let s = 0; s < stellenZahl(a); s++) {
+    const oben = ziffer(a, s);
+    const unten = ziffer(b, s) + ue;
+    if (b < 10 ** s && ue === 0) {
+      weg.push([`${STELLEN[s]}: ${oben} herunterschreiben`]);
+      continue;
+    }
+    if (unten <= oben) {
+      weg.push([`${STELLEN[s]}: ${ue ? `${unten - ue} + 1 = ${unten}, ` : ''}von ${unten} bis ${oben} sind ${oben - unten}`]);
+      ue = 0;
+    } else {
+      weg.push([`${STELLEN[s]}: ${ue ? `${unten - ue} + 1 = ${unten}, ` : ''}von ${unten} bis 1${oben} sind ${10 + oben - unten}, 1 an`]);
+      ue = 1;
+    }
+  }
+  weg.push([`Probe: ${gz3(r)} + ${gz3(b)} = ${gz3(a)}`]);
+  return {
+    anweisung: 'Rechne schriftlich. Schreib die Zahlen untereinander.',
+    frage: [`${gz3(a)} − ${gz3(b)} =`],
+    ergebnis: bruch(r),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: weg,
+  };
+}
+
+function platzhalter(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const L = '□';
+  const art = zahl(zufall, 0, 3); // 0 plus, 1 minus, 2 mal, 3 geteilt
+  let frage: string;
+  let x: number;
+  let weg: string;
+  if (art <= 1) {
+    const max = stufe === 1 ? 50 : stufe === 2 ? 100 : 1000;
+    x = zahl(zufall, 2, max - 1);
+    const c = zahl(zufall, 2, max - 1);
+    if (art === 0) {
+      const r = x + c;
+      if (zufall() < 0.5) [frage, weg] = [`${L} + ${c} = ${r}`, `Umkehraufgabe: ${r} − ${c} = ${x}`];
+      else [frage, weg] = [`${c} + ${L} = ${r}`, `Umkehraufgabe: ${r} − ${c} = ${x}`];
+    } else {
+      // □ − c = r  oder  a − □ = r
+      if (zufall() < 0.5) {
+        const r = x;
+        x = r + c;
+        [frage, weg] = [`${L} − ${c} = ${r}`, `Umkehraufgabe: ${r} + ${c} = ${x}`];
+      } else {
+        const a = x + c;
+        [frage, weg] = [`${a} − ${L} = ${c}`, `Rechne: ${a} − ${c} = ${x}`];
+      }
+    }
+  } else {
+    const faktor = stufe === 3 ? 10 * zahl(zufall, 1, 9) : 1;
+    const a = zahl(zufall, 2, stufe === 1 ? 10 : 12);
+    x = zahl(zufall, 2, stufe === 1 ? 10 : 12) * faktor;
+    const p = a * x;
+    if (art === 2) [frage, weg] = zufall() < 0.5 ? [`${a} · ${L} = ${gz3(p)}`, `Umkehraufgabe: ${gz3(p)} : ${a} = ${x}`] : [`${L} · ${a} = ${gz3(p)}`, `Umkehraufgabe: ${gz3(p)} : ${a} = ${x}`];
+    else if (zufall() < 0.5) [frage, weg] = [`${gz3(p)} : ${L} = ${a}`, `Rechne: ${gz3(p)} : ${a} = ${x}`];
+    else {
+      const q = x;
+      x = p;
+      [frage, weg] = [`${L} : ${a} = ${q}`, `Umkehraufgabe: ${q} · ${a} = ${gz3(p)}`];
+    }
+  }
+  return {
+    anweisung: 'Welche Zahl gehört in das Kästchen?',
+    frage: [frage],
+    ergebnis: bruch(x),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: [[weg], ['Probe: Setz die Zahl ein – die Aufgabe muss stimmen.']],
+  };
+}
+
+function dividierenNullen(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const d = zahl(zufall, 2, 9);
+  const q = zahl(zufall, 2, 9) * (stufe === 1 ? 1 : zahl(zufall, 1, 2) === 1 ? 1 : zahl(zufall, 2, 9) > 5 ? 10 : 1);
+  let nullenDivisor: number;
+  let nullenErgebnis: number;
+  if (stufe === 1) {
+    nullenDivisor = 0;
+    nullenErgebnis = zahl(zufall, 1, 3);
+  } else if (stufe === 2) {
+    nullenDivisor = zahl(zufall, 1, 2);
+    nullenErgebnis = zahl(zufall, 0, 1);
+  } else {
+    nullenDivisor = zahl(zufall, 1, 3);
+    nullenErgebnis = zahl(zufall, 1, 2);
+  }
+  const divisor = d * 10 ** nullenDivisor;
+  const ergebnis = q * 10 ** nullenErgebnis;
+  const dividend = divisor * ergebnis;
+  const weg: string[] = [];
+  if (nullenDivisor > 0) {
+    weg.push(`Bei beiden Zahlen gleich viele Nullen streichen (${nullenDivisor}): ${gz3(dividend / 10 ** nullenDivisor)} : ${d}`);
+  }
+  const rest = dividend / 10 ** nullenDivisor;
+  weg.push(`${gz3(rest)} : ${d} = ${gz3(ergebnis)}  (denn ${gz3(ergebnis)} · ${d} = ${gz3(rest)})`);
+  return {
+    anweisung: 'Rechne im Kopf.',
+    frage: [`${gz3(dividend)} : ${gz3(divisor)} =`],
+    ergebnis: bruch(ergebnis),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: weg.map((w) => [w]),
+  };
+}
+
 // ---------- Auswahl ----------
 
 export function erzeuge(e: GeneratorEinstellung, stufe: Stufe, zufall: Zufall = Math.random): ErzeugteAufgabe {
@@ -398,11 +594,22 @@ export function erzeuge(e: GeneratorEinstellung, stufe: Stufe, zufall: Zufall = 
       return prozentsatz(stufe, zufall);
     case 'gleichungen':
       return gleichungen(stufe, zufall);
+    case 'kopf-plusminus':
+      return kopfPlusMinus(stufe, zufall);
+    case 'schriftlich-addieren':
+      return schriftlichAddieren(stufe, zufall);
+    case 'schriftlich-subtrahieren':
+      return schriftlichSubtrahieren(stufe, zufall);
+    case 'platzhalter':
+      return platzhalter(stufe, zufall);
+    case 'dividieren-nullen':
+      return dividierenNullen(stufe, zufall);
   }
 }
 
 /** Ergebnis als Text (für Lösungen, Übungsblatt). Brüche bleiben Brüche. */
 export function ergebnisText(a: ErzeugteAufgabe): string {
+  if (a.gross && a.ergebnis.n === 1) return gz3(a.ergebnis.z);
   return zahlText(a.ergebnis, a.eingabe === 'bruch');
 }
 

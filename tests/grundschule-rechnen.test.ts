@@ -1,0 +1,61 @@
+// Kopfrechnen und schriftliches Rechnen (Grundschule Klasse 4): Aufgaben müssen stimmen und zur Stufe passen.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { leseAntwort } from '../src/lib/mathe/bruch.ts';
+import { erzeuge, ergebnisText, type GeneratorArt } from '../src/lib/mathe/generatoren.ts';
+
+const ARTEN: GeneratorArt[] = ['kopf-plusminus', 'schriftlich-addieren', 'schriftlich-subtrahieren', 'platzhalter', 'dividieren-nullen'];
+
+/** Rechnet einen Ausdruck wie „529 000 + 8 000“ aus (nur ganze Zahlen, + − · :). */
+function rechne(text: string): number {
+  const t = text.replace(/\u202F/g, '').replace(/−/g, '-').replace(/·/g, '*').replace(/:/g, '/');
+  assert.match(t, /^[\d+\-*/ ]+$/, `unerwartete Zeichen in „${text}“`);
+  return Function(`return (${t})`)() as number;
+}
+
+test('Grundschul-Rechnen: Aufgabe und Lösung passen zusammen', () => {
+  for (const art of ARTEN)
+    for (const stufe of [1, 2, 3] as const)
+      for (let i = 0; i < 400; i++) {
+        const g = erzeuge({ art }, stufe);
+        const frage = String(g.frage[0]);
+        const x = g.ergebnis.z;
+        assert.equal(g.ergebnis.n, 1, `${art}: Ergebnis ist keine ganze Zahl`);
+        assert.ok(x > 0, `${art} Stufe ${stufe}: „${frage}“ ergibt ${x}`);
+        if (art === 'platzhalter') {
+          const [links, rechts] = frage.replace('□', String(x)).split('=');
+          assert.equal(rechne(links), rechne(rechts), `${frage} mit ${x}`);
+        } else {
+          assert.equal(rechne(frage.replace(/=\s*$/, '')), x, frage);
+        }
+        assert.ok(g.rechenweg.length > 0);
+        const gelesen = leseAntwort(ergebnisText(g));
+        assert.equal(gelesen?.wert.z, x, `Lösungstext „${ergebnisText(g)}“`);
+      }
+});
+
+test('Grundschul-Rechnen: Zahlengröße passt zur Stufe', () => {
+  for (let i = 0; i < 200; i++) {
+    assert.ok(erzeuge({ art: 'schriftlich-addieren' }, 1).ergebnis.z < 20000);
+    assert.ok(erzeuge({ art: 'schriftlich-addieren' }, 3).frage[0].toString().split('+').length === 3);
+    assert.ok(erzeuge({ art: 'kopf-plusminus' }, 1).ergebnis.z < 11000);
+    const d = String(erzeuge({ art: 'dividieren-nullen' }, 1).frage[0]);
+    assert.match(d, /: \d =$/, `Stufe 1 teilt durch eine einstellige Zahl: ${d}`);
+  }
+});
+
+test('Kopfrechnen Stufe 3 geht über den Tausender', () => {
+  for (let i = 0; i < 200; i++) {
+    const g = erzeuge({ art: 'kopf-plusminus' }, 3);
+    const [a] = String(g.frage[0]).replace(/\u202F/g, '').split(/ [+−] /).map(Number);
+    assert.notEqual(Math.floor(a / 10000), Math.floor(g.ergebnis.z / 10000), String(g.frage[0]));
+  }
+});
+
+test('Große Zahlen mit Leerzeichen werden verstanden', () => {
+  assert.equal(leseAntwort('537 000')?.wert.z, 537000);
+  assert.equal(leseAntwort('1 250 000')?.wert.z, 1250000);
+  assert.equal(leseAntwort('1.250.000')?.wert.z, 1250000);
+  assert.equal(leseAntwort('2,5')?.wert.n, 2); // Komma bleibt Dezimal
+  assert.equal(leseAntwort('1 1/2')?.wert.z, 3); // gemischte Zahl bleibt
+});

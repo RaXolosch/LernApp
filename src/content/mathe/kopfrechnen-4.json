@@ -1,0 +1,189 @@
+{
+  "id": "mathe-kopfrechnen-4",
+  "fach": "Mathe",
+  "titel": "Kopfrechnen und schriftlich rechnen",
+  "klasse": 4,
+  "merkzettel": "# Kopfrechnen und schriftlich rechnen\nGroße Zahlen bis zur Million: im Kopf, schriftlich und mit Platzhaltern.\n\n## Große Zahlen im Kopf\nDenk in Hundertern oder Tausendern. Rechne mit den kleinen Zahlen und häng die Nullen wieder an.\n\n**Beispiel:** 529 000 + 8 000 → 529 + 8 = 537 → 537 000\n\n**Merkspruch:** Nullen weg, rechnen, Nullen dran.\n\n## Schriftlich addieren\nSchreib die Zahlen genau untereinander: Einer unter Einer, Zehner unter Zehner. Fang rechts bei den Einern an. Ist die Summe 10 oder mehr, merkst du dir den Übertrag.\n\n**Beispiel:** 7 + 5 = 12 → schreibe 2, merke 1\n\n## Schriftlich subtrahieren\nUntereinander schreiben und rechts anfangen. Ergänze von der unteren bis zur oberen Ziffer. Geht das nicht, rechnest du bis zur nächsten Zehnerzahl und schreibst bei der nächsten Stelle „1 an“.\n\n**Beispiel:** von 8 bis 13 sind 5, 1 an\n\n## Platzhalter-Aufgaben\nFür das Kästchen hilft die Umkehraufgabe: Aus Plus wird Minus, aus Mal wird Geteilt – und umgekehrt. Mach danach die Probe.\n\n**Beispiel:** □ + 19 = 53 → 53 − 19 = 34\n\n**Merkspruch:** Umkehren, rechnen, Probe machen.\n\n## Teilen mit Nullen\nHat die Zahl hinter dem Geteilt-Zeichen Nullen, streichst du bei beiden Zahlen gleich viele Nullen. Dann rechnest du die kleine Aufgabe.\n\n**Beispiel:** 7 500 : 300 → 75 : 3 = 25",
+  "regeln": [
+    {
+      "id": "gross",
+      "titel": "Große Zahlen im Kopf",
+      "text": "Denk in Hundertern oder Tausendern. Rechne mit den kleinen Zahlen und häng die Nullen wieder an.",
+      "beispiel": "529 000 + 8 000 → 529 + 8 = 537 → 537 000",
+      "merkspruch": "Nullen weg, rechnen, Nullen dran."
+    },
+    {
+      "id": "plus",
+      "titel": "Schriftlich addieren",
+      "text": "Schreib die Zahlen genau untereinander: Einer unter Einer, Zehner unter Zehner. Fang rechts bei den Einern an. Ist die Summe 10 oder mehr, merkst du dir den Übertrag.",
+      "beispiel": "7 + 5 = 12 → schreibe 2, merke 1"
+    },
+    {
+      "id": "minus",
+      "titel": "Schriftlich subtrahieren",
+      "text": "Untereinander schreiben und rechts anfangen. Ergänze von der unteren bis zur oberen Ziffer. Geht das nicht, rechnest du bis zur nächsten Zehnerzahl und schreibst bei der nächsten Stelle „1 an“.",
+      "beispiel": "von 8 bis 13 sind 5, 1 an"
+    },
+    {
+      "id": "platzhalter",
+      "titel": "Platzhalter-Aufgaben",
+      "text": "Für das Kästchen hilft die Umkehraufgabe: Aus Plus wird Minus, aus Mal wird Geteilt – und umgekehrt. Mach danach die Probe.",
+      "beispiel": "□ + 19 = 53 → 53 − 19 = 34",
+      "merkspruch": "Umkehren, rechnen, Probe machen."
+    },
+    {
+      "id": "nullen",
+      "titel": "Teilen mit Nullen",
+      "text": "Hat die Zahl hinter dem Geteilt-Zeichen Nullen, streichst du bei beiden Zahlen gleich viele Nullen. Dann rechnest du die kleine Aufgabe.",
+      "beispiel": "7 500 : 300 → 75 : 3 = 25"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "generator",
+      "regel": "gross",
+      "art": "kopf-plusminus"
+    },
+    {
+      "id": "a2",
+      "typ": "generator",
+      "regel": "gross",
+      "art": "kopf-plusminus"
+    },
+    {
+      "id": "a3",
+      "typ": "generator",
+      "regel": "plus",
+      "art": "schriftlich-addieren"
+    },
+    {
+      "id": "a4",
+      "typ": "generator",
+      "regel": "plus",
+      "art": "schriftlich-addieren"
+    },
+    {
+      "id": "a5",
+      "typ": "generator",
+      "regel": "minus",
+      "art": "schriftlich-subtrahieren"
+    },
+    {
+      "id": "a6",
+      "typ": "generator",
+      "regel": "minus",
+      "art": "schriftlich-subtrahieren"
+    },
+    {
+      "id": "a7",
+      "typ": "generator",
+      "regel": "platzhalter",
+      "art": "platzhalter"
+    },
+    {
+      "id": "a8",
+      "typ": "generator",
+      "regel": "platzhalter",
+      "art": "platzhalter"
+    },
+    {
+      "id": "a9",
+      "typ": "generator",
+      "regel": "nullen",
+      "art": "dividieren-nullen"
+    },
+    {
+      "id": "a10",
+      "typ": "generator",
+      "regel": "nullen",
+      "art": "dividieren-nullen"
+    },
+    {
+      "id": "a11",
+      "typ": "auswahl",
+      "regel": "gross",
+      "frage": "Wie viele Tausender sind 529 000?",
+      "optionen": [
+        "529",
+        "52",
+        "5 290",
+        "5"
+      ],
+      "richtig": 0,
+      "erklaerung": "529 000 = 529 Tausender. Die drei Nullen sind die Hunderter, Zehner und Einer."
+    },
+    {
+      "id": "a12",
+      "typ": "luecke",
+      "regel": "gross",
+      "frage": "64 000 − 9 000 = ___",
+      "loesungen": [
+        "55000",
+        "55 000"
+      ],
+      "erklaerung": "In Tausendern: 64 − 9 = 55, also 55 000."
+    },
+    {
+      "id": "a13",
+      "typ": "luecke",
+      "regel": "plus",
+      "frage": "Beim schriftlichen Addieren fängst du bei den ___ an.",
+      "loesungen": [
+        "Einern",
+        "Einer",
+        "den Einern"
+      ],
+      "erklaerung": "Immer rechts anfangen: zuerst die Einer, dann Zehner, Hunderter …"
+    },
+    {
+      "id": "a14",
+      "typ": "auswahl",
+      "regel": "minus",
+      "frage": "Was bedeutet „1 an“ beim schriftlichen Subtrahieren?",
+      "optionen": [
+        "Bei der nächsten Stelle unten 1 dazuzählen",
+        "Eine 1 ins Ergebnis schreiben",
+        "Links weiterrechnen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Du hast dir oben 10 „geliehen“. Darum zählst du bei der nächsten Stelle unten 1 dazu."
+    },
+    {
+      "id": "a15",
+      "typ": "luecke",
+      "regel": "platzhalter",
+      "frage": "□ + 19 = 53. Die Umkehraufgabe heißt 53 − 19 = ___",
+      "loesungen": [
+        "34"
+      ],
+      "erklaerung": "53 − 19 = 34. Probe: 34 + 19 = 53."
+    },
+    {
+      "id": "a16",
+      "typ": "luecke",
+      "regel": "platzhalter",
+      "frage": "16 : □ = 8. Welche Zahl gehört ins Kästchen?",
+      "loesungen": [
+        "2"
+      ],
+      "erklaerung": "16 : 8 = 2. Probe: 16 : 2 = 8."
+    },
+    {
+      "id": "a17",
+      "typ": "richtigfalsch",
+      "regel": "nullen",
+      "aussage": "Bei 7 500 : 300 darf man bei beiden Zahlen zwei Nullen streichen.",
+      "richtig": true,
+      "erklaerung": "Ja: 300 hat zwei Nullen, also streichst du bei beiden zwei Nullen → 75 : 3 = 25."
+    },
+    {
+      "id": "a18",
+      "typ": "richtigfalsch",
+      "regel": "nullen",
+      "aussage": "Bei 4 000 : 20 darf man bei 4 000 alle drei Nullen streichen.",
+      "richtig": false,
+      "erklaerung": "Nein: 20 hat nur eine Null. Also nur eine Null streichen → 400 : 2 = 200."
+    }
+  ]
+}

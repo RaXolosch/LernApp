@@ -82,6 +82,8 @@ export function leseAntwort(text: string): GeleseneAntwort | null {
     if (n === 0) return null;
     return { wert: bruch(z, n), gekuerzt: ggt(z, n) === 1 && n > 0 };
   }
+  // Große Zahlen mit Leerzeichen (537 000) oder mehreren Punkten (1.250.000)
+  if (/^-?\d{1,3}( \d{3})+$/.test(t) || /^-?\d{1,3}(\.\d{3}){2,}$/.test(t)) return { wert: bruch(Number(t.replace(/[ .]/g, ''))), gekuerzt: true };
   m = /^(-?)(\d*)[.,]?(\d*)$/.exec(t);
   if (m && (m[2] || m[3]) && /\d/.test(t)) {
     const nachkomma = m[3] ?? '';
