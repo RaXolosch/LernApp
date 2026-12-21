@@ -8,6 +8,18 @@ export type Neuigkeit = { version: string; datum: string; punkte: string[] };
 
 export const NEUIGKEITEN: Neuigkeit[] = [
   {
+    version: '1.5.0',
+    datum: '2026-12-21',
+    punkte: [
+      'Questlog gibt es jetzt auch für die Grundschule: Beim Profil kommt zuerst die Schulform, dann die passende Klasse.',
+      'Grundschule: kürzere Runden mit 6 Aufgaben, größere Schrift und eine Vorlese-Taste bei jeder Aufgabe.',
+      'Wochen-Check für die Grundschule: 8 Aufgaben zu dem, was du diese Woche geübt hast – mit Sternen statt Note.',
+      '11 neue Themen für Klasse 4, zum Beispiel Kopfrechnen, schriftlich rechnen, Sachaufgaben, Längen und Wortbausteine.',
+      'Große Zahlen darfst du mit Leerzeichen eintippen, zum Beispiel 537 000.',
+      'Eltern können die Seiten aus dem Wochenplan eintragen. Dann zeigt die Startseite, was diese Woche in der Schule dran ist.',
+    ],
+  },
+  {
     version: '1.4.0',
     datum: '2026-12-19',
     punkte: [
