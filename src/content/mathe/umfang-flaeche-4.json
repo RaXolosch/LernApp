@@ -1,0 +1,146 @@
+{
+  "id": "mathe-umfang-flaeche-4",
+  "fach": "Mathe",
+  "titel": "Umfang und Fläche",
+  "klasse": 4,
+  "merkzettel": "# Umfang und Fläche\nAußen herum oder innen drin? Umfang und Flächeninhalt von Rechteck und Quadrat.\n\n## Umfang\nDer Umfang ist der Weg einmal ganz außen herum. Zähl alle Seitenlängen zusammen.\n\n**Beispiel:** Rechteck 5 cm und 3 cm: 5 + 3 + 5 + 3 = 16 cm\n\n**Merkspruch:** Umfang – einmal rundherum.\n\n## Flächeninhalt\nDer Flächeninhalt sagt, wie viel Platz innen ist. Man zählt, wie viele Einheitsquadrate (z. B. 1 cm²) hineinpassen. Beim Rechteck: Länge mal Breite.\n\n**Beispiel:** Rechteck 5 cm und 3 cm: 5 · 3 = 15 cm²\n\n## Umfang oder Fläche?\nZaun, Rand, Bordüre → Umfang (cm, m). Teppich, Rasen, Fliesen → Fläche (cm², m²).\n\n**Beispiel:** Einen Garten einzäunen → Umfang. Rasen säen → Fläche.",
+  "regeln": [
+    {
+      "id": "umfang",
+      "titel": "Umfang",
+      "text": "Der Umfang ist der Weg einmal ganz außen herum. Zähl alle Seitenlängen zusammen.",
+      "beispiel": "Rechteck 5 cm und 3 cm: 5 + 3 + 5 + 3 = 16 cm",
+      "merkspruch": "Umfang – einmal rundherum."
+    },
+    {
+      "id": "flaeche",
+      "titel": "Flächeninhalt",
+      "text": "Der Flächeninhalt sagt, wie viel Platz innen ist. Man zählt, wie viele Einheitsquadrate (z. B. 1 cm²) hineinpassen. Beim Rechteck: Länge mal Breite.",
+      "beispiel": "Rechteck 5 cm und 3 cm: 5 · 3 = 15 cm²"
+    },
+    {
+      "id": "unterschied",
+      "titel": "Umfang oder Fläche?",
+      "text": "Zaun, Rand, Bordüre → Umfang (cm, m). Teppich, Rasen, Fliesen → Fläche (cm², m²).",
+      "beispiel": "Einen Garten einzäunen → Umfang. Rasen säen → Fläche."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "generator",
+      "regel": "umfang",
+      "art": "umfang-flaeche"
+    },
+    {
+      "id": "a2",
+      "typ": "generator",
+      "regel": "umfang",
+      "art": "umfang-flaeche"
+    },
+    {
+      "id": "a3",
+      "typ": "generator",
+      "regel": "flaeche",
+      "art": "umfang-flaeche"
+    },
+    {
+      "id": "a4",
+      "typ": "generator",
+      "regel": "flaeche",
+      "art": "umfang-flaeche"
+    },
+    {
+      "id": "a5",
+      "typ": "luecke",
+      "regel": "umfang",
+      "frage": "Ein Quadrat hat die Seitenlänge 6 cm. Wie groß ist der Umfang (in cm)?",
+      "loesungen": [
+        "24",
+        "24 cm"
+      ],
+      "erklaerung": "Vier gleich lange Seiten: 4 · 6 cm = 24 cm."
+    },
+    {
+      "id": "a6",
+      "typ": "luecke",
+      "regel": "flaeche",
+      "frage": "Ein Rechteck ist 7 cm lang und 4 cm breit. Wie groß ist die Fläche (in cm²)?",
+      "loesungen": [
+        "28",
+        "28 cm²",
+        "28 cm2",
+        "28 qcm"
+      ],
+      "erklaerung": "7 · 4 = 28 Zentimeter-Quadrate passen hinein: 28 cm²."
+    },
+    {
+      "id": "a7",
+      "typ": "auswahl",
+      "regel": "unterschied",
+      "frage": "Ein Garten soll einen Zaun bekommen. Was musst du ausrechnen?",
+      "optionen": [
+        "den Umfang",
+        "die Fläche"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Zaun geht außen herum – das ist der Umfang."
+    },
+    {
+      "id": "a8",
+      "typ": "auswahl",
+      "regel": "unterschied",
+      "frage": "Im Zimmer wird ein neuer Teppich verlegt. Was musst du ausrechnen?",
+      "optionen": [
+        "die Fläche",
+        "den Umfang"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Teppich bedeckt den Boden – das ist die Fläche."
+    },
+    {
+      "id": "a9",
+      "typ": "richtigfalsch",
+      "regel": "unterschied",
+      "aussage": "Zwei Rechtecke mit gleichem Umfang haben immer auch die gleiche Fläche.",
+      "richtig": false,
+      "erklaerung": "6 cm × 2 cm und 4 cm × 4 cm haben beide 16 cm Umfang, aber 12 cm² und 16 cm² Fläche."
+    },
+    {
+      "id": "a10",
+      "typ": "zuordnen",
+      "regel": "unterschied",
+      "frage": "Welche Einheit passt?",
+      "paare": [
+        [
+          "Umfang eines Heftes",
+          "98 cm"
+        ],
+        [
+          "Fläche eines Heftes",
+          "600 cm²"
+        ],
+        [
+          "Länge eines Zauns",
+          "40 m"
+        ],
+        [
+          "Fläche eines Rasens",
+          "100 m²"
+        ]
+      ],
+      "erklaerung": "Umfang und Längen in cm oder m, Flächen in cm² oder m²."
+    },
+    {
+      "id": "a11",
+      "typ": "luecke",
+      "regel": "umfang",
+      "frage": "Ein Rechteck hat 30 cm Umfang und ist 10 cm lang. Wie breit ist es (in cm)?",
+      "loesungen": [
+        "5",
+        "5 cm"
+      ],
+      "erklaerung": "Zwei Längen: 20 cm. Bleiben 10 cm für zwei Breiten → 5 cm."
+    }
+  ]
+}

@@ -21,6 +21,9 @@ export const GENERATOR_ARTEN = [
   'schriftlich-multiplizieren',
   'runden',
   'stellenwerte',
+  'laengen',
+  'schriftlich-dividieren',
+  'umfang-flaeche',
 ] as const;
 export type GeneratorArt = (typeof GENERATOR_ARTEN)[number];
 
@@ -662,6 +665,124 @@ function stellenwerte(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
   };
 }
 
+/** Kommazahl für Größen: 2,5 – ohne überflüssige Nullen */
+const komma = (x: Bruch) => zahlText(x);
+
+function laengen(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  // Einheiten mit Umrechnungszahl zur nächstkleineren
+  type Paar = { gross: string; klein: string; f: number };
+  const PAARE: Paar[] = [
+    { gross: 'km', klein: 'm', f: 1000 },
+    { gross: 'm', klein: 'cm', f: 100 },
+    { gross: 'cm', klein: 'mm', f: 10 },
+    { gross: 'm', klein: 'dm', f: 10 },
+  ];
+  const p = eins(zufall, PAARE);
+  const weg: Teil[][] = [[`1 ${p.gross} = ${gz3(p.f)} ${p.klein}`]];
+  let frage: string;
+  let ergebnis: Bruch;
+  if (stufe === 1) {
+    const g = zahl(zufall, 2, 9);
+    if (zufall() < 0.5) {
+      frage = `${g} ${p.gross} = ___ ${p.klein}`;
+      ergebnis = bruch(g * p.f);
+      weg.push([`${g} · ${gz3(p.f)} = ${gz3(g * p.f)}`]);
+    } else {
+      frage = `${gz3(g * p.f)} ${p.klein} = ___ ${p.gross}`;
+      ergebnis = bruch(g);
+      weg.push([`${gz3(g * p.f)} : ${gz3(p.f)} = ${g}`]);
+    }
+  } else if (stufe === 2) {
+    // Kommaschreibweise: 2,5 km = 2 500 m und zurück
+    const kl = zahl(zufall, 11, 99) * (p.f / 10 >= 1 ? p.f / 10 : 1) ;
+    const wert = bruch(kl, p.f);
+    if (zufall() < 0.5) {
+      frage = `${komma(wert)} ${p.gross} = ___ ${p.klein}`;
+      ergebnis = bruch(kl);
+      weg.push([`${komma(wert)} · ${gz3(p.f)} = ${gz3(kl)}`]);
+    } else {
+      frage = `${gz3(kl)} ${p.klein} = ___ ${p.gross}`;
+      ergebnis = wert;
+      weg.push([`${gz3(kl)} : ${gz3(p.f)} = ${komma(wert)}`]);
+    }
+  } else {
+    // gemischte Schreibweise: 3 m 25 cm = ___ cm
+    const g = zahl(zufall, 1, 9);
+    const k = zahl(zufall, 1, p.f - 1);
+    frage = `${g} ${p.gross} ${k} ${p.klein} = ___ ${p.klein}`;
+    ergebnis = bruch(g * p.f + k);
+    weg.push([`${g} ${p.gross} = ${gz3(g * p.f)} ${p.klein}`], [`${gz3(g * p.f)} + ${k} = ${gz3(g * p.f + k)}`]);
+  }
+  return { anweisung: 'Rechne um.', frage: [frage], ergebnis, eingabe: 'zahl', gross: ergebnis.n === 1, rechenweg: weg };
+}
+
+function schriftlichDividieren(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const d = zahl(zufall, stufe === 1 ? 2 : 3, 9);
+  let q = stufe === 1 ? zahl(zufall, 21, 199) : stufe === 2 ? zahl(zufall, 201, 1999) : zahl(zufall, 1001, 9999);
+  // Stufe 3: oft eine 0 im Ergebnis (1 007), da passiert gern ein Fehler
+  if (stufe === 3 && zufall() < 0.6) q = q - (Math.floor(q / 10) % 10) * 10;
+  const a = q * d;
+  const weg: Teil[][] = [[`Von links Stelle für Stelle teilen. Was übrig bleibt, wandert mit der nächsten Ziffer weiter.`]];
+  const ziffern = String(a).split('').map(Number);
+  let rest = 0;
+  let angefangen = false;
+  for (let i = 0; i < ziffern.length; i++) {
+    const teil = rest * 10 + ziffern[i];
+    const e = Math.floor(teil / d);
+    if (!angefangen && e === 0 && i < ziffern.length - 1) {
+      rest = teil;
+      continue;
+    }
+    angefangen = true;
+    const neu = teil - e * d;
+    weg.push([`${teil} : ${d} = ${e}${neu ? `, Rest ${neu}` : ''}  (${e} · ${d} = ${e * d})`]);
+    rest = neu;
+  }
+  weg.push([`Probe: ${gz3(q)} · ${d} = ${gz3(a)}`]);
+  return { anweisung: 'Rechne schriftlich.', frage: [`${gz3(a)} : ${d} =`], ergebnis: bruch(q), eingabe: 'zahl', gross: true, rechenweg: weg };
+}
+
+function umfangFlaeche(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const l = zahl(zufall, 3, stufe === 1 ? 12 : 20);
+  let b = zahl(zufall, 2, l);
+  const quadrat = b === l;
+  const form = quadrat ? 'Quadrat' : 'Rechteck';
+  const masse = quadrat ? `Seitenlänge ${l} cm` : `${l} cm lang und ${b} cm breit`;
+  if (stufe === 1) {
+    const u = 2 * (l + b);
+    return {
+      anweisung: 'Berechne den Umfang (in cm).',
+      frage: [`Ein ${form}, ${masse}. Umfang = ___ cm`],
+      ergebnis: bruch(u),
+      eingabe: 'zahl',
+      gross: true,
+      rechenweg: [['Umfang = einmal ganz außen herum: alle Seiten zusammenzählen.'], [`${l} + ${b} + ${l} + ${b} = ${u}`]],
+    };
+  }
+  if (stufe === 2) {
+    const f = l * b;
+    return {
+      anweisung: 'Berechne den Flächeninhalt (in cm²).',
+      frage: [`Ein ${form}, ${masse}. Fläche = ___ cm²`],
+      ergebnis: bruch(f),
+      eingabe: 'zahl',
+      gross: true,
+      rechenweg: [['Fläche = wie viele Zentimeter-Quadrate hineinpassen: Länge mal Breite.'], [`${l} · ${b} = ${f}`]],
+    };
+  }
+  // Stufe 3: fehlende Seite aus dem Umfang
+  if (b === l) b = l - 1;
+  const u = 2 * (l + b);
+  return {
+    anweisung: 'Finde die fehlende Seite (in cm).',
+    frage: [`Ein Rechteck hat einen Umfang von ${u} cm. Es ist ${l} cm lang. Wie breit ist es? ___ cm`],
+    ergebnis: bruch(b),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: [[`Zwei Längen: 2 · ${l} = ${2 * l}`], [`Für die zwei Breiten bleiben ${u} − ${2 * l} = ${u - 2 * l}`], [`Eine Breite: ${u - 2 * l} : 2 = ${b}`]],
+  };
+}
+
 // ---------- Auswahl ----------
 
 export function erzeuge(e: GeneratorEinstellung, stufe: Stufe, zufall: Zufall = Math.random): ErzeugteAufgabe {
@@ -701,6 +822,12 @@ export function erzeuge(e: GeneratorEinstellung, stufe: Stufe, zufall: Zufall = 
       return runden(stufe, zufall);
     case 'stellenwerte':
       return stellenwerte(stufe, zufall);
+    case 'laengen':
+      return laengen(stufe, zufall);
+    case 'schriftlich-dividieren':
+      return schriftlichDividieren(stufe, zufall);
+    case 'umfang-flaeche':
+      return umfangFlaeche(stufe, zufall);
   }
 }
 

@@ -632,7 +632,9 @@
             40
           ]
         },
-        "module": []
+        "module": [
+          "mathe-multiplizieren-4"
+        ]
       },
       {
         "kapitel": "Längen",
@@ -647,7 +649,9 @@
             41
           ]
         },
-        "module": []
+        "module": [
+          "mathe-laengen-4"
+        ]
       },
       {
         "kapitel": "Längen",
@@ -662,7 +666,9 @@
             43
           ]
         },
-        "module": []
+        "module": [
+          "mathe-laengen-4"
+        ]
       },
       {
         "kapitel": "Längen",
@@ -684,7 +690,9 @@
             69
           ]
         },
-        "module": []
+        "module": [
+          "mathe-laengen-4"
+        ]
       },
       {
         "kapitel": "Geometrie: Fläche und Umfang",
@@ -695,7 +703,9 @@
             70
           ]
         },
-        "module": []
+        "module": [
+          "mathe-umfang-flaeche-4"
+        ]
       },
       {
         "kapitel": "Geometrie: Fläche und Umfang",
@@ -710,7 +720,9 @@
             44
           ]
         },
-        "module": []
+        "module": [
+          "mathe-umfang-flaeche-4"
+        ]
       },
       {
         "kapitel": "Geometrie: Fläche und Umfang",
@@ -736,7 +748,9 @@
             46
           ]
         },
-        "module": []
+        "module": [
+          "mathe-dividieren-4"
+        ]
       },
       {
         "kapitel": "Schriftlich dividieren",
@@ -751,7 +765,9 @@
             48
           ]
         },
-        "module": []
+        "module": [
+          "mathe-dividieren-4"
+        ]
       },
       {
         "kapitel": "Schriftlich dividieren",
@@ -766,7 +782,9 @@
             50
           ]
         },
-        "module": []
+        "module": [
+          "mathe-dividieren-4"
+        ]
       },
       {
         "kapitel": "Vielfache und Teiler",
@@ -1296,7 +1314,9 @@
             37
           ]
         },
-        "module": []
+        "module": [
+          "deutsch-trennen-gross-4"
+        ]
       },
       {
         "kapitel": "Flex und Flora 4",
@@ -1307,7 +1327,9 @@
             41
           ]
         },
-        "module": []
+        "module": [
+          "deutsch-trennen-gross-4"
+        ]
       },
       {
         "kapitel": "Flex und Flora 4",
@@ -1331,7 +1353,9 @@
             49
           ]
         },
-        "module": []
+        "module": [
+          "deutsch-trennen-gross-4"
+        ]
       },
       {
         "kapitel": "Flex und Flora 4",
@@ -1355,7 +1379,9 @@
             61
           ]
         },
-        "module": []
+        "module": [
+          "deutsch-rechtschreiben-4"
+        ]
       },
       {
         "kapitel": "Flex und Flora 4",

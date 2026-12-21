@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { leseAntwort } from '../src/lib/mathe/bruch.ts';
 import { erzeuge, ergebnisText, type GeneratorArt } from '../src/lib/mathe/generatoren.ts';
 
-const ARTEN: GeneratorArt[] = ['kopf-plusminus', 'schriftlich-addieren', 'schriftlich-subtrahieren', 'platzhalter', 'dividieren-nullen', 'schriftlich-multiplizieren'];
+const ARTEN: GeneratorArt[] = ['kopf-plusminus', 'schriftlich-addieren', 'schriftlich-subtrahieren', 'platzhalter', 'dividieren-nullen', 'schriftlich-multiplizieren', 'schriftlich-dividieren'];
 
 /** Rechnet einen Ausdruck wie „529 000 + 8 000“ aus (nur ganze Zahlen, + − · :). */
 function rechne(text: string): number {
@@ -85,5 +85,39 @@ test('Stellenwerte: Ziffern ergeben die Zahl', () => {
         return s + Number(d) * wert[k];
       }, 0);
       assert.equal(summe, g.ergebnis.z, String(g.frage[0]));
+    }
+});
+
+test('Längen umrechnen stimmt', () => {
+  const F: Record<string, number> = { km: 1000000, m: 1000, dm: 100, cm: 10, mm: 1 };
+  const mm = (text: string) => {
+    let s = 0;
+    for (const [, z, e] of text.matchAll(/([\d\u202F,]+) (km|dm|cm|mm|m)\b/g)) s += Number(z.replace(/\u202F/g, '').replace(',', '.')) * F[e];
+    return s;
+  };
+  for (const stufe of [1, 2, 3] as const)
+    for (let i = 0; i < 300; i++) {
+      const g = erzeuge({ art: 'laengen' }, stufe);
+      const [links, rechts] = String(g.frage[0]).split(' = ');
+      const einheit = rechts.replace('___ ', '');
+      const x = g.ergebnis.z / g.ergebnis.n;
+      assert.ok(Math.abs(mm(links) - x * F[einheit]) < 1e-6, `${g.frage[0]} → ${x}`);
+      assert.equal(leseAntwort(ergebnisText(g))?.wert.z, g.ergebnis.z);
+    }
+});
+
+test('Umfang und Fläche stimmen', () => {
+  for (const stufe of [1, 2, 3] as const)
+    for (let i = 0; i < 300; i++) {
+      const g = erzeuge({ art: 'umfang-flaeche' }, stufe);
+      const f = String(g.frage[0]);
+      const zahlen = [...f.matchAll(/(\d+) cm/g)].map((m) => Number(m[1]));
+      const x = g.ergebnis.z;
+      if (stufe === 3) assert.equal(2 * (zahlen[1] + x), zahlen[0], f);
+      else {
+        const [l, b] = f.includes('Quadrat') ? [zahlen[0], zahlen[0]] : zahlen;
+        assert.equal(x, stufe === 1 ? 2 * (l + b) : l * b, f);
+      }
+      assert.ok(x > 0);
     }
 });

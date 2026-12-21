@@ -1,0 +1,242 @@
+{
+  "id": "deutsch-trennen-gross-4",
+  "fach": "Deutsch",
+  "titel": "Trennen, ähnliche Wörter, Großschreibung",
+  "klasse": 4,
+  "merkzettel": "# Trennen, ähnliche Wörter, Großschreibung\nSilben trennen, Paar und paar, Mann und man – und wann man großschreibt.\n\n## Wörter trennen\nMan trennt nach Silben – sprich das Wort langsam und klatsche mit. Ein einzelner Buchstabe am Anfang oder Ende bleibt nicht allein. ck und ch bleiben zusammen.\n\n**Beispiel:** Fens-ter · Ta-fel · Zu-cker · la-chen\n\n**Merkspruch:** Klatsch die Silben – dann weißt du, wo der Strich hin muss.\n\n## Ähnliche Wörter\nManche Wörter klingen gleich, werden aber anders geschrieben. Das Paar (zwei zusammen) ist ein Nomen; ein paar (einige) schreibt man klein. Der Mann ist ein Nomen; man (jemand) schreibt man klein mit einem n.\n\n**Beispiel:** ein Paar Schuhe · ein paar Kinder · der Mann · Man sagt …\n\n## Großschreibung\nGroß schreibt man das erste Wort im Satz, Nomen und Namen. Nomen erkennst du am Begleiter: der, die, das, ein, eine.\n\n**Beispiel:** Am Morgen fährt der Bus zur Schule.",
+  "regeln": [
+    {
+      "id": "trennen",
+      "titel": "Wörter trennen",
+      "text": "Man trennt nach Silben – sprich das Wort langsam und klatsche mit. Ein einzelner Buchstabe am Anfang oder Ende bleibt nicht allein. ck und ch bleiben zusammen.",
+      "beispiel": "Fens-ter · Ta-fel · Zu-cker · la-chen",
+      "merkspruch": "Klatsch die Silben – dann weißt du, wo der Strich hin muss."
+    },
+    {
+      "id": "aehnlich",
+      "titel": "Ähnliche Wörter",
+      "text": "Manche Wörter klingen gleich, werden aber anders geschrieben. Das Paar (zwei zusammen) ist ein Nomen; ein paar (einige) schreibt man klein. Der Mann ist ein Nomen; man (jemand) schreibt man klein mit einem n.",
+      "beispiel": "ein Paar Schuhe · ein paar Kinder · der Mann · Man sagt …"
+    },
+    {
+      "id": "gross",
+      "titel": "Großschreibung",
+      "text": "Groß schreibt man das erste Wort im Satz, Nomen und Namen. Nomen erkennst du am Begleiter: der, die, das, ein, eine.",
+      "beispiel": "Am Morgen fährt der Bus zur Schule."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "auswahl",
+      "regel": "trennen",
+      "frage": "Wie trennt man „Fenster“?",
+      "optionen": [
+        "Fens-ter",
+        "Fen-ster",
+        "Fenst-er"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sprich langsam: Fens – ter. Zwei Silben."
+    },
+    {
+      "id": "a2",
+      "typ": "auswahl",
+      "regel": "trennen",
+      "frage": "Wie trennt man „Zucker“?",
+      "optionen": [
+        "Zu-cker",
+        "Zuc-ker",
+        "Zuck-er"
+      ],
+      "richtig": 0,
+      "erklaerung": "ck bleibt zusammen und kommt in die neue Zeile: Zu-cker."
+    },
+    {
+      "id": "a3",
+      "typ": "auswahl",
+      "regel": "trennen",
+      "frage": "Welches Wort darf man NICHT trennen?",
+      "optionen": [
+        "Igel",
+        "Tafel",
+        "Garten",
+        "Sonne"
+      ],
+      "richtig": 0,
+      "erklaerung": "I-gel hätte einen einzelnen Buchstaben vorne – das macht man nicht."
+    },
+    {
+      "id": "a4",
+      "typ": "auswahl",
+      "regel": "trennen",
+      "frage": "Wie trennt man „lachen“?",
+      "optionen": [
+        "la-chen",
+        "lac-hen",
+        "lach-en"
+      ],
+      "richtig": 0,
+      "erklaerung": "ch bleibt zusammen: la-chen."
+    },
+    {
+      "id": "a5",
+      "typ": "luecke",
+      "regel": "trennen",
+      "frage": "Wie viele Silben hat „Schokolade“?",
+      "loesungen": [
+        "4",
+        "vier"
+      ],
+      "erklaerung": "Scho-ko-la-de – vier Silben."
+    },
+    {
+      "id": "a6",
+      "typ": "richtigfalsch",
+      "regel": "trennen",
+      "aussage": "„Gar-ten“ ist richtig getrennt.",
+      "richtig": true,
+      "erklaerung": "Gar – ten: zwei Silben."
+    },
+    {
+      "id": "a7",
+      "typ": "ordnen",
+      "regel": "trennen",
+      "frage": "Setz die Silben zu einem Wort zusammen.",
+      "teile": [
+        "Ka",
+        "ra",
+        "wa",
+        "ne"
+      ],
+      "erklaerung": "Ka-ra-wa-ne."
+    },
+    {
+      "id": "a8",
+      "typ": "auswahl",
+      "regel": "aehnlich",
+      "frage": "Welches Wort passt? Ich habe ein neues ___ Turnschuhe.",
+      "optionen": [
+        "Paar",
+        "paar"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ein Paar = zwei, die zusammengehören. Nomen → groß."
+    },
+    {
+      "id": "a9",
+      "typ": "auswahl",
+      "regel": "aehnlich",
+      "frage": "Welches Wort passt? Wir warten noch ein ___ Minuten.",
+      "optionen": [
+        "paar",
+        "Paar"
+      ],
+      "richtig": 0,
+      "erklaerung": "ein paar = einige. Das schreibt man klein."
+    },
+    {
+      "id": "a10",
+      "typ": "auswahl",
+      "regel": "aehnlich",
+      "frage": "Welches Wort passt? Beim Spielen muss ___ fair sein.",
+      "optionen": [
+        "man",
+        "Mann"
+      ],
+      "richtig": 0,
+      "erklaerung": "man = jemand, alle. Klein und mit einem n."
+    },
+    {
+      "id": "a11",
+      "typ": "auswahl",
+      "regel": "aehnlich",
+      "frage": "Welches Wort passt? Der ___ an der Kasse ist freundlich.",
+      "optionen": [
+        "Mann",
+        "man"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Mann – ein Nomen mit Begleiter, groß und mit nn."
+    },
+    {
+      "id": "a12",
+      "typ": "richtigfalsch",
+      "regel": "aehnlich",
+      "aussage": "„Ein paar Kinder spielen Fußball.“ ist richtig geschrieben.",
+      "richtig": true,
+      "erklaerung": "ein paar = einige → klein."
+    },
+    {
+      "id": "a13",
+      "typ": "zuordnen",
+      "regel": "aehnlich",
+      "frage": "Was bedeutet es?",
+      "paare": [
+        [
+          "ein Paar",
+          "zwei, die zusammengehören"
+        ],
+        [
+          "ein paar",
+          "einige"
+        ],
+        [
+          "der Mann",
+          "ein Erwachsener"
+        ],
+        [
+          "man",
+          "jemand, alle"
+        ]
+      ],
+      "erklaerung": "Gleich klingen, verschieden schreiben."
+    },
+    {
+      "id": "a14",
+      "typ": "auswahl",
+      "regel": "gross",
+      "frage": "Welcher Satz ist richtig geschrieben?",
+      "optionen": [
+        "Am Morgen fährt der Bus zur Schule.",
+        "Am morgen fährt der bus zur Schule.",
+        "am Morgen Fährt der Bus zur schule."
+      ],
+      "richtig": 0,
+      "erklaerung": "Groß: Satzanfang (Am) und Nomen (Morgen, Bus, Schule)."
+    },
+    {
+      "id": "a15",
+      "typ": "auswahl",
+      "regel": "gross",
+      "frage": "Welches Wort ist ein Nomen?",
+      "optionen": [
+        "das Spielen",
+        "spielen",
+        "schnell",
+        "unter"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mit Begleiter „das“ wird „Spielen“ zum Nomen – also groß."
+    },
+    {
+      "id": "a16",
+      "typ": "richtigfalsch",
+      "regel": "gross",
+      "aussage": "In „Der Hund bellt laut.“ schreibt man „laut“ groß.",
+      "richtig": false,
+      "erklaerung": "laut ist ein Adjektiv – klein."
+    },
+    {
+      "id": "a17",
+      "typ": "luecke",
+      "regel": "gross",
+      "frage": "Wie viele Wörter muss man großschreiben? „im sommer fahren wir mit dem zelt an die see.“",
+      "loesungen": [
+        "4",
+        "vier"
+      ],
+      "erklaerung": "Im (Satzanfang), Sommer, Zelt, See – vier Wörter."
+    }
+  ]
+}

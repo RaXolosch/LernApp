@@ -1,0 +1,188 @@
+{
+  "id": "mathe-laengen-4",
+  "fach": "Mathe",
+  "titel": "Längen",
+  "klasse": 4,
+  "merkzettel": "# Längen\nKilometer, Meter, Zentimeter und Millimeter – umrechnen, mit Komma schreiben und schätzen.\n\n## Längeneinheiten\n1 km = 1 000 m · 1 m = 10 dm = 100 cm · 1 cm = 10 mm. Von groß nach klein malnehmen, von klein nach groß teilen.\n\n**Beispiel:** 3 km = 3 000 m · 400 cm = 4 m\n\n**Merkspruch:** Große Einheit, kleine Zahl – kleine Einheit, große Zahl.\n\n## Kommaschreibweise\nDas Komma trennt die große von der kleinen Einheit. Bei km und m stehen hinter dem Komma drei Stellen, bei m und cm zwei.\n\n**Beispiel:** 2,5 km = 2 km 500 m = 2 500 m · 1,35 m = 135 cm\n\n## Größen schätzen\nMerk dir Stützpunkte: 1 mm ist so dick wie eine Münze, 1 cm so breit wie ein Finger, 1 m ein großer Schritt, 1 km etwa 15 Minuten zu Fuß.\n\n**Beispiel:** Eine Tür ist etwa 2 m hoch.",
+  "regeln": [
+    {
+      "id": "einheiten",
+      "titel": "Längeneinheiten",
+      "text": "1 km = 1 000 m · 1 m = 10 dm = 100 cm · 1 cm = 10 mm. Von groß nach klein malnehmen, von klein nach groß teilen.",
+      "beispiel": "3 km = 3 000 m · 400 cm = 4 m",
+      "merkspruch": "Große Einheit, kleine Zahl – kleine Einheit, große Zahl."
+    },
+    {
+      "id": "komma",
+      "titel": "Kommaschreibweise",
+      "text": "Das Komma trennt die große von der kleinen Einheit. Bei km und m stehen hinter dem Komma drei Stellen, bei m und cm zwei.",
+      "beispiel": "2,5 km = 2 km 500 m = 2 500 m · 1,35 m = 135 cm"
+    },
+    {
+      "id": "vorstellung",
+      "titel": "Größen schätzen",
+      "text": "Merk dir Stützpunkte: 1 mm ist so dick wie eine Münze, 1 cm so breit wie ein Finger, 1 m ein großer Schritt, 1 km etwa 15 Minuten zu Fuß.",
+      "beispiel": "Eine Tür ist etwa 2 m hoch."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "generator",
+      "regel": "einheiten",
+      "art": "laengen"
+    },
+    {
+      "id": "a2",
+      "typ": "generator",
+      "regel": "einheiten",
+      "art": "laengen"
+    },
+    {
+      "id": "a3",
+      "typ": "generator",
+      "regel": "einheiten",
+      "art": "laengen"
+    },
+    {
+      "id": "a4",
+      "typ": "generator",
+      "regel": "komma",
+      "art": "laengen"
+    },
+    {
+      "id": "a5",
+      "typ": "generator",
+      "regel": "komma",
+      "art": "laengen"
+    },
+    {
+      "id": "a6",
+      "typ": "zuordnen",
+      "regel": "einheiten",
+      "frage": "Was ist gleich lang?",
+      "paare": [
+        [
+          "1 km",
+          "1 000 m"
+        ],
+        [
+          "1 m",
+          "100 cm"
+        ],
+        [
+          "1 cm",
+          "10 mm"
+        ],
+        [
+          "1 dm",
+          "10 cm"
+        ]
+      ],
+      "erklaerung": "Diese Umrechnungen solltest du auswendig können."
+    },
+    {
+      "id": "a7",
+      "typ": "luecke",
+      "regel": "komma",
+      "frage": "1,25 km = ___ m",
+      "loesungen": [
+        "1250",
+        "1 250",
+        "1250 m",
+        "1 250 m"
+      ],
+      "erklaerung": "Bei km und m drei Stellen hinter dem Komma: 1,250 km = 1 250 m.",
+      "tipps": [
+        "1 km = 1 000 m. Wie viele m sind 0,25 km?",
+        "0,25 km = 250 m. Jetzt noch 1 000 m dazu."
+      ]
+    },
+    {
+      "id": "a8",
+      "typ": "auswahl",
+      "regel": "komma",
+      "frage": "Wie schreibt man 3 m 5 cm mit Komma?",
+      "optionen": [
+        "3,05 m",
+        "3,5 m",
+        "3,50 m",
+        "35 m"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bei m und cm stehen zwei Stellen hinter dem Komma: 5 cm → ,05."
+    },
+    {
+      "id": "a9",
+      "typ": "richtigfalsch",
+      "regel": "komma",
+      "aussage": "2,5 km sind 2 500 m.",
+      "richtig": true,
+      "erklaerung": "2,5 km = 2 km 500 m = 2 500 m."
+    },
+    {
+      "id": "a10",
+      "typ": "auswahl",
+      "regel": "vorstellung",
+      "frage": "Wie lang ist ein Bleistift ungefähr?",
+      "optionen": [
+        "17 cm",
+        "17 mm",
+        "17 m",
+        "17 km"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ein Bleistift ist etwa so lang wie zwei Hände breit: 17 cm."
+    },
+    {
+      "id": "a11",
+      "typ": "auswahl",
+      "regel": "vorstellung",
+      "frage": "Welche Einheit passt? Der Schulweg ist 2 ___ lang.",
+      "optionen": [
+        "km",
+        "cm",
+        "mm",
+        "dm"
+      ],
+      "richtig": 0,
+      "erklaerung": "Für Wege nimmt man Kilometer."
+    },
+    {
+      "id": "a12",
+      "typ": "zuordnen",
+      "regel": "vorstellung",
+      "frage": "Was passt zusammen?",
+      "paare": [
+        [
+          "Dicke einer Münze",
+          "2 mm"
+        ],
+        [
+          "Breite eines Fingers",
+          "1 cm"
+        ],
+        [
+          "Höhe einer Tür",
+          "2 m"
+        ],
+        [
+          "Weg zur Schule",
+          "1 km"
+        ]
+      ],
+      "erklaerung": "Mit solchen Stützpunkten kannst du Längen gut schätzen."
+    },
+    {
+      "id": "a13",
+      "typ": "luecke",
+      "regel": "einheiten",
+      "frage": "Ein Brett ist 2 m lang. Ein Stück von 75 cm wird abgesägt. Wie lang ist der Rest (in cm)?",
+      "loesungen": [
+        "125",
+        "125 cm"
+      ],
+      "erklaerung": "2 m = 200 cm. 200 cm − 75 cm = 125 cm."
+    }
+  ]
+}

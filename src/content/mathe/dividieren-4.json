@@ -1,0 +1,145 @@
+{
+  "id": "mathe-dividieren-4",
+  "fach": "Mathe",
+  "titel": "Schriftlich dividieren",
+  "klasse": 4,
+  "merkzettel": "# Schriftlich dividieren\nGroße Zahlen durch eine einstellige Zahl teilen – Schritt für Schritt von links.\n\n## So teilst du schriftlich\nFang links an. Wie oft passt die Zahl hinein? Schreib das Ergebnis, rechne zurück (mal), zieh ab und hol die nächste Ziffer herunter.\n\n**Beispiel:** 2 779 : 7 → 27 : 7 = 3, Rest 6 → 67 : 7 = 9, Rest 4 → 49 : 7 = 7 → 397\n\n**Merkspruch:** Teilen, malnehmen, abziehen, runterholen.\n\n## Die Null nicht vergessen\nPasst die Zahl einmal gar nicht hinein, schreibst du eine 0 ins Ergebnis und holst die nächste Ziffer.\n\n**Beispiel:** 6 042 : 6 → 6 : 6 = 1, 0 : 6 = 0, 4 : 6 = 0, 42 : 6 = 7 → 1 007\n\n## Überschlag und Probe\nVorher grob schätzen, wie viele Stellen das Ergebnis hat. Nachher die Probe: Ergebnis mal Teiler muss die Ausgangszahl geben.\n\n**Beispiel:** 2 779 : 7 ≈ 2 800 : 7 = 400 · Probe: 397 · 7 = 2 779",
+  "regeln": [
+    {
+      "id": "schritte",
+      "titel": "So teilst du schriftlich",
+      "text": "Fang links an. Wie oft passt die Zahl hinein? Schreib das Ergebnis, rechne zurück (mal), zieh ab und hol die nächste Ziffer herunter.",
+      "beispiel": "2 779 : 7 → 27 : 7 = 3, Rest 6 → 67 : 7 = 9, Rest 4 → 49 : 7 = 7 → 397",
+      "merkspruch": "Teilen, malnehmen, abziehen, runterholen."
+    },
+    {
+      "id": "null",
+      "titel": "Die Null nicht vergessen",
+      "text": "Passt die Zahl einmal gar nicht hinein, schreibst du eine 0 ins Ergebnis und holst die nächste Ziffer.",
+      "beispiel": "6 042 : 6 → 6 : 6 = 1, 0 : 6 = 0, 4 : 6 = 0, 42 : 6 = 7 → 1 007"
+    },
+    {
+      "id": "probe",
+      "titel": "Überschlag und Probe",
+      "text": "Vorher grob schätzen, wie viele Stellen das Ergebnis hat. Nachher die Probe: Ergebnis mal Teiler muss die Ausgangszahl geben.",
+      "beispiel": "2 779 : 7 ≈ 2 800 : 7 = 400 · Probe: 397 · 7 = 2 779"
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "generator",
+      "regel": "schritte",
+      "art": "schriftlich-dividieren"
+    },
+    {
+      "id": "a2",
+      "typ": "generator",
+      "regel": "schritte",
+      "art": "schriftlich-dividieren"
+    },
+    {
+      "id": "a3",
+      "typ": "generator",
+      "regel": "schritte",
+      "art": "schriftlich-dividieren"
+    },
+    {
+      "id": "a4",
+      "typ": "generator",
+      "regel": "schritte",
+      "art": "schriftlich-dividieren"
+    },
+    {
+      "id": "a5",
+      "typ": "generator",
+      "regel": "null",
+      "art": "schriftlich-dividieren"
+    },
+    {
+      "id": "a6",
+      "typ": "ordnen",
+      "regel": "schritte",
+      "frage": "Bring die Schritte in die richtige Reihenfolge.",
+      "teile": [
+        "Teilen: Wie oft passt es hinein?",
+        "Malnehmen",
+        "Abziehen",
+        "Nächste Ziffer herunterholen"
+      ],
+      "erklaerung": "Diese vier Schritte wiederholst du, bis keine Ziffer mehr übrig ist."
+    },
+    {
+      "id": "a7",
+      "typ": "luecke",
+      "regel": "null",
+      "frage": "6 042 : 6 = ___",
+      "loesungen": [
+        "1007",
+        "1 007"
+      ],
+      "erklaerung": "6 : 6 = 1, dann 0 : 6 = 0, 4 : 6 = 0, 42 : 6 = 7 → 1 007.",
+      "tipps": [
+        "Schreib für jede Stelle eine Ziffer ins Ergebnis – auch eine 0.",
+        "Das Ergebnis hat vier Stellen und beginnt mit 10…"
+      ]
+    },
+    {
+      "id": "a8",
+      "typ": "richtigfalsch",
+      "regel": "null",
+      "aussage": "820 : 4 = 25",
+      "richtig": false,
+      "erklaerung": "8 : 4 = 2, 2 : 4 = 0 → die 0 gehört ins Ergebnis! 20 : 4 = 5 → 205."
+    },
+    {
+      "id": "a9",
+      "typ": "auswahl",
+      "regel": "probe",
+      "frage": "Wie viele Stellen hat das Ergebnis von 3 456 : 8?",
+      "optionen": [
+        "3 Stellen",
+        "4 Stellen",
+        "2 Stellen"
+      ],
+      "richtig": 0,
+      "erklaerung": "8 passt nicht in 3, aber in 34. Also fängt das Ergebnis bei den Hundertern an: 3 Stellen (432)."
+    },
+    {
+      "id": "a10",
+      "typ": "auswahl",
+      "regel": "probe",
+      "frage": "Wie machst du die Probe zu 1 512 : 6 = 252?",
+      "optionen": [
+        "252 · 6",
+        "252 + 6",
+        "1 512 − 6",
+        "1 512 · 6"
+      ],
+      "richtig": 0,
+      "erklaerung": "Umkehraufgabe: 252 · 6 = 1 512. Stimmt!"
+    },
+    {
+      "id": "a11",
+      "typ": "luecke",
+      "regel": "probe",
+      "frage": "Überschlag: 4 182 : 7 ≈ 4 200 : 7 = ___",
+      "loesungen": [
+        "600"
+      ],
+      "erklaerung": "42 : 7 = 6, also 4 200 : 7 = 600. Das Ergebnis ist ungefähr 600 (genau 597)."
+    },
+    {
+      "id": "a12",
+      "typ": "luecke",
+      "regel": "schritte",
+      "frage": "6 Freunde teilen sich 1 380 Sammelkarten gerecht. Wie viele bekommt jeder?",
+      "loesungen": [
+        "230",
+        "230 Karten",
+        "230 Sammelkarten"
+      ],
+      "erklaerung": "1 380 : 6 = 230. Probe: 230 · 6 = 1 380."
+    }
+  ]
+}
