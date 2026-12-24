@@ -159,7 +159,7 @@ export function App() {
   } else if (ansicht.name === 'eltern') {
     inhalt = <Eltern profil={profil} onSicherung={() => setAnsicht({ name: 'sicherung' })} onZurueck={() => setAnsicht({ name: 'start' })} onProfilAendern={profilAendern} />;
   } else if (ansicht.name === 'abzeichen') {
-    inhalt = <AbzeichenSeite key={ansicht.ankunft?.id ?? ''} profil={profil} ankunft={ansicht.ankunft} onProfilAendern={profilAendern} onZurueck={() => (ansicht.ankunft ? nachProbe({ name: 'start' }, ansicht.modulIds) : setAnsicht({ name: 'start' }))} />;
+    inhalt = <AbzeichenSeite key={ansicht.ankunft?.id ?? ''} profil={profil} ankunft={ansicht.ankunft} onZurueck={() => (ansicht.ankunft ? nachProbe({ name: 'start' }, ansicht.modulIds) : setAnsicht({ name: 'start' }))} />;
   } else if (ansicht.name === 'noten') {
     inhalt = <Noten profil={profil} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'statistik') {

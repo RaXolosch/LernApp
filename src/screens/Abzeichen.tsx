@@ -7,14 +7,13 @@ import { Knopf } from '../components/Knopf';
 import { SeitenKopf } from '../components/SeitenKopf';
 import { FRUEHERE, fortschritt, freischaltung, nichtMehrNeu, STUFE_NAME, STUFEN, tierVon, type Abzeichen, type Freischaltung, type Stufe } from '../lib/abzeichen';
 import { abzeichenSvg, STUFEN_FARBE } from '../lib/abzeichenArt';
-import { FREIE_TAGE_PRO_WOCHE, TAGESZIEL_AUSWAHL, zielAendern } from '../lib/belohnung';
+import { FREIE_TAGE_PRO_WOCHE } from '../lib/belohnung';
 import { leseAbzeichen, speichereAbzeichen, type Profil } from '../lib/db';
 import { landeFunken, wenigBewegung } from '../lib/funken';
 import { klang } from '../lib/klaenge';
-import { tagIso } from '../lib/lernzeit';
 import { useBelohnung, type Belohnung } from '../lib/useBelohnung';
 
-type Props = { profil: Profil; ankunft?: Freischaltung; onProfilAendern: (p: Profil) => void; onZurueck: () => void };
+type Props = { profil: Profil; ankunft?: Freischaltung; onZurueck: () => void };
 type Filter = 'alle' | 'da' | 'offen';
 
 const zahl = (n: number) => String(Math.round(n * 10) / 10).replace('.', ',');
@@ -92,7 +91,7 @@ function Stufenpunkte({ nr, breit = false }: { nr: number; breit?: boolean }) {
   );
 }
 
-export function AbzeichenSeite({ profil, ankunft, onProfilAendern, onZurueck }: Props) {
+export function AbzeichenSeite({ profil, ankunft, onZurueck }: Props) {
   const { belohnung: b } = useBelohnung(profil);
   const [filter, setFilter] = useState<Filter>('alle');
   const [detail, setDetail] = useState<Fach | null>(null);
@@ -321,20 +320,10 @@ export function AbzeichenSeite({ profil, ankunft, onProfilAendern, onZurueck }: 
         </section>
         <section className="card">
           <div className="cap">Dein Tagesziel</div>
-          <p className="small muted">Wie viele Minuten willst du jeden Tag üben? Gezählt wird nur echte Übungszeit. Ein neues Ziel gilt ab heute.</p>
-          <div className="row abz-ziel" role="group" aria-label="Tagesziel in Minuten">
-            {TAGESZIEL_AUSWAHL.map((n) => (
-              <button
-                key={n}
-                type="button"
-                className={'chip' + (b.ziel === n ? ' on' : '')}
-                aria-pressed={b.ziel === n}
-                onClick={() => onProfilAendern({ ...profil, tageszielVerlauf: zielAendern(profil.tageszielVerlauf, tagIso(Date.now()), n) })}
-              >
-                {n} Min.
-              </button>
-            ))}
-          </div>
+          <p>
+            <strong className="o">{b.ziel}</strong> Minuten am Tag
+          </p>
+          <p className="small muted">Gezählt wird nur echte Übungszeit. Das Ziel stellen deine Eltern ein.</p>
         </section>
       </div>
 

@@ -57,8 +57,7 @@ html.light .t-silber { --tc: #8a93a6; }
   background-size: 300% 100%; animation: abz-balken 3s linear infinite; }
 @keyframes abz-balken { from { background-position: 100% 0; } to { background-position: -200% 0; } }
 .abz-filter { gap: 8px; flex-wrap: wrap; }
-.abz-filter .chip, .abz-ziel .chip { min-height: 44px; }
-.abz-ziel { gap: 6px; flex-wrap: wrap; }
+.abz-filter .chip { min-height: 44px; }
 .abz-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
 
 .abz-fach { position: relative; background: linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%); padding: 18px 12px 14px; text-align: center; cursor: pointer;

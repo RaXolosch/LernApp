@@ -40,7 +40,7 @@ import { datumLang, heuteIso } from '../lib/kalender';
 import { buecherFuer } from '../lib/content';
 import { leseSeiten, themenFuerSeiten, unbekannteKuerzel, wochenplanAktiv } from '../lib/buecher';
 import { dauerText, tagIso, zeitFuerModule, type LernEintrag } from '../lib/lernzeit';
-import { serieBis, tagesziel, zeitProTag, zielTage } from '../lib/belohnung';
+import { serieBis, tagesziel, TAGESZIEL_AUSWAHL, zielAendern, zeitProTag, zielTage } from '../lib/belohnung';
 import { abendSerie, letzteSchulabende } from '../lib/abendcheck';
 import { istSchulfrei } from '../lib/ferien';
 import { setzeTon, tonAn } from '../lib/freischalten';
@@ -379,6 +379,14 @@ function ElternInhalt({
           )}
           <section className="card el-einstellungen">
             <div className="cap">Einstellungen</div>
+            <TageszielEinstellung
+              p={p}
+              onGespeichert={(x) => {
+                if (x.id === startProfil.id) onProfilAendern?.(x);
+                setP(x);
+                neu();
+              }}
+            />
             <FokusEinstellung
               p={p}
               onGespeichert={(x) => {
@@ -685,6 +693,35 @@ function WochenplanEingabe({ p, onGespeichert }: { p: Profil; onGespeichert: (p:
         </>
       )}
     </section>
+  );
+}
+
+function TageszielEinstellung({ p, onGespeichert }: { p: Profil; onGespeichert: (p: Profil) => void }) {
+  const heute = tagIso(Date.now());
+  const ziel = tagesziel(p, heute);
+  return (
+    <div className="el-zeile">
+      <div className="grow">
+        <div className="el-zeile-titel">Tagesziel</div>
+        <div className="small dim">So viele Minuten soll {p.name} jeden Tag üben. Ein neues Ziel gilt ab heute.</div>
+      </div>
+      <div className="row el-chips" role="group" aria-label="Tagesziel in Minuten">
+        {TAGESZIEL_AUSWAHL.map((n) => (
+          <button
+            key={n}
+            type="button"
+            className={'chip' + (ziel === n ? ' on' : '')}
+            aria-pressed={ziel === n}
+            onClick={() => {
+              const x = { ...p, tageszielVerlauf: zielAendern(p.tageszielVerlauf, heute, n) };
+              void aendereProfil(x).then(() => onGespeichert(x));
+            }}
+          >
+            {n} Min
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
