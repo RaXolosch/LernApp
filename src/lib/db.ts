@@ -125,6 +125,8 @@ export const db = new Dexie('lernapp') as Dexie & {
   wissen: Table<WissenEintrag, [number, string]>;
   tagesfragen: Table<TagesfrageEintrag, [number, string]>;
   leitern: Table<LeiterEintrag, [number, number]>;
+  duelle: Table<DuellEintrag, [number, number]>;
+  schaetzspiele: Table<SchaetzEintrag, [number, number]>;
 };
 
 /** Eine beendete Lernrunde (ab Version 1.4 gespeichert) – für die Abzeichen. */
@@ -308,6 +310,30 @@ db.version(12).stores({ lektionen: '[profilId+modulId+regelId], profilId, [profi
 
 // Version 13: Allgemeinwissen (Stand pro Frage, Frage des Tages, Spiele der Wissens-Leiter)
 db.version(13).stores({ wissen: '[profilId+frageId], profilId', tagesfragen: '[profilId+datum], profilId', leitern: '[profilId+start], profilId' });
+
+// Version 14: Duelle und Spiele des Schätz-Profis
+db.version(14).stores({ duelle: '[profilId+start], profilId', schaetzspiele: '[profilId+start], profilId' });
+
+/** Ein beendetes Duell aus Sicht eines Profils (spielen zwei Profile, gibt es zwei Zeilen). */
+export interface DuellEintrag {
+  profilId: number;
+  start: number;
+  /** Spitzname des anderen oder „Gast“ */
+  gegner: string;
+  punkte: number;
+  gegnerPunkte: number;
+  gewonnen: boolean;
+}
+/** Ein Spiel des Schätz-Profis (0–500 Punkte). */
+export interface SchaetzEintrag {
+  profilId: number;
+  start: number;
+  punkte: number;
+}
+
+export async function schaetzRekord(profilId: number): Promise<number> {
+  return (await db.schaetzspiele.where('profilId').equals(profilId).toArray()).reduce((m, s) => Math.max(m, s.punkte), 0);
+}
 
 export interface WissenEintrag extends FragenStand {
   profilId: number;

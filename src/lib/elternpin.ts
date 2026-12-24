@@ -100,3 +100,10 @@ export function leseSchutz(): ElternSchutz | null {
 export function speichereSchutz(s: ElternSchutz) {
   localStorage.setItem(KEY, JSON.stringify(s));
 }
+
+/** So lange ohne Eingabe bleibt der Eltern-Bereich offen. */
+export const ELTERN_PAUSE_MS = 5 * 60_000;
+
+export function elternPauseVorbei(letzteEingabe: number, jetzt: number): boolean {
+  return jetzt - letzteEingabe >= ELTERN_PAUSE_MS;
+}

@@ -1,17 +1,20 @@
-// Statistik im Design C (Vorlage docs/design/vorlagen/11-statistik): Woche im Überblick.
+// Statistik im Design C (Vorlage docs/design/vorlagen/11-statistik): Woche, Monat oder Schuljahr im Überblick.
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { alleArbeiten, findeModul } from '../lib/content';
 import { alleAntworten, lernzeitEintraege, type Antwort, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { prozent, quoteProFach, schwierigeRegeln } from '../lib/elternstatistik';
-import { WOCHENTAGE, datumLang } from '../lib/kalender';
+import { datumLang } from '../lib/kalender';
 import { dauerText, tagIso, zeitFuerModule, zusammenfassen, type LernEintrag } from '../lib/lernzeit';
+import { sichtbar } from '../lib/ausgeblendet';
+import { tagesziel, zeitProTag, zielTage as tageMitZiel } from '../lib/belohnung';
+import { ZEITRAEUME, abschnitte, type Zeitraum } from '../lib/zeitraum';
 import { useBelohnung } from '../lib/useBelohnung';
 import { Knopf } from '../components/Knopf';
 import { WISSEN_ID } from '../lib/wissen';
 
-type Props = { profil: Profil; onZurueck: () => void };
+type Props = { profil: Profil; onUeben: (modulId: string, regelId: string) => void; onZurueck: () => void };
 
 const TAG = 86_400_000;
 
@@ -21,10 +24,11 @@ function standFarbe(q: number): string {
   return 'var(--danger)';
 }
 
-export function Statistik({ profil, onZurueck }: Props) {
+export function Statistik({ profil, onUeben, onZurueck }: Props) {
   const [eintraege, setEintraege] = useState<LernEintrag[] | null>(null);
   const [antworten, setAntworten] = useState<Antwort[]>([]);
   const [gewaehlt, setGewaehlt] = useState<number | null>(null);
+  const [zeitraum, setZeitraum] = useState<Zeitraum>('woche');
   const { belohnung } = useBelohnung(profil);
 
   useEffect(() => {
@@ -37,49 +41,54 @@ export function Statistik({ profil, onZurueck }: Props) {
   const jetzt = Date.now();
   const heute = tagIso(jetzt);
   const z = zusammenfassen(eintraege, jetzt);
-  const wochenTage = new Set(z.balken.map((b) => b.datum));
-  const [mj, mm, mt] = z.balken[0].datum.split('-').map(Number);
-  const wochenStart = new Date(mj, mm - 1, mt).getTime();
-  const heuteIndex = z.balken.findIndex((b) => b.datum === heute);
+  const saeulen = abschnitte(zeitraum, jetzt);
+  const von = saeulen[0].von;
+  const bis = saeulen[saeulen.length - 1].bis;
+  const [vj, vm, vt] = von.split('-').map(Number);
+  const beginn = new Date(vj, vm - 1, vt).getTime();
+  const heuteIndex = saeulen.findIndex((s) => s.von <= heute && heute <= s.bis);
   const zeigeIndex = gewaehlt ?? heuteIndex;
   const fachVon = (id: string) => (id === WISSEN_ID ? 'Allgemeinwissen' : findeModul(id)?.fach);
 
-  // Minuten pro Tag und Fach (diese Woche)
-  const proTagFach = z.balken.map((b) => {
+  // Lernzeit pro Säule und Fach
+  const proSaeule = saeulen.map((s) => {
     const m = new Map<string, number>();
     for (const e of eintraege) {
-      if (e.datum !== b.datum) continue;
+      if (e.datum < s.von || e.datum > s.bis) continue;
       const f = fachVon(e.modulId) ?? 'Sonstiges';
       m.set(f, (m.get(f) ?? 0) + e.aktivMs);
     }
     return m;
   });
-  const faecherWoche = [...new Set(proTagFach.flatMap((m) => [...m.keys()]))];
-  const zielMs = (belohnung?.ziel ?? 0) * 60_000;
-  const max = Math.max(...z.balken.map((b) => b.ms), zielMs, 1);
+  const msVon = proSaeule.map((m) => [...m.values()].reduce((s, ms) => s + ms, 0));
+  const faecher = [...new Set(proSaeule.flatMap((m) => [...m.keys()]))];
+  // Das Tagesziel passt nur zu Säulen, die ein Tag sind
+  const zielMs = zeitraum === 'woche' ? (belohnung?.ziel ?? 0) * 60_000 : 0;
+  const max = Math.max(...msVon, zielMs, 1);
 
   // Kacheln
-  const wocheEintraege = eintraege.filter((e) => wochenTage.has(e.datum));
-  const aufgabenWoche = wocheEintraege.reduce((s, e) => s + e.aufgaben, 0);
-  const antwortenWoche = antworten.filter((a) => a.zeit >= wochenStart);
-  const ohneHilfe = antwortenWoche.filter((a) => a.richtig && !a.tipp).length;
-  const mitTipp = antwortenWoche.filter((a) => a.richtig && a.tipp).length;
-  const zielTage = z.balken.filter((b) => b.datum <= heute && zielMs > 0 && b.ms >= zielMs).length;
+  const imZeitraum = eintraege.filter((e) => e.datum >= von && e.datum <= bis);
+  const aufgaben = imZeitraum.reduce((s, e) => s + e.aufgaben, 0);
+  const antwortenZeitraum = antworten.filter((a) => a.zeit >= beginn);
+  const ohneHilfe = antwortenZeitraum.filter((a) => a.richtig && !a.tipp).length;
+  const mitTipp = antwortenZeitraum.filter((a) => a.richtig && a.tipp).length;
+  const zielTage = tageMitZiel(zeitProTag(imZeitraum), (tag) => tagesziel(profil, tag)).size;
+  const { label, imText } = ZEITRAEUME.find((x) => x.id === zeitraum)!;
 
-  // Pro Fach (diese Woche)
-  const quoten = quoteProFach(antwortenWoche, fachVon);
-  const faecherTabelle = [...new Set([...faecherWoche, ...quoten.keys()])]
+  // Pro Fach (im Zeitraum)
+  const quoten = quoteProFach(antwortenZeitraum, fachVon);
+  const faecherTabelle = [...new Set([...faecher, ...quoten.keys()])]
     .map((fach) => ({
       fach,
-      ms: wocheEintraege.filter((e) => fachVon(e.modulId) === fach).reduce((s, e) => s + e.aktivMs, 0),
+      ms: imZeitraum.filter((e) => fachVon(e.modulId) === fach).reduce((s, e) => s + e.aktivMs, 0),
       quote: quoten.get(fach),
-      tipps: antwortenWoche.filter((a) => a.tipp && fachVon(a.modulId) === fach).length,
+      tipps: antwortenZeitraum.filter((a) => a.tipp && fachVon(a.modulId) === fach).length,
     }))
     .sort((a, b) => b.ms - a.ms);
 
   const schwierig = schwierigeRegeln(antworten, jetzt - 14 * TAG).map((r) => {
     const modul = findeModul(r.modulId);
-    return { ...r, titel: modul?.regeln.find((x) => x.id === r.regelId)?.titel ?? r.regelId, fach: modul?.fach };
+    return { ...r, titel: modul?.regeln.find((x) => x.id === r.regelId)?.titel ?? r.regelId, fach: modul?.fach, uebbar: !!modul && sichtbar(modul).some((a) => a.regel === r.regelId) };
   });
 
   const module = [...z.proModul.entries()]
@@ -97,28 +106,43 @@ export function Statistik({ profil, onZurueck }: Props) {
           Zurück
         </Knopf>
         <div className="t">
-          <span className="cap ell">Diese Woche</span>
+          <span className="cap ell">{label}</span>
           <h1 className="ell">Statistik</h1>
+        </div>
+        <div className="acts" role="group" aria-label="Zeitraum">
+          {ZEITRAEUME.map((x) => (
+            <Knopf
+              key={x.id}
+              k={x.id === zeitraum ? 'sm sel' : 'sm'}
+              aria-pressed={x.id === zeitraum}
+              onClick={() => {
+                setZeitraum(x.id);
+                setGewaehlt(null);
+              }}
+            >
+              {x.name}
+            </Knopf>
+          ))}
         </div>
       </header>
 
       <div className="c-stat-kacheln">
         <section className="c-karte c-stat-kachel">
           <span className="c-label">Lernzeit</span>
-          <span className="c-stat-wert">{dauerText(z.woche)}</span>
+          <span className="c-stat-wert">{dauerText(msVon.reduce((s, ms) => s + ms, 0))}</span>
           <span className="c-label-text">
             heute {dauerText(z.heute)} · insgesamt {dauerText(z.gesamt)}
           </span>
         </section>
         <section className="c-karte c-stat-kachel">
           <span className="c-label">Aufgaben</span>
-          <span className="c-stat-wert">{aufgabenWoche}</span>
-          <span className="c-label-text">diese Woche gelöst</span>
+          <span className="c-stat-wert">{aufgaben}</span>
+          <span className="c-label-text">{imText} gelöst</span>
         </section>
         <section className="c-karte c-stat-kachel">
           <span className="c-label">Richtig</span>
-          <span className="c-stat-wert" style={antwortenWoche.length ? { color: standFarbe(ohneHilfe / antwortenWoche.length) } : undefined}>
-            {antwortenWoche.length ? `${Math.round((ohneHilfe / antwortenWoche.length) * 100)} %` : '–'}
+          <span className="c-stat-wert" style={antwortenZeitraum.length ? { color: standFarbe(ohneHilfe / antwortenZeitraum.length) } : undefined}>
+            {antwortenZeitraum.length ? `${Math.round((ohneHilfe / antwortenZeitraum.length) * 100)} %` : '–'}
           </span>
           <span className="c-label-text">{mitTipp > 0 ? `ohne Tipp · dazu ${mitTipp} mit Tipp richtig` : 'ohne Tipp gezählt'}</span>
         </section>
@@ -128,40 +152,40 @@ export function Statistik({ profil, onZurueck }: Props) {
             <span className="c-akzent-text">{belohnung?.serie.laenge ?? 0}</span> <span className="c-stat-einheit">{belohnung?.serie.laenge === 1 ? 'Tag' : 'Tage'}</span>
           </span>
           <span className="c-label-text">
-            Tagesziel an {zielTage} von {heuteIndex + 1} Tagen
+            Tagesziel {imText} an {zielTage} {zielTage === 1 ? 'Tag' : 'Tagen'}
           </span>
         </section>
       </div>
 
       <div className="c-stat-mitte">
-        <section className="c-karte c-stat-diagramm" aria-label="Minuten pro Tag">
+        <section className="c-karte c-stat-diagramm" aria-label="Lernzeit">
           <span className="c-zeile-zwischen">
-            <span className="c-label">Minuten pro Tag</span>
+            <span className="c-label">Lernzeit pro {zeitraum === 'woche' ? 'Tag' : zeitraum === 'monat' ? 'Woche' : 'Monat'}</span>
             {zielMs > 0 && <span className="c-label-text">gestrichelt: Tagesziel {belohnung?.ziel} Min.</span>}
           </span>
           <p className="c-stat-auswahl" aria-live="polite">
             {zeigeIndex >= 0 && (
               <>
-                <strong>{datumLang(z.balken[zeigeIndex].datum)}:</strong>{' '}
-                {z.balken[zeigeIndex].ms > 0
-                  ? [...proTagFach[zeigeIndex].entries()].map(([f, ms]) => `${f} ${dauerText(ms)}`).join(' · ')
+                <strong>{saeulen[zeigeIndex].lang}:</strong>{' '}
+                {msVon[zeigeIndex] > 0
+                  ? [...proSaeule[zeigeIndex].entries()].map(([f, ms]) => `${f} ${dauerText(ms)}`).join(' · ')
                   : 'nicht geübt'}
               </>
             )}
           </p>
-          <div className="c-saeulen" role="list" aria-label="Lernzeit pro Tag">
+          <div className="c-saeulen" role="list" aria-label="Lernzeit im Vergleich">
             {zielMs > 0 && <span className="c-ziel-linie" style={{ bottom: `${(zielMs / max) * 100}%` }} aria-hidden="true" />}
-            {z.balken.map((b, i) => (
+            {saeulen.map((b, i) => (
               <button
-                key={b.datum}
+                key={b.von}
                 type="button"
                 role="listitem"
-                className={'c-saeule' + (i === zeigeIndex ? ' gewaehlt' : '') + (b.datum > heute ? ' zukunft' : '')}
+                className={'c-saeule' + (i === zeigeIndex ? ' gewaehlt' : '') + (b.von > heute ? ' zukunft' : '')}
                 onClick={() => setGewaehlt(i)}
-                aria-label={`${WOCHENTAGE[i]}: ${b.ms > 0 ? dauerText(b.ms) : 'nicht geübt'}`}
+                aria-label={`${b.lang}: ${msVon[i] > 0 ? dauerText(msVon[i]) : 'nicht geübt'}`}
               >
-                <span className="c-saeule-stapel" style={{ height: `${(b.ms / max) * 100}%` }}>
-                  {[...proTagFach[i].entries()].map(([f, ms]) => (
+                <span className="c-saeule-stapel" style={{ height: `${(msVon[i] / max) * 100}%` }}>
+                  {[...proSaeule[i].entries()].map(([f, ms]) => (
                     <span key={f} className="fach-thema" style={{ ...fachVars(f), flexGrow: ms, background: 'var(--akzent)' }} />
                   ))}
                 </span>
@@ -169,15 +193,15 @@ export function Statistik({ profil, onZurueck }: Props) {
             ))}
           </div>
           <div className="c-saeulen-tage" aria-hidden="true">
-            {z.balken.map((b, i) => (
-              <span key={b.datum} className={b.datum === heute ? 'heute' : ''}>
-                {WOCHENTAGE[i]}
+            {saeulen.map((b, i) => (
+              <span key={b.von} className={i === heuteIndex ? 'heute' : ''}>
+                {b.kurz}
               </span>
             ))}
           </div>
-          {faecherWoche.length > 0 && (
+          {faecher.length > 0 && (
             <span className="c-legende c-klein">
-              {faecherWoche.map((f) => (
+              {faecher.map((f) => (
                 <span key={f} className="fach-thema" style={fachVars(f)}>
                   <span className="c-quadrat" /> {f}
                 </span>
@@ -190,7 +214,7 @@ export function Statistik({ profil, onZurueck }: Props) {
           <section className="c-karte" aria-label="Pro Fach">
             <span className="c-label">Pro Fach</span>
             {faecherTabelle.length === 0 ? (
-              <p className="c-muted c-ohne-rand">Diese Woche noch nichts geübt.</p>
+              <p className="c-muted c-ohne-rand">In dieser Zeit noch nichts geübt.</p>
             ) : (
               <table className="c-tabelle">
                 <thead>
@@ -238,6 +262,11 @@ export function Statistik({ profil, onZurueck }: Props) {
                   <span className="c-balken" aria-hidden="true">
                     <span style={{ width: `${r.quote * 100}%`, background: standFarbe(r.quote) }} />
                   </span>
+                  {r.uebbar && (
+                    <Knopf k="sm" className="c-stat-ueben" onClick={() => onUeben(r.modulId, r.regelId)} aria-label={`Genau das üben: ${r.titel}`}>
+                      <Icon name="play" groesse={14} /> Genau das üben
+                    </Knopf>
+                  )}
                 </div>
               ))
             )}

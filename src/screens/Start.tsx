@@ -45,6 +45,8 @@ type Props = {
   onSicherung: () => void;
   onAlleFaecher: () => void;
   onLeiter: () => void;
+  onDuell: () => void;
+  onSchaetzen: () => void;
   /** Nur Grundschule: Wochen-Check statt Probearbeit */
   onWochenCheck?: () => void;
   onProfilAendern: (p: Profil) => void;
@@ -66,7 +68,7 @@ function vorTagen(zeit: number, jetzt: number): string {
 
 const fachFarbe = (fach: string) => fachVars(fach) as CSSProperties;
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onTicket, onEltern, onStundenplan, onLernzettel, onSicherung, onAlleFaecher, onLeiter, onWochenCheck, onProfilAendern, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onTicket, onEltern, onStundenplan, onLernzettel, onSicherung, onAlleFaecher, onLeiter, onDuell, onSchaetzen, onWochenCheck, onProfilAendern, onProfilWechsel }: Props) {
   const { status, kartenAlle, zuletzt } = useModulStatus(profil.id);
   const [hell, setHell] = useState(() => document.documentElement.classList.contains('light'));
   const [neu, setNeu] = useState(ungeseheneNeuigkeit);
@@ -361,7 +363,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
 
       <TicketKarte stand={ticket} onTicket={onTicket} />
 
-      <WissenKarte profil={profil} datum={heute} onLeiter={onLeiter} />
+      <WissenKarte profil={profil} datum={heute} onLeiter={onLeiter} onDuell={onDuell} onSchaetzen={onSchaetzen} />
 
       {wochenplanAktiv(profil.wochenplan?.datum, heute) && <DieseWoche text={profil.wochenplan!.text} klasse={profil.klasse} onModul={onModul} />}
 

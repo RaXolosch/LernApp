@@ -1,7 +1,7 @@
 // Klassenarbeiten: wann Spickzettel, Countdown und Notenfrage erscheinen.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { noteFehlt, spickzettelSichtbar, tageBis, wannText } from '../src/lib/klassenarbeit.ts';
+import { istVorbei, noteFehlt, spickzettelSichtbar, tageBis, wannText } from '../src/lib/klassenarbeit.ts';
 import { countdownSichtbar } from '../src/lib/tagesplan.ts';
 import type { Klassenarbeit } from '../src/lib/types.ts';
 import { klassenarbeiten, module } from './inhalte.ts';
@@ -46,4 +46,16 @@ test('Versionsnummer in der App passt zu package.json', async () => {
   const paket = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(paket.version, VERSION, 'package.json "version" und neuigkeiten.ts stimmen nicht überein');
   assert.ok(NEUIGKEITEN.every((n) => n.punkte.length > 0));
+});
+
+test('Arbeit ist vorbei: gestern ja, heute erst ab 13 Uhr, morgen nein', () => {
+  const vorbei = (datum: string, jetzt: number) => istVorbei({ ...arbeit, datum }, jetzt);
+  assert.equal(vorbei('2026-12-15', um(16, 7)), true);
+  assert.equal(vorbei('2026-12-16', um(16, 7)), false);
+  assert.equal(vorbei('2026-12-16', new Date(2026, 11, 16, 12, 59).getTime()), false);
+  assert.equal(vorbei('2026-12-16', um(16, 13)), true);
+  assert.equal(vorbei('2026-12-17', um(16, 23)), false);
+  // über den Jahreswechsel
+  assert.equal(vorbei('2027-01-04', new Date(2026, 11, 31, 20).getTime()), false);
+  assert.equal(vorbei('2026-12-31', new Date(2027, 0, 1, 8).getTime()), true);
 });

@@ -11,6 +11,7 @@ import { kapitelGeschafft } from './lektionen';
 import { modulStatus } from './fortschritt';
 import { tagIso, wochenTage } from './lernzeit';
 import { besteSerie, serieBis, tagesziel, zeitProTag, zielTage, type Serie } from './belohnung';
+import { zaehlbareSiege } from './schaetzen';
 import { meldeFreischaltungen } from './freischalten';
 
 export type Belohnung = {
@@ -29,13 +30,15 @@ export type Belohnung = {
 
 /** Alles laden, Abzeichen aktualisieren und speichern. Neue (noch nicht gezeigte) werden gemeldet. */
 export async function ladeBelohnung(profil: Profil): Promise<Belohnung> {
-  const [eintraege, karten, probe, abende, antworten, runden] = await Promise.all([
+  const [eintraege, karten, probe, abende, antworten, runden, wissen, duelle] = await Promise.all([
     lernzeitEintraege(profil.id),
     alleKarten(profil.id),
     probearbeitenVon(profil.id),
     erledigteAbende(profil.id),
     alleAntworten(profil.id),
     db.runden.where('profilId').equals(profil.id).toArray(),
+    db.wissen.where('profilId').equals(profil.id).toArray(),
+    db.duelle.where('profilId').equals(profil.id).toArray(),
   ]);
   const jetzt = Date.now();
   const heute = tagIso(jetzt);
@@ -68,6 +71,8 @@ export async function ladeBelohnung(profil: Profil): Promise<Belohnung> {
     gemeisterteThemen: gemeistert,
     zielTage: tage,
     besteAbendSerie: besteAbendSerie(abende, profil.stundenplan, profil.bundesland),
+    wissenRichtig: wissen.reduce((s, w) => s + w.richtig, 0),
+    duellSiege: zaehlbareSiege(duelle),
   });
   const liste = abzeichenFuer(
     [...new Set(sichtbar.map((m) => m.fach))],

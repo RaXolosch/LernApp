@@ -13,6 +13,7 @@ export const KURS_BILDER = [
   'filmklappe', 'mikrofon', 'trompete', 'pumpe', 'computer', 'smartphone', 'footballfeld', 'basketball', 'pfirsichkorb',
   'baseball', 'eishockey', 'pokal', 'turnen', 'laufbahn', 'kuerbis', 'weihnachten', 'schulbus', 'spinde',
   'abschluss', 'murmeltier', 'parade', 'sprechen', 'highway',
+  'pennsylvania', 'stahlstadt', 'fluesse', 'kutsche',
   'glocke', 'zylinder', 'rakete', 'football', 'feuerwerk',
 ] as const;
 /** Bilder mit USA-Karte: Hier lassen sich mit `orte` Städte einzeichnen */

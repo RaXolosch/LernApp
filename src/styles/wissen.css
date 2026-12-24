@@ -42,3 +42,57 @@
 @media (max-width: 480px) {
   .ws-antworten { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Duell und Schätz-Profi */
+.ws-mehr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sz-summe { font-size: 24px; font-weight: 700; }
+.sz-eingabe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sz-eingabe .luecke-eingabe { flex: 0 1 240px; min-width: 0; }
+.sz-einheit { font: 700 19px var(--font-display); }
+.sz-hinweis { flex-basis: 100%; }
+.sz-balken { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.sz-balken > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; }
+.sz-balken dt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.sz-balken dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.sz-spur { height: 16px; background: var(--track); }
+.sz-spur i { display: block; height: 100%; background: var(--accent); transition: width 500ms var(--kurve); }
+.sz-balken .richtig i { background: var(--success); }
+.sz-balken b { min-width: 130px; text-align: right; font-variant-numeric: tabular-nums; }
+.sz-liste { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 640px; text-align: left; }
+.sz-liste li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--border); }
+.dl-wahl { gap: 16px; }
+.dl-wahl h2 { margin: 0; }
+.dl-gegner { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.dl-regeln { margin: 0; padding-left: 20px; line-height: 1.6; }
+.dl-stand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.dl-spieler { flex-direction: row; align-items: center; justify-content: space-between; opacity: 0.65; }
+.dl-spieler.dran { --bc: var(--accent); opacity: 1; }
+.dl-spieler span { font-size: 20px; font-weight: 700; }
+.dl-spieler b { font-size: 34px; }
+.dl-uebergabe { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 0; text-align: center; }
+.dl-uebergabe p { margin: 0; }
+
+/* Staaten-Karte */
+.sk-regionen { display: flex; flex-wrap: wrap; gap: 8px; }
+.sk-punkt { display: inline-block; width: 12px; height: 12px; background: var(--r); }
+.sk-tafel { flex-direction: row; align-items: center; justify-content: space-between; gap: 18px; min-height: 104px; }
+.sk-tafel h2, .sk-tafel p { margin: 4px 0 0; }
+.sk-tafel .k { flex: none; }
+.sk-karte { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); grid-auto-rows: 48px; gap: 5px; }
+.northeast { --r: var(--bild-region-nordost); }
+.southeast { --r: var(--bild-region-suedost); }
+.midwest { --r: var(--bild-region-mitte); }
+.southwest { --r: var(--bild-region-suedwest); }
+.west { --r: var(--bild-region-west); }
+.sk-staat { border: 0; padding: 0; cursor: pointer; background: var(--r); color: var(--bild-schrift); font: 700 17px var(--font-display); }
+.sk-staat.blass { opacity: 0.25; }
+.sk-staat.offen { outline: 4px solid var(--accent); outline-offset: -1px; z-index: 1; }
+.sk-staat.nachbar { box-shadow: inset 0 0 0 4px var(--text); }
+.sk-staat.richtig { background: var(--success); opacity: 1; }
+.sk-staat.falsch { background: var(--danger); opacity: 1; }
+.c-stat-ueben { align-self: flex-start; margin-top: 6px; }
+@media (max-width: 700px) {
+  .sk-karte { grid-auto-rows: 44px; gap: 3px; }
+  .sk-staat { font-size: 13px; }
+  .sk-tafel { flex-wrap: wrap; }
+}

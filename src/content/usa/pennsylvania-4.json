@@ -1,0 +1,326 @@
+{
+  "id": "usa-pennsylvania-4",
+  "fach": "USA",
+  "titel": "Bonus: Pennsylvania und Pittsburgh",
+  "klasse": 4,
+  "check": 8,
+  "kapitel": 10,
+  "merkzettel": "# Pennsylvania und Pittsburgh\n\n- Hauptstadt: **Harrisburg** (nicht Philadelphia und nicht Pittsburgh!)\n- Spitzname: **Keystone State**, der Schlussstein-Staat\n- **Philadelphia**: Hier wurden die USA gegründet.\n- **Pittsburgh**: Stadt aus Stahl mit 446 Brücken und drei Flüssen\n- Sport in Pittsburgh: **Steelers**, **Penguins** und **Pirates**, alle in Schwarz und Gold\n- **Phil**, das Murmeltier, wohnt auch in Pennsylvania.",
+  "regeln": [
+    {
+      "id": "staat",
+      "titel": "Ein Staat namens Pennsylvania",
+      "text": "Pennsylvania liegt im Nordosten der USA. Die Hauptstadt heißt Harrisburg.",
+      "beispiel": "Der Name bedeutet: Penns Wald.",
+      "karten": [
+        {
+          "titel": "Penns Wald",
+          "text": "Pennsylvania ist einer der 13 ersten Staaten. Ein Mann namens William Penn gründete ihn. Dort gab es sehr viel Wald. „Sylvania“ kommt vom lateinischen Wort für Wald. Pennsylvania heißt also: Penns Wald!",
+          "merke": "Pennsylvania = Penns Wald",
+          "bild": "pennsylvania"
+        },
+        {
+          "titel": "Achtung, Hauptstadt!",
+          "text": "Die größte Stadt ist Philadelphia. Auch Pittsburgh ist sehr bekannt. Aber die Hauptstadt ist keine von beiden. Sie heißt Harrisburg und ist viel kleiner. Auf dem Bild hat sie einen goldenen Stern.",
+          "merke": "Hauptstadt: Harrisburg",
+          "bild": "pennsylvania"
+        },
+        {
+          "titel": "Leben wie früher",
+          "text": "In Pennsylvania leben viele Amische. Ihre Vorfahren kamen aus der Schweiz und aus Deutschland. Sie fahren mit Pferd und Kutsche statt mit dem Auto. Viele sprechen noch einen alten deutschen Dialekt. Vielleicht würdest du ein paar Wörter verstehen!",
+          "merke": "Amische fahren mit der Kutsche.",
+          "bild": "kutsche"
+        }
+      ]
+    },
+    {
+      "id": "philly",
+      "titel": "Philadelphia, wo alles begann",
+      "text": "In Philadelphia wurden die USA gegründet. Dort steht auch die Freiheitsglocke.",
+      "beispiel": "4. Juli 1776 in Philadelphia",
+      "karten": [
+        {
+          "titel": "Ein berühmtes Haus",
+          "text": "In Philadelphia steht die Independence Hall. In diesem Haus wurde 1776 beschlossen: Wir sind jetzt ein eigenes Land! Man kann den Raum heute noch besuchen. Damals gab es das Weiße Haus noch gar nicht.",
+          "merke": "Independence Hall = Halle der Unabhängigkeit",
+          "bild": "urkunde"
+        },
+        {
+          "titel": "Die Glocke mit dem Riss",
+          "text": "Gleich nebenan hängt die Freiheitsglocke, die Liberty Bell. Sie hat einen großen Riss. Deshalb läutet sie nicht mehr. Trotzdem wollen sie jedes Jahr sehr viele Menschen sehen. Sie ist ein Zeichen für Freiheit.",
+          "merke": "Liberty Bell = Freiheitsglocke",
+          "bild": "glocke"
+        },
+        {
+          "titel": "Franklin wohnte hier",
+          "text": "Erinnerst du dich an Benjamin Franklin und den Blitzableiter? Er lebte in Philadelphia. Er gründete dort auch eine Bücherei, in der man Bücher ausleihen konnte, und eine Feuerwehr.",
+          "merke": "Franklin gründete Bücherei und Feuerwehr.",
+          "bild": "drachen"
+        }
+      ]
+    },
+    {
+      "id": "pitt",
+      "titel": "Pittsburgh, die Stadt der Brücken",
+      "text": "In Pittsburgh treffen sich drei Flüsse. Die Stadt wurde mit Stahl berühmt.",
+      "beispiel": "446 Brücken!",
+      "karten": [
+        {
+          "titel": "Drei Flüsse",
+          "text": "In Pittsburgh fließen zwei Flüsse zusammen: der Allegheny und der Monongahela. Zusammen werden sie zum Ohio. Wo so viel Wasser ist, braucht man Brücken. Pittsburgh hat 446 Stück! Darum heißt es auch Stadt der Brücken.",
+          "merke": "Pittsburgh hat 446 Brücken.",
+          "bild": "fluesse"
+        },
+        {
+          "titel": "Die Stahlstadt",
+          "text": "Früher standen in Pittsburgh riesige Fabriken. Dort machte man Stahl. Aus Stahl baute man Brücken, Züge und Hochhäuser im ganzen Land. Deshalb heißt die Stadt auch „Steel City“, also Stahlstadt.",
+          "merke": "steel = Stahl",
+          "bild": "stahlstadt"
+        },
+        {
+          "titel": "Schwarz und Gold",
+          "text": "In Pittsburgh tragen alle großen Teams die gleichen Farben: Schwarz und Gold! Die Steelers spielen Football, die Penguins Eishockey und die Pirates Baseball. „Penguins“ heißt Pinguine und „Pirates“ heißt Piraten.",
+          "merke": "Steelers, Penguins, Pirates",
+          "bild": "football"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "staat-1",
+      "typ": "auswahl",
+      "regel": "staat",
+      "karte": 1,
+      "frage": "Wie heißt die Hauptstadt von Pennsylvania?",
+      "optionen": [
+        "Harrisburg",
+        "Philadelphia",
+        "Pittsburgh"
+      ],
+      "richtig": 0,
+      "erklaerung": "Philadelphia ist zwar größer, aber Harrisburg ist die Hauptstadt."
+    },
+    {
+      "id": "staat-2",
+      "typ": "auswahl",
+      "regel": "staat",
+      "karte": 0,
+      "frage": "Was bedeutet der Name Pennsylvania?",
+      "optionen": [
+        "Penns Wald",
+        "Pferdeland",
+        "Pinguinberg"
+      ],
+      "richtig": 0,
+      "erklaerung": "William Penn gründete das Gebiet."
+    },
+    {
+      "id": "staat-3",
+      "typ": "auswahl",
+      "regel": "staat",
+      "karte": 2,
+      "frage": "Womit fahren viele Amische?",
+      "optionen": [
+        "Mit Pferd und Kutsche",
+        "Mit dem Rennauto",
+        "Mit dem Schiff"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie leben in vielem so wie früher."
+    },
+    {
+      "id": "staat-4",
+      "typ": "richtigfalsch",
+      "regel": "staat",
+      "karte": 0,
+      "aussage": "Pennsylvania war einer der ersten 13 Staaten.",
+      "richtig": true,
+      "erklaerung": "Deshalb steckt es auch in einem der 13 Streifen der Flagge."
+    },
+    {
+      "id": "staat-5",
+      "typ": "richtigfalsch",
+      "regel": "staat",
+      "karte": 1,
+      "aussage": "Pittsburgh ist die Hauptstadt von Pennsylvania.",
+      "richtig": false,
+      "erklaerung": "Das ist eine beliebte Falle. Richtig ist Harrisburg."
+    },
+    {
+      "id": "staat-6",
+      "typ": "auswahl",
+      "regel": "staat",
+      "karte": 2,
+      "frage": "Welche Sprache steckt im Dialekt vieler Amischer?",
+      "optionen": [
+        "Deutsch",
+        "Spanisch",
+        "Japanisch"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ihre Vorfahren kamen aus der Schweiz und aus Deutschland."
+    },
+    {
+      "id": "philly-1",
+      "typ": "auswahl",
+      "regel": "philly",
+      "karte": 0,
+      "frage": "Was wurde 1776 in Philadelphia beschlossen?",
+      "optionen": [
+        "Die Unabhängigkeit der USA",
+        "Der Bau einer Rakete",
+        "Die Regeln für Baseball"
+      ],
+      "richtig": 0,
+      "erklaerung": "In der Independence Hall."
+    },
+    {
+      "id": "philly-2",
+      "typ": "auswahl",
+      "regel": "philly",
+      "karte": 1,
+      "frage": "Was ist an der Freiheitsglocke besonders?",
+      "optionen": [
+        "Sie hat einen Riss",
+        "Sie ist aus Glas",
+        "Sie kann sprechen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Deshalb wird sie nicht mehr geläutet."
+    },
+    {
+      "id": "philly-3",
+      "typ": "auswahl",
+      "regel": "philly",
+      "karte": 2,
+      "frage": "Was gründete Benjamin Franklin in Philadelphia?",
+      "optionen": [
+        "Eine Bücherei",
+        "Ein Eishockey-Team",
+        "Einen Zoo"
+      ],
+      "richtig": 0,
+      "erklaerung": "Und außerdem eine Feuerwehr."
+    },
+    {
+      "id": "philly-4",
+      "typ": "richtigfalsch",
+      "regel": "philly",
+      "karte": 1,
+      "aussage": "Die Freiheitsglocke heißt auf Englisch Liberty Bell.",
+      "richtig": true,
+      "erklaerung": "Liberty heißt Freiheit, bell heißt Glocke."
+    },
+    {
+      "id": "philly-5",
+      "typ": "auswahl",
+      "regel": "philly",
+      "karte": 0,
+      "frage": "Wie heißt das berühmte Haus in Philadelphia?",
+      "optionen": [
+        "Independence Hall",
+        "Weißes Haus",
+        "Empire State Building"
+      ],
+      "richtig": 0,
+      "erklaerung": "Independence heißt Unabhängigkeit."
+    },
+    {
+      "id": "philly-6",
+      "typ": "richtigfalsch",
+      "regel": "philly",
+      "karte": 0,
+      "aussage": "Das Weiße Haus stand schon, als die USA gegründet wurden.",
+      "richtig": false,
+      "erklaerung": "Es wurde erst später gebaut."
+    },
+    {
+      "id": "pitt-1",
+      "typ": "auswahl",
+      "regel": "pitt",
+      "karte": 0,
+      "frage": "Wie viele Brücken hat Pittsburgh?",
+      "optionen": [
+        "446",
+        "4",
+        "44 000"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mehr als die meisten Städte der Welt."
+    },
+    {
+      "id": "pitt-2",
+      "typ": "auswahl",
+      "regel": "pitt",
+      "karte": 1,
+      "frage": "Was wurde früher in Pittsburgh hergestellt?",
+      "optionen": [
+        "Stahl",
+        "Schokolade",
+        "Spielzeug"
+      ],
+      "richtig": 0,
+      "erklaerung": "Daraus baute man zum Beispiel Brücken und Hochhäuser."
+    },
+    {
+      "id": "pitt-3",
+      "typ": "auswahl",
+      "regel": "pitt",
+      "karte": 2,
+      "frage": "Welche Farben haben die Teams aus Pittsburgh?",
+      "optionen": [
+        "Schwarz und Gold",
+        "Rosa und Grün",
+        "Blau und Weiß"
+      ],
+      "richtig": 0,
+      "erklaerung": "Alle drei großen Teams!"
+    },
+    {
+      "id": "pitt-4",
+      "typ": "richtigfalsch",
+      "regel": "pitt",
+      "karte": 0,
+      "aussage": "In Pittsburgh treffen sich zwei Flüsse und werden zum Ohio.",
+      "richtig": true,
+      "erklaerung": "Sie heißen Allegheny und Monongahela."
+    },
+    {
+      "id": "pitt-5",
+      "typ": "zuordnen",
+      "regel": "pitt",
+      "karte": 2,
+      "frage": "Welchen Sport macht das Team?",
+      "paare": [
+        [
+          "Steelers",
+          "Football"
+        ],
+        [
+          "Penguins",
+          "Eishockey"
+        ],
+        [
+          "Pirates",
+          "Baseball"
+        ]
+      ],
+      "erklaerung": "Drei Teams, eine Stadt."
+    },
+    {
+      "id": "pitt-6",
+      "typ": "auswahl",
+      "regel": "pitt",
+      "karte": 1,
+      "frage": "Was heißt „steel“ auf Deutsch?",
+      "optionen": [
+        "Stahl",
+        "Stuhl",
+        "Stern"
+      ],
+      "richtig": 0,
+      "erklaerung": "Deshalb heißt das Team Steelers."
+    }
+  ]
+}

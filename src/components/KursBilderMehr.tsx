@@ -649,4 +649,63 @@ export const MEHR_BILDER = {
       <path d="M95 70h10l2 6H93z" fill={c('himmel')} />
     </g>
   ),
+  // ---------- Bonus: Pennsylvania ----------
+  pennsylvania: () => (
+    <g>
+      <Grund f="himmel" />
+      <path d="M14 22l12-8v6h108l6 10-4 10 10 12-8 12 6 8-10 10H14z" fill={c('region-nordost')} stroke={c('fenster')} strokeWidth={1.6} />
+      <path d="M36 20q2 20-4 40M50 82q-10-14-18-22M96 20q-10 20 4 34t2 28" stroke={c('wasser')} strokeWidth={2} fill="none" />
+      <polygon points={stern(98, 58, 7)} fill={c('gold')} stroke={c('schrift')} strokeWidth={0.8} />
+      <circle cx={32} cy={60} r={4} fill={c('schrift')} />
+      <circle cx={134} cy={72} r={4} fill={c('schrift')} />
+      <Wort x={40} y={52} gross={7.5}>Pittsburgh</Wort>
+      <Wort x={86} y={47} gross={7.5}>Harrisburg</Wort>
+      <Wort x={106} y={78} gross={7.5}>Philadelphia</Wort>
+    </g>
+  ),
+  stahlstadt: () => (
+    <g>
+      <Himmel boden="wasser" />
+      <path d="M22 84V44h12v40zM42 84V32h14v52zM62 84V50h12v34zM80 84V38h10v46zM96 84V26h14v58zM116 84V48h16v36z" fill={c('fenster')} />
+      {[46, 100].map((x) => [38, 48, 58].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width={5} height={5} fill={c('gold')} />))}
+      <path d="M0 74h160v6H0z" fill={c('gold')} />
+      <path d="M6 74Q43 36 80 74 117 36 154 74" stroke={c('gold')} strokeWidth={5} fill="none" />
+      <path d="M22 74V62M34 74V56M46 74V55M58 74V60M102 74V60M114 74V55M126 74V56M138 74V62" stroke={c('gold')} strokeWidth={1.8} />
+      <path d="M4 80h6v16H4zM77 80h6v16h-6zM150 80h6v16h-6z" fill={c('stein')} />
+    </g>
+  ),
+  fluesse: () => (
+    <g>
+      <Grund f="wiese" />
+      <path d="M160 14Q110 30 74 50" stroke={c('wasser')} strokeWidth={13} fill="none" />
+      <path d="M160 92Q112 78 74 50" stroke={c('wasser')} strokeWidth={13} fill="none" />
+      <path d="M78 50Q40 48 0 60" stroke={c('wasser')} strokeWidth={18} fill="none" />
+      <path d="M96 50l34-13v30z" fill={c('stein')} />
+      <path d="M108 54v-9h5v9zM116 56V41h6v15z" fill={c('fenster')} />
+      <path d="M118 22l8 16M116 86l8-14M46 40l2 24" stroke={c('gold')} strokeWidth={3} />
+      <Wort x={96} y={19} gross={7}>Allegheny</Wort>
+      <Wort x={92} y={89} gross={7}>Monongahela</Wort>
+      <Wort x={24} y={44} gross={9}>Ohio</Wort>
+    </g>
+  ),
+  kutsche: () => (
+    <g>
+      <Himmel boden="region-mitte" />
+      <path d="M112 84V52l16-14 16 14v32z" fill={c('rot')} />
+      <path d="M122 84V66h12v18z" fill={c('weiss')} />
+      <path d="M66 40h34v28H66z" fill={c('schrift')} />
+      <path d="M71 45h11v11H71z" fill={c('himmel')} />
+      <path d="M66 66H36" stroke={c('braun')} strokeWidth={2.4} />
+      <path d="M20 52q12-6 24 0v14h-4v18h-4V68H26v16h-4V66q-4-6-2-14z" fill={c('bronze')} />
+      <path d="M22 56l-8-16 8-2 8 12z" fill={c('bronze')} />
+      <path d="M14 40l-6 6 3 4 8-4z" fill={c('bronze')} />
+      <path d="M22 38l8 14" stroke={c('schrift')} strokeWidth={2.4} />
+      {[72, 96].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy={76} r={10} fill="none" stroke={c('braun')} strokeWidth={2.4} />
+          <path d={`M${x - 10} 76h20M${x} 66v20M${x - 7} 69l14 14M${x + 7} 69l-14 14`} stroke={c('braun')} strokeWidth={1.2} />
+        </g>
+      ))}
+    </g>
+  ),
 } satisfies Record<string, () => ReactNode>;

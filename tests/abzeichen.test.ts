@@ -32,6 +32,8 @@ const leer = (mehr: Partial<Rohdaten> = {}): Rohdaten => ({
   gemeisterteThemen: 0,
   zielTage: new Set(),
   besteAbendSerie: 0,
+  wissenRichtig: 0,
+  duellSiege: 0,
   ...mehr,
 });
 
@@ -132,11 +134,19 @@ test('Klassenarbeit: gut vorbereitet, Frühstarter, belohnt', () => {
   assert.equal(w.probeGut, 1);
 });
 
-test('Liste: 44 Abzeichen mit 8 Fächern, Fach-Abzeichen nur mit Lernstoff', () => {
+test('Allgemeinwissen und Duell zählen für ihre Abzeichen', () => {
+  const w = berechneWerte(leer({ wissenRichtig: 99, duellSiege: 10 }));
+  const liste = abzeichenFuer(['Mathe'], [], true);
+  const stand = aktualisiere({}, liste, w, 1);
+  assert.ok(stand['duell-champion']);
+  assert.ok(!stand.besserwisser);
+});
+
+test('Liste: 46 Abzeichen mit 8 Fächern, Fach-Abzeichen nur mit Lernstoff', () => {
   const faecher = ['Deutsch', 'Mathe', 'Englisch', 'Spanisch', 'Biologie', 'Musik', 'Erdkunde'];
   const liste = abzeichenFuer(faecher, ['deutsch-kommasetzung']).filter((a) => a.gruppe !== 'Organisation');
-  assert.equal(liste.length, 44);
-  assert.equal(new Set(liste.map((a) => a.id)).size, 44);
+  assert.equal(liste.length, 46);
+  assert.equal(new Set(liste.map((a) => a.id)).size, 46);
   const wenig = abzeichenFuer(['Mathe', 'Physik'], []);
   assert.ok(wenig.some((a) => a.id === 'fach-mathe'));
   assert.ok(wenig.some((a) => a.id === 'fach-physik' && a.name === 'Physik-Ass'));

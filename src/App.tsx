@@ -28,6 +28,9 @@ import { AlleFaecher } from './screens/AlleFaecher';
 import { TageszielGeschafft } from './screens/TageszielGeschafft';
 import { TicketSeite } from './screens/TicketSeite';
 import { WissensLeiter } from './screens/WissensLeiter';
+import { Duell } from './screens/Duell';
+import { SchaetzSpiel } from './screens/SchaetzSpiel';
+import { StaatenKarte } from './screens/StaatenKarte';
 import { Lektion } from './screens/Lektion';
 import { Reisepass } from './screens/Reisepass';
 import { lektionOffen } from './lib/lektionen';
@@ -55,6 +58,9 @@ type Ansicht =
   | { name: 'lektion'; modulId: string; regelId: string }
   | { name: 'wochencheck' }
   | { name: 'leiter' }
+  | { name: 'duell' }
+  | { name: 'schaetzen' }
+  | { name: 'staatenkarte'; modulId: string }
   | { name: 'check'; modulId: string }
   | { name: 'tagesziel'; modulIds: string[] };
 
@@ -172,7 +178,7 @@ export function App() {
   } else if (ansicht.name === 'noten') {
     inhalt = <Noten profil={profil} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'statistik') {
-    inhalt = <Statistik profil={profil} onZurueck={() => setAnsicht({ name: 'start' })} />;
+    inhalt = <Statistik profil={profil} onUeben={(modulId, regel) => setAnsicht({ name: 'runde', modulId, art: 'normal', regel })} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'kalender') {
     inhalt = (
       <Kalender
@@ -184,6 +190,12 @@ export function App() {
     );
   } else if (ansicht.name === 'leiter') {
     inhalt = <WissensLeiter profil={profil} onEnde={() => nachProbe({ name: 'start' })} />;
+  } else if (ansicht.name === 'duell') {
+    inhalt = <Duell profil={profil} onEnde={() => setAnsicht({ name: 'start' })} />;
+  } else if (ansicht.name === 'schaetzen') {
+    inhalt = <SchaetzSpiel profil={profil} onEnde={() => nachProbe({ name: 'start' })} />;
+  } else if (ansicht.name === 'staatenkarte') {
+    inhalt = <StaatenKarte profil={profil} onEnde={() => nachProbe({ name: 'modul', modulId: ansicht.modulId })} />;
   } else if (ansicht.name === 'wochencheck') {
     inhalt = <WochenCheck profil={profil} onEnde={() => nachProbe({ name: 'start' })} />;
   } else if (ansicht.name === 'check' && modul?.check) {
@@ -272,6 +284,8 @@ export function App() {
         onLernzettel={() => setAnsicht({ name: 'lernzettel' })}
         onAlleFaecher={() => setAnsicht({ name: 'faecher' })}
         onLeiter={() => setAnsicht({ name: 'leiter' })}
+        onDuell={() => setAnsicht({ name: 'duell' })}
+        onSchaetzen={() => setAnsicht({ name: 'schaetzen' })}
         onWochenCheck={istGrundschule(profil) ? () => setAnsicht({ name: 'wochencheck' }) : undefined}
         onProfilAendern={profilAendern}
         onProfilWechsel={() => {
@@ -301,6 +315,7 @@ export function App() {
         onLektion={(modulId, regelId) => setAnsicht({ name: 'lektion', modulId, regelId })}
         onUeben={(modulId) => setAnsicht({ name: 'runde', modulId, art: 'normal' })}
         onQuiz={(modulId) => setAnsicht({ name: 'check', modulId })}
+        onKarte={() => setAnsicht({ name: 'staatenkarte', modulId: modul.id })}
         onZurueck={() => setAnsicht({ name: 'start' })}
       />
     );

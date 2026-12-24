@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pruefeSchaetzen } from '../src/lib/schaetzen.ts';
 import { pruefeWissen } from '../src/lib/wissen.ts';
 import { pruefeAlle, pruefeKlassenarbeiten } from '../src/lib/validate.ts';
 
@@ -39,8 +40,11 @@ const ka = pruefeKlassenarbeiten(existsSync(arbeitenDir) ? lesen(jsonDateien(arb
 fehler.push(...ka.fehler);
 
 const wissenDir = join(wurzel, 'src', 'wissen');
-const wissen = lesen(jsonDateien(wissenDir));
+const wissenAlle = lesen(jsonDateien(wissenDir));
+const istSchaetzen = (w: { datei: string }) => w.datei.endsWith('schaetzen.json');
+const wissen = wissenAlle.filter((w) => !istSchaetzen(w));
 for (const w of wissen) fehler.push(...pruefeWissen(w.roh, w.datei));
+for (const w of wissenAlle.filter(istSchaetzen)) fehler.push(...pruefeSchaetzen(w.roh));
 
 if (fehler.length > 0) {
   console.error(`\n✗ ${fehler.length} Fehler in Modulen oder Klassenarbeiten:\n`);

@@ -6,8 +6,10 @@ import { leiterRekord, wissenStand, type Profil } from './db';
 import { istGrundschule } from './profil';
 import type { FragenStand, WissensFrage } from './wissen';
 
+export const wissensPoolFuer = (gs: boolean) => (gs ? grundschule : sekundarstufe) as WissensFrage[];
+
 export function wissensPool(profil: Profil): WissensFrage[] {
-  return (istGrundschule(profil) ? grundschule : sekundarstufe) as WissensFrage[];
+  return wissensPoolFuer(istGrundschule(profil));
 }
 
 export type WissenStand = { stand: Map<string, FragenStand>; rekord: number };

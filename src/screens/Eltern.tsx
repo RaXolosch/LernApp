@@ -1,6 +1,6 @@
 // Eltern-Bereich: hinter einer 4-stelligen PIN. Übersicht pro Kind und Einstellungen.
 import { sterneFuer } from '../lib/wochencheck';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { PinFeld } from '../components/PinFeld';
 import { findeModul, module as alleModule } from '../lib/content';
@@ -21,6 +21,7 @@ import {
   type Profil,
 } from '../lib/db';
 import {
+  elternPauseVorbei,
   ersatzNormal,
   leseSchutz,
   neuerErsatzCode,
@@ -109,6 +110,32 @@ export function Eltern({ profil, onSicherung, onZurueck, onProfilAendern }: Prop
     const t = setInterval(() => setJetzt(Date.now()), 1000);
     return () => clearInterval(t);
   }, [gesperrt]);
+
+  // Nach 5 Minuten ohne Eingabe wieder nach der PIN fragen (auch wenn die App solange im Hintergrund war)
+  const offen = zugang === 'offen' || zugang === 'aendern';
+  const letzteEingabe = useRef(0);
+  useEffect(() => {
+    if (!offen) return;
+    letzteEingabe.current = Date.now();
+    const pruefe = () => {
+      if (!elternPauseVorbei(letzteEingabe.current, Date.now())) return false;
+      setFehler(undefined);
+      setZugang('pin');
+      return true;
+    };
+    const eingabe = () => {
+      if (!pruefe()) letzteEingabe.current = Date.now();
+    };
+    const arten = ['pointerdown', 'keydown', 'scroll'];
+    for (const a of arten) window.addEventListener(a, eingabe, { capture: true, passive: true });
+    document.addEventListener('visibilitychange', pruefe);
+    const t = setInterval(pruefe, 10_000);
+    return () => {
+      for (const a of arten) window.removeEventListener(a, eingabe, { capture: true });
+      document.removeEventListener('visibilitychange', pruefe);
+      clearInterval(t);
+    };
+  }, [offen]);
 
   const merke = (s: ElternSchutz) => {
     speichereSchutz(s);

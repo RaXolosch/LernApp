@@ -44,6 +44,10 @@ export type Rohdaten = {
   /** Tage, an denen das Tagesziel erreicht wurde */
   zielTage: Set<string>;
   besteAbendSerie: number;
+  /** Allgemeinwissen: richtige Antworten insgesamt */
+  wissenRichtig: number;
+  /** Gewonnene Duelle (höchstens zwei pro Tag) */
+  duellSiege: number;
 };
 
 export type Werte = {
@@ -82,6 +86,8 @@ export type Werte = {
   geburtstag: number;
   zahl42: number;
   abendSerie: number;
+  wissen: number;
+  duelle: number;
 };
 
 const stunde = (t: number) => new Date(t).getHours();
@@ -266,6 +272,8 @@ export function berechneWerte(r: Rohdaten): Werte {
     geburtstag,
     zahl42,
     abendSerie: r.besteAbendSerie,
+    wissen: r.wissenRichtig,
+    duelle: r.duellSiege,
   };
 }
 
@@ -342,6 +350,8 @@ export const FESTE_ABZEICHEN: Abzeichen[] = [
   A('ferienheld', 'Geheim', 'Ferienheld', 'In den Ferien freiwillig gelernt', 'silber', 'palm', '#2BB3A0', 1, (w) => w.ferien, { geheim: true }),
   A('geburtstagskind', 'Geheim', 'Geburtstagskind', 'An deinem Geburtstag gelernt', 'bronze', 'cake', '#E8457E', 1, (w) => w.geburtstag, { geheim: true }),
   A('zahlendreher', 'Geheim', 'Zahlendreher', 'Genau 42 richtige Aufgaben an einem Tag', 'bronze', 'dice', '#7A5AF0', 1, (w) => w.zahl42, { geheim: true }),
+  A('besserwisser', 'Leistung', 'Besserwisser', '100 Fragen im Allgemeinwissen richtig beantwortet', 'silber', 'bulb', '#1E9EC2', 100, (w) => w.wissen, { einheit: ' Fragen' }),
+  A('duell-champion', 'Leistung', 'Duell-Champion', '10 Duelle gewonnen (höchstens 2 pro Tag zählen)', 'gold', 'crown', '#D9534F', 10, (w) => w.duelle, { einheit: ' Siege' }),
   A('abend-5', 'Organisation', 'Ranzen-Profi', 'Abend-Check an 5 Schulabenden in Folge', 'bronze', 'bag', '#C77A2E', 5, (w) => w.abendSerie, { einheit: ' Abende' }),
   A('abend-20', 'Organisation', 'Immer bereit', 'Abend-Check an 20 Schulabenden in Folge', 'silber', 'compass', '#2E8BC7', 20, (w) => w.abendSerie, { einheit: ' Abende' }),
 ];

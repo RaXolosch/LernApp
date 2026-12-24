@@ -1,0 +1,443 @@
+{
+  "id": "usa-pennsylvania-7",
+  "fach": "USA",
+  "titel": "Bonus: Pennsylvania und Pittsburgh",
+  "klasse": 7,
+  "check": 12,
+  "kapitel": 10,
+  "merkzettel": "# Pennsylvania und Pittsburgh\n\n| Was | Antwort |\n|---|---|\n| Hauptstadt | **Harrisburg** |\n| Spitzname | Keystone State |\n| Gründer | William Penn, 1681 |\n| Größte Stadt | Philadelphia |\n\n## Orte\n- **Philadelphia**: Unabhängigkeitserklärung 1776, Verfassung 1787, Liberty Bell\n- **Gettysburg**: Schlacht im Juli 1863, Lincolns Rede im November 1863\n- **Pittsburgh**: Steel City, City of Bridges, Allegheny + Monongahela = Ohio\n\n## Teams aus Pittsburgh (Schwarz und Gold)\nSteelers (NFL), Penguins (NHL), Pirates (MLB)\n\n## Bekannte Leute aus Pittsburgh\nAndy Warhol (Pop-Art), Fred Rogers (Kinderfernsehen), Andrew Carnegie (Stahl)",
+  "regeln": [
+    {
+      "id": "staat",
+      "titel": "Der Keystone State",
+      "text": "Pennsylvania ist eine der 13 Gründungskolonien. Die Hauptstadt ist Harrisburg.",
+      "beispiel": "keystone = Schlussstein eines Bogens",
+      "karten": [
+        {
+          "titel": "Penns Wald",
+          "text": "1681 schenkte der englische König William Penn ein großes Gebiet, um Schulden zu bezahlen. Penn war Quäker und wollte, dass dort jeder seinen Glauben leben darf. „Sylvania“ ist lateinisch und heißt Waldland.",
+          "merke": "Pennsylvania = Penns Waldland",
+          "bild": "pennsylvania"
+        },
+        {
+          "titel": "Der Schlussstein",
+          "text": "Der Keystone ist der mittlere Stein, der einen Bogen zusammenhält. Pennsylvania lag in der Mitte der 13 Kolonien, daher der Spitzname. Die Hauptstadt ist Harrisburg. Fast alle tippen zuerst auf Philadelphia oder Pittsburgh.",
+          "merke": "Hauptstadt: Harrisburg",
+          "bild": "pennsylvania"
+        },
+        {
+          "titel": "Pennsylvania Dutch",
+          "text": "Viele Siedler kamen aus der Pfalz und der Schweiz. Ihre Sprache heißt „Pennsylvania Dutch“. „Dutch“ kommt hier von „Deutsch“, nicht vom Niederländischen. Vor allem Amische sprechen sie noch. Sie leben bewusst einfach und fahren mit Kutschen.",
+          "merke": "Pennsylvania Dutch = deutscher Dialekt",
+          "bild": "kutsche"
+        }
+      ]
+    },
+    {
+      "id": "geschichte",
+      "titel": "Philadelphia und Gettysburg",
+      "text": "Zwei Orte, an denen sich die Geschichte der USA entschied.",
+      "beispiel": "1776, 1787 und 1863",
+      "karten": [
+        {
+          "titel": "Zwei Mal Weltgeschichte",
+          "text": "In der Independence Hall in Philadelphia wurde 1776 die Unabhängigkeit erklärt. 1787 entstand im selben Gebäude die Verfassung, die bis heute gilt. Von 1790 bis 1800 war Philadelphia sogar Hauptstadt der USA.",
+          "merke": "1776 Unabhängigkeit, 1787 Verfassung",
+          "bild": "urkunde"
+        },
+        {
+          "titel": "Drei Tage im Juli",
+          "text": "Bei Gettysburg trafen im Juli 1863 die Armeen von Norden und Süden aufeinander. Nach drei Tagen musste der Süden sich zurückziehen. Rund 50 000 Soldaten waren tot, verletzt oder vermisst. Die Schlacht gilt als ein Wendepunkt des Bürgerkriegs.",
+          "merke": "Gettysburg, Juli 1863",
+          "bild": "karte-krieg"
+        },
+        {
+          "titel": "Zwei Minuten Rede",
+          "text": "Vier Monate später sprach Lincoln auf dem neuen Friedhof von Gettysburg. Seine Rede dauerte nur etwa zwei Minuten. Darin sagt er, dass die Regierung des Volkes durch das Volk und für das Volk nicht untergehen darf. Viele Amerikaner kennen sie auswendig.",
+          "merke": "Gettysburg Address: kurz und berühmt",
+          "bild": "lincoln"
+        }
+      ]
+    },
+    {
+      "id": "pitt",
+      "titel": "Pittsburgh: Stahl, Flüsse, Brücken",
+      "text": "Aus der rauchigen Stahlstadt wurde eine Stadt für Technik und Medizin.",
+      "beispiel": "Steel City und City of Bridges",
+      "karten": [
+        {
+          "titel": "Drei Flüsse, 446 Brücken",
+          "text": "In Pittsburgh vereinen sich Allegheny und Monongahela zum Ohio River. Über den Ohio kommt man mit dem Schiff bis zum Mississippi. Wegen der Flüsse und Täler gibt es 446 Brücken. Deshalb nennt man die Stadt „City of Bridges“.",
+          "merke": "Allegheny + Monongahela = Ohio",
+          "bild": "fluesse"
+        },
+        {
+          "titel": "Steel City",
+          "text": "Kohle und Flüsse machten Pittsburgh zum Zentrum der Stahlindustrie. Andrew Carnegie, ein armer Einwanderer aus Schottland, wurde mit Stahl einer der reichsten Menschen der Welt. Später spendete er viel Geld und ließ über 2500 Büchereien bauen.",
+          "merke": "Carnegie: Stahl und Büchereien",
+          "bild": "stahlstadt"
+        },
+        {
+          "titel": "Neustart",
+          "text": "In den 1980ern schlossen viele Stahlwerke, Zehntausende verloren ihre Arbeit. Die Stadt erfand sich neu: mit Universitäten, Krankenhäusern und Robotik. In Pittsburgh prüfte Jonas Salk in den 1950ern seinen Impfstoff gegen Kinderlähmung.",
+          "merke": "Von Stahl zu Robotern und Medizin",
+          "bild": "computer"
+        }
+      ]
+    },
+    {
+      "id": "leute",
+      "titel": "Schwarz-Gold und berühmte Leute",
+      "text": "Alle großen Teams aus Pittsburgh tragen Schwarz und Gold. Auch ein Künstler und ein Fernsehstar kommen von hier.",
+      "beispiel": "Steelers, Penguins, Pirates",
+      "karten": [
+        {
+          "titel": "Eine Stadt, eine Farbe",
+          "text": "Einmalig in den USA: Alle großen Teams der Stadt tragen dieselben Farben, Schwarz und Gold. Die Steelers haben sechsmal den Super Bowl gewonnen, die Penguins fünfmal den Stanley Cup, die Pirates fünfmal die World Series. (Stand: Dezember 2026)",
+          "merke": "Steelers NFL, Penguins NHL, Pirates MLB",
+          "bild": "football"
+        },
+        {
+          "titel": "Andy Warhol",
+          "text": "Andy Warhol wurde 1928 in Pittsburgh geboren, seine Eltern kamen aus der heutigen Slowakei. Er malte Suppendosen und druckte Stars in knallbunten Farben. Das nennt man Pop-Art. Pittsburgh hat ihm ein ganzes Museum gewidmet.",
+          "merke": "Warhol = Pop-Art",
+          "bild": "filmklappe"
+        },
+        {
+          "titel": "Mister Rogers und Phil",
+          "text": "Fred Rogers machte in Pittsburgh über 30 Jahre lang eine ruhige, freundliche Sendung für Kinder. Fast jeder Amerikaner kennt ihn. Und Phil, das Murmeltier vom 2. Februar, wohnt gut 100 Kilometer entfernt in Punxsutawney.",
+          "merke": "Mister Rogers: „Won’t you be my neighbor?“",
+          "bild": "murmeltier"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "staat-1",
+      "typ": "auswahl",
+      "regel": "staat",
+      "karte": 1,
+      "frage": "Wie heißt die Hauptstadt von Pennsylvania?",
+      "optionen": [
+        "Harrisburg",
+        "Philadelphia",
+        "Pittsburgh",
+        "Gettysburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie liegt am Susquehanna River."
+    },
+    {
+      "id": "staat-2",
+      "typ": "auswahl",
+      "regel": "staat",
+      "karte": 0,
+      "frage": "Was bedeutet „Sylvania“?",
+      "optionen": [
+        "Waldland",
+        "Silberland",
+        "Flussland",
+        "Neuland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Wort ist lateinisch."
+    },
+    {
+      "id": "staat-3",
+      "typ": "auswahl",
+      "regel": "staat",
+      "karte": 2,
+      "frage": "Was ist „Pennsylvania Dutch“?",
+      "optionen": [
+        "Ein deutscher Dialekt",
+        "Eine niederländische Stadt",
+        "Ein Football-Team",
+        "Ein Gesetz"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Sprecher stammen von Siedlern aus der Pfalz und der Schweiz ab."
+    },
+    {
+      "id": "staat-4",
+      "typ": "richtigfalsch",
+      "regel": "staat",
+      "karte": 1,
+      "aussage": "Der Spitzname „Keystone State“ kommt von einem Stein im Bogen.",
+      "richtig": true,
+      "erklaerung": "Der Schlussstein hält den Bogen zusammen."
+    },
+    {
+      "id": "staat-5",
+      "typ": "auswahl",
+      "regel": "staat",
+      "karte": 0,
+      "frage": "Was war William Penn wichtig?",
+      "optionen": [
+        "Dass jeder seinen Glauben leben darf",
+        "Dass alle Englisch sprechen",
+        "Dass niemand Wald besitzt",
+        "Dass es einen König gibt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Penn war selbst Quäker und in England verfolgt worden."
+    },
+    {
+      "id": "staat-6",
+      "typ": "luecke",
+      "regel": "staat",
+      "karte": 1,
+      "frage": "Wie lautet der Spitzname von Pennsylvania? „… State“",
+      "loesungen": [
+        "Keystone",
+        "Keystone State",
+        "The Keystone State"
+      ],
+      "erklaerung": "Keystone heißt Schlussstein."
+    },
+    {
+      "id": "geschichte-1",
+      "typ": "auswahl",
+      "regel": "geschichte",
+      "karte": 0,
+      "frage": "Was entstand 1787 in Philadelphia?",
+      "optionen": [
+        "Die Verfassung der USA",
+        "Die Freiheitsstatue",
+        "Das Weiße Haus",
+        "Die erste Eisenbahn"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im selben Haus wie die Unabhängigkeitserklärung."
+    },
+    {
+      "id": "geschichte-2",
+      "typ": "auswahl",
+      "regel": "geschichte",
+      "karte": 1,
+      "frage": "Wie ging die Schlacht von Gettysburg aus?",
+      "optionen": [
+        "Der Süden musste sich zurückziehen",
+        "Der Süden siegte",
+        "Sie wurde abgesagt",
+        "Großbritannien griff ein"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie gilt als ein Wendepunkt."
+    },
+    {
+      "id": "geschichte-3",
+      "typ": "auswahl",
+      "regel": "geschichte",
+      "karte": 2,
+      "frage": "Wie lange dauerte Lincolns Rede in Gettysburg ungefähr?",
+      "optionen": [
+        "2 Minuten",
+        "2 Stunden",
+        "20 Minuten",
+        "Den ganzen Tag"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Redner vor ihm sprach rund zwei Stunden."
+    },
+    {
+      "id": "geschichte-4",
+      "typ": "richtigfalsch",
+      "regel": "geschichte",
+      "karte": 0,
+      "aussage": "Philadelphia war einmal die Hauptstadt der USA.",
+      "richtig": true,
+      "erklaerung": "Von 1790 bis 1800, danach zog die Regierung nach Washington, D.C."
+    },
+    {
+      "id": "geschichte-5",
+      "typ": "ordnen",
+      "regel": "geschichte",
+      "karte": 1,
+      "frage": "Ordne nach der Zeit.",
+      "teile": [
+        "Unabhängigkeitserklärung",
+        "Verfassung der USA",
+        "Schlacht von Gettysburg",
+        "Ende des Bürgerkriegs"
+      ],
+      "erklaerung": "1776, 1787, 1863 und 1865."
+    },
+    {
+      "id": "geschichte-6",
+      "typ": "richtigfalsch",
+      "regel": "geschichte",
+      "karte": 2,
+      "aussage": "Lincoln hielt seine Rede auf einem Friedhof.",
+      "richtig": true,
+      "erklaerung": "Er wurde für die gefallenen Soldaten eingeweiht."
+    },
+    {
+      "id": "pitt-1",
+      "typ": "auswahl",
+      "regel": "pitt",
+      "karte": 0,
+      "frage": "Welcher Fluss beginnt in Pittsburgh?",
+      "optionen": [
+        "Der Ohio",
+        "Der Mississippi",
+        "Der Colorado",
+        "Der Hudson"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er entsteht aus Allegheny und Monongahela."
+    },
+    {
+      "id": "pitt-2",
+      "typ": "auswahl",
+      "regel": "pitt",
+      "karte": 1,
+      "frage": "Womit wurde Andrew Carnegie reich?",
+      "optionen": [
+        "Mit Stahl",
+        "Mit Öl",
+        "Mit Autos",
+        "Mit Filmen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Später spendete er einen großen Teil davon."
+    },
+    {
+      "id": "pitt-3",
+      "typ": "auswahl",
+      "regel": "pitt",
+      "karte": 2,
+      "frage": "Was entwickelte Jonas Salk in Pittsburgh?",
+      "optionen": [
+        "Einen Impfstoff gegen Kinderlähmung",
+        "Das Telefon",
+        "Den ersten Roboter",
+        "Das Fließband"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kinderlähmung heißt auch Polio. Daran war Franklin D. Roosevelt vermutlich erkrankt."
+    },
+    {
+      "id": "pitt-4",
+      "typ": "richtigfalsch",
+      "regel": "pitt",
+      "karte": 0,
+      "aussage": "Pittsburgh wird auch „City of Bridges“ genannt.",
+      "richtig": true,
+      "erklaerung": "Wegen seiner 446 Brücken."
+    },
+    {
+      "id": "pitt-5",
+      "typ": "richtigfalsch",
+      "regel": "pitt",
+      "karte": 1,
+      "aussage": "Andrew Carnegie wurde schon reich geboren.",
+      "richtig": false,
+      "erklaerung": "Er kam als Kind armer Einwanderer aus Schottland."
+    },
+    {
+      "id": "pitt-6",
+      "typ": "luecke",
+      "regel": "pitt",
+      "karte": 1,
+      "frage": "Wie heißt „Stahlstadt“ auf Englisch?",
+      "loesungen": [
+        "Steel City",
+        "steelcity",
+        "the Steel City"
+      ],
+      "erklaerung": "So nennt man Pittsburgh bis heute."
+    },
+    {
+      "id": "leute-1",
+      "typ": "auswahl",
+      "regel": "leute",
+      "karte": 0,
+      "frage": "Welche Farben tragen die großen Teams aus Pittsburgh?",
+      "optionen": [
+        "Schwarz und Gold",
+        "Rot und Weiß",
+        "Blau und Orange",
+        "Grün und Gelb"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das gibt es so in keiner anderen Stadt der USA."
+    },
+    {
+      "id": "leute-2",
+      "typ": "auswahl",
+      "regel": "leute",
+      "karte": 1,
+      "frage": "Wofür ist Andy Warhol berühmt?",
+      "optionen": [
+        "Für Pop-Art",
+        "Für Raketen",
+        "Für Football",
+        "Für Romane"
+      ],
+      "richtig": 0,
+      "erklaerung": "Zum Beispiel für seine Bilder von Suppendosen."
+    },
+    {
+      "id": "leute-3",
+      "typ": "auswahl",
+      "regel": "leute",
+      "karte": 2,
+      "frage": "Was machte Fred Rogers?",
+      "optionen": [
+        "Eine Fernsehsendung für Kinder",
+        "Stahl",
+        "Impfstoffe",
+        "Brücken"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie hieß „Mister Rogers’ Neighborhood“."
+    },
+    {
+      "id": "leute-4",
+      "typ": "richtigfalsch",
+      "regel": "leute",
+      "karte": 0,
+      "aussage": "Die Penguins spielen Baseball.",
+      "richtig": false,
+      "erklaerung": "Sie spielen Eishockey in der NHL. Baseball spielen die Pirates."
+    },
+    {
+      "id": "leute-5",
+      "typ": "zuordnen",
+      "regel": "leute",
+      "karte": 0,
+      "frage": "Welche Liga gehört zum Team?",
+      "paare": [
+        [
+          "Steelers",
+          "NFL"
+        ],
+        [
+          "Penguins",
+          "NHL"
+        ],
+        [
+          "Pirates",
+          "MLB"
+        ]
+      ],
+      "erklaerung": "Nur ein NBA-Team hat Pittsburgh nicht."
+    },
+    {
+      "id": "leute-6",
+      "typ": "auswahl",
+      "regel": "leute",
+      "karte": 2,
+      "frage": "In welchem Ort lebt das Murmeltier Phil?",
+      "optionen": [
+        "Punxsutawney",
+        "Pittsburgh",
+        "Harrisburg",
+        "Gettysburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Name kommt aus einer Sprache der Ureinwohner."
+    }
+  ]
+}

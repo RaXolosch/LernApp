@@ -20,10 +20,11 @@ type Props = {
   onLektion: (modulId: string, regelId: string) => void;
   onUeben: (modulId: string) => void;
   onQuiz: (modulId: string) => void;
+  onKarte: () => void;
   onZurueck: () => void;
 };
 
-export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, onZurueck }: Props) {
+export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, onKarte, onZurueck }: Props) {
   const module = kapitelModule(kurs, sichtbareModule());
   const kapitel = kapitelFuer(kurs, profil.klasse);
   const naechste = naechsteLektion(kurs, module);
@@ -45,6 +46,11 @@ export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, o
         <span className="tag o">
           {stempel} von {kapitel.length} Stempeln
         </span>
+        {kurs.fach === 'USA' && (
+          <Knopf k="sm" onClick={onKarte}>
+            Staaten-Karte
+          </Knopf>
+        )}
       </SeitenKopf>
 
       {naechste && (

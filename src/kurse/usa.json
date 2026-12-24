@@ -10,6 +10,7 @@
     { "nr": 6, "titel": "Berühmte Leute", "text": "Erfinder, Flieger und die Mondlandung", "bild": "rakete" },
     { "nr": 7, "titel": "Sport", "text": "Football, Basketball, Baseball und Eishockey", "bild": "football" },
     { "nr": 8, "titel": "Feste und Alltag", "text": "4. Juli, Thanksgiving und Schule", "bild": "feuerwerk" },
-    { "nr": 9, "titel": "Bonus: Alle 50 Staaten", "text": "Jeder Staat mit Hauptstadt", "bild": "regionen", "klasse": 7 }
+    { "nr": 9, "titel": "Bonus: Alle 50 Staaten", "text": "Jeder Staat mit Hauptstadt", "bild": "regionen", "klasse": 7 },
+    { "nr": 10, "titel": "Bonus: Pennsylvania und Pittsburgh", "text": "Stahl, Brücken und die Freiheitsglocke", "bild": "stahlstadt" }
   ]
 }

@@ -9,7 +9,7 @@ import { Knopf } from './Knopf';
 import { VorleseKnopf } from './Vorlesen';
 import { WissensAntworten } from './WissensAntworten';
 
-export function WissenKarte({ profil, datum, onLeiter }: { profil: Profil; datum: string; onLeiter: () => void }) {
+export function WissenKarte({ profil, datum, onLeiter, onDuell, onSchaetzen }: { profil: Profil; datum: string; onLeiter: () => void; onDuell: () => void; onSchaetzen: () => void }) {
   const pool = wissensPool(profil);
   // undefined = lädt noch, null = heute noch nicht beantwortet
   const [eintrag, setEintrag] = useState<TagesfrageEintrag | null | undefined>(undefined);
@@ -39,7 +39,7 @@ export function WissenKarte({ profil, datum, onLeiter }: { profil: Profil; datum
         <div className="row">
           <span className="cap o">Frage des Tages</span>
           <span className="small dim sp">{KATEGORIEN[frage.kat]}</span>
-          {istGrundschule(profil) && <VorleseKnopf key={eintrag ? 'fakt' : 'frage'} klein text={eintrag ? `Wusstest du schon? ${frage.fakt}` : `${frage.frage} ${frage.optionen.join(', ')}`} />}
+          {istGrundschule(profil) && <VorleseKnopf key={eintrag ? 'fakt' : 'frage'} klein text={eintrag ? `Wusstest du schon? ${frage.fakt}` : `${frage.frage} ${[...frage.optionen].sort().join(', ')}`} />}
         </div>
         <p className="disp ws-tag-frage">{frage.frage}</p>
         <WissensAntworten key={frage.id} optionen={frage.optionen} gewaehlt={eintrag?.antwort ?? null} onWahl={(a) => void antworten(a)} />
@@ -69,6 +69,14 @@ export function WissenKarte({ profil, datum, onLeiter }: { profil: Profil; datum
           <Icon name="play" groesse={16} />
           Losklettern
         </Knopf>
+        <div className="ws-mehr">
+          <Knopf k="nc" onClick={onDuell}>
+            Duell
+          </Knopf>
+          <Knopf k="nc" onClick={onSchaetzen}>
+            Schätzen
+          </Knopf>
+        </div>
       </div>
     </section>
   );

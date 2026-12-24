@@ -1,0 +1,338 @@
+[
+ {
+  "id": "knochen",
+  "stufe": 1,
+  "frage": "Wie viele Knochen hat ein erwachsener Mensch ungefähr?",
+  "antwort": 206,
+  "einheit": "Knochen",
+  "fakt": "Babys haben sogar mehr, rund 300. Viele wachsen später zusammen."
+ },
+ {
+  "id": "blauwal",
+  "stufe": 1,
+  "frage": "Wie viele Tonnen kann ein großer Blauwal wiegen?",
+  "antwort": 150,
+  "einheit": "Tonnen",
+  "fakt": "Das ist so viel wie ungefähr 25 Elefanten. Er ist das schwerste Tier, das je gelebt hat."
+ },
+ {
+  "id": "blauwal-lang",
+  "stufe": 1,
+  "frage": "Wie lang wird ein sehr großer Blauwal?",
+  "antwort": 30,
+  "einheit": "Meter",
+  "fakt": "Das ist länger als zwei Reisebusse hintereinander."
+ },
+ {
+  "id": "eiffelturm",
+  "stufe": 1,
+  "frage": "Wie hoch ist der Eiffelturm in Paris?",
+  "antwort": 330,
+  "einheit": "Meter",
+  "fakt": "Im Sommer ist er ein paar Zentimeter höher, weil sich das Eisen bei Wärme ausdehnt."
+ },
+ {
+  "id": "dom",
+  "stufe": 1,
+  "frage": "Wie hoch ist der Kölner Dom?",
+  "antwort": 157,
+  "einheit": "Meter",
+  "fakt": "Bis er ganz fertig war, dauerte es über 600 Jahre."
+ },
+ {
+  "id": "zugspitze",
+  "stufe": 1,
+  "frage": "Wie hoch ist die Zugspitze, der höchste Berg Deutschlands?",
+  "antwort": 2962,
+  "einheit": "Meter",
+  "fakt": "Die Grenze zwischen Deutschland und Österreich verläuft über den Berg."
+ },
+ {
+  "id": "everest",
+  "stufe": 1,
+  "frage": "Wie hoch ist der Mount Everest?",
+  "antwort": 8849,
+  "einheit": "Meter",
+  "fakt": "Er ist fast dreimal so hoch wie die Zugspitze."
+ },
+ {
+  "id": "mond",
+  "stufe": 1,
+  "frage": "Wie weit ist der Mond im Durchschnitt von der Erde entfernt?",
+  "antwort": 384400,
+  "einheit": "Kilometer",
+  "fakt": "Dazwischen würden alle anderen Planeten des Sonnensystems ungefähr hineinpassen."
+ },
+ {
+  "id": "gepard",
+  "stufe": 1,
+  "frage": "Wie schnell kann ein Gepard rennen?",
+  "antwort": 100,
+  "einheit": "km/h",
+  "fakt": "Das hält er aber nur ein paar Hundert Meter durch."
+ },
+ {
+  "id": "elefant",
+  "stufe": 1,
+  "frage": "Wie viele Tonnen wiegt ein großer Afrikanischer Elefant?",
+  "antwort": 6,
+  "einheit": "Tonnen",
+  "fakt": "So viel wie ungefähr vier Autos."
+ },
+ {
+  "id": "giraffe",
+  "stufe": 1,
+  "frage": "Wie groß wird eine sehr große Giraffe?",
+  "antwort": 6,
+  "einheit": "Meter",
+  "fakt": "Trotz des langen Halses hat sie nur sieben Halswirbel, so wie du."
+ },
+ {
+  "id": "schach",
+  "stufe": 1,
+  "frage": "Wie viele Felder hat ein Schachbrett?",
+  "antwort": 64,
+  "einheit": "Felder",
+  "fakt": "Acht Reihen mit je acht Feldern."
+ },
+ {
+  "id": "klavier",
+  "stufe": 1,
+  "frage": "Wie viele Tasten hat ein normales Klavier?",
+  "antwort": 88,
+  "einheit": "Tasten",
+  "fakt": "52 davon sind weiß und 36 schwarz."
+ },
+ {
+  "id": "herz",
+  "stufe": 1,
+  "frage": "Wie oft schlägt dein Herz ungefähr an einem Tag?",
+  "antwort": 100000,
+  "einheit": "Schläge",
+  "fakt": "Es macht nie Pause, auch nicht im Schlaf."
+ },
+ {
+  "id": "afrika",
+  "stufe": 1,
+  "frage": "Wie viele Länder gibt es in Afrika?",
+  "antwort": 54,
+  "einheit": "Länder",
+  "fakt": "Kein anderer Kontinent hat so viele Länder."
+ },
+ {
+  "id": "deutschland",
+  "stufe": 1,
+  "frage": "Wie viele Millionen Menschen leben in Deutschland ungefähr?",
+  "antwort": 84,
+  "einheit": "Millionen",
+  "fakt": "In keinem anderen Land der EU leben so viele Menschen."
+ },
+ {
+  "id": "marathon",
+  "stufe": 1,
+  "frage": "Wie lang ist ein Marathonlauf?",
+  "antwort": 42,
+  "einheit": "Kilometer",
+  "fakt": "Ganz genau sind es 42 Kilometer und 195 Meter."
+ },
+ {
+  "id": "fussballfeld",
+  "stufe": 1,
+  "frage": "Wie lang ist ein Fußballfeld bei einer Weltmeisterschaft?",
+  "antwort": 105,
+  "einheit": "Meter",
+  "fakt": "Und 68 Meter breit."
+ },
+ {
+  "id": "licht",
+  "stufe": 1,
+  "frage": "Wie viele Minuten braucht das Licht von der Sonne bis zur Erde?",
+  "antwort": 8,
+  "einheit": "Minuten",
+  "fakt": "Du siehst die Sonne also immer so, wie sie vor acht Minuten war."
+ },
+ {
+  "id": "strauss",
+  "stufe": 1,
+  "frage": "Wie schnell kann ein Strauß rennen?",
+  "antwort": 70,
+  "einheit": "km/h",
+  "fakt": "Er ist der schnellste Vogel zu Fuß. Fliegen kann er nicht."
+ },
+ {
+  "id": "trex",
+  "stufe": 1,
+  "frage": "Wie lang war ein Tyrannosaurus rex ungefähr?",
+  "antwort": 12,
+  "einheit": "Meter",
+  "fakt": "Seine Arme waren dagegen nur etwa einen Meter lang."
+ },
+ {
+  "id": "burj",
+  "stufe": 1,
+  "frage": "Wie hoch ist das höchste Gebäude der Welt, der Burj Khalifa?",
+  "antwort": 828,
+  "einheit": "Meter",
+  "fakt": "Es steht in Dubai und hat über 160 Stockwerke."
+ },
+ {
+  "id": "zaehne",
+  "stufe": 1,
+  "frage": "Wie viele Zähne hat ein Erwachsener mit allen Weisheitszähnen?",
+  "antwort": 32,
+  "einheit": "Zähne",
+  "fakt": "Das Milchgebiss hat nur 20 Zähne."
+ },
+ {
+  "id": "mondumlauf",
+  "stufe": 1,
+  "frage": "Wie viele Tage braucht der Mond einmal um die Erde?",
+  "antwort": 27,
+  "einheit": "Tage",
+  "fakt": "Von Vollmond zu Vollmond dauert es etwas länger, ungefähr 29 bis 30 Tage."
+ },
+ {
+  "id": "rhein",
+  "stufe": 1,
+  "frage": "Wie lang ist der Rhein?",
+  "antwort": 1233,
+  "einheit": "Kilometer",
+  "fakt": "Er fließt von der Schweiz bis in die Niederlande und mündet in die Nordsee."
+ },
+ {
+  "id": "freiheit",
+  "stufe": 1,
+  "frage": "Wie hoch ist die Freiheitsstatue mit ihrem Sockel?",
+  "antwort": 93,
+  "einheit": "Meter",
+  "fakt": "Die Figur allein ist etwa 46 Meter hoch, also die Hälfte."
+ },
+ {
+  "id": "aequator",
+  "stufe": 2,
+  "frage": "Wie lang ist der Äquator?",
+  "antwort": 40075,
+  "einheit": "Kilometer",
+  "fakt": "Mit dem Flugzeug bräuchtest du ungefähr zwei Tage ohne Pause."
+ },
+ {
+  "id": "schall",
+  "stufe": 2,
+  "frage": "Wie schnell ist Schall in der Luft, in Metern pro Sekunde?",
+  "antwort": 343,
+  "einheit": "m/s",
+  "fakt": "Zähle bei Gewitter die Sekunden: Drei Sekunden zwischen Blitz und Donner sind ungefähr ein Kilometer."
+ },
+ {
+  "id": "lichttempo",
+  "stufe": 2,
+  "frage": "Wie weit kommt das Licht in einer Sekunde?",
+  "antwort": 300000,
+  "einheit": "Kilometer",
+  "fakt": "Das ist siebeneinhalbmal um die ganze Erde."
+ },
+ {
+  "id": "mauer",
+  "stufe": 2,
+  "frage": "Wie viele Jahre stand die Berliner Mauer?",
+  "antwort": 28,
+  "einheit": "Jahre",
+  "fakt": "Sie wurde 1961 gebaut und fiel 1989."
+ },
+ {
+  "id": "titanic",
+  "stufe": 2,
+  "frage": "Wie lang war die Titanic?",
+  "antwort": 269,
+  "einheit": "Meter",
+  "fakt": "Heutige Kreuzfahrtschiffe sind oft über 360 Meter lang."
+ },
+ {
+  "id": "tiefsee",
+  "stufe": 2,
+  "frage": "Wie tief ist die tiefste Stelle im Meer ungefähr?",
+  "antwort": 11000,
+  "einheit": "Meter",
+  "fakt": "Sie liegt im Marianengraben im Pazifik. Der Mount Everest würde darin verschwinden."
+ },
+ {
+  "id": "elemente",
+  "stufe": 2,
+  "frage": "Wie viele chemische Elemente stehen im Periodensystem?",
+  "antwort": 118,
+  "einheit": "Elemente",
+  "fakt": "Die schwersten davon gibt es nur im Labor, oft für Sekundenbruchteile."
+ },
+ {
+  "id": "uno",
+  "stufe": 2,
+  "frage": "Wie viele Staaten sind Mitglied der Vereinten Nationen (UNO)?",
+  "antwort": 193,
+  "einheit": "Staaten",
+  "fakt": "Der Hauptsitz ist in New York."
+ },
+ {
+  "id": "eu",
+  "stufe": 2,
+  "frage": "Wie viele Länder gehören zur Europäischen Union?",
+  "antwort": 27,
+  "einheit": "Länder",
+  "fakt": "Stand: Dezember 2026. Großbritannien ist 2020 ausgetreten."
+ },
+ {
+  "id": "gehirn",
+  "stufe": 2,
+  "frage": "Wie viel wiegt das Gehirn eines Erwachsenen ungefähr?",
+  "antwort": 1400,
+  "einheit": "Gramm",
+  "fakt": "Es macht nur 2 Prozent des Gewichts aus, braucht aber rund 20 Prozent der Energie."
+ },
+ {
+  "id": "iss",
+  "stufe": 2,
+  "frage": "Wie hoch über der Erde fliegt die Raumstation ISS ungefähr?",
+  "antwort": 400,
+  "einheit": "Kilometer",
+  "fakt": "Sie umrundet die Erde in etwa 90 Minuten."
+ },
+ {
+  "id": "bodensee",
+  "stufe": 2,
+  "frage": "Wie tief ist der Bodensee an der tiefsten Stelle?",
+  "antwort": 251,
+  "einheit": "Meter",
+  "fakt": "Der Kölner Dom würde komplett darin verschwinden."
+ },
+ {
+  "id": "mozart",
+  "stufe": 2,
+  "frage": "Wie alt wurde Wolfgang Amadeus Mozart?",
+  "antwort": 35,
+  "einheit": "Jahre",
+  "fakt": "Trotzdem schrieb er mehr als 600 Werke."
+ },
+ {
+  "id": "krieg100",
+  "stufe": 2,
+  "frage": "Wie viele Jahre dauerte der Hundertjährige Krieg?",
+  "antwort": 116,
+  "einheit": "Jahre",
+  "fakt": "Er ging von 1337 bis 1453, mit längeren Pausen dazwischen."
+ },
+ {
+  "id": "goldengate",
+  "stufe": 2,
+  "frage": "Wie lang ist die Golden Gate Bridge?",
+  "antwort": 2737,
+  "einheit": "Meter",
+  "fakt": "Ihre Farbe heißt „International Orange“ und ist im Nebel gut zu sehen."
+ },
+ {
+  "id": "flaeche",
+  "stufe": 2,
+  "frage": "Wie viele Quadratkilometer groß ist Deutschland ungefähr?",
+  "antwort": 357600,
+  "einheit": "km²",
+  "fakt": "Der US-Staat Texas ist fast doppelt so groß."
+ }
+]
