@@ -62,6 +62,15 @@
   --k-aus-flaeche: #232833;
   --k-aus-schrift: #5a6172;
   --eingabe-grund: #14171e;
+  /* „Tagesziel geschafft“: Emblem und Schrift */
+  --tz-gold-hell: #ffe7a3;
+  --tz-gold: #e6a93a;
+  --tz-gold-dunkel: #8a5a12;
+  --tz-kern-hell: #ffb347;
+  --tz-kern: #f28c28;
+  --tz-kern-dunkel: #a24e0b;
+  --tz-tag-schrift: #2a1404;
+  --tz-titel: linear-gradient(180deg, #ffe7a3, #f28c28);
 }
 
 html.light {
@@ -113,6 +122,7 @@ html.light {
   --k-aus-flaeche: #eeebe5;
   --k-aus-schrift: #a19b91;
   --eingabe-grund: #fbfaf7;
+  --tz-titel: linear-gradient(180deg, #f59a3e, #b8590a);
 }
 
 /* Freischalt-Animation und fliegendes Abzeichen bleiben auch im hellen Modus dunkel (gleiche Werte wie oben) */

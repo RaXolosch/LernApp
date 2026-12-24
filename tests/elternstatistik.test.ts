@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { letzteTage, prozent, quoteProFach, schwierigeRegeln } from '../src/lib/elternstatistik.ts';
-import { FOKUS_AUSWAHL, istPauseFaellig } from '../src/lib/fokus.ts';
+import { FOKUS_AUSWAHL, fokusMinuten, istPauseFaellig } from '../src/lib/fokus.ts';
 
 const a = (modulId: string, regelId: string, richtig: boolean, zeit = 100) => ({ modulId, regelId, richtig, zeit });
 
@@ -55,4 +55,14 @@ test('Fokus-Timer: ausgeschaltet gibt es keine Pause, sonst nach der eingestellt
   assert.equal(istPauseFaellig(stand, 15 * 60_000, 0), false);
   assert.equal(istPauseFaellig(stand, 15 * 60_000, 10), true);
   assert.equal(istPauseFaellig(stand, 15 * 60_000, 20), false);
+});
+
+test('Fokus-Timer pro Profil: 15 bis 60 Minuten, Standard 25, alte Geräte-Einstellung gilt weiter', () => {
+  assert.deepEqual(FOKUS_AUSWAHL, [0, 15, 20, 25, 30, 45, 60]);
+  assert.equal(fokusMinuten({}, null), 25);
+  assert.equal(fokusMinuten({ fokusMinuten: 45 }, '20'), 45);
+  assert.equal(fokusMinuten({ fokusMinuten: 0 }, '20'), 0);
+  assert.equal(fokusMinuten({}, '20'), 20);
+  assert.equal(fokusMinuten({}, '10'), 15);
+  assert.equal(fokusMinuten({}, '0'), 0);
 });

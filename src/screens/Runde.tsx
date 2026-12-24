@@ -8,13 +8,14 @@ import { sichtbar } from '../lib/ausgeblendet';
 import { blendeAus, kartenFuerModul, speichereAntwort, speichereRunde, type Karte, type Profil } from '../lib/db';
 import { ladeBelohnung } from '../lib/useBelohnung';
 import { fachVars } from '../lib/faecher';
-import { fokusAktivitaet, fokusLesen, istPauseFaellig, pauseGemacht } from '../lib/fokus';
+import { fokusAktivitaet, fokusLesen, fokusMinuten, istPauseFaellig, pauseGemacht } from '../lib/fokus';
 import { naechsterZustand, waehleAufgaben, waehleFehlerheft, RUNDEN_LAENGE, RUNDEN_LAENGE_GRUNDSCHULE } from '../lib/lernkartei';
 import { istGrundschule } from '../lib/profil';
 import { uhrText } from '../lib/lernzeit';
 import { useLernzeit } from '../lib/useLernzeit';
 import { tagesziel } from '../lib/belohnung';
 import { tagIso } from '../lib/lernzeit';
+import { feierFaellig, zuletztGezeigt } from '../lib/tagesziel';
 import { erzeuge, stufeAusFach } from '../lib/mathe/generatoren';
 import { aufgabeText, loesungText, tippBereitIn, tippsMoeglich, tippText, tippWarten, wertung, type TippStufe } from '../lib/tipps';
 import { tageBis } from '../lib/klassenarbeit';
@@ -51,9 +52,9 @@ export type RundenQuelle =
   | { art: 'tagesplan'; arbeit: Klassenarbeit }
   | { art: 'thema'; arbeit: Klassenarbeit; thema: SpickThema };
 
-type Props = { quelle: RundenQuelle; profil: Profil; onEnde: () => void; onMerkzettel: (modulId: string) => void };
+type Props = { quelle: RundenQuelle; profil: Profil; onEnde: () => void; onMerkzettel: (modulId: string) => void; /** Tagesziel gerade erreicht: statt zurück erst zur Feier */ onTagesziel?: (modulIds: string[]) => void };
 
-export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
+export function Runde({ quelle, profil, onEnde, onMerkzettel, onTagesziel }: Props) {
   useEnterTaste();
   const art = quelle.art;
   const fach = 'arbeit' in quelle ? quelle.arbeit.fach : quelle.modul.fach;
@@ -83,10 +84,10 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   // Beginn der Runde (für die Abzeichen: Tempo, Runden pro Tag)
   const [rundenStart, setRundenStart] = useState(() => Date.now());
 
-  // Fokus-Timer (Pause nach 15 Minuten, einstellbar): läuft ab Rundenstart.
+  // Fokus-Timer (Pause nach 25 Minuten, pro Profil einstellbar): läuft ab Rundenstart.
   useEffect(() => {
-    fokusAktivitaet();
-  }, []);
+    fokusAktivitaet(profil.id);
+  }, [profil.id]);
 
   // Runde aus der Lernkartei zusammenstellen: fällige zuerst, dann neue Aufgaben.
   // Im Fehlerheft nur Aufgaben, die zuletzt falsch waren. Tagesplan: Schwerpunkt auf schwachen Themen.
@@ -235,7 +236,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         return neu;
       });
     }
-    fokusAktivitaet();
+    fokusAktivitaet(profil.id);
   };
 
   /** „Hatten wir noch nicht“: Aufgabe für dieses Kind ausblenden und aus der Runde nehmen – zählt nicht als Fehler. */
@@ -256,7 +257,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   const weiter = () => {
     if (!aufgaben) return;
     // Pause erst zwischen zwei Aufgaben, nie mitten in einer
-    if (istPauseFaellig(fokusLesen(), Date.now())) setPause(true);
+    if (istPauseFaellig(fokusLesen(profil.id), Date.now(), fokusMinuten(profil))) setPause(true);
     if (index + 1 >= aufgaben.length) {
       if (quelle.art === 'tagesplan') markiereErledigt(profil.id, quelle.arbeit.id, Date.now());
       setFertig(true);
@@ -283,9 +284,10 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
   if (pause) {
     return (
       <Pause
+        minuten={fokusMinuten(profil)}
         onFertig={() => {
-          pauseGemacht();
-          fokusAktivitaet();
+          pauseGemacht(profil.id);
+          fokusAktivitaet(profil.id);
           setPause(false);
         }}
       />
@@ -349,6 +351,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
     const prozent = Math.round((punkte / aufgaben.length) * 100);
     const zielMs = tagesziel(profil, tagIso(Date.now())) * 60_000;
     const zielJetzt = lernzeit.heuteMs >= zielMs && lernzeit.heuteMs - lernzeit.rundeMs < zielMs;
+    const feier = !!onTagesziel && feierFaellig(lernzeit.heuteMs, zielMs / 60_000, zuletztGezeigt(profil.id), tagIso(Date.now()));
     const zielRest = Math.ceil((zielMs - lernzeit.heuteMs) / 60_000);
     const text =
       prozent === 100
@@ -469,12 +472,21 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel }: Props) {
         )}
 
         <footer className="c-runde-fuss">
-          <Knopf type="button" onClick={onEnde}>
-            Fertig
-          </Knopf>
-          <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={nochmal} autoFocus>
-            Noch eine Runde
-          </Knopf>
+          {feier ? (
+            <Knopf type="button" k="pri" className="c-fuss-haupt sp" onClick={() => onTagesziel?.([...new Set(aufgaben.map((a) => a.modul.id))])} autoFocus>
+              Weiter
+              <Icon name="pfeil" groesse={18} />
+            </Knopf>
+          ) : (
+            <>
+              <Knopf type="button" onClick={onEnde}>
+                Fertig
+              </Knopf>
+              <Knopf type="button" k="pri" className="c-fuss-haupt" onClick={nochmal} autoFocus>
+                Noch eine Runde
+              </Knopf>
+            </>
+          )}
         </footer>
       </main>
     );

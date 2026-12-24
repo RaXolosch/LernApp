@@ -33,7 +33,7 @@ import {
 } from '../lib/elternpin';
 import { letzteTage, prozent, quoteProFach, schwierigeRegeln } from '../lib/elternstatistik';
 import { fachVars } from '../lib/faecher';
-import { FOKUS_AUSWAHL, fokusMinuten, setzeFokusMinuten } from '../lib/fokus';
+import { FOKUS_AUSWAHL, fokusMinuten } from '../lib/fokus';
 import { setzeTippWarten, TIPP_WARTEN_AUSWAHL, tippWarten } from '../lib/tipps';
 import { datumLang, heuteIso } from '../lib/kalender';
 import { buecherFuer } from '../lib/content';
@@ -377,7 +377,14 @@ function ElternInhalt({
           )}
           <section className="card el-einstellungen">
             <div className="cap">Einstellungen</div>
-            <FokusEinstellung />
+            <FokusEinstellung
+              p={p}
+              onGespeichert={(x) => {
+                if (x.id === startProfil.id) onProfilAendern?.(x);
+                setP(x);
+                neu();
+              }}
+            />
             <TippEinstellung />
             <TonEinstellung />
             <div className="row el-knoepfe">
@@ -666,13 +673,13 @@ function WochenplanEingabe({ p, onGespeichert }: { p: Profil; onGespeichert: (p:
   );
 }
 
-function FokusEinstellung() {
-  const [min, setMin] = useState(fokusMinuten());
+function FokusEinstellung({ p, onGespeichert }: { p: Profil; onGespeichert: (p: Profil) => void }) {
+  const min = fokusMinuten(p);
   return (
     <div className="el-zeile">
       <div className="grow">
         <div className="el-zeile-titel">Fokus-Timer</div>
-        <div className="small dim">Nach so vielen Minuten Üben kommt eine kurze Pause (2 Min). Gilt für dieses Gerät.</div>
+        <div className="small dim">Nach so vielen Minuten Üben kommt eine kurze Pause (2 Min). Gilt nur für {p.name}.</div>
       </div>
       <div className="row el-chips" role="group" aria-label="Minuten bis zur Pause">
         {FOKUS_AUSWAHL.map((n) => (
@@ -682,8 +689,8 @@ function FokusEinstellung() {
             className={'chip' + (min === n ? ' on' : '')}
             aria-pressed={min === n}
             onClick={() => {
-              setzeFokusMinuten(n);
-              setMin(n);
+              const x = { ...p, fokusMinuten: n };
+              void aendereProfil(x).then(() => onGespeichert(x));
             }}
           >
             {n === 0 ? 'Aus' : `${n} Min`}

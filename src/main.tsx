@@ -19,6 +19,7 @@ import './styles/hud.css';
 import './styles/seiten.css';
 import './styles/abzeichen.css';
 import './styles/startbildschirm.css';
+import './styles/tagesziel.css';
 
 starteThema(aktivesProfilId());
 

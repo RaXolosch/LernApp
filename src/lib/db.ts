@@ -29,6 +29,8 @@ export interface Profil extends SchulAngaben {
   geburtstag?: string;
   /** Seiten aus dem Wochenplan der Schule („MB S. 56–59, F&F 52“), von den Eltern eingetragen; nur auf dem Gerät */
   wochenplan?: { text: string; datum: string };
+  /** Fokus-Timer: Lernminuten bis zur Pause, 0 = aus (fehlt = Standard, siehe fokus.ts) */
+  fokusMinuten?: number;
 }
 
 export interface Antwort {

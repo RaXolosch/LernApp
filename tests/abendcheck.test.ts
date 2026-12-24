@@ -71,3 +71,13 @@ test('Übersicht für die Eltern: nur Schulabende, offener Abend fehlt', () => {
   // Vor dem ersten Abend mit Check zählt nichts als verpasst
   assert.deepEqual(letzteSchulabende(e, plan, '2026-12-17', 7, '2026-12-14').map((x) => x.datum.slice(8)), ['14', '15', '16']);
 });
+
+test('in den Ferien und an Feiertagen kommt der Check nicht und die Serie bleibt', () => {
+  // Hessen: Ferien vom 23.12.2026 bis 12.1.2027
+  assert.equal(abendJetzt(plan, um(21, 18), 'Hessen')?.morgen, '2026-12-22', 'Montag vor dem letzten Schultag');
+  assert.equal(abendJetzt(plan, um(22, 18), 'Hessen'), null, 'letzter Schultag vorbei');
+  assert.equal(abendJetzt(plan, um(28, 18), 'Hessen'), null, 'mitten in den Ferien');
+  assert.equal(abendJetzt(plan, new Date(2027, 0, 12, 18).getTime(), 'Hessen')?.morgen, '2027-01-13', 'Abend vor dem ersten Schultag');
+  const erledigt = new Set(['2026-12-20', '2026-12-21', '2027-01-12']);
+  assert.equal(abendSerie(erledigt, plan, '2027-01-12', 'Hessen').laenge, 3);
+});

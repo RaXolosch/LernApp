@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FOKUS, fokusMinuten } from '../lib/fokus';
+import { FOKUS } from '../lib/fokus';
 import { Icon } from './Icon';
 import { Knopf } from './Knopf';
 
@@ -11,9 +11,9 @@ const TIPPS = [
   'Atme fünfmal tief ein und aus.',
 ];
 
-type Props = { onFertig: () => void };
+type Props = { minuten: number; onFertig: () => void };
 
-export function Pause({ onFertig }: Props) {
+export function Pause({ minuten, onFertig }: Props) {
   const [ende] = useState(() => Date.now() + FOKUS.pauseMinuten * 60_000);
   const [rest, setRest] = useState(FOKUS.pauseMinuten * 60);
   const [tipp] = useState(() => TIPPS[Math.floor(Math.random() * TIPPS.length)]);
@@ -34,7 +34,7 @@ export function Pause({ onFertig }: Props) {
       <span className="c-label">Fokus-Pause</span>
       <h1 className="c-seiten-titel">Zeit für eine Pause!</h1>
       <p className="pause-text">
-        Du hast {fokusMinuten()} Minuten konzentriert gelernt. Dein Kopf braucht jetzt kurz frische Luft.
+        Du hast {minuten} Minuten konzentriert gelernt. Dein Kopf braucht jetzt kurz frische Luft.
       </p>
       <p className="c-hinweis-zeile pause-tipp">
         <Icon name="tipp" className="c-icon-akzent" /> {tipp}

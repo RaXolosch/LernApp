@@ -122,7 +122,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
     lernzeit.gezaehlt(ok);
     const p = aufgaben[index];
     void speichereAntwort(profil.id, p.modul, p.aufgabe, ok);
-    fokusAktivitaet();
+    fokusAktivitaet(profil.id);
     const neu = [...ergebnisse, ok];
     const neueAntworten = [...antworten, antwort];
     setErgebnisse(neu);

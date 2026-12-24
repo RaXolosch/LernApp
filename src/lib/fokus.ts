@@ -1,7 +1,7 @@
 // Fokus-Timer: nach einer Lernzeit gibt es eine kurze Pause.
-// Die Lernzeit bis zur Pause ist im Eltern-Bereich einstellbar (0 = keine Pausen).
+// Die Lernzeit bis zur Pause stellen die Eltern pro Profil ein (0 = keine Pausen).
 export const FOKUS = {
-  lernMinuten: 15,
+  lernMinuten: 25,
   pauseMinuten: 2,
   /** Wer so lange nichts beantwortet hat, hatte schon eine Pause – die Lernzeit beginnt neu. */
   ruheMinuten: 5,
@@ -23,43 +23,41 @@ export function gelernteMinuten(stand: FokusStand | null, jetzt: number): number
   return (jetzt - stand.start) / MIN;
 }
 
-export function istPauseFaellig(stand: FokusStand | null, jetzt: number, lernMinuten = fokusMinuten()): boolean {
+export function istPauseFaellig(stand: FokusStand | null, jetzt: number, lernMinuten: number): boolean {
   return lernMinuten > 0 && gelernteMinuten(stand, jetzt) >= lernMinuten;
 }
 
 /** Auswahl im Eltern-Bereich; 0 = Fokus-Timer aus. */
-export const FOKUS_AUSWAHL = [0, 10, 15, 20, 30];
-const MINUTEN_KEY = 'lernapp.fokusMinuten';
+export const FOKUS_AUSWAHL = [0, 15, 20, 25, 30, 45, 60];
+/** Bis Version 1.5 galt die Einstellung für das ganze Gerät – sie gilt weiter, bis pro Profil etwas gewählt wird. */
+const ALTER_KEY = 'lernapp.fokusMinuten';
 
-/** Eingestellte Lernminuten bis zur Pause (pro Gerät). */
-export function fokusMinuten(): number {
-  const v = typeof localStorage === 'undefined' ? null : localStorage.getItem(MINUTEN_KEY);
-  const n = v === null ? NaN : Number(v);
+/** Lernminuten bis zur Pause für ein Profil. Die früheren 10 Minuten gibt es nicht mehr, daraus werden 15. */
+export function fokusMinuten(p: { fokusMinuten?: number }, alt = typeof localStorage === 'undefined' ? null : localStorage.getItem(ALTER_KEY)): number {
+  if (p.fokusMinuten !== undefined && FOKUS_AUSWAHL.includes(p.fokusMinuten)) return p.fokusMinuten;
+  if (alt === '10') return 15;
+  const n = alt === null ? NaN : Number(alt);
   return FOKUS_AUSWAHL.includes(n) ? n : FOKUS.lernMinuten;
 }
 
-export function setzeFokusMinuten(n: number) {
-  localStorage.setItem(MINUTEN_KEY, String(n));
-}
+// Laufende Zeit pro Profil (localStorage), damit sie über mehrere Runden weiterläuft.
+const KEY = (profilId: number) => `lernapp.fokus.${profilId}`;
 
-// Speicher pro Gerät (localStorage), damit die Zeit über mehrere Runden weiterläuft.
-const KEY = 'lernapp.fokus';
-
-export function fokusLesen(): FokusStand | null {
+export function fokusLesen(profilId: number): FokusStand | null {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    const v = JSON.parse(localStorage.getItem(KEY(profilId)) ?? 'null');
     return v && typeof v.start === 'number' && typeof v.letzte === 'number' ? v : null;
   } catch {
     return null;
   }
 }
 
-export function fokusAktivitaet(jetzt = Date.now()): FokusStand {
-  const neu = naechsterFokus(fokusLesen(), jetzt);
-  localStorage.setItem(KEY, JSON.stringify(neu));
+export function fokusAktivitaet(profilId: number, jetzt = Date.now()): FokusStand {
+  const neu = naechsterFokus(fokusLesen(profilId), jetzt);
+  localStorage.setItem(KEY(profilId), JSON.stringify(neu));
   return neu;
 }
 
-export function pauseGemacht() {
-  localStorage.removeItem(KEY);
+export function pauseGemacht(profilId: number) {
+  localStorage.removeItem(KEY(profilId));
 }
