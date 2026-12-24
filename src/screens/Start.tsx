@@ -20,6 +20,8 @@ import { countdownSichtbar, heuteErledigt, heutigerFokus } from '../lib/tagespla
 import { setzeThemaWahl } from '../lib/thema';
 import type { Klassenarbeit, Modul } from '../lib/types';
 import { useBelohnung } from '../lib/useBelohnung';
+import { useTicket } from '../lib/useTicket';
+import { TicketKarte } from '../components/TicketKarte';
 import { useModulStatus } from '../lib/useModulStatus';
 import { AbendCheck } from '../components/AbendCheck';
 import { Knopf } from '../components/Knopf';
@@ -35,6 +37,7 @@ type Props = {
   onStatistik: () => void;
   onNoten: () => void;
   onAbzeichen: () => void;
+  onTicket: () => void;
   onEltern: () => void;
   onStundenplan: () => void;
   onLernzettel: () => void;
@@ -61,7 +64,7 @@ function vorTagen(zeit: number, jetzt: number): string {
 
 const fachFarbe = (fach: string) => fachVars(fach) as CSSProperties;
 
-export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onEltern, onStundenplan, onLernzettel, onSicherung, onAlleFaecher, onWochenCheck, onProfilAendern, onProfilWechsel }: Props) {
+export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, onProbe, onKalender, onStatistik, onNoten, onAbzeichen, onTicket, onEltern, onStundenplan, onLernzettel, onSicherung, onAlleFaecher, onWochenCheck, onProfilAendern, onProfilWechsel }: Props) {
   const { status, kartenAlle, zuletzt } = useModulStatus(profil.id);
   const [hell, setHell] = useState(() => document.documentElement.classList.contains('light'));
   const [neu, setNeu] = useState(ungeseheneNeuigkeit);
@@ -69,6 +72,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
   const [offenesFach, setOffenesFach] = useState<string | null>(null);
   const [belohnungNeu, setBelohnungNeu] = useState(0);
   const { belohnung } = useBelohnung(profil, belohnungNeu);
+  const ticket = useTicket(profil);
 
   const themaWechseln = () => {
     setzeThemaWahl(hell ? 'dunkel' : 'hell');
@@ -352,6 +356,8 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
 
         {belohnung && <TageszielKarte b={belohnung} heute={heute} onAbzeichen={onAbzeichen} />}
       </div>
+
+      <TicketKarte stand={ticket} onTicket={onTicket} />
 
       {wochenplanAktiv(profil.wochenplan?.datum, heute) && <DieseWoche text={profil.wochenplan!.text} klasse={profil.klasse} onModul={onModul} />}
 

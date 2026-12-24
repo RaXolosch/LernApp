@@ -13,6 +13,7 @@ import type { ZielAenderung } from './belohnung';
 import type { AbzeichenStand } from './abzeichen';
 import type { Stundenplan } from './stundenplan';
 import type { Packliste } from './abendcheck';
+import type { Ticket, TicketEinstellung } from './ticket';
 
 export interface Profil extends SchulAngaben {
   id: number;
@@ -31,6 +32,8 @@ export interface Profil extends SchulAngaben {
   wochenplan?: { text: string; datum: string };
   /** Fokus-Timer: Lernminuten bis zur Pause, 0 = aus (fehlt = Standard, siehe fokus.ts) */
   fokusMinuten?: number;
+  /** YouTube-Ticket, von den Eltern eingeschaltet (fehlt = aus, siehe ticket.ts) */
+  ticket?: TicketEinstellung;
 }
 
 export interface Antwort {
@@ -115,6 +118,7 @@ export const db = new Dexie('lernapp') as Dexie & {
   eigeneModule: Table<EigenesModul, [number, string]>;
   abendChecks: Table<AbendCheck, [number, string]>;
   runden: EntityTable<RundenEintrag, 'id'>;
+  tickets: Table<Ticket, [number, string, number]>;
 };
 
 /** Eine beendete Lernrunde (ab Version 1.4 gespeichert) – für die Abzeichen. */
@@ -289,6 +293,20 @@ db.version(10).stores({
   abendChecks: '[profilId+datum], profilId',
   runden: '++id, profilId',
 });
+
+// Version 11: YouTube-Tickets (nicht genannte Tabellen bleiben unverändert)
+db.version(11).stores({ tickets: '[profilId+datum+nr], profilId' });
+
+/** Alle Tickets eines Profils, neueste zuerst. */
+export async function ticketsVon(profilId: number): Promise<Ticket[]> {
+  return (await db.tickets.where('profilId').equals(profilId).toArray()).sort((a, b) => b.verdient - a.verdient);
+}
+
+/** Eltern: Ticket einlösen oder (vertippt) wieder öffnen. */
+export async function setzeTicketEingeloest(t: Ticket, eingeloest: boolean) {
+  const { eingeloest: _, ...rest } = t;
+  await db.tickets.put(eingeloest ? { ...rest, eingeloest: Date.now() } : rest);
+}
 
 export async function speichereRunde(r: Omit<RundenEintrag, 'id'>) {
   await db.runden.add(r as RundenEintrag);

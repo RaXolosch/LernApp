@@ -5,6 +5,8 @@ import { Pause } from '../components/Pause';
 import { VorleseKnopf } from '../components/Vorlesen';
 import { findeModul } from '../lib/content';
 import { sichtbar } from '../lib/ausgeblendet';
+import { TicketKarte } from '../components/TicketKarte';
+import { useTicket } from '../lib/useTicket';
 import { blendeAus, kartenFuerModul, speichereAntwort, speichereRunde, type Karte, type Profil } from '../lib/db';
 import { ladeBelohnung } from '../lib/useBelohnung';
 import { fachVars } from '../lib/faecher';
@@ -52,9 +54,9 @@ export type RundenQuelle =
   | { art: 'tagesplan'; arbeit: Klassenarbeit }
   | { art: 'thema'; arbeit: Klassenarbeit; thema: SpickThema };
 
-type Props = { quelle: RundenQuelle; profil: Profil; onEnde: () => void; onMerkzettel: (modulId: string) => void; /** Tagesziel gerade erreicht: statt zurück erst zur Feier */ onTagesziel?: (modulIds: string[]) => void };
+type Props = { quelle: RundenQuelle; profil: Profil; onEnde: () => void; onMerkzettel: (modulId: string) => void; /** Tagesziel gerade erreicht: statt zurück erst zur Feier */ onTagesziel?: (modulIds: string[]) => void; onTicket: () => void };
 
-export function Runde({ quelle, profil, onEnde, onMerkzettel, onTagesziel }: Props) {
+export function Runde({ quelle, profil, onEnde, onMerkzettel, onTagesziel, onTicket }: Props) {
   useEnterTaste();
   const art = quelle.art;
   const fach = 'arbeit' in quelle ? quelle.arbeit.fach : quelle.modul.fach;
@@ -171,6 +173,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel, onTagesziel }: Pro
 
   const aktuell = aufgaben?.[index];
   const lernzeit = useLernzeit(profil.id, aktuell?.modul.id);
+  const ticket = useTicket(profil, fertig);
   const aufgabe = aktuell?.aufgabe;
   const ergebnis: boolean | null = ergebnisse[index] ?? null;
   const regel = aktuell && aktuell.modul.regeln.find((r) => r.id === aktuell.aufgabe.regel);
@@ -270,6 +273,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel, onTagesziel }: Pro
   };
 
   const nochmal = () => {
+    lernzeit.neueRunde();
     setAufgaben(null);
     setIndex(0);
     setErgebnisse([]);
@@ -436,6 +440,8 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel, onTagesziel }: Pro
             )}
           </div>
         </div>
+
+        {!feier && ticket?.zielGeschafft && <TicketKarte stand={ticket} onTicket={onTicket} />}
 
         {nochmalUeben.length > 0 && (
           <section className="c-karte c-rueckblick" aria-label="Das solltest du nochmal üben">

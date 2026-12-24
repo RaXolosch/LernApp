@@ -181,6 +181,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   };
 
   const nochmal = () => {
+    lernzeit.neueRunde();
     setVersuch((v) => v + 1);
     setAufgaben(null);
     void zusammenstellen();

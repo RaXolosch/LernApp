@@ -49,6 +49,7 @@ import { ProfilFormular } from '../components/ProfilFormular';
 import { istGrundschule, schuljahr } from '../lib/profil';
 import type { Klassenarbeit } from '../lib/types';
 import { Knopf } from '../components/Knopf';
+import { TicketEinstellungen, TicketEltern } from '../components/TicketEltern';
 
 type Props = { profil: Profil; onSicherung: () => void; onZurueck: () => void; onProfilAendern?: (p: Profil) => void };
 
@@ -386,6 +387,14 @@ function ElternInhalt({
                 neu();
               }}
             />
+            <TicketEinstellungen
+              p={p}
+              onGespeichert={(x) => {
+                if (x.id === startProfil.id) onProfilAendern?.(x);
+                setP(x);
+                neu();
+              }}
+            />
             <TippEinstellung />
             <TonEinstellung />
             <div className="row el-knoepfe">
@@ -470,6 +479,8 @@ function Uebersicht({ p, d, tagGewaehlt, onTag, onReiter }: { p: Profil; d: Date
           </div>
         </section>
       </div>
+
+      <TicketEltern p={p} />
 
       <div className="c-eltern-raster">
       <section className="c-karte stat-woche">

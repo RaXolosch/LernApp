@@ -3,13 +3,15 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Icon, type IconName } from '../components/Icon';
 import { Knopf } from '../components/Knopf';
+import { TicketKarte } from '../components/TicketKarte';
 import type { Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
 import { tagIso } from '../lib/lernzeit';
 import { merkeGezeigt, type Sprung, type VorschlagArt } from '../lib/tagesziel';
+import { useTicket } from '../lib/useTicket';
 import { ladeTagesziel, type TageszielDaten } from '../lib/useTagesziel';
 
-type Props = { profil: Profil; modulIds: string[]; onLos: (ziel: Sprung) => void; onFertig: () => void };
+type Props = { profil: Profil; modulIds: string[]; onLos: (ziel: Sprung) => void; onTicket: () => void; onFertig: () => void };
 
 const SYMBOL: Record<VorschlagArt, IconName> = {
   fehler: 'nochmal',
@@ -28,8 +30,9 @@ const STRAHLEN = Array.from({ length: 18 }, (_, i) => {
 const FUNKEN = Array.from({ length: 20 }, (_, i) => ({ '--a': `${i * 18}deg`, '--r': `${110 + ((i * 46) % 78)}px` }) as CSSProperties);
 const GLUT = Array.from({ length: 18 }, (_, i) => ({ '--x': `${(i * 29) % 100}%`, '--d': `${((i * 0.37) % 3).toFixed(2)}s`, '--t': `${(3 + ((i * 0.41) % 2.6)).toFixed(2)}s` }) as CSSProperties);
 
-export function TageszielGeschafft({ profil, modulIds, onLos, onFertig }: Props) {
+export function TageszielGeschafft({ profil, modulIds, onLos, onTicket, onFertig }: Props) {
   const [d, setD] = useState<TageszielDaten | null>(null);
+  const ticket = useTicket(profil);
 
   useEffect(() => {
     let aktiv = true;
@@ -131,6 +134,8 @@ export function TageszielGeschafft({ profil, modulIds, onLos, onFertig }: Props)
           </div>
         </section>
       </div>
+
+      <TicketKarte stand={ticket} onTicket={onTicket} />
 
       {d.vorschlaege.length > 0 && (
         <>

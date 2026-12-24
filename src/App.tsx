@@ -26,6 +26,7 @@ import { StundenplanSeite } from './screens/Stundenplan';
 import { Lernzettel } from './screens/Lernzettel';
 import { AlleFaecher } from './screens/AlleFaecher';
 import { TageszielGeschafft } from './screens/TageszielGeschafft';
+import { TicketSeite } from './screens/TicketSeite';
 import { tageszielFaellig } from './lib/useTagesziel';
 
 type Ansicht =
@@ -36,6 +37,7 @@ type Ansicht =
   | { name: 'noten' }
   | { name: 'abzeichen'; ankunft?: Freischaltung; modulIds?: string[] }
   | { name: 'eltern' }
+  | { name: 'ticket' }
   | { name: 'stundenplan' }
   | { name: 'sicherung' }
   | { name: 'lernzettel'; arbeitId?: string }
@@ -124,6 +126,7 @@ export function App() {
   const probeModul = ansicht.name === 'probe' && ansicht.quelle === 'modul' ? findeModul(ansicht.id) : undefined;
   const probeArbeit = ansicht.name === 'probe' && ansicht.quelle === 'arbeit' ? findeKlassenarbeit(ansicht.id) : undefined;
 
+  const zumTicket = () => setAnsicht({ name: 'ticket' });
   const feiern = (modulIds: string[]) => setAnsicht({ name: 'tagesziel', modulIds });
   /** Nach einer Probearbeit oder einem neuen Abzeichen: erst die Tagesziel-Feier, wenn sie heute noch aussteht. */
   const nachProbe = (danach: Ansicht, modulIds: string[] = []) =>
@@ -134,7 +137,9 @@ export function App() {
 
   let inhalt;
   if (ansicht.name === 'tagesziel') {
-    inhalt = <TageszielGeschafft profil={profil} modulIds={ansicht.modulIds} onLos={setAnsicht} onFertig={() => setAnsicht({ name: 'start' })} />;
+    inhalt = <TageszielGeschafft profil={profil} modulIds={ansicht.modulIds} onLos={setAnsicht} onTicket={zumTicket} onFertig={() => setAnsicht({ name: 'start' })} />;
+  } else if (ansicht.name === 'ticket') {
+    inhalt = <TicketSeite profil={profil} onZurueck={() => setAnsicht({ name: 'start' })} />;
   } else if (ansicht.name === 'lernzettel') {
     inhalt = (
       <Lernzettel
@@ -210,6 +215,7 @@ export function App() {
         onEnde={() => setAnsicht({ name: 'spickzettel', arbeitId: a.id })}
         onMerkzettel={setMerkzettel}
         onTagesziel={feiern}
+        onTicket={zumTicket}
       />
     );
   } else if (ansicht.name === 'tagesplan' && findeKlassenarbeit(ansicht.arbeitId)) {
@@ -221,6 +227,7 @@ export function App() {
         onEnde={() => setAnsicht({ name: 'start' })}
         onMerkzettel={setMerkzettel}
         onTagesziel={feiern}
+        onTicket={zumTicket}
       />
     );
   } else if (arbeit) {
@@ -247,6 +254,7 @@ export function App() {
         onStatistik={() => setAnsicht({ name: 'statistik' })}
         onNoten={() => setAnsicht({ name: 'noten' })}
         onAbzeichen={() => setAnsicht({ name: 'abzeichen' })}
+        onTicket={zumTicket}
         onEltern={() => setAnsicht({ name: 'eltern' })}
         onStundenplan={() => setAnsicht({ name: 'stundenplan' })}
         onSicherung={() => setAnsicht({ name: 'sicherung' })}
@@ -287,6 +295,7 @@ export function App() {
         onEnde={() => setAnsicht({ name: 'modul', modulId: modul.id })}
         onMerkzettel={setMerkzettel}
         onTagesziel={feiern}
+        onTicket={zumTicket}
       />
     );
   }

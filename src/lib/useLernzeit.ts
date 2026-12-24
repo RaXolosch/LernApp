@@ -75,7 +75,18 @@ export function useLernzeit(profilId: number, modulId: string | undefined) {
     sichern();
   };
 
+  /** „Noch eine Runde“: bisherige Runde abschließen, ab jetzt eine neue zählen (eigene Zeile, eigene Trefferquote). */
+  const neueRunde = () => {
+    gutschreiben(eingabe(uhr.current, Date.now()));
+    sichern();
+    let summe = 0;
+    for (const z of zeilen.current.values()) summe += z.aktivMs;
+    setHeuteVorher((v) => v + summe);
+    zeilen.current = new Map();
+    start.current = Date.now();
+  };
+
   let rundeMs = laufend(uhr.current, Date.now());
   for (const z of zeilen.current.values()) rundeMs += z.aktivMs;
-  return { rundeMs, heuteMs: heuteVorher + rundeMs, gezaehlt };
+  return { rundeMs, heuteMs: heuteVorher + rundeMs, gezaehlt, neueRunde };
 }
