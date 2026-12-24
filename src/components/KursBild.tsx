@@ -116,7 +116,9 @@ function Orte({ orte }: { orte: Ort[] }) {
   );
 }
 
-function Karte({ art }: { art?: 'nachbarn' | 'alle' | 'zeit' | 'washington' | 'fluss' | 'seen' }) {
+const flaeche = (orte: [number, number][]) => orte.map(([l, b]) => `${px(l).toFixed(1)},${py(b).toFixed(1)}`).join(' ');
+
+function Karte({ art }: { art?: 'nachbarn' | 'alle' | 'zeit' | 'washington' | 'fluss' | 'seen' | 'kolonien' | 'wachsen' | 'pfad' }) {
   const land = <polygon points={punkte} fill={c('land')} stroke={c('weiss')} strokeWidth={1} strokeLinejoin="round" />;
   return (
     <g>
@@ -181,6 +183,36 @@ function Karte({ art }: { art?: 'nachbarn' | 'alle' | 'zeit' | 'washington' | 'f
           <path d="M84 43l8-9" stroke={c('schrift')} strokeWidth={1.2} />
         </g>
       )}
+      {(art === 'kolonien' || art === 'wachsen') && (
+        <>
+          <clipPath id="kb-usa">
+            <polygon points={punkte} />
+          </clipPath>
+          <g clipPath="url(#kb-usa)">
+            {art === 'wachsen' && (
+              <polygon points={flaeche([[-114, 50], [-95, 50], [-95.2, 47.2], [-91.2, 43.5], [-91.4, 40], [-89.2, 37], [-91, 33], [-91, 31], [-89, 29], [-94, 29], [-94, 33.5], [-100, 34.5], [-100, 38], [-106, 39], [-109, 43]])} fill={c('gold')} />
+            )}
+            <polygon points={flaeche([[-73.4, 45.2], [-79, 43.4], [-79.8, 42.2], [-80.5, 39.7], [-83.5, 36.6], [-84.3, 35], [-85.4, 32.5], [-85, 30.7], [-81.3, 30.6], [-66, 30], [-66, 42.9], [-70.7, 43], [-71.1, 45.3]])} fill={c('rot')} />
+          </g>
+          <polygon points={punkte} fill="none" stroke={c('weiss')} strokeWidth={1} strokeLinejoin="round" />
+          {art === 'kolonien' ? (
+            <Wort x={70} y={48} gross={8}>13 Kolonien</Wort>
+          ) : (
+            <>
+              <Wort x={76} y={44}>1803</Wort>
+              <Wort x={136} y={56} farbe="weiss">1776</Wort>
+            </>
+          )}
+        </>
+      )}
+      {art === 'pfad' && (
+        <>
+          <path d={`M${px(-84.5)} ${py(35)}Q${px(-89)} ${py(39.5)} ${px(-94.6)} ${py(35.8)}`} fill="none" stroke={c('rot')} strokeWidth={2.4} strokeDasharray="4 3" />
+          <polygon points={`${px(-97)},${py(35.4)} ${px(-94)},${py(34.8)} ${px(-94.6)},${py(37.4)}`} fill={c('rot')} />
+          <circle cx={px(-84.5)} cy={py(35)} r={2.6} fill={c('rot')} />
+          <Wort x={62} y={60} gross={6}>Oklahoma</Wort>
+        </>
+      )}
       {art === 'washington' && (
         <>
           <polygon points={stern(px(-77), py(38.9), 6)} fill={c('rot')} stroke={c('weiss')} strokeWidth={0.8} />
@@ -219,6 +251,207 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
   'karte-washington': () => <Karte art="washington" />,
   'karte-fluss': () => <Karte art="fluss" />,
   'karte-seen': () => <Karte art="seen" />,
+  'karte-kolonien': () => <Karte art="kolonien" />,
+  'karte-wachsen': () => <Karte art="wachsen" />,
+  'karte-pfad': () => <Karte art="pfad" />,
+  tipi: () => (
+    <g>
+      <Himmel />
+      <path d="M0 84q30-18 62-8t98-6v14z" fill={c('land')} />
+      <path d="M74 8l12 22M86 6L74 30M80 4v24" stroke={c('braun')} strokeWidth={2} />
+      <path d="M80 18l34 72H46z" fill={c('weiss')} />
+      <path d="M80 18l12 72h22z" fill={c('stein')} />
+      <path d="M52 78h56l3 6H49z" fill={c('fels')} />
+      <path d="M69 42h22l3 6H66z" fill={c('fels')} />
+      <path d="M80 56l9 34H71z" fill={c('braun')} />
+      <path d="M128 90l5-16 5 16z" fill={c('gold')} />
+      <path d="M124 91h18" stroke={c('braun')} strokeWidth={3} strokeLinecap="round" />
+      <path d="M22 44l14 32H8z" fill={c('stein')} />
+      <path d="M22 62l5 14H17z" fill={c('braun')} />
+    </g>
+  ),
+  langhaus: () => (
+    <g>
+      <Himmel />
+      {[10, 26, 142, 154].map((x) => (
+        <path key={x} d={`M${x} 30l11 56h-22z`} fill={c('tanne')} />
+      ))}
+      <path d="M26 88V56q0-26 24-26h64q22 0 22 26v32z" fill={c('fels-dunkel')} />
+      <path d="M26 88V56q0-26 21-26t21 26v32z" fill={c('bronze')} />
+      <path d="M40 88V64q0-8 7-8t7 8v24z" fill={c('schrift')} />
+      <path d="M82 34v54M96 32v56M110 32v56M124 36v52M68 56h68M68 72h68" stroke={c('braun')} strokeWidth={1.6} />
+      <path d="M92 28c-6-8 4-10 0-18M112 28c-6-8 4-10 0-18" stroke={c('grau')} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  felsenhaus: () => (
+    <g>
+      <rect width={W} height={H} fill={c('fels')} />
+      <path d="M0 14q40 10 80 2t80 4M0 6q50 8 160 2" stroke={c('fels-dunkel')} strokeWidth={2} fill="none" />
+      <path d="M8 88Q10 30 80 28t72 60z" fill={c('fels-dunkel')} />
+      <path d="M26 88V60h20V48h18v14h14V42h18v18h16V54h16v34z" fill={c('stein')} />
+      <path d="M46 88V62M64 88V62M96 88V60M112 88V60" stroke={c('braun')} strokeWidth={1} />
+      {[[32, 66], [52, 54], [52, 70], [69, 70], [84, 50], [84, 66], [102, 68], [118, 62], [118, 76]].map(([x, y]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width={5} height={7} fill={c('schrift')} />
+      ))}
+      <path d="M0 88h160v12H0z" fill={c('fels')} />
+      <path d="M72 88l5-26M78 88l5-26M73.5 80h6M75 73h6M76 67h6" stroke={c('braun')} strokeWidth={1.4} />
+    </g>
+  ),
+  mais: () => (
+    <g>
+      <Himmel />
+      {[34, 80, 126].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 90V20`} stroke={c('tanne')} strokeWidth={3} />
+          <path d={`M${x} 74q-20-4-24-22 18 2 24 14zM${x} 66q20-4 24-22-18 2-24 14z`} fill={c('tanne')} />
+          <ellipse cx={x} cy={40} rx={7} ry={16} fill={c('gold')} />
+          <path d={`M${x - 7} 34h14M${x - 7} 40h14M${x - 7} 46h14M${x - 2.5} 25v28M${x + 2.5} 25v28`} stroke={c('bronze')} strokeWidth={0.8} />
+          <path d={`M${x} 60q-12-4-9-20 7 4 9 14zM${x} 60q12-4 9-20-7 4-9 14z`} fill={c('wiese')} />
+        </g>
+      ))}
+    </g>
+  ),
+  atlantik: () => (
+    <g>
+      <rect width={W} height={H} fill={c('wasser')} />
+      <path d="M0 0h50l8 12-10 10 4 8-14 8-6 10-8 2 4 10 12 6-4 6 14 4 12 10-4 14H34L22 74 8 58 0 36z" fill={c('land')} />
+      <path d="M160 0h-34l2 10-10 6 6 8-14 4-2 14 14 2 10-6h28zM160 48h-36l-12 10-4 16 8 12 18 2 2 12h24z" fill={c('nachbar')} />
+      <path d="M107 38Q84 66 56 56" fill="none" stroke={c('rot')} strokeWidth={2.4} strokeDasharray="5 3" />
+      <path d="M50 53l9-1-3 8z" fill={c('rot')} />
+      <Wort x={24} y={20} gross={6.5}>Amerika</Wort>
+      <Wort x={142} y={22} gross={6.5}>Europa</Wort>
+      <Wort x={138} y={70} gross={6.5}>Afrika</Wort>
+      <Wort x={82} y={34} gross={6.5} farbe="weiss">Atlantik</Wort>
+    </g>
+  ),
+  karavelle: () => (
+    <g>
+      <Himmel boden="wasser" />
+      <circle cx={136} cy={20} r={9} fill={c('gold')} />
+      <path d="M50 24v42M80 10v56M108 28v38" stroke={c('braun')} strokeWidth={2.4} />
+      <path d="M62 18h36q5 16 0 30H62q5-14 0-30zM38 30h24q4 12 0 24H38q4-12 0-24zM98 34h22q4 10 0 20H98q4-10 0-20z" fill={c('weiss')} />
+      <path d="M78 24h5v8h7v5h-7v8h-5v-8h-7v-5h7z" fill={c('rot')} />
+      <path d="M80 10h14l-4 3 4 3H80z" fill={c('rot')} />
+      <path d="M24 58h14v8h74V54h22c-2 18-10 28-20 34H46C34 82 27 72 24 58z" fill={c('braun')} />
+      <path d="M32 72h94" stroke={c('bronze')} strokeWidth={2} />
+      <path d="M0 88q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0v12H0z" fill={c('blau')} opacity={0.5} />
+    </g>
+  ),
+  erntefest: () => (
+    <g>
+      <rect width={W} height={H} fill={c('region-mitte')} />
+      <path d="M0 70h160v30H0z" fill={c('braun')} />
+      <path d="M0 70h160v5H0z" fill={c('bronze')} />
+      <path d="M20 72q-6-26 16-28 22 2 16 28z" fill={c('fels')} />
+      <path d="M36 44v28M27 48q-5 12-2 24M45 48q5 12 2 24" stroke={c('fels-dunkel')} strokeWidth={1.4} fill="none" />
+      <path d="M36 45q-2-8 5-9" stroke={c('tanne')} strokeWidth={3} fill="none" />
+      <ellipse cx={82} cy={72} rx={26} ry={4} fill={c('weiss')} />
+      <path d="M62 70q0-22 20-22t22 22z" fill={c('bronze')} />
+      <path d="M100 62l12-10M62 62L52 54" stroke={c('bronze')} strokeWidth={5} strokeLinecap="round" />
+      <circle cx={113} cy={51} r={3} fill={c('weiss')} />
+      <circle cx={51} cy={53} r={3} fill={c('weiss')} />
+      <ellipse cx={132} cy={58} rx={6} ry={14} fill={c('gold')} transform="rotate(16 132 58)" />
+      <path d="M126 72q-6-12 0-20 4 10 2 20zM136 72q8-10 6-20-8 8-8 20z" fill={c('wiese')} />
+      <circle cx={148} cy={66} r={6} fill={c('rot')} />
+    </g>
+  ),
+  teekisten: () => (
+    <g>
+      <rect width={W} height={H} fill={c('nacht')} />
+      <circle cx={138} cy={18} r={8} fill={c('weiss')} />
+      <rect y={70} width={W} height={30} fill={c('wasser')} />
+      <path d="M36 2v40M22 10h30M20 24h34" stroke={c('bronze')} strokeWidth={2.4} />
+      <path d="M0 42h84c-2 18-12 30-24 36H0z" fill={c('braun')} />
+      <path d="M0 50h82" stroke={c('bronze')} strokeWidth={2} />
+      {([[92, 34, 18], [112, 56, -14], [96, 76, 8], [130, 80, -8]] as const).map(([x, y, w]) => (
+        <g key={x} transform={`rotate(${w} ${x + 9} ${y + 7})`}>
+          <rect x={x} y={y} width={20} height={14} fill={c('stein')} stroke={c('bronze')} strokeWidth={1.4} />
+          <Wort x={x + 10} y={y + 9.5} gross={7}>TEA</Wort>
+        </g>
+      ))}
+      <path d="M88 92q9-6 18 0t18 0 18 0 18 0v8H88z" fill={c('wasser')} />
+    </g>
+  ),
+  urkunde: () => (
+    <g>
+      <rect width={W} height={H} fill={c('braun')} />
+      <path d="M36 8h84v84H36z" fill={c('weiss')} />
+      <Wort x={78} y={20} gross={6.5}>July 4, 1776</Wort>
+      <path d="M46 28h64M46 34h64M46 40h64M46 46h64M46 52h50" stroke={c('grau')} strokeWidth={1.6} />
+      <path d="M58 66q4-8 7-2t6-2 5 3 7-5 5 4 9-2" stroke={c('schrift')} strokeWidth={1.8} fill="none" />
+      <path d="M46 78q4-4 8 0t8 0M72 78q4-4 8 0t8 0M96 78q4-4 7 0t6 0M46 86q4-4 8 0t8 0M72 86q4-4 8 0t8 0M96 86q4-4 7 0t6 0" stroke={c('schrift')} strokeWidth={0.9} fill="none" />
+      <path d="M106 66q14-30 38-44-4 28-32 46z" fill={c('himmel')} />
+      <path d="M104 70q14-24 38-46" stroke={c('blau')} strokeWidth={1.4} fill="none" />
+    </g>
+  ),
+  dreispitz: () => (
+    <g>
+      <Himmel />
+      <path d="M44 100q2-28 36-28t36 28z" fill={c('blau')} />
+      <path d="M68 73l12 27 12-27z" fill={c('weiss')} />
+      <path d="M48 88h14M98 88h14" stroke={c('gold')} strokeWidth={5} />
+      <circle cx={80} cy={52} r={20} fill={c('nachbar')} />
+      <path d="M60 46q-8 4-5 14 2 6 8 4zM100 46q8 4 5 14-2 6-8 4z" fill={c('weiss')} />
+      <circle cx={73} cy={52} r={1.8} fill={c('schrift')} />
+      <circle cx={87} cy={52} r={1.8} fill={c('schrift')} />
+      <path d="M74 62q6 4 12 0" stroke={c('schrift')} strokeWidth={1.6} fill="none" />
+      <path d="M46 44q14-6 16-22 18-10 36 0 2 16 16 22-34-10-68 0z" fill={c('schrift')} />
+      <path d="M46 44q34-10 68 0" stroke={c('gold')} strokeWidth={2} fill="none" />
+    </g>
+  ),
+  planwagen: () => (
+    <g>
+      <rect width={W} height={H} fill={c('himmel')} />
+      <path d="M0 70l28-22 20 14 26-22 30 24 24-14 32 20v30H0z" fill={c('fenster')} />
+      <rect y={78} width={W} height={22} fill={c('land')} />
+      <path d="M58 56q-4-32 38-32t40 32z" fill={c('weiss')} />
+      <path d="M78 28q-6 12-4 28M96 24v32M114 27q6 12 4 29" stroke={c('grau')} strokeWidth={1.2} fill="none" />
+      <path d="M58 56h78l-5 16H64z" fill={c('braun')} />
+      <path d="M64 68H42" stroke={c('braun')} strokeWidth={2.4} />
+      <path d="M10 78V66q0-8 10-8h22l4 6v14h-5V72H17v6z" fill={c('fels-dunkel')} />
+      <path d="M5 54h12l2 6-4 11H7L3 60z" fill={c('fels-dunkel')} />
+      <path d="M5 55q-5-2-3-8M17 55q5-2 3-8" stroke={c('weiss')} strokeWidth={2} fill="none" strokeLinecap="round" />
+      <path d="M7 67h8v4H7z" fill={c('stein')} />
+      <circle cx={8} cy={61} r={1.2} fill={c('schrift')} />
+      <circle cx={14} cy={61} r={1.2} fill={c('schrift')} />
+      {[[76, 11], [120, 13]].map(([x, r]) => (
+        <g key={x}>
+          <circle cx={x} cy={90 - r} r={r} fill="none" stroke={c('schrift')} strokeWidth={2.4} />
+          <path d={`M${x - r} ${90 - r}h${2 * r}M${x} ${90 - 2 * r}v${2 * r}`} stroke={c('schrift')} strokeWidth={1.4} />
+        </g>
+      ))}
+    </g>
+  ),
+  goldpfanne: () => (
+    <g>
+      <rect width={W} height={H} fill={c('wasser')} />
+      <path d="M0 0h160v22q-40 12-80 4T0 30z" fill={c('fels')} />
+      <path d="M6 60q14-7 28 0M122 48q14-7 28 0M118 88q14-7 28 0M14 86q12-6 24 0" stroke={c('weiss')} strokeWidth={1.8} fill="none" />
+      <ellipse cx={80} cy={58} rx={42} ry={26} fill={c('schrift')} />
+      <ellipse cx={80} cy={55} rx={38} ry={22} fill={c('grau')} />
+      <ellipse cx={82} cy={59} rx={27} ry={14} fill={c('fels-dunkel')} />
+      {[[70, 56, 4], [84, 62, 5], [94, 54, 3.5], [78, 66, 3], [100, 62, 2.5], [86, 52, 2.5]].map(([x, y, r]) => (
+        <circle key={x} cx={x} cy={y} r={r} fill={c('gold')} />
+      ))}
+    </g>
+  ),
+  eisenbahn: () => (
+    <g>
+      <Himmel />
+      <path d="M0 72l36-24 28 20 34-28 30 24 32-16v36H0z" fill={c('fels')} />
+      <path d="M0 91h160" stroke={c('schrift')} strokeWidth={2} />
+      <path d="M44 34h30l-6-14H50z" fill={c('schrift')} transform="translate(68 4)" />
+      <path d="M120 38h14v22h-14zM60 46h66q10 0 10 12v8H60z" fill={c('schrift')} />
+      <path d="M26 30h38v6H26zM30 36h30v36H30z" fill={c('rot')} />
+      <path d="M36 42h18v14H36z" fill={c('himmel')} />
+      <path d="M30 66h106v8H30zM136 72l16 16h-18z" fill={c('rot')} />
+      <circle cx={88} cy={44} r={5} fill={c('gold')} />
+      {[[44, 11], [70, 11], [100, 7], [120, 7]].map(([x, r]) => (
+        <circle key={x} cx={x} cy={90 - r} r={r} fill={c('gold')} stroke={c('schrift')} strokeWidth={3} />
+      ))}
+      <path d="M127 16q-10-8-24-5-10-9-24-3-12-4-20 4 10 8 22 4 12 8 24 2 12 4 22-2z" fill={c('weiss')} />
+    </g>
+  ),
   regionen: () => <Regionen />,
   'region-northeast': () => <Regionen nur={['northeast']} />,
   'region-southeast': () => <Regionen nur={['southeast']} />,
@@ -266,7 +499,7 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
         <path key={x} d={`M${x} ${48 + i * 3}l10 38h-20z`} fill={c('tanne')} />
       ))}
       <circle cx={104} cy={80} r={2.4} fill={c('stein')} />
-      <path d="M101.500 83h5v9h-5z" fill={c('rot')} />
+      <path d="M101.5 83h5v9h-5z" fill={c('rot')} />
     </g>
   ),
   wueste: () => (
@@ -283,7 +516,7 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
       <rect y={84} width={W} height={16} fill={c('wiese')} />
       <path d="M0 0h160v18q-20 10-40 2-20 10-44 2-20 8-40 0-20 6-36-2z" fill={c('nacht')} />
       <path d="M52 18h60c-4 10-14 14-14 24s2 12-6 20 0 12-8 24c0-12-8-14-6-24s-6-10-8-20-14-12-18-24z" fill={c('grau')} />
-      <path d="M60 28q24 6 44 0M68 42q16 5 30 0M74 56q10 4 20 0M78 70q6 2 10 0" stroke={c('schrift')} strokeWidth={1.600} fill="none" />
+      <path d="M60 28q24 6 44 0M68 42q16 5 30 0M74 56q10 4 20 0M78 70q6 2 10 0" stroke={c('schrift')} strokeWidth={1.6} fill="none" />
       <path d="M22 74h18v12H22z" fill={c('rot')} />
       <path d="M19 74l12-9 12 9z" fill={c('schrift')} />
     </g>
@@ -331,11 +564,11 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
       <path d="M74 48l-3 32M81 46v34M88 50l3 30" stroke={c('kupfer-dunkel')} strokeWidth={1.6} fill="none" />
       <path d="M73 46L62 22l5-2 13 22z" fill={c('kupfer')} />
       <path d="M59 21h11l-2 4h-7z" fill={c('kupfer-dunkel')} />
-      <path d="M64.500 6c5 6 5 10 3 14h-6c-2-4 0-8 3-14z" fill={c('gold')} />
-      <circle cx={81} cy={35} r={6.500} fill={c('kupfer')} />
+      <path d="M64.5 6c5 6 5 10 3 14h-6c-2-4 0-8 3-14z" fill={c('gold')} />
+      <circle cx={81} cy={35} r={6.5} fill={c('kupfer')} />
       <path d="M74 31h14l-1-3H75z" fill={c('kupfer-dunkel')} />
       {[-72, -48, -24, 0, 24, 48, 72].map((w) => (
-        <path key={w} d="M79.800 28L81 17l1.200 11z" fill={c('kupfer-dunkel')} transform={`rotate(${w} 81 32)`} />
+        <path key={w} d="M79.8 28L81 17l1.2 11z" fill={c('kupfer-dunkel')} transform={`rotate(${w} 81 32)`} />
       ))}
       <rect x={90} y={48} width={10} height={14} rx={1} fill={c('kupfer-dunkel')} transform="rotate(12 95 55)" />
     </g>
@@ -343,7 +576,7 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
   schiff: () => (
     <g>
       <Himmel boden="wasser" />
-      <path d="M80 14v52M52 24v42M108 24v42" stroke={c('braun')} strokeWidth={2.500} />
+      <path d="M80 14v52M52 24v42M108 24v42" stroke={c('braun')} strokeWidth={2.5} />
       <path d="M82 16c16 6 18 26 0 32zM54 26c13 5 15 21 0 27zM110 26c12 5 14 21 0 27z" fill={c('weiss')} />
       <path d="M26 64h110c-3 14-10 22-18 24H44c-9-3-15-11-18-24z" fill={c('braun')} />
       {[44, 62, 80, 98].map((x) => (
@@ -367,9 +600,9 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
       <path d="M85 27l7 3-7 3z" fill={c('gold')} />
       <path d="M70 40h20v14c0 8-6 12-10 14-4-2-10-6-10-14z" fill={c('weiss')} />
       <path d="M70 40h20v7H70z" fill={c('blau')} />
-      <path d="M73.500 47v13M80 47v20M86.500 47v13" stroke={c('rot')} strokeWidth={2.600} />
-      <path d="M66 74q-12-2-16-10M58 72l-6 2M54 68l-6 0" stroke={c('land')} strokeWidth={2.600} fill="none" strokeLinecap="round" />
-      <path d="M94 74l16-12M96 77l16-9M92 71l14-14" stroke={c('grau')} strokeWidth={1.600} />
+      <path d="M73.5 47v13M80 47v20M86.5 47v13" stroke={c('rot')} strokeWidth={2.6} />
+      <path d="M66 74q-12-2-16-10M58 72l-6 2M54 68l-6 0" stroke={c('land')} strokeWidth={2.6} fill="none" strokeLinecap="round" />
+      <path d="M94 74l16-12M96 77l16-9M92 71l14-14" stroke={c('grau')} strokeWidth={1.6} />
     </g>
   ),
   kapitol: () => (
@@ -392,7 +625,7 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
       <rect x={16} y={42} width={128} height={42} fill={c('weiss')} />
       <path d="M12 38h136v5H12z" fill={c('weiss')} stroke={c('grau')} strokeWidth={0.8} />
       <path d="M56 38l24-13 24 13z" fill={c('weiss')} stroke={c('grau')} />
-      <path d="M80 25V8" stroke={c('grau')} strokeWidth={1.500} />
+      <path d="M80 25V8" stroke={c('grau')} strokeWidth={1.5} />
       <Flagge x={80} y={8} b={18} />
       {[24, 38, 112, 126].map((x) => (
         <g key={x} fill={c('fenster')}>
@@ -409,7 +642,7 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
   hymne: () => (
     <g>
       <rect width={W} height={H} fill={c('nacht')} />
-      {[[24, 20, 5], [138, 18, 6], [122, 44, 3], [18, 58, 3.500], [142, 74, 4], [36, 84, 3]].map(([x, y, r]) => (
+      {[[24, 20, 5], [138, 18, 6], [122, 44, 3], [18, 58, 3.5], [142, 74, 4], [36, 84, 3]].map(([x, y, r]) => (
         <polygon key={`${x}`} points={stern(x, y, r)} fill={c('gold')} />
       ))}
       <path d="M62 74V28l42-9v46" fill="none" stroke={c('weiss')} strokeWidth={5} />
@@ -424,7 +657,7 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
       <g transform="rotate(-6 80 50)">
         <rect x={16} y={24} width={128} height={54} fill={c('schein')} stroke={c('kupfer-dunkel')} strokeWidth={2} />
         <rect x={21} y={29} width={118} height={44} fill="none" stroke={c('kupfer-dunkel')} strokeWidth={0.8} />
-        <ellipse cx={80} cy={51} rx={16} ry={19} fill={c('weiss')} stroke={c('kupfer-dunkel')} strokeWidth={1.500} />
+        <ellipse cx={80} cy={51} rx={16} ry={19} fill={c('weiss')} stroke={c('kupfer-dunkel')} strokeWidth={1.5} />
         <path d="M67 64c2-8 7-9 13-9s11 1 13 9c-6 7-20 7-26 0z" fill={c('kupfer-dunkel')} />
         <circle cx={80} cy={46} r={7} fill={c('stein')} />
         <path d="M72 50c-3-9 1-14 8-14s11 5 8 14c-1-5-3-8-8-8s-7 3-8 8z" fill={c('grau')} />
@@ -469,7 +702,7 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
   football: () => (
     <g>
       <rect width={W} height={H} fill={c('land')} />
-      <path d="M0 14h160M0 86h160M40 0v100M120 0v100" stroke={c('weiss')} strokeWidth={1.500} opacity={0.6} />
+      <path d="M0 14h160M0 86h160M40 0v100M120 0v100" stroke={c('weiss')} strokeWidth={1.5} opacity={0.6} />
       <g transform="rotate(-20 80 50)">
         <path d="M30 50c16-32 84-32 100 0-16 32-84 32-100 0z" fill={c('braun')} />
         <path d="M46 33c5 10 5 24 0 34M114 33c-5 10-5 24 0 34" stroke={c('weiss')} strokeWidth={4} fill="none" />
@@ -481,7 +714,7 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
     <g>
       <rect width={W} height={H} fill={c('nacht')} />
       {([[50, 38, 26, 'rot'], [108, 32, 22, 'weiss'], [88, 66, 18, 'gold']] as const).map(([x, y, r, f]) => (
-        <g key={x} stroke={c(f)} strokeWidth={2.400} strokeLinecap="round">
+        <g key={x} stroke={c(f)} strokeWidth={2.4} strokeLinecap="round">
           {Array.from({ length: 12 }, (_, i) => (
             <path key={i} d={`M${x + r * 0.35} ${y}H${x + r}`} transform={`rotate(${i * 30} ${x} ${y})`} />
           ))}

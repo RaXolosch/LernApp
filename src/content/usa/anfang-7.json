@@ -1,0 +1,783 @@
+{
+  "id": "usa-anfang-7",
+  "fach": "USA",
+  "titel": "Wie alles begann",
+  "klasse": 7,
+  "check": 15,
+  "kapitel": 3,
+  "merkzettel": "# Wie alles begann\n\n## Zeitleiste\n- **um 1100**: Cahokia ist eine Stadt mit Tausenden Einwohnern\n- **1492**: Kolumbus erreicht die Karibik\n- **1607**: Jamestown, erste dauerhafte englische Siedlung\n- **1620**: Die Mayflower landet in Massachusetts\n- **1773**: Boston Tea Party\n- **4. Juli 1776**: Unabhängigkeitserklärung\n- **1783**: Frieden von Paris, Großbritannien erkennt die USA an\n- **1787**: Verfassung\n- **1803**: Louisiana Purchase\n- **1848**: Goldfund in California\n- **1869**: Eisenbahn quer durchs Land\n\n## Begriffe\n- **Kolonie**: Gebiet, das von einem anderen Staat beherrscht wird\n- **No taxation without representation**: Keine Steuern ohne Mitsprache\n- **Constitution**: Verfassung\n- **Trail of Tears**: Vertreibung der Cherokee und anderer Völker",
+  "regeln": [
+    {
+      "id": "ureinwohner",
+      "titel": "Amerika vor Kolumbus",
+      "text": "In Nordamerika gab es Städte, Bündnisse und Hunderte Völker, lange bevor Europäer kamen.",
+      "beispiel": "Cahokia hatte wohl 15 000 Einwohner oder mehr.",
+      "karten": [
+        {
+          "titel": "Kein leeres Land",
+          "text": "Menschen leben seit über 15 000 Jahren in Amerika. Ihre Vorfahren kamen wahrscheinlich aus Asien. Es entstanden Hunderte Völker mit eigenen Sprachen. Tipis gab es nur bei den Völkern der Prärie, die den Bisons folgten.",
+          "merke": "Tipis standen nur in der Prärie.",
+          "bild": "tipi"
+        },
+        {
+          "titel": "Eine Großstadt am Mississippi",
+          "text": "Beim heutigen St. Louis lag die Stadt Cahokia. Um das Jahr 1100 lebten dort vermutlich 15 000 bis 20 000 Menschen. Sie bauten riesige Hügel aus Erde. Der größte steht heute noch.",
+          "merke": "Cahokia = große Stadt mit Erdhügeln",
+          "bild": "karte-fluss",
+          "orte": [
+            [
+              "Cahokia",
+              -90.1,
+              38.7
+            ]
+          ]
+        },
+        {
+          "titel": "Häuser in der Felswand",
+          "text": "In Mesa Verde in Colorado bauten Pueblo-Völker vor rund 800 Jahren ganze Dörfer unter Felsvorsprünge. Dort waren sie vor Hitze, Schnee und Angreifern geschützt. Der größte Bau heißt „Cliff Palace“.",
+          "merke": "Mesa Verde = Dörfer unter Felsvorsprüngen",
+          "bild": "felsenhaus"
+        },
+        {
+          "titel": "Fünf Völker, ein Bündnis",
+          "text": "Im Nordosten schlossen sich fünf verfeindete Völker zusammen, später waren es sechs. Sie nennen sich Haudenosaunee, „Leute des Langhauses“. Bekannt sind sie auch als Irokesen. Im Großen Rat entschieden sie gemeinsam.",
+          "merke": "Haudenosaunee (Irokesen) = Bund mehrerer Völker",
+          "bild": "langhaus"
+        },
+        {
+          "titel": "Und heute?",
+          "text": "Heute erkennt der Staat über 570 Völker offiziell an. Viele haben eine eigene Regierung, eigene Schulen und Gerichte. Man sagt „Native Americans“. Am besten nennt man das Volk beim Namen, zum Beispiel Navajo oder Cherokee.",
+          "merke": "Über 570 anerkannte Völker",
+          "bild": "flagge"
+        }
+      ]
+    },
+    {
+      "id": "kolumbus",
+      "titel": "1492 und die Folgen",
+      "text": "Kolumbus suchte Asien und traf auf Amerika. Für die Ureinwohner war das eine Katastrophe.",
+      "beispiel": "Kartoffeln kamen nach Europa, Pferde und Krankheiten nach Amerika.",
+      "karten": [
+        {
+          "titel": "Westwärts nach Asien",
+          "text": "Kolumbus kam aus Genua und segelte für Spanien. Er wollte auf dem Seeweg nach Asien. Am 12. Oktober 1492 landete er auf einer Insel der Bahamas. Er hielt das Land für einen Teil Asiens, daher das Wort „Indianer“.",
+          "merke": "12. Oktober 1492: Landung auf den Bahamas",
+          "bild": "atlantik"
+        },
+        {
+          "titel": "Nicht der erste Europäer",
+          "text": "Rund 500 Jahre vor Kolumbus kam der Wikinger Leif Eriksson nach Nordamerika, ins heutige Kanada. Kolumbus selbst hat das Festland der heutigen USA nie betreten. Seine Reisen führten in die Karibik, nach Mittel- und Südamerika.",
+          "merke": "Leif Eriksson war rund 500 Jahre früher da.",
+          "bild": "karavelle"
+        },
+        {
+          "titel": "Der große Tausch",
+          "text": "Danach wanderten Pflanzen und Tiere über den Atlantik. Aus Amerika kamen Kartoffeln, Tomaten, Mais und Kakao. Aus Europa kamen Pferde, Rinder und Weizen. Pizza mit Tomaten wäre ohne diesen Austausch nicht möglich!",
+          "merke": "Kartoffel, Tomate, Mais und Kakao stammen aus Amerika.",
+          "bild": "mais"
+        },
+        {
+          "titel": "Eine Katastrophe",
+          "text": "Mit den Europäern kamen Krankheiten wie die Pocken. Die Ureinwohner hatten dagegen keine Abwehrkräfte. Dazu kamen Krieg, Vertreibung und Zwangsarbeit. In den nächsten Jahrhunderten starb ein sehr großer Teil von ihnen.",
+          "merke": "Krankheiten, Krieg und Zwangsarbeit kosteten sehr viele das Leben.",
+          "bild": "atlantik"
+        }
+      ]
+    },
+    {
+      "id": "kolonien",
+      "titel": "Dreizehn Kolonien",
+      "text": "Aus kleinen Siedlungen wurden 13 britische Kolonien an der Ostküste.",
+      "beispiel": "Jamestown 1607, Mayflower 1620",
+      "karten": [
+        {
+          "titel": "Jamestown",
+          "text": "1607 gründeten Engländer in Virginia die Siedlung Jamestown. Es war die erste englische, die auf Dauer blieb. Hunger und Krankheiten töteten in den ersten Jahren die meisten. Erst der Anbau von Tabak brachte Geld.",
+          "merke": "1607: Jamestown in Virginia",
+          "bild": "karte",
+          "orte": [
+            [
+              "Jamestown",
+              -76.8,
+              37.2
+            ]
+          ]
+        },
+        {
+          "titel": "Die Mayflower",
+          "text": "1620 kamen 102 Reisende mit der Mayflower nach Massachusetts. Viele wollten ihren Glauben frei leben. Etwa die Hälfte überlebte den ersten Winter nicht. Tisquantum vom Volk der Patuxet zeigte ihnen, wie man Mais anbaut.",
+          "merke": "1620: Mayflower, Massachusetts",
+          "bild": "karavelle"
+        },
+        {
+          "titel": "Aus Amsterdam wird York",
+          "text": "New York hieß zuerst Neu-Amsterdam, denn dort siedelten Niederländer. 1664 übernahmen die Engländer die Stadt und tauften sie um. Die Wall Street erinnert an einen Schutzwall, der damals am Stadtrand stand.",
+          "merke": "Neu-Amsterdam wurde New York.",
+          "bild": "skyline"
+        },
+        {
+          "titel": "Reichtum durch Unrecht",
+          "text": "1619 brachte ein Schiff die ersten versklavten Menschen aus Afrika nach Virginia. Später wurden Hunderttausende verschleppt. Sie mussten ohne Lohn und ohne Rechte arbeiten, vor allem auf Tabakfeldern. Mehr dazu erfährst du in Kapitel 4.",
+          "merke": "1619: Beginn der Sklaverei in den englischen Kolonien",
+          "bild": "schiff"
+        },
+        {
+          "titel": "13 Kolonien",
+          "text": "Bis 1733 waren es 13 Kolonien, von New Hampshire im Norden bis Georgia im Süden. Hier lebten Menschen aus England, Schottland, Irland, Deutschland und vielen anderen Ländern. Regiert wurden sie von Großbritannien.",
+          "merke": "Von New Hampshire bis Georgia",
+          "bild": "karte-kolonien"
+        }
+      ]
+    },
+    {
+      "id": "revolution",
+      "titel": "Die Amerikanische Revolution",
+      "text": "Die Kolonien wehrten sich gegen Steuern ohne Mitsprache und wurden unabhängig.",
+      "beispiel": "„No taxation without representation!“",
+      "karten": [
+        {
+          "titel": "Steuern ohne Stimme",
+          "text": "Großbritannien brauchte Geld und verlangte Steuern, zum Beispiel auf Papier und Tee. Im Parlament in London saß aber niemand aus den Kolonien. Der Protestruf hieß: „No taxation without representation!“",
+          "merke": "Keine Steuern ohne Mitsprache",
+          "bild": "dreispitz"
+        },
+        {
+          "titel": "Boston kocht über",
+          "text": "1770 erschossen britische Soldaten in Boston fünf Menschen. Im Dezember 1773 warfen wütende Bürger rund 340 Kisten Tee ins Hafenbecken: die Boston Tea Party. London bestrafte die Stadt hart. 1775 fielen die ersten Schüsse des Krieges.",
+          "merke": "1773: Boston Tea Party",
+          "bild": "teekisten"
+        },
+        {
+          "titel": "Die Unabhängigkeitserklärung",
+          "text": "Am 4. Juli 1776 nahmen die Vertreter der Kolonien in Philadelphia die Erklärung an. Geschrieben hat sie vor allem Thomas Jefferson. Dort steht: „All men are created equal.“ Für versklavte Menschen galt das aber nicht.",
+          "merke": "Thomas Jefferson schrieb den Text von 1776.",
+          "bild": "urkunde"
+        },
+        {
+          "titel": "Hilfe aus Europa",
+          "text": "George Washingtons Armee war oft hungrig und schlecht ausgerüstet. Der Preuße Friedrich Wilhelm von Steuben brachte ihr das Exerzieren bei. Frankreich schickte Soldaten und Schiffe. 1781 gaben die Briten bei Yorktown auf.",
+          "merke": "Steuben und Frankreich halfen Washington.",
+          "bild": "dreispitz"
+        },
+        {
+          "titel": "Endlich anerkannt",
+          "text": "1783 erkannte Großbritannien im Frieden von Paris die USA an. Ein Symbol der Freiheit wurde die Liberty Bell in Philadelphia. Sie hat einen großen Riss und wird deshalb nicht mehr geläutet.",
+          "merke": "1783: Die USA sind anerkannt.",
+          "bild": "glocke"
+        }
+      ]
+    },
+    {
+      "id": "westen",
+      "titel": "Verfassung und Westen",
+      "text": "Die USA gaben sich eine Verfassung und dehnten sich bis zum Pazifik aus – auf Kosten der Ureinwohner.",
+      "beispiel": "1787 Verfassung, 1803 Louisiana, 1848 Gold, 1869 Eisenbahn",
+      "karten": [
+        {
+          "titel": "We the People",
+          "text": "1787 schrieben Vertreter der Staaten in Philadelphia eine Verfassung. Sie beginnt mit „We the People“, also „Wir, das Volk“. Sie gilt bis heute, mit einigen Ergänzungen. 1789 wurde George Washington der erste Präsident.",
+          "merke": "Verfassung von 1787: „We the People“",
+          "bild": "urkunde"
+        },
+        {
+          "titel": "Das Schnäppchen",
+          "text": "1803 verkaufte Frankreich ein riesiges Gebiet westlich des Mississippi für 15 Millionen Dollar. Die USA wurden dadurch fast doppelt so groß. Lewis und Clark erkundeten danach das Land. Sacagawea vom Volk der Shoshone half ihnen.",
+          "merke": "1803: Louisiana Purchase",
+          "bild": "karte-wachsen"
+        },
+        {
+          "titel": "Trail of Tears",
+          "text": "1830 beschloss der Kongress ein Gesetz zur Umsiedlung. Rund 60 000 Ureinwohner im Südosten mussten in den folgenden Jahren ihre Heimat verlassen, darunter die Cherokee. Tausende starben auf dem Weg ins heutige Oklahoma.",
+          "merke": "Trail of Tears = Vertreibung nach Westen",
+          "bild": "karte-pfad"
+        },
+        {
+          "titel": "Goldrausch",
+          "text": "1848 fand man in California Gold. Rund 300 000 Menschen strömten herbei. Die meisten kamen 1849 oder später, daher heißen sie „Forty-Niners“. So heißt auch das Football-Team von San Francisco. Reich wurden oft die Händler.",
+          "merke": "Forty-Niners = Goldsucher ab 1849",
+          "bild": "goldpfanne"
+        },
+        {
+          "titel": "Einmal quer durchs Land",
+          "text": "1869 trafen sich in Utah zwei Bahnstrecken, eine aus dem Osten und eine aus dem Westen. Tausende Arbeiter hatten sie gebaut, viele davon aus China und Irland. Aus einer Reise von Monaten wurde eine von etwa einer Woche.",
+          "merke": "1869: Eisenbahn bis zum Westen",
+          "bild": "eisenbahn"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "ureinwohner-1",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 0,
+      "frage": "Wo benutzten Völker vor allem Tipis?",
+      "optionen": [
+        "In der Prärie",
+        "Im ganzen Land",
+        "In Mesa Verde"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort zogen sie den Bisons hinterher. Andere Völker bauten feste Häuser."
+    },
+    {
+      "id": "ureinwohner-2",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 1,
+      "frage": "Was war Cahokia?",
+      "optionen": [
+        "Eine große Stadt",
+        "Ein Schiff",
+        "Ein Gebirge"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort lebten vermutlich 15 000 bis 20 000 Menschen."
+    },
+    {
+      "id": "ureinwohner-3",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 2,
+      "frage": "Was ist das Besondere an Mesa Verde?",
+      "optionen": [
+        "Dörfer unter Felsvorsprüngen",
+        "Häuser auf dem Wasser",
+        "Pyramiden aus Gold"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der größte Bau heißt „Cliff Palace“."
+    },
+    {
+      "id": "ureinwohner-4",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 3,
+      "frage": "Was bedeutet „Haudenosaunee“?",
+      "optionen": [
+        "Leute des Langhauses",
+        "Jäger der Bisons",
+        "Volk der Küste"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bekannt sind sie auch als Irokesen."
+    },
+    {
+      "id": "ureinwohner-5",
+      "typ": "richtigfalsch",
+      "regel": "ureinwohner",
+      "karte": 4,
+      "aussage": "Viele Native Nations haben heute eine eigene Regierung.",
+      "richtig": true,
+      "erklaerung": "Dazu oft auch eigene Schulen und Gerichte."
+    },
+    {
+      "id": "ureinwohner-6",
+      "typ": "zuordnen",
+      "regel": "ureinwohner",
+      "karte": 1,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "Cahokia",
+          "Erdhügel"
+        ],
+        [
+          "Mesa Verde",
+          "Felswand"
+        ],
+        [
+          "Haudenosaunee",
+          "Langhaus"
+        ],
+        [
+          "Prärie-Völker",
+          "Tipi"
+        ]
+      ],
+      "erklaerung": "Vier Beispiele dafür, wie verschieden die Völker lebten."
+    },
+    {
+      "id": "ureinwohner-7",
+      "typ": "richtigfalsch",
+      "regel": "ureinwohner",
+      "karte": 0,
+      "aussage": "Vor Kolumbus lebte in Amerika fast niemand.",
+      "richtig": false,
+      "erklaerung": "Es gab Hunderte Völker und sogar große Städte."
+    },
+    {
+      "id": "ureinwohner-8",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 3,
+      "frage": "Wie trafen die Haudenosaunee wichtige Entscheidungen?",
+      "optionen": [
+        "Gemeinsam in einem Rat",
+        "Durch einen König",
+        "Per Los"
+      ],
+      "richtig": 0,
+      "erklaerung": "Fünf, später sechs Völker berieten zusammen."
+    },
+    {
+      "id": "kolumbus-1",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 0,
+      "frage": "Für welches Land segelte Kolumbus?",
+      "optionen": [
+        "Spanien",
+        "England",
+        "Italien"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er stammte aus Genua, aber Spanien bezahlte die Reise."
+    },
+    {
+      "id": "kolumbus-2",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 1,
+      "frage": "Welcher Wikinger war lange vor Kolumbus in Nordamerika?",
+      "optionen": [
+        "Leif Eriksson",
+        "Kolumbus’ Bruder",
+        "George Washington"
+      ],
+      "richtig": 0,
+      "erklaerung": "Rund 500 Jahre früher, im heutigen Kanada."
+    },
+    {
+      "id": "kolumbus-3",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 2,
+      "frage": "Was kam aus Amerika nach Europa?",
+      "optionen": [
+        "Kartoffeln",
+        "Pferde",
+        "Weizen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Pferde und Weizen gingen in die andere Richtung."
+    },
+    {
+      "id": "kolumbus-4",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 3,
+      "frage": "Warum waren die Pocken für die Ureinwohner so gefährlich?",
+      "optionen": [
+        "Sie hatten keine Abwehrkräfte",
+        "Sie aßen zu wenig Obst",
+        "Es war dort zu kalt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Krankheit war in Amerika vorher unbekannt."
+    },
+    {
+      "id": "kolumbus-5",
+      "typ": "richtigfalsch",
+      "regel": "kolumbus",
+      "karte": 1,
+      "aussage": "Kolumbus hat das Festland der heutigen USA nie betreten.",
+      "richtig": true,
+      "erklaerung": "Er war in der Karibik, in Mittel- und Südamerika."
+    },
+    {
+      "id": "kolumbus-6",
+      "typ": "zuordnen",
+      "regel": "kolumbus",
+      "karte": 2,
+      "frage": "In welche Richtung ging es?",
+      "paare": [
+        [
+          "Tomate",
+          "von Amerika nach Europa"
+        ],
+        [
+          "Pferd",
+          "von Europa nach Amerika"
+        ]
+      ],
+      "erklaerung": "Tomaten stammen aus Amerika, Pferde brachten die Europäer mit."
+    },
+    {
+      "id": "kolumbus-7",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 0,
+      "frage": "Wo landete Kolumbus 1492?",
+      "optionen": [
+        "Auf den Bahamas",
+        "In New York",
+        "In Florida",
+        "In Mexiko"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es war eine Insel in der Karibik-Region."
+    },
+    {
+      "id": "kolumbus-8",
+      "typ": "luecke",
+      "regel": "kolumbus",
+      "karte": 0,
+      "frage": "In welchem Jahr landete Kolumbus zum ersten Mal in Amerika?",
+      "loesungen": [
+        "1492"
+      ],
+      "erklaerung": "Am 12. Oktober 1492."
+    },
+    {
+      "id": "kolonien-1",
+      "typ": "auswahl",
+      "regel": "kolonien",
+      "karte": 0,
+      "frage": "Wie hieß die erste englische Siedlung, die auf Dauer blieb?",
+      "optionen": [
+        "Jamestown",
+        "Boston",
+        "Cahokia"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie wurde 1607 in Virginia gegründet."
+    },
+    {
+      "id": "kolonien-2",
+      "typ": "auswahl",
+      "regel": "kolonien",
+      "karte": 1,
+      "frage": "Warum kamen viele mit der Mayflower?",
+      "optionen": [
+        "Sie wollten ihren Glauben frei leben",
+        "Sie suchten Gold",
+        "Sie machten Urlaub"
+      ],
+      "richtig": 0,
+      "erklaerung": "In England hatten sie deswegen Ärger."
+    },
+    {
+      "id": "kolonien-3",
+      "typ": "auswahl",
+      "regel": "kolonien",
+      "karte": 2,
+      "frage": "Wie hieß New York zuerst?",
+      "optionen": [
+        "Neu-Amsterdam",
+        "Neu-London",
+        "Neu-Paris"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die ersten Siedler dort waren Niederländer."
+    },
+    {
+      "id": "kolonien-4",
+      "typ": "auswahl",
+      "regel": "kolonien",
+      "karte": 3,
+      "frage": "Was geschah 1619 in Virginia?",
+      "optionen": [
+        "Die ersten versklavten Menschen aus Afrika kamen an",
+        "Die Mayflower landete",
+        "Gold wurde gefunden"
+      ],
+      "richtig": 0,
+      "erklaerung": "Damit begann dort ein großes Unrecht, das bis 1865 dauerte."
+    },
+    {
+      "id": "kolonien-5",
+      "typ": "auswahl",
+      "regel": "kolonien",
+      "karte": 4,
+      "frage": "Welche Kolonie lag ganz im Süden?",
+      "optionen": [
+        "Georgia",
+        "New Hampshire",
+        "New York"
+      ],
+      "richtig": 0,
+      "erklaerung": "Georgia war auch die jüngste der 13 Kolonien."
+    },
+    {
+      "id": "kolonien-6",
+      "typ": "zuordnen",
+      "regel": "kolonien",
+      "karte": 0,
+      "frage": "Welches Jahr passt?",
+      "paare": [
+        [
+          "1607",
+          "Jamestown"
+        ],
+        [
+          "1620",
+          "Mayflower"
+        ],
+        [
+          "1664",
+          "Aus Neu-Amsterdam wird New York"
+        ]
+      ],
+      "erklaerung": "Drei Daten aus der Zeit der Kolonien."
+    },
+    {
+      "id": "kolonien-7",
+      "typ": "richtigfalsch",
+      "regel": "kolonien",
+      "karte": 1,
+      "aussage": "Alle Reisenden der Mayflower überlebten den ersten Winter.",
+      "richtig": false,
+      "erklaerung": "Etwa die Hälfte starb an Hunger, Kälte und Krankheiten."
+    },
+    {
+      "id": "kolonien-8",
+      "typ": "auswahl",
+      "regel": "kolonien",
+      "karte": 2,
+      "frage": "Woran erinnert der Name „Wall Street“?",
+      "optionen": [
+        "An einen Schutzwall",
+        "An einen Herrn Wall",
+        "An einen Wasserfall"
+      ],
+      "richtig": 0,
+      "erklaerung": "„Wall“ heißt Mauer oder Wand."
+    },
+    {
+      "id": "revolution-1",
+      "typ": "auswahl",
+      "regel": "revolution",
+      "karte": 0,
+      "frage": "Was heißt „No taxation without representation“?",
+      "optionen": [
+        "Keine Steuern ohne Mitsprache",
+        "Kein Tee ohne Zucker",
+        "Kein Krieg ohne Grund"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Kolonien hatten keine Vertreter im Parlament in London."
+    },
+    {
+      "id": "revolution-2",
+      "typ": "auswahl",
+      "regel": "revolution",
+      "karte": 1,
+      "frage": "Was geschah bei der Boston Tea Party?",
+      "optionen": [
+        "Bürger warfen Tee ins Hafenbecken",
+        "Der König lud zum Tee ein",
+        "Ein Teehaus wurde eröffnet"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es war ein Protest gegen Großbritannien."
+    },
+    {
+      "id": "revolution-3",
+      "typ": "auswahl",
+      "regel": "revolution",
+      "karte": 2,
+      "frage": "Wer schrieb den größten Teil der Unabhängigkeitserklärung?",
+      "optionen": [
+        "Thomas Jefferson",
+        "George Washington",
+        "Christoph Kolumbus"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er wurde später der dritte Präsident."
+    },
+    {
+      "id": "revolution-4",
+      "typ": "auswahl",
+      "regel": "revolution",
+      "karte": 3,
+      "frage": "Welches Land schickte Washington Soldaten und Schiffe?",
+      "optionen": [
+        "Frankreich",
+        "Spanien",
+        "Russland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ohne diese Hilfe wäre der Sieg kaum möglich gewesen."
+    },
+    {
+      "id": "revolution-5",
+      "typ": "auswahl",
+      "regel": "revolution",
+      "karte": 4,
+      "frage": "Was geschah 1783?",
+      "optionen": [
+        "Großbritannien erkannte die USA an",
+        "Der Krieg begann",
+        "Kolumbus landete"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das wurde im Frieden von Paris festgelegt."
+    },
+    {
+      "id": "revolution-6",
+      "typ": "richtigfalsch",
+      "regel": "revolution",
+      "karte": 2,
+      "aussage": "„All men are created equal“ galt 1776 auch für versklavte Menschen.",
+      "richtig": false,
+      "erklaerung": "Sie blieben unfrei. Auch Jefferson besaß Sklaven."
+    },
+    {
+      "id": "revolution-7",
+      "typ": "ordnen",
+      "regel": "revolution",
+      "karte": 1,
+      "frage": "Bring die Ereignisse in die richtige Reihenfolge.",
+      "teile": [
+        "Boston Tea Party",
+        "Unabhängigkeitserklärung",
+        "Schlacht bei Yorktown",
+        "Frieden von Paris"
+      ],
+      "erklaerung": "1773, 1776, 1781 und 1783."
+    },
+    {
+      "id": "revolution-8",
+      "typ": "luecke",
+      "regel": "revolution",
+      "karte": 2,
+      "frage": "In welchem Jahr wurde die Unabhängigkeit erklärt?",
+      "loesungen": [
+        "1776"
+      ],
+      "erklaerung": "Am 4. Juli 1776."
+    },
+    {
+      "id": "revolution-9",
+      "typ": "auswahl",
+      "regel": "revolution",
+      "karte": 3,
+      "frage": "Woher kam General von Steuben?",
+      "optionen": [
+        "Aus Preußen",
+        "Aus Boston",
+        "Aus Frankreich"
+      ],
+      "richtig": 0,
+      "erklaerung": "In New York gibt es ihm zu Ehren jedes Jahr eine Steubenparade."
+    },
+    {
+      "id": "westen-1",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 0,
+      "frage": "Womit beginnt die Verfassung der USA?",
+      "optionen": [
+        "We the People",
+        "Once upon a time",
+        "Dear King"
+      ],
+      "richtig": 0,
+      "erklaerung": "Auf Deutsch: „Wir, das Volk“."
+    },
+    {
+      "id": "westen-2",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 1,
+      "frage": "Von wem kauften die USA 1803 ein riesiges Gebiet?",
+      "optionen": [
+        "Von Frankreich",
+        "Von Spanien",
+        "Von Kanada"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es kostete 15 Millionen Dollar."
+    },
+    {
+      "id": "westen-3",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 2,
+      "frage": "Was war der „Trail of Tears“?",
+      "optionen": [
+        "Die Vertreibung von Ureinwohnern",
+        "Ein Weg der Goldsucher",
+        "Eine Bahnstrecke"
+      ],
+      "richtig": 0,
+      "erklaerung": "Tausende starben auf dem Weg nach Westen."
+    },
+    {
+      "id": "westen-4",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 3,
+      "frage": "Was lockte ab 1848 viele nach California?",
+      "optionen": [
+        "Gold",
+        "Öl",
+        "Hollywood"
+      ],
+      "richtig": 0,
+      "erklaerung": "Rund 300 000 Menschen kamen."
+    },
+    {
+      "id": "westen-5",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 4,
+      "frage": "Was wurde 1869 fertig?",
+      "optionen": [
+        "Eine Eisenbahn in den Westen",
+        "Das Weiße Haus",
+        "Die Freiheitsstatue"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die beiden Strecken trafen sich in Utah."
+    },
+    {
+      "id": "westen-6",
+      "typ": "ordnen",
+      "regel": "westen",
+      "karte": 1,
+      "frage": "Was kam zuerst? Bring alles in die richtige Reihenfolge.",
+      "teile": [
+        "Verfassung",
+        "Louisiana Purchase",
+        "Goldrausch",
+        "Eisenbahn in den Westen"
+      ],
+      "erklaerung": "1787, 1803, 1848 und 1869."
+    },
+    {
+      "id": "westen-7",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 3,
+      "frage": "Woher hat das Football-Team „49ers“ seinen Namen?",
+      "optionen": [
+        "Von den Goldsuchern ab 1849",
+        "Von 49 Spielern",
+        "Vom 49. Bundesstaat"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Team spielt für San Francisco."
+    },
+    {
+      "id": "westen-8",
+      "typ": "richtigfalsch",
+      "regel": "westen",
+      "karte": 1,
+      "aussage": "Durch den Kauf von 1803 wurden die USA fast doppelt so groß.",
+      "richtig": true,
+      "erklaerung": "Das Gebiet reichte vom Mississippi bis zu den Rocky Mountains."
+    },
+    {
+      "id": "westen-9",
+      "typ": "richtigfalsch",
+      "regel": "westen",
+      "karte": 0,
+      "aussage": "Die Verfassung von 1787 gilt heute nicht mehr.",
+      "richtig": false,
+      "erklaerung": "Sie gilt bis heute, mit einigen Ergänzungen."
+    }
+  ]
+}

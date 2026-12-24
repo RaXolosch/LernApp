@@ -1,0 +1,675 @@
+{
+  "id": "usa-anfang-4",
+  "fach": "USA",
+  "titel": "Wie alles begann",
+  "klasse": 4,
+  "check": 12,
+  "kapitel": 3,
+  "merkzettel": "# Wie alles begann\n\n## Zeitleiste\n- **Vor über 15 000 Jahren**: Die ersten Menschen leben in Amerika\n- **1492**: Christoph Kolumbus kommt aus Europa\n- **1620**: Die „Mayflower“ bringt Siedler aus England\n- **4. Juli 1776**: Die 13 Kolonien erklären sich für frei\n- **1848**: In California wird Gold gefunden\n\n## Wichtige Wörter\n- **Native Americans** = die Ureinwohner Amerikas\n- **Siedler** = Menschen, die in ein neues Land ziehen und dort wohnen\n- **Kolonie** = ein Gebiet, das von einem anderen Land regiert wird\n- **Unabhängigkeit** = selbst bestimmen dürfen\n\n**Merkspruch:** Die Ureinwohner waren zuerst da.",
+  "regeln": [
+    {
+      "id": "ureinwohner",
+      "titel": "Die ersten Menschen",
+      "text": "In Amerika lebten schon Menschen, lange bevor jemand aus Europa kam.",
+      "beispiel": "Jedes Volk baute anders: Tipi, Langhaus oder Haus im Felsen.",
+      "karten": [
+        {
+          "titel": "Sie waren zuerst da",
+          "text": "Schon vor über 15 000 Jahren lebten Menschen in Amerika. Man nennt sie die Ureinwohner. Auf Englisch heißen sie „Native Americans“. Es waren viele hundert Völker, und jedes hatte eine eigene Sprache und eigene Bräuche.",
+          "merke": "Ureinwohner = Native Americans",
+          "bild": "tipi"
+        },
+        {
+          "titel": "Das Tipi: ein Haus zum Mitnehmen",
+          "text": "In der weiten Graslandschaft folgten manche Völker den Bisons. Das sind riesige wilde Rinder. Darum brauchten sie ein Zuhause, das man schnell auf- und abbauen kann: das Tipi, ein Zelt aus langen Stangen und Bisonhaut.",
+          "merke": "Tipi = Zelt aus Stangen und Bisonhaut",
+          "bild": "tipi"
+        },
+        {
+          "titel": "Das Langhaus",
+          "text": "Im Nordosten gibt es viel Wald. Dort baute man lange Häuser aus Holz und Baumrinde. In einem Langhaus wohnten viele Familien zusammen. In der Mitte brannten die Feuer. Auf den Feldern wuchsen Mais, Bohnen und Kürbis.",
+          "merke": "Langhaus = ein Haus für viele Familien",
+          "bild": "langhaus"
+        },
+        {
+          "titel": "Wohnen im Felsen",
+          "text": "Im heißen Südwesten bauten Menschen Häuser aus Stein mitten in eine Felswand! Über Leitern kletterten sie hinauf. Diese Häuser sind rund 800 Jahre alt. Man kann sie heute noch besuchen, in Mesa Verde.",
+          "merke": "Im Südwesten: Steinhäuser in der Felswand",
+          "bild": "felsenhaus"
+        },
+        {
+          "titel": "Und heute?",
+          "text": "Die Native Americans gibt es heute noch. Sie sind Ärztinnen, Lehrer, Sportler oder Bauern und wohnen meistens in ganz normalen Häusern. Viele pflegen ihre alten Sprachen, Tänze und Feste.",
+          "merke": "Native Americans leben heute in allen Teilen der USA.",
+          "bild": "flagge"
+        }
+      ]
+    },
+    {
+      "id": "kolumbus",
+      "titel": "Kolumbus und sein Irrtum",
+      "text": "1492 segelte Christoph Kolumbus nach Westen. Er suchte Asien und fand Amerika.",
+      "beispiel": "Kolumbus dachte, er wäre in Indien.",
+      "karten": [
+        {
+          "titel": "Drei Schiffe",
+          "text": "Christoph Kolumbus war ein Seefahrer aus Italien. Die Königin und der König von Spanien gaben ihm drei Schiffe. Im Jahr 1492 segelte er los. Mehr als zwei Monate lang war er unterwegs.",
+          "merke": "1492 segelte Kolumbus los.",
+          "bild": "karavelle"
+        },
+        {
+          "titel": "Der falsche Weg",
+          "text": "Kolumbus wollte nach Asien, denn dort gab es kostbare Gewürze. Weil die Erde rund ist, segelte er einfach nach Westen. Er wusste nicht, dass ein riesiger Kontinent im Weg lag: Amerika!",
+          "merke": "Er suchte Asien und fand Amerika.",
+          "bild": "atlantik"
+        },
+        {
+          "titel": "Ein Name aus Versehen",
+          "text": "Kolumbus landete auf einer Insel. Er glaubte, er wäre in Indien. Deshalb nannte er die Menschen dort „Indios“. Daraus wurde das Wort „Indianer“. Viele Ureinwohner mögen das Wort nicht, denn es beruht auf einem Irrtum.",
+          "merke": "Besser: Ureinwohner oder Native Americans",
+          "bild": "karavelle"
+        },
+        {
+          "titel": "Schlimme Folgen",
+          "text": "Nach Kolumbus kamen immer mehr Europäer. Für die Ureinwohner war das schlimm. Viele wurden von ihrem Land vertrieben oder zur Arbeit gezwungen. Sehr viele starben an Krankheiten, die es in Amerika vorher nicht gab.",
+          "merke": "Für die Ureinwohner begann eine schwere Zeit.",
+          "bild": "atlantik"
+        }
+      ]
+    },
+    {
+      "id": "siedler",
+      "titel": "Die Siedler kommen",
+      "text": "Menschen aus Europa zogen nach Amerika und gründeten Kolonien.",
+      "beispiel": "1620 kam das Schiff „Mayflower“ aus England.",
+      "karten": [
+        {
+          "titel": "Mit der Mayflower übers Meer",
+          "text": "1620 fuhr das Schiff „Mayflower“ von England nach Amerika. An Bord waren 102 Reisende, auch Kinder. Viele wollten ihren Glauben frei leben. Die Fahrt dauerte ungefähr zehn Wochen. Es war eng, nass und wackelig.",
+          "merke": "Mayflower = Schiff der Siedler, 1620",
+          "bild": "karavelle"
+        },
+        {
+          "titel": "Ein harter Winter",
+          "text": "Der erste Winter war schrecklich. Es gab zu wenig Essen, und etwa die Hälfte der Siedler starb. Im Frühling half ihnen Tisquantum, ein Ureinwohner. Er sprach Englisch und zeigte ihnen, wie man Mais anbaut.",
+          "merke": "Tisquantum zeigte den Siedlern, wie man Mais anbaut.",
+          "bild": "mais"
+        },
+        {
+          "titel": "Das große Essen",
+          "text": "Im Herbst 1621 war die Ernte gut. Siedler und Ureinwohner aßen drei Tage lang zusammen. Daran erinnert heute das Fest „Thanksgiving“ im November. Der Frieden hielt aber nicht für immer. Später gab es Kriege um das Land.",
+          "merke": "Thanksgiving = Erntedankfest im November",
+          "bild": "erntefest"
+        },
+        {
+          "titel": "13 Kolonien",
+          "text": "Immer mehr Menschen kamen, auch viele aus Deutschland. An der Ostküste entstanden 13 Kolonien. Eine Kolonie ist ein Gebiet, das von einem anderen Land regiert wird. Hier bestimmte der König von Großbritannien.",
+          "merke": "13 Kolonien an der Ostküste",
+          "bild": "karte-kolonien"
+        }
+      ]
+    },
+    {
+      "id": "freiheit",
+      "titel": "Wir wollen frei sein!",
+      "text": "Die 13 Kolonien wollten selbst bestimmen und trennten sich von Großbritannien.",
+      "beispiel": "Am 4. Juli haben die USA Geburtstag.",
+      "karten": [
+        {
+          "titel": "Ärger mit dem König",
+          "text": "Der König von Großbritannien wohnte weit weg, auf der anderen Seite des Meeres. Trotzdem mussten die Menschen in den Kolonien ihm Steuern zahlen, also Geld abgeben. Mitreden durften sie nicht. Das fanden sie unfair!",
+          "merke": "Zahlen, aber nicht mitreden: Das fanden viele unfair.",
+          "bild": "dreispitz"
+        },
+        {
+          "titel": "Tee im Hafen",
+          "text": "In Boston wurden einige Leute richtig wütend. Eines Nachts im Jahr 1773 kletterten sie auf drei Schiffe und warfen über 300 Kisten Tee ins Wasser. Das nennt man heute die „Boston Tea Party“. Eine echte Party war es nicht!",
+          "merke": "Boston Tea Party: Tee ins Hafenwasser",
+          "bild": "teekisten"
+        },
+        {
+          "titel": "Der Geburtstag der USA",
+          "text": "Am 4. Juli 1776 erklärten die 13 Kolonien: Wir sind jetzt frei und regieren uns selbst! Das steht in der Unabhängigkeitserklärung. Deshalb feiern die USA am 4. Juli Geburtstag, mit einem großen Feuerwerk.",
+          "merke": "4. Juli 1776 = Geburtstag der USA",
+          "bild": "urkunde"
+        },
+        {
+          "titel": "Krieg und Frieden",
+          "text": "Der König wollte die Kolonien nicht hergeben. Es gab einen Krieg, der viele Jahre dauerte. George Washington führte die Soldaten der Kolonien an. Am Ende gewannen sie. Später wurde er der erste Präsident.",
+          "merke": "George Washington = General und erster Präsident",
+          "bild": "dreispitz"
+        }
+      ]
+    },
+    {
+      "id": "westen",
+      "titel": "Auf in den Westen",
+      "text": "Die USA wurden immer größer. Viele Menschen zogen nach Westen.",
+      "beispiel": "Planwagen, Goldrausch und Eisenbahn",
+      "karten": [
+        {
+          "titel": "Mit dem Planwagen",
+          "text": "Am Anfang gab es nur Staaten im Osten. Dann zogen viele Familien nach Westen, um dort eine Farm zu bauen. Ihre Sachen lagen in einem Planwagen, einem Wagen mit Dach aus Stoff. Ochsen zogen ihn. Die Reise dauerte viele Monate.",
+          "merke": "Planwagen = Wagen mit einem Dach aus Stoff",
+          "bild": "planwagen"
+        },
+        {
+          "titel": "Gold!",
+          "text": "1848 fand ein Mann in California Gold in einem Fluss. Die Nachricht verbreitete sich überall. Ungefähr 300 000 Menschen kamen, um auch Gold zu suchen. Das nennt man Goldrausch. Reich wurden aber nur wenige.",
+          "merke": "Goldrausch = Alle wollen Gold suchen",
+          "bild": "goldpfanne"
+        },
+        {
+          "titel": "Das Land gehörte schon jemandem",
+          "text": "Im Westen lebten die Ureinwohner. Man nahm ihnen das Land weg. Viele Völker mussten ihre Heimat verlassen und sehr weit laufen. Tausende starben dabei. Dieser Weg heißt „Trail of Tears“, der Pfad der Tränen.",
+          "merke": "Trail of Tears = Pfad der Tränen",
+          "bild": "karte-pfad"
+        },
+        {
+          "titel": "Mit der Eisenbahn quer durchs Land",
+          "text": "1869 war eine Eisenbahnstrecke bis in den Westen fertig. Zwei Bautrupps hatten von zwei Seiten gebaut und trafen sich in der Mitte. Nun dauerte die Reise nur noch ungefähr eine Woche statt viele Monate.",
+          "merke": "1869: Mit dem Zug bis in den Westen",
+          "bild": "eisenbahn"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "ureinwohner-1",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 0,
+      "frage": "Wer lebte zuerst in Amerika?",
+      "optionen": [
+        "Die Ureinwohner",
+        "Die Engländer",
+        "Christoph Kolumbus"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Ureinwohner lebten dort schon vor über 15 000 Jahren."
+    },
+    {
+      "id": "ureinwohner-2",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 1,
+      "frage": "Was ist ein Tipi?",
+      "optionen": [
+        "Ein Zelt",
+        "Ein Boot",
+        "Ein Tier"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ein Tipi ist ein Zelt aus Stangen und Bisonhaut."
+    },
+    {
+      "id": "ureinwohner-3",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 2,
+      "frage": "Wer wohnte in einem Langhaus?",
+      "optionen": [
+        "Viele Familien zusammen",
+        "Nur eine Person",
+        "Nur die Tiere"
+      ],
+      "richtig": 0,
+      "erklaerung": "Deshalb war das Haus so lang."
+    },
+    {
+      "id": "ureinwohner-4",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 3,
+      "frage": "Wo bauten Menschen im Südwesten ihre Häuser?",
+      "optionen": [
+        "In eine Felswand",
+        "Auf Schiffe",
+        "Auf Bäume"
+      ],
+      "richtig": 0,
+      "erklaerung": "In Mesa Verde kann man sie noch besuchen."
+    },
+    {
+      "id": "ureinwohner-5",
+      "typ": "richtigfalsch",
+      "regel": "ureinwohner",
+      "karte": 4,
+      "aussage": "Heute gibt es keine Native Americans mehr.",
+      "richtig": false,
+      "erklaerung": "Doch, sie leben heute in allen Teilen der USA."
+    },
+    {
+      "id": "ureinwohner-6",
+      "typ": "zuordnen",
+      "regel": "ureinwohner",
+      "karte": 1,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "Tipi",
+          "Stangen und Bisonhaut"
+        ],
+        [
+          "Langhaus",
+          "Holz und Baumrinde"
+        ],
+        [
+          "Haus im Felsen",
+          "Stein"
+        ]
+      ],
+      "erklaerung": "Jedes Volk nahm das, was es in der Nähe gab."
+    },
+    {
+      "id": "ureinwohner-7",
+      "typ": "auswahl",
+      "regel": "ureinwohner",
+      "karte": 1,
+      "frage": "Warum war ein Tipi so praktisch?",
+      "optionen": [
+        "Man konnte es mitnehmen",
+        "Es hatte viele Zimmer",
+        "Es war aus Stein"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Menschen zogen den Bisons hinterher."
+    },
+    {
+      "id": "ureinwohner-8",
+      "typ": "richtigfalsch",
+      "regel": "ureinwohner",
+      "karte": 0,
+      "aussage": "Alle Ureinwohner sprachen dieselbe Sprache.",
+      "richtig": false,
+      "erklaerung": "Es gab viele hundert Völker mit eigenen Sprachen."
+    },
+    {
+      "id": "kolumbus-1",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 0,
+      "frage": "In welchem Jahr segelte Kolumbus los?",
+      "optionen": [
+        "1492",
+        "1776",
+        "1969"
+      ],
+      "richtig": 0,
+      "erklaerung": "1492 – die Zahl solltest du dir merken."
+    },
+    {
+      "id": "kolumbus-2",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 1,
+      "frage": "Wohin wollte Kolumbus eigentlich?",
+      "optionen": [
+        "Nach Asien",
+        "Nach Afrika",
+        "Nach Amerika"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er suchte einen Weg nach Asien zu den Gewürzen."
+    },
+    {
+      "id": "kolumbus-3",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 2,
+      "frage": "Wo glaubte Kolumbus zu sein?",
+      "optionen": [
+        "In Indien",
+        "In Spanien",
+        "In Deutschland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Daher kommt das Wort „Indianer“."
+    },
+    {
+      "id": "kolumbus-4",
+      "typ": "richtigfalsch",
+      "regel": "kolumbus",
+      "karte": 3,
+      "aussage": "Für die Ureinwohner war die Ankunft der Europäer nur schön.",
+      "richtig": false,
+      "erklaerung": "Viele wurden vertrieben, und sehr viele wurden krank."
+    },
+    {
+      "id": "kolumbus-5",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 0,
+      "frage": "Wie viele Schiffe hatte Kolumbus?",
+      "optionen": [
+        "3",
+        "1",
+        "20"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mit drei Schiffen fuhr er über den Atlantik."
+    },
+    {
+      "id": "kolumbus-6",
+      "typ": "auswahl",
+      "regel": "kolumbus",
+      "karte": 0,
+      "frage": "Welches Land gab Kolumbus die Schiffe?",
+      "optionen": [
+        "Spanien",
+        "Deutschland",
+        "England"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Königin und der König von Spanien bezahlten die Reise."
+    },
+    {
+      "id": "kolumbus-7",
+      "typ": "richtigfalsch",
+      "regel": "kolumbus",
+      "karte": 1,
+      "aussage": "Kolumbus wusste, dass Amerika auf seinem Weg liegt.",
+      "richtig": false,
+      "erklaerung": "In Europa kannte fast niemand diesen Kontinent."
+    },
+    {
+      "id": "kolumbus-8",
+      "typ": "luecke",
+      "regel": "kolumbus",
+      "karte": 0,
+      "frage": "Schreib das Jahr auf, in dem Kolumbus nach Amerika kam.",
+      "loesungen": [
+        "1492"
+      ],
+      "erklaerung": "1492 landete er auf einer Insel vor Amerika."
+    },
+    {
+      "id": "siedler-1",
+      "typ": "auswahl",
+      "regel": "siedler",
+      "karte": 0,
+      "frage": "Wie hieß das Schiff der Siedler?",
+      "optionen": [
+        "Mayflower",
+        "Titanic",
+        "Santa Claus"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Mayflower kam 1620 aus England."
+    },
+    {
+      "id": "siedler-2",
+      "typ": "auswahl",
+      "regel": "siedler",
+      "karte": 1,
+      "frage": "Was zeigte Tisquantum den Siedlern?",
+      "optionen": [
+        "Wie man Mais anbaut",
+        "Wie man Autos baut",
+        "Wie man Ski fährt"
+      ],
+      "richtig": 0,
+      "erklaerung": "So hatten sie im Herbst genug zu essen."
+    },
+    {
+      "id": "siedler-3",
+      "typ": "auswahl",
+      "regel": "siedler",
+      "karte": 2,
+      "frage": "Welches Fest erinnert an das große Essen?",
+      "optionen": [
+        "Thanksgiving",
+        "Halloween",
+        "Ostern"
+      ],
+      "richtig": 0,
+      "erklaerung": "Thanksgiving feiert man im November."
+    },
+    {
+      "id": "siedler-4",
+      "typ": "auswahl",
+      "regel": "siedler",
+      "karte": 3,
+      "frage": "Wie viele Kolonien gab es an der Ostküste?",
+      "optionen": [
+        "13",
+        "50",
+        "3"
+      ],
+      "richtig": 0,
+      "erklaerung": "Daran erinnern die 13 Streifen auf der Flagge."
+    },
+    {
+      "id": "siedler-5",
+      "typ": "richtigfalsch",
+      "regel": "siedler",
+      "karte": 0,
+      "aussage": "Die Fahrt mit der Mayflower dauerte nur einen Tag.",
+      "richtig": false,
+      "erklaerung": "Sie dauerte ungefähr zehn Wochen."
+    },
+    {
+      "id": "siedler-6",
+      "typ": "auswahl",
+      "regel": "siedler",
+      "karte": 3,
+      "frage": "Was ist eine Kolonie?",
+      "optionen": [
+        "Ein Gebiet, das ein anderes Land regiert",
+        "Ein großes Schiff",
+        "Ein Fest im Herbst"
+      ],
+      "richtig": 0,
+      "erklaerung": "Über die 13 Kolonien bestimmte Großbritannien."
+    },
+    {
+      "id": "siedler-7",
+      "typ": "richtigfalsch",
+      "regel": "siedler",
+      "karte": 1,
+      "aussage": "Der erste Winter war für die Siedler leicht.",
+      "richtig": false,
+      "erklaerung": "Etwa die Hälfte von ihnen starb."
+    },
+    {
+      "id": "freiheit-1",
+      "typ": "auswahl",
+      "regel": "freiheit",
+      "karte": 0,
+      "frage": "Worüber ärgerten sich die Menschen in den Kolonien?",
+      "optionen": [
+        "Über die Steuern",
+        "Über das Wetter",
+        "Über den Schnee"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie sollten zahlen, durften aber nicht mitreden."
+    },
+    {
+      "id": "freiheit-2",
+      "typ": "auswahl",
+      "regel": "freiheit",
+      "karte": 1,
+      "frage": "Was landete bei der Boston Tea Party im Wasser?",
+      "optionen": [
+        "Tee",
+        "Kuchen",
+        "Gold"
+      ],
+      "richtig": 0,
+      "erklaerung": "Über 300 Kisten Tee!"
+    },
+    {
+      "id": "freiheit-3",
+      "typ": "auswahl",
+      "regel": "freiheit",
+      "karte": 2,
+      "frage": "Wann haben die USA Geburtstag?",
+      "optionen": [
+        "Am 4. Juli",
+        "Am 24. Dezember",
+        "Am 1. Mai"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am 4. Juli 1776 erklärten sich die Kolonien für frei."
+    },
+    {
+      "id": "freiheit-4",
+      "typ": "auswahl",
+      "regel": "freiheit",
+      "karte": 3,
+      "frage": "Wer führte die Soldaten der Kolonien an?",
+      "optionen": [
+        "George Washington",
+        "Christoph Kolumbus",
+        "Tisquantum"
+      ],
+      "richtig": 0,
+      "erklaerung": "Später wurde er der erste Präsident."
+    },
+    {
+      "id": "freiheit-5",
+      "typ": "richtigfalsch",
+      "regel": "freiheit",
+      "karte": 3,
+      "aussage": "Die Kolonien gewannen den Krieg.",
+      "richtig": true,
+      "erklaerung": "Seitdem sind die USA ein eigenes Land."
+    },
+    {
+      "id": "freiheit-6",
+      "typ": "auswahl",
+      "regel": "freiheit",
+      "karte": 2,
+      "frage": "Wie heißt die berühmte Urkunde von 1776?",
+      "optionen": [
+        "Unabhängigkeitserklärung",
+        "Geburtsurkunde",
+        "Speisekarte"
+      ],
+      "richtig": 0,
+      "erklaerung": "Unabhängig heißt: Man bestimmt selbst."
+    },
+    {
+      "id": "freiheit-7",
+      "typ": "richtigfalsch",
+      "regel": "freiheit",
+      "karte": 1,
+      "aussage": "Die Boston Tea Party war ein Kindergeburtstag.",
+      "richtig": false,
+      "erklaerung": "Sie war ein Protest gegen Großbritannien."
+    },
+    {
+      "id": "freiheit-8",
+      "typ": "luecke",
+      "regel": "freiheit",
+      "karte": 2,
+      "frage": "In welchem Jahr erklärten sich die Kolonien für frei?",
+      "loesungen": [
+        "1776"
+      ],
+      "erklaerung": "Am 4. Juli 1776."
+    },
+    {
+      "id": "westen-1",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 0,
+      "frage": "Womit zogen viele Familien nach Westen?",
+      "optionen": [
+        "Mit dem Planwagen",
+        "Mit dem Auto",
+        "Mit dem Flugzeug"
+      ],
+      "richtig": 0,
+      "erklaerung": "Autos und Flugzeuge gab es noch nicht."
+    },
+    {
+      "id": "westen-2",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 1,
+      "frage": "Was fand man 1848 in California?",
+      "optionen": [
+        "Gold",
+        "Tee",
+        "Mais"
+      ],
+      "richtig": 0,
+      "erklaerung": "Danach kamen ungefähr 300 000 Menschen."
+    },
+    {
+      "id": "westen-3",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 2,
+      "frage": "Was bedeutet „Trail of Tears“?",
+      "optionen": [
+        "Pfad der Tränen",
+        "Straße aus Gold",
+        "Weg zum Meer"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ureinwohner mussten ihre Heimat verlassen. Tausende starben."
+    },
+    {
+      "id": "westen-4",
+      "typ": "auswahl",
+      "regel": "westen",
+      "karte": 3,
+      "frage": "Was war 1869 fertig?",
+      "optionen": [
+        "Eine Eisenbahnstrecke in den Westen",
+        "Die Freiheitsstatue",
+        "Eine Autobahn"
+      ],
+      "richtig": 0,
+      "erklaerung": "Damit kam man viel schneller in den Westen."
+    },
+    {
+      "id": "westen-5",
+      "typ": "richtigfalsch",
+      "regel": "westen",
+      "karte": 1,
+      "aussage": "Beim Goldrausch wurden alle reich.",
+      "richtig": false,
+      "erklaerung": "Nur wenige fanden viel Gold."
+    },
+    {
+      "id": "westen-6",
+      "typ": "zuordnen",
+      "regel": "westen",
+      "karte": 0,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "Planwagen",
+          "Dach aus Stoff"
+        ],
+        [
+          "Goldrausch",
+          "California"
+        ],
+        [
+          "Eisenbahn",
+          "1869"
+        ],
+        [
+          "Trail of Tears",
+          "Pfad der Tränen"
+        ]
+      ],
+      "erklaerung": "So wurden die USA immer größer."
+    },
+    {
+      "id": "westen-7",
+      "typ": "richtigfalsch",
+      "regel": "westen",
+      "karte": 2,
+      "aussage": "Im Westen lebte vorher niemand.",
+      "richtig": false,
+      "erklaerung": "Dort lebten viele Völker der Ureinwohner."
+    }
+  ]
+}
