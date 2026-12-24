@@ -8,6 +8,20 @@ export type Neuigkeit = { version: string; datum: string; punkte: string[] };
 
 export const NEUIGKEITEN: Neuigkeit[] = [
   {
+    version: '1.6.0',
+    datum: '2026-12-24',
+    punkte: [
+      'Entdecke die USA: Erst kommen kurze Karten mit Bildern, dann ein paar Fragen. Für jedes Kapitel gibt es einen Stempel in deinen Reisepass.',
+      'Staaten-Karte: Tippe auf die 50 Staaten der USA oder such sie um die Wette.',
+      'Allgemeinwissen: jeden Tag eine neue Frage und die Wissens-Leiter mit 15 Sprossen, 3 Leben und 3 Jokern.',
+      'Duell zu zweit auf einem Gerät und Schätz-Profi: Wer liegt am nächsten dran?',
+      'Tagesziel geschafft? Dann siehst du, was du heute gelernt hast und was als Nächstes passt.',
+      'Neu in Klasse 4: Subtrahieren mit Übertrag, Deutschland-Check, Arbeit und Berufe.',
+      'Die Statistik zeigt jetzt auch den Monat und das ganze Schuljahr.',
+      'Für Eltern: Tagesziel, Pausen-Timer und YouTube-Ticket pro Kind einstellen. Das Ticket ist am Anfang aus.',
+    ],
+  },
+  {
     version: '1.5.0',
     datum: '2026-12-21',
     punkte: [
