@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { FachKachel, FachKachelLeer, ModulListe, mittel } from '../components/FachKachel';
 import { SeitenKopf } from '../components/SeitenKopf';
-import { alleArbeiten, nachFach } from '../lib/content';
+import { alleArbeiten, kursFuer, nachFach } from '../lib/content';
 import type { Profil } from '../lib/db';
 import { fachSchluessel } from '../lib/faecher';
 import { istVorbei, tageBis } from '../lib/klassenarbeit';
@@ -67,7 +67,7 @@ export function AlleFaecher({ profil, onModul, onZurueck }: Props) {
             arbeit={arbeit}
             jetzt={jetzt}
             offen={offenesFach === fach}
-            onClick={() => (liste.length === 1 ? onModul(liste[0].id) : setOffenesFach(offenesFach === fach ? null : fach))}
+            onClick={() => (liste.length === 1 || kursFuer(fach) ? onModul(liste[0].id) : setOffenesFach(offenesFach === fach ? null : fach))}
           />
         ))}
       </div>

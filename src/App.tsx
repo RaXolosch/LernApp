@@ -3,7 +3,7 @@ import { FreischaltSchicht } from './components/Freischalten';
 import { WochenCheck } from './screens/WochenCheck';
 import { themaFuerProfil } from './lib/thema';
 import type { Freischaltung } from './lib/abzeichen';
-import { findeKlassenarbeit, findeModul, module as alleModule } from './lib/content';
+import { findeKlassenarbeit, findeModul, kursFuer, module as alleModule } from './lib/content';
 import { gruppenAusArbeit, gruppenAusModul } from './lib/probearbeit';
 import { aendereProfil, aktivesProfilId, db, ladeProfilDaten, ordneDateiArbeitenZu, setzeAktivesProfil, speicherSichern, type Profil } from './lib/db';
 import { angabenVollstaendig, istGrundschule, schuljahr } from './lib/profil';
@@ -27,6 +27,9 @@ import { Lernzettel } from './screens/Lernzettel';
 import { AlleFaecher } from './screens/AlleFaecher';
 import { TageszielGeschafft } from './screens/TageszielGeschafft';
 import { TicketSeite } from './screens/TicketSeite';
+import { Lektion } from './screens/Lektion';
+import { Reisepass } from './screens/Reisepass';
+import { lektionOffen } from './lib/lektionen';
 import { tageszielFaellig } from './lib/useTagesziel';
 
 type Ansicht =
@@ -48,6 +51,7 @@ type Ansicht =
   | { name: 'blatt'; modulId: string }
   | { name: 'spickzettel'; arbeitId: string }
   | { name: 'probe'; quelle: 'modul' | 'arbeit'; id: string }
+  | { name: 'lektion'; modulId: string; regelId: string }
   | { name: 'wochencheck' }
   | { name: 'check'; modulId: string }
   | { name: 'tagesziel'; modulIds: string[] };
@@ -134,6 +138,9 @@ export function App() {
       if (ja) feiern(modulIds);
       else setAnsicht(danach);
     });
+
+  const kurs = modul?.kapitel !== undefined ? kursFuer(modul.fach) : undefined;
+  const lektion = ansicht.name === 'lektion' && modul && lektionOffen(modul, ansicht.regelId) ? modul.regeln.find((r) => r.id === ansicht.regelId) : undefined;
 
   let inhalt;
   if (ansicht.name === 'tagesziel') {
@@ -269,7 +276,30 @@ export function App() {
         }}
       />
     );
-  } else if (ansicht.name === 'modul') {
+  } else if (lektion) {
+    inhalt = (
+      <Lektion
+        key={`${modul.id}-${lektion.id}`}
+        modul={modul}
+        regel={lektion}
+        profil={profil}
+        onNaechste={(regelId) => nachProbe({ name: 'lektion', modulId: modul.id, regelId }, [modul.id])}
+        onEnde={() => nachProbe({ name: 'modul', modulId: modul.id }, [modul.id])}
+      />
+    );
+  } else if (kurs && (ansicht.name === 'modul' || ansicht.name === 'lektion')) {
+    inhalt = (
+      <Reisepass
+        kurs={kurs}
+        modulId={modul.id}
+        profil={profil}
+        onLektion={(modulId, regelId) => setAnsicht({ name: 'lektion', modulId, regelId })}
+        onUeben={(modulId) => setAnsicht({ name: 'runde', modulId, art: 'normal' })}
+        onQuiz={(modulId) => setAnsicht({ name: 'check', modulId })}
+        onZurueck={() => setAnsicht({ name: 'start' })}
+      />
+    );
+  } else if (ansicht.name === 'modul' || ansicht.name === 'lektion') {
     inhalt = (
       <ModulSeite
         modul={modul}

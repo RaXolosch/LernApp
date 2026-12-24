@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { alleArbeiten, module as alleModule, nachFach, sichtbareModule } from '../lib/content';
+import { alleArbeiten, module as alleModule, kursFuer, nachFach, sichtbareModule } from '../lib/content';
 import { lerntage, loescheArbeit, speichereArbeit, speichereNote, type Profil } from '../lib/db';
 import { Icon } from '../components/Icon';
 import { fachVars } from '../lib/faecher';
@@ -39,7 +39,7 @@ export function Kalender({ profil, onSpickzettel, onFoto, onZurueck }: Props) {
   const arbeiten = alleArbeiten();
   const proTag = new Map<string, Klassenarbeit[]>();
   for (const a of arbeiten) proTag.set(a.datum, [...(proTag.get(a.datum) ?? []), a]);
-  const faecher = nachFach().map(([fach]) => fach);
+  const faecher = nachFach().map(([fach]) => fach).filter((f) => !kursFuer(f));
 
   const blaettern = (schritt: number) => {
     const d = new Date(jahr, monat + schritt, 1);

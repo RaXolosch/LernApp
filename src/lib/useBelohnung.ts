@@ -7,6 +7,7 @@ import { besteAbendSerie } from './abendcheck';
 import { abzeichenFuer, aktualisiere, berechneWerte, ungezeigt, type Abzeichen, type AbzeichenStand, type Werte } from './abzeichen';
 import { alleAntworten, alleKarten, db, erledigteAbende, leseAbzeichen, lernzeitEintraege, probearbeitenVon, speichereAbzeichen, type Karte, type Profil } from './db';
 import { istSchulfrei } from './ferien';
+import { kapitelGeschafft } from './lektionen';
 import { modulStatus } from './fortschritt';
 import { tagIso, wochenTage } from './lernzeit';
 import { besteSerie, serieBis, tagesziel, zeitProTag, zielTage, type Serie } from './belohnung';
@@ -48,7 +49,7 @@ export async function ladeBelohnung(profil: Profil): Promise<Belohnung> {
     if (!proModul.has(k.modulId)) proModul.set(k.modulId, new Map());
     proModul.get(k.modulId)!.set(k.aufgabeId, k);
   }
-  const gemeistert = sichtbar.filter((m) => (modulStatus(m, proModul.get(m.id) ?? new Map(), jetzt).lernstand ?? 0) >= 0.9).length;
+  const gemeistert = sichtbar.filter((m) => (m.kapitel === undefined || kapitelGeschafft(m)) && (modulStatus(m, proModul.get(m.id) ?? new Map(), jetzt).lernstand ?? 0) >= 0.9).length;
 
   const alt = leseAbzeichen(profil.id);
   const werte = berechneWerte({

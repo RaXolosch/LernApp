@@ -1,11 +1,12 @@
 // Alles für den Bildschirm „Tagesziel geschafft“ laden (Logik in tagesziel.ts).
 import { fortschritt, type Abzeichen } from './abzeichen';
 import { tagesziel, zeitProTag, zielTage } from './belohnung';
-import { buecherFuer, alleArbeiten, findeModul, module as alleModule, sichtbareModule } from './content';
+import { buecherFuer, alleArbeiten, kurse, findeModul, module as alleModule, sichtbareModule } from './content';
 import { alleAntworten, alleKarten, lernzeitAm, lernzeitEintraege, probearbeitenVon, type Karte, type Profil } from './db';
 import { modulStatus } from './fortschritt';
 import { leseSeiten, moduleAusTreffern, themenFuerSeiten, wochenplanAktiv } from './buecher';
 import { RUNDEN_LAENGE, RUNDEN_LAENGE_GRUNDSCHULE } from './lernkartei';
+import { naechsteLektion } from './lektionen';
 import { tageBis } from './klassenarbeit';
 import { tagIso } from './lernzeit';
 import { gruppenAusArbeit } from './probearbeit';
@@ -66,6 +67,13 @@ export async function ladeTagesziel(profil: Profil, modulIds: string[]) {
       const sicher = themen.reduce((s, t) => s + t.sicherheit, 0) / Math.max(1, themen.length);
       lage.arbeit = { id: arbeit.id, fach: arbeit.fach, wann: countdownText(tageBis(arbeit.datum, jetzt)), stand: Math.round(sicher * 100) };
     }
+  }
+
+  for (const kurs of kurse) {
+    const naechste = naechsteLektion(kurs, sichtbareModule());
+    if (!naechste) continue;
+    lage.lektion = { modulId: naechste.modul.id, regelId: naechste.regel.id, titel: naechste.regel.titel, kurs: kurs.titel, fach: kurs.fach };
+    break;
   }
 
   // Falsche Karten sind sofort wieder fällig – das Thema mit den Fehlern steht aber schon im ersten Vorschlag

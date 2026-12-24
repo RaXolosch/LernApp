@@ -1,6 +1,17 @@
 // Datenformat der Module (src/content/<fach>/<thema>.json). Siehe PLAN.md → „Modul-Format“.
+import type { KursBildName } from './kursbilder.ts';
 import type { GeneratorArt } from './mathe/generatoren.ts';
 import type { Notenbild } from './noten.ts';
+
+/** Entdecker-Karte einer Lektion (Kurse wie „USA“): eine Sache pro Karte. */
+export type LernKarte = {
+  titel: string;
+  text: string;
+  /** Der eine Satz zum Merken */
+  merke?: string;
+  /** Bild aus src/components/KursBild.tsx */
+  bild?: KursBildName;
+};
 
 export type Regel = {
   id: string;
@@ -9,6 +20,8 @@ export type Regel = {
   beispiel: string;
   merkspruch?: string;
   anders?: string;
+  /** Kurs: erst diese Karten ansehen, dann die Fragen dieser Regel (= eine Lektion) */
+  karten?: LernKarte[];
 };
 
 type AufgabeBasis = {
@@ -18,6 +31,8 @@ type AufgabeBasis = {
   erklaerung?: string;
   /** Eigene Tipps (1–2): Stufe 1 = Hinweis, Stufe 2 = halbe Lösung. Fehlt er, erzeugt die App einen. */
   tipps?: string[];
+  /** Kurs: Nummer der Karte (ab 0), die bei einem Fehler noch einmal gezeigt wird */
+  karte?: number;
   /** Musik: Notensystem mit Noten, wird über der Frage gezeichnet (auswahl, richtigfalsch, luecke) */
   noten?: Notenbild;
 };
@@ -98,6 +113,8 @@ export type Modul = {
   aufgaben: Aufgabe[];
   /** Wissens-Check über alle Regeln: so viele Fragen, Auswertung pro Bereich mit Sternen */
   check?: number;
+  /** Kapitel eines Kurses (src/kurse/<fach>.json): Aufgaben kommen erst dran, wenn ihre Lektion geschafft ist */
+  kapitel?: number;
   /** Nur eigene Module eines Profils (eingelesen, z. B. aus einem Lernzettel-Foto erstellt) */
   eigen?: boolean;
 };

@@ -2,6 +2,7 @@
 // und jede Klassenarbeit unter material/klassenarbeiten/.
 import { pruefeAlle, pruefeKlassenarbeiten } from './validate';
 import type { Buch } from './buecher';
+import type { Kurs } from './lektionen';
 import type { Klassenarbeit, Modul } from './types';
 import { moduleFuerKlasse } from './profil';
 
@@ -21,6 +22,12 @@ export const buecher = Object.values(buchDateien).flat() as Buch[];
 /** Bücher für eine Klasse */
 export function buecherFuer(klasse: number | undefined): Buch[] {
   return buecher.filter((b) => b.klasse === klasse);
+}
+
+/** Kurse: Fächer mit Kapiteln, Lektionen und Stempeln (src/kurse/<fach>.json) */
+export const kurse = Object.values(import.meta.glob('../kurse/*.json', { eager: true, import: 'default' })) as Kurs[];
+export function kursFuer(fach: string): Kurs | undefined {
+  return kurse.find((k) => k.fach === fach);
 }
 
 const arbeitDateien = import.meta.glob('../../material/klassenarbeiten/*.json', { eager: true, import: 'default' });

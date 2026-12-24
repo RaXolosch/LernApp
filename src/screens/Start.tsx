@@ -5,7 +5,7 @@ import { Icon, type IconName } from '../components/Icon';
 import { TageszielKarte } from '../components/Belohnung';
 import { FachKachel, ModulListe, kartenText, mittel } from '../components/FachKachel';
 import { NamensEmblem } from '../components/NamensEmblem';
-import { alleArbeiten, buecherFuer, findeModul, modulFehler, nachFach } from '../lib/content';
+import { alleArbeiten, kursFuer, buecherFuer, findeModul, modulFehler, nachFach } from '../lib/content';
 import { leseSeiten, themenFuerSeiten, wochenplanAktiv } from '../lib/buecher';
 import { letzteSicherung, type Profil } from '../lib/db';
 import { fachSchluessel, fachVars } from '../lib/faecher';
@@ -346,7 +346,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
               )}
             </div>
             <div className="st-weiter-knopf">
-              <Knopf onClick={() => onRunde(weiter.id)}>
+              <Knopf onClick={() => (weiter.kapitel === undefined ? onRunde(weiter.id) : onModul(weiter.id))}>
                 Weiter
                 <Icon name="pfeil" groesse={16} />
               </Knopf>
@@ -379,7 +379,7 @@ export function Start({ profil, onModul, onRunde, onSpickzettel, onTagesplan, on
               arbeit={a}
               jetzt={jetzt}
               offen={offenesFach === fach}
-              onClick={() => (liste.length === 1 ? onModul(liste[0].id) : setOffenesFach(offenesFach === fach ? null : fach))}
+              onClick={() => (liste.length === 1 || kursFuer(fach) ? onModul(liste[0].id) : setOffenesFach(offenesFach === fach ? null : fach))}
             />
           ))}
           {faecher.length > 0 && onWochenCheck && (

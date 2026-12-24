@@ -1,0 +1,14 @@
+{
+  "fach": "USA",
+  "titel": "Entdecke die USA",
+  "kapitel": [
+    { "nr": 1, "titel": "Willkommen in den USA", "text": "Flagge, Freiheitsstatue, Adler und Hauptstadt", "bild": "statue" },
+    { "nr": 2, "titel": "Das Land", "text": "Regionen, Staaten, Städte und Natur", "bild": "karte" },
+    { "nr": 3, "titel": "Wie alles begann", "text": "Ureinwohner, Kolonien und Unabhängigkeit", "bild": "glocke" },
+    { "nr": 4, "titel": "Bürgerkrieg und Freiheit", "text": "Lincoln, Harriet Tubman, Martin Luther King", "bild": "zylinder" },
+    { "nr": 5, "titel": "Präsidenten", "text": "Von Washington bis heute", "bild": "weisseshaus" },
+    { "nr": 6, "titel": "Berühmte Leute", "text": "Erfinder, Flieger und die Mondlandung", "bild": "rakete" },
+    { "nr": 7, "titel": "Sport", "text": "Football, Basketball, Baseball und Eishockey", "bild": "football" },
+    { "nr": 8, "titel": "Feste und Alltag", "text": "4. Juli, Thanksgiving und Schule", "bild": "feuerwerk" }
+  ]
+}

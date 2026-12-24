@@ -7,9 +7,10 @@ const TAG = 86_400_000;
 export type Sprung =
   | { name: 'runde'; modulId: string; art: 'normal' | 'fehlerheft' }
   | { name: 'probe'; quelle: 'arbeit'; id: string }
-  | { name: 'wochencheck' };
+  | { name: 'wochencheck' }
+  | { name: 'lektion'; modulId: string; regelId: string };
 
-export type VorschlagArt = 'fehler' | 'arbeit' | 'wochencheck' | 'karten' | 'abzeichen' | 'woche' | 'schwach';
+export type VorschlagArt = 'fehler' | 'arbeit' | 'wochencheck' | 'lektion' | 'karten' | 'abzeichen' | 'woche' | 'schwach';
 
 export type Vorschlag = { art: VorschlagArt; titel: string; text: string; marke: string; fach?: string; ziel: Sprung };
 
@@ -23,6 +24,8 @@ export type Lage = {
   arbeit?: { id: string; fach: string; wann: string; stand: number };
   /** Grundschule: Wochen-Check diese Woche noch offen */
   wochenCheck?: boolean;
+  /** Nächste Lektion eines Kurses (z. B. USA) */
+  lektion?: { modulId: string; regelId: string; titel: string; kurs: string; fach: string };
   /** Fällige Karten im Thema mit den meisten */
   karten?: ModulInfo & { anzahl: number };
   /** Abzeichen, das mit einer Runde zu holen ist */
@@ -65,6 +68,16 @@ export function vorschlaege(l: Lage): Vorschlag[] {
   }
   if (l.wochenCheck) {
     alle.push({ art: 'wochencheck', titel: 'Wochen-Check', text: '8 Aufgaben – wie viele Sterne schaffst du?', marke: 'ca. 6 Min', ziel: { name: 'wochencheck' } });
+  }
+  if (l.lektion) {
+    alle.push({
+      art: 'lektion',
+      titel: l.lektion.titel,
+      text: `Etwas Neues entdecken: ${l.lektion.kurs}`,
+      marke: 'ca. 4 Min',
+      fach: l.lektion.fach,
+      ziel: { name: 'lektion', modulId: l.lektion.modulId, regelId: l.lektion.regelId },
+    });
   }
   if (l.karten && l.karten.anzahl > 0) {
     alle.push({

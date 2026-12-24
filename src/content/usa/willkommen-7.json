@@ -1,0 +1,734 @@
+{
+  "id": "usa-willkommen-7",
+  "fach": "USA",
+  "titel": "Willkommen in den USA",
+  "klasse": 7,
+  "check": 15,
+  "kapitel": 1,
+  "merkzettel": "# Willkommen in den USA\n\n- Rund **340 Millionen** Menschen, etwa viermal so viele wie in Deutschland\n- Fläche: ungefähr **27-mal** Deutschland\n- 50 Bundesstaaten plus die Hauptstadt **Washington, D.C.**, die zu keinem Staat gehört\n\n## Flagge\n- **50 Sterne** = Bundesstaaten, **13 Streifen** = Gründungskolonien\n- Heutige Form seit **1960**, die 27. Fassung\n- Spitznamen: „Stars and Stripes“, „Old Glory“\n\n## Freiheitsstatue\n- Geschenk aus Frankreich, eingeweiht **1886**\n- Entwurf: **Bartholdi**, Gerüst innen: **Gustave Eiffel**\n- Tafel: 4. Juli 1776 (Unabhängigkeitserklärung)\n\n## Die drei Gewalten in Washington, D.C.\n- **Weißes Haus** – der Präsident regiert\n- **Kapitol** – der Kongress macht die Gesetze\n- **Supreme Court** – das oberste Gericht\n\n## Symbole\n- Wappentier: **Weißkopfseeadler** (Bald Eagle)\n- „**E pluribus unum**“ = Aus vielen eins\n- Hymne: „**The Star-Spangled Banner**“, Text von 1814, Hymne seit 1931",
+  "regeln": [
+    {
+      "id": "land",
+      "titel": "Ein Land, so groß wie ein Kontinent",
+      "text": "Die USA sind etwa 27-mal so groß wie Deutschland und haben rund 340 Millionen Einwohner.",
+      "beispiel": "50 Staaten, davon 48 zusammenhängend",
+      "karten": [
+        {
+          "titel": "Wie groß ist das eigentlich?",
+          "text": "Deutschland passt ungefähr 27-mal in die USA. Dort leben aber nur etwa viermal so viele Menschen, rund 340 Millionen. Deshalb gibt es riesige Gegenden, in denen fast niemand wohnt.",
+          "merke": "27-mal so groß, aber nur 4-mal so viele Menschen",
+          "bild": "karte"
+        },
+        {
+          "titel": "Zwischen zwei Ozeanen",
+          "text": "Im Norden grenzt das Land an Kanada, im Süden an Mexiko. Im Westen liegt der Pazifik, im Osten der Atlantik. Die Menschen sprechen deshalb oft von „East Coast“ und „West Coast“.",
+          "merke": "East Coast = Atlantik, West Coast = Pazifik",
+          "bild": "karte-nachbarn"
+        },
+        {
+          "titel": "48 plus 2",
+          "text": "48 der 50 Staaten hängen zusammen. Alaska ist durch Kanada vom Rest getrennt und der größte Staat von allen. Hawaii besteht aus Inseln im Pazifik. Beide wurden erst 1959 Bundesstaaten.",
+          "merke": "Alaska und Hawaii kamen 1959 als letzte dazu.",
+          "bild": "karte-alle"
+        },
+        {
+          "titel": "Ein Land, viele Uhrzeiten",
+          "text": "Allein die 48 zusammenhängenden Staaten haben vier Zeitzonen. Zwischen New York und Los Angeles liegen drei Stunden. Beginnt ein Spiel in New York um 20 Uhr, ist es in Los Angeles erst 17 Uhr.",
+          "merke": "New York ist Los Angeles 3 Stunden voraus.",
+          "bild": "karte-zeit"
+        }
+      ]
+    },
+    {
+      "id": "flagge",
+      "titel": "Stars and Stripes",
+      "text": "50 Sterne für die Staaten, 13 Streifen für die Gründungskolonien. Die heutige Fassung gilt seit 1960.",
+      "beispiel": "27. Fassung seit 1777",
+      "karten": [
+        {
+          "titel": "Eine Flagge, die mitwächst",
+          "text": "Jeder Stern steht für einen Bundesstaat. Kam ein Staat dazu, wurde die Flagge geändert. Die heutige ist schon die 27. Fassung. Sie gilt seit dem 4. Juli 1960, nachdem Hawaii dazugekommen war.",
+          "merke": "50 Sterne, 27. Fassung, seit 1960",
+          "bild": "flagge-sterne"
+        },
+        {
+          "titel": "13 Streifen für den Anfang",
+          "text": "Die 13 Streifen stehen für die 13 britischen Kolonien, die sich 1776 für unabhängig erklärten. Die Zahl der Streifen bleibt immer gleich, egal wie viele Staaten es gibt. 7 Streifen sind rot und 6 weiß.",
+          "merke": "13 Streifen = 13 Kolonien von 1776",
+          "bild": "flagge-streifen"
+        },
+        {
+          "titel": "Old Glory",
+          "text": "Die Flagge hat mehrere Spitznamen: „Stars and Stripes“ und „Old Glory“ sind die bekanntesten. Dass die Näherin Betsy Ross die erste Flagge genäht hat, erzählt man sich gern. Sicher beweisen lässt es sich nicht.",
+          "merke": "Spitznamen: Stars and Stripes, Old Glory",
+          "bild": "flagge"
+        }
+      ]
+    },
+    {
+      "id": "statue",
+      "titel": "Lady Liberty und die Einwanderer",
+      "text": "Die Freiheitsstatue kam aus Frankreich und wurde 1886 eingeweiht. Gleich daneben liegt Ellis Island.",
+      "beispiel": "Bartholdi, Eiffel, 1886",
+      "karten": [
+        {
+          "titel": "Geschenk mit berühmtem Helfer",
+          "text": "Entworfen hat die Statue der Franzose Bartholdi. Das Gerüst im Inneren baute Gustave Eiffel, der später den Eiffelturm baute. Zerlegt kam sie per Schiff nach New York. 1886 wurde sie eingeweiht.",
+          "merke": "Bartholdi entwarf, Eiffel baute das Gerüst.",
+          "bild": "statue"
+        },
+        {
+          "titel": "Versteckte Botschaften",
+          "text": "Auf der Tafel steht in römischen Zahlen der 4. Juli 1776. An dem Tag erklärten sich die Kolonien für unabhängig. An ihren Füßen liegt eine zerbrochene Kette. Sie erinnert an das Ende der Sklaverei.",
+          "merke": "Tafel = 4. Juli 1776, Kette = Ende der Sklaverei",
+          "bild": "statue"
+        },
+        {
+          "titel": "Kupfer statt Farbe",
+          "text": "Die Außenhaut ist aus Kupfer und nur etwa 2,4 Millimeter dick. Am Anfang war sie rotbraun. An der Luft hat sich mit den Jahren eine grüne Schicht gebildet, die Patina. Sie schützt das Metall darunter.",
+          "merke": "Die grüne Schicht heißt Patina.",
+          "bild": "statue"
+        },
+        {
+          "titel": "Das Tor nach Amerika",
+          "text": "Neben der Statue liegt die Insel Ellis Island. Dort kamen von 1892 bis 1954 etwa 12 Millionen Einwanderer an. Viele flohen vor Armut oder Verfolgung. Für sie war die Statue oft das Erste, was sie von Amerika sahen.",
+          "merke": "Ellis Island: etwa 12 Millionen Einwanderer",
+          "bild": "schiff"
+        }
+      ]
+    },
+    {
+      "id": "hauptstadt",
+      "titel": "Washington, D.C. und die Macht",
+      "text": "In der Hauptstadt sitzen Präsident, Kongress und oberstes Gericht. Sie kontrollieren sich gegenseitig.",
+      "beispiel": "Weißes Haus, Kapitol, Supreme Court",
+      "karten": [
+        {
+          "titel": "Eine Stadt ohne Staat",
+          "text": "Washington, D.C. gehört zu keinem der 50 Staaten. D.C. heißt „District of Columbia“. So sollte kein Staat bevorzugt werden. Nicht verwechseln: Der Bundesstaat Washington liegt ganz woanders, oben links am Pazifik.",
+          "merke": "D.C. = District of Columbia, kein Bundesstaat",
+          "bild": "karte-washington"
+        },
+        {
+          "titel": "Das Weiße Haus",
+          "text": "Hier wohnt und arbeitet der Präsident. Als erster zog John Adams im Jahr 1800 ein. George Washington hat also nie dort gewohnt! Das Haus hat 132 Zimmer.",
+          "merke": "Erster Bewohner: John Adams, 1800",
+          "bild": "weisseshaus"
+        },
+        {
+          "titel": "Das Kapitol",
+          "text": "Unter der großen Kuppel arbeitet der Kongress, das Parlament der USA. Er macht die Gesetze. Der Kongress hat zwei Teile: den Senat und das Repräsentantenhaus.",
+          "merke": "Kongress = Senat + Repräsentantenhaus",
+          "bild": "kapitol"
+        },
+        {
+          "titel": "Drei, die aufeinander aufpassen",
+          "text": "Der Präsident regiert, der Kongress macht Gesetze und der Supreme Court ist das oberste Gericht. Niemand soll allein bestimmen können. Das nennt man Gewaltenteilung. In Deutschland gibt es das auch.",
+          "merke": "Gewaltenteilung: Keiner hat die ganze Macht.",
+          "bild": "siegel"
+        }
+      ]
+    },
+    {
+      "id": "symbole",
+      "titel": "Adler, Dollar und Hymne",
+      "text": "Adler, Siegel und Hymne stehen für die USA. Der Wahlspruch „E pluribus unum“ heißt „Aus vielen eins“.",
+      "beispiel": "E pluribus unum = Aus vielen eins",
+      "karten": [
+        {
+          "titel": "Der „kahle“ Adler",
+          "text": "Das Wappentier heißt auf Englisch „bald eagle“. „Bald“ bedeutet heute kahl. Der Adler hat aber gar keine Glatze! Früher bedeutete das Wort auch „mit weißem Kopf“. Auf Deutsch heißt er Weißkopfseeadler.",
+          "merke": "bald eagle = Weißkopfseeadler",
+          "bild": "adler"
+        },
+        {
+          "titel": "Das große Siegel",
+          "text": "Auf dem Siegel der USA hält der Adler einen Ölzweig und 13 Pfeile. Der Zweig steht für Frieden, die Pfeile für die Bereitschaft zu kämpfen. Dazu gehört der lateinische Spruch „E pluribus unum“: Aus vielen eins.",
+          "merke": "E pluribus unum = Aus vielen eins",
+          "bild": "siegel"
+        },
+        {
+          "titel": "Ein Dollar, ein Präsident",
+          "text": "Auf dem 1-Dollar-Schein siehst du George Washington, den ersten Präsidenten. Auf der Rückseite ist das Siegel mit dem Adler abgebildet. Ein Dollar hat 100 Cent.",
+          "merke": "1-Dollar-Schein = George Washington",
+          "bild": "dollar"
+        },
+        {
+          "titel": "Eine Hymne aus dem Krieg",
+          "text": "1814 beschossen britische Schiffe eine Nacht lang ein Fort bei Baltimore. Am Morgen wehte die US-Flagge immer noch. Francis Scott Key schrieb darüber ein Gedicht: „The Star-Spangled Banner“. Seit 1931 ist es die Hymne.",
+          "merke": "The Star-Spangled Banner: 1814 geschrieben, seit 1931 Hymne",
+          "bild": "hymne"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "land-1",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 0,
+      "frage": "Wie oft passt Deutschland ungefähr in die USA?",
+      "optionen": [
+        "27-mal",
+        "4-mal",
+        "10-mal",
+        "100-mal"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bei der Fläche ist es etwa das 27-Fache, bei den Einwohnern nur das 4-Fache."
+    },
+    {
+      "id": "land-2",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 1,
+      "frage": "Welcher Ozean liegt an der „West Coast“?",
+      "optionen": [
+        "Der Pazifik",
+        "Der Atlantik",
+        "Das Nordpolarmeer",
+        "Der Indische Ozean"
+      ],
+      "richtig": 0,
+      "erklaerung": "West Coast = Pazifik, East Coast = Atlantik."
+    },
+    {
+      "id": "land-3",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 2,
+      "frage": "Welche beiden Staaten kamen 1959 als letzte dazu?",
+      "optionen": [
+        "Alaska und Hawaii",
+        "Texas und Florida",
+        "Kalifornien und Nevada",
+        "New York und Maine"
+      ],
+      "richtig": 0,
+      "erklaerung": "Alaska und Hawaii wurden beide 1959 Bundesstaaten."
+    },
+    {
+      "id": "land-4",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 3,
+      "frage": "In New York ist es 20 Uhr. Wie spät ist es in Los Angeles?",
+      "optionen": [
+        "17 Uhr",
+        "20 Uhr",
+        "23 Uhr",
+        "14 Uhr"
+      ],
+      "richtig": 0,
+      "erklaerung": "Los Angeles ist drei Stunden zurück."
+    },
+    {
+      "id": "land-5",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 0,
+      "frage": "Wie viele Menschen leben ungefähr in den USA?",
+      "optionen": [
+        "340 Millionen",
+        "84 Millionen",
+        "1,4 Milliarden",
+        "34 Millionen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Rund 340 Millionen, etwa viermal so viele wie in Deutschland."
+    },
+    {
+      "id": "land-6",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 2,
+      "frage": "Welcher Bundesstaat ist der größte?",
+      "optionen": [
+        "Alaska",
+        "Texas",
+        "Kalifornien",
+        "Montana"
+      ],
+      "richtig": 0,
+      "erklaerung": "Alaska ist mit Abstand der größte, danach kommt Texas."
+    },
+    {
+      "id": "land-7",
+      "typ": "richtigfalsch",
+      "regel": "land",
+      "karte": 2,
+      "aussage": "Alaska grenzt direkt an die anderen 48 Staaten.",
+      "richtig": false,
+      "erklaerung": "Dazwischen liegt Kanada."
+    },
+    {
+      "id": "land-8",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 3,
+      "frage": "Wie viele Zeitzonen haben die 48 zusammenhängenden Staaten?",
+      "optionen": [
+        "4",
+        "1",
+        "2",
+        "12"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es sind vier. Mit Alaska und Hawaii werden es noch mehr."
+    },
+    {
+      "id": "flagge-1",
+      "typ": "auswahl",
+      "regel": "flagge",
+      "karte": 0,
+      "frage": "Warum wurde die Flagge so oft geändert?",
+      "optionen": [
+        "Weil neue Bundesstaaten dazukamen",
+        "Weil jeder Präsident eine eigene wollte",
+        "Weil die Farben verblassten",
+        "Weil Kriege verloren wurden"
+      ],
+      "richtig": 0,
+      "erklaerung": "Für neue Staaten kamen neue Sterne dazu."
+    },
+    {
+      "id": "flagge-2",
+      "typ": "auswahl",
+      "regel": "flagge",
+      "karte": 1,
+      "frage": "Wofür stehen die 13 Streifen?",
+      "optionen": [
+        "Für die 13 Gründungskolonien",
+        "Für 13 Präsidenten",
+        "Für 13 gewonnene Schlachten",
+        "Für die 13 größten Städte"
+      ],
+      "richtig": 0,
+      "erklaerung": "13 britische Kolonien erklärten sich 1776 für unabhängig."
+    },
+    {
+      "id": "flagge-3",
+      "typ": "auswahl",
+      "regel": "flagge",
+      "karte": 2,
+      "frage": "Welcher Name ist ein Spitzname der Flagge?",
+      "optionen": [
+        "Old Glory",
+        "Uncle Sam",
+        "Big Apple",
+        "Lady Liberty"
+      ],
+      "richtig": 0,
+      "erklaerung": "„Old Glory“ meint die Flagge. „Big Apple“ ist New York."
+    },
+    {
+      "id": "flagge-4",
+      "typ": "richtigfalsch",
+      "regel": "flagge",
+      "karte": 2,
+      "aussage": "Es ist sicher bewiesen, dass Betsy Ross die erste Flagge genäht hat.",
+      "richtig": false,
+      "erklaerung": "Das ist eine beliebte Geschichte, aber nicht bewiesen."
+    },
+    {
+      "id": "flagge-5",
+      "typ": "auswahl",
+      "regel": "flagge",
+      "karte": 0,
+      "frage": "Seit wann gibt es die Flagge mit 50 Sternen?",
+      "optionen": [
+        "Seit 1960",
+        "Seit 1776",
+        "Seit 1886",
+        "Seit 2000"
+      ],
+      "richtig": 0,
+      "erklaerung": "Seit dem 4. Juli 1960, nachdem Hawaii Bundesstaat geworden war."
+    },
+    {
+      "id": "flagge-6",
+      "typ": "richtigfalsch",
+      "regel": "flagge",
+      "karte": 1,
+      "aussage": "Käme ein 51. Staat dazu, bekäme die Flagge auch einen neuen Streifen.",
+      "richtig": false,
+      "erklaerung": "Neu wäre nur ein Stern. Die 13 Streifen bleiben."
+    },
+    {
+      "id": "flagge-7",
+      "typ": "zuordnen",
+      "regel": "flagge",
+      "karte": 0,
+      "frage": "Welche Zahl gehört wozu?",
+      "paare": [
+        [
+          "50",
+          "Sterne"
+        ],
+        [
+          "13",
+          "Streifen"
+        ],
+        [
+          "27",
+          "Fassungen der Flagge"
+        ],
+        [
+          "1960",
+          "heutige Flagge"
+        ]
+      ],
+      "erklaerung": "50 Sterne, 13 Streifen, 27. Fassung, seit 1960."
+    },
+    {
+      "id": "statue-1",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 0,
+      "frage": "Wer baute das Gerüst im Inneren der Statue?",
+      "optionen": [
+        "Gustave Eiffel",
+        "George Washington",
+        "Thomas Edison",
+        "Leonardo da Vinci"
+      ],
+      "richtig": 0,
+      "erklaerung": "Eiffel baute später auch den Eiffelturm in Paris."
+    },
+    {
+      "id": "statue-2",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 1,
+      "frage": "Welches Datum steht auf der Tafel der Statue?",
+      "optionen": [
+        "4. Juli 1776",
+        "28. Oktober 1886",
+        "1. Januar 1900",
+        "12. Oktober 1492"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am 4. Juli 1776 wurde die Unabhängigkeit erklärt."
+    },
+    {
+      "id": "statue-3",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 2,
+      "frage": "Wie heißt die grüne Schicht auf dem Kupfer?",
+      "optionen": [
+        "Patina",
+        "Rost",
+        "Lack",
+        "Moos"
+      ],
+      "richtig": 0,
+      "erklaerung": "Patina bildet sich an der Luft und schützt das Kupfer."
+    },
+    {
+      "id": "statue-4",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 3,
+      "frage": "Was war Ellis Island?",
+      "optionen": [
+        "Eine Station für Einwanderer",
+        "Ein Vergnügungspark",
+        "Der Wohnsitz des Präsidenten",
+        "Eine Werft für Kriegsschiffe"
+      ],
+      "richtig": 0,
+      "erklaerung": "Etwa 12 Millionen Menschen kamen dort an."
+    },
+    {
+      "id": "statue-5",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 1,
+      "frage": "Woran erinnert die zerbrochene Kette an ihren Füßen?",
+      "optionen": [
+        "An das Ende der Sklaverei",
+        "An ein gesunkenes Schiff",
+        "An den Bau der Brooklyn Bridge",
+        "An einen Streit mit Frankreich"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Kette steht für das Ende der Sklaverei."
+    },
+    {
+      "id": "statue-6",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 0,
+      "frage": "Wann wurde die Freiheitsstatue eingeweiht?",
+      "optionen": [
+        "1886",
+        "1776",
+        "1960",
+        "1492"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am 28. Oktober 1886."
+    },
+    {
+      "id": "statue-7",
+      "typ": "richtigfalsch",
+      "regel": "statue",
+      "karte": 2,
+      "aussage": "Die Statue wurde von Anfang an grün gestrichen.",
+      "richtig": false,
+      "erklaerung": "Sie war rotbraun. Grün wurde sie durch die Patina."
+    },
+    {
+      "id": "statue-8",
+      "typ": "ordnen",
+      "regel": "statue",
+      "karte": 0,
+      "frage": "Bring die Ereignisse in die richtige Reihenfolge.",
+      "teile": [
+        "Unabhängigkeitserklärung",
+        "Freiheitsstatue eingeweiht",
+        "Ellis Island eröffnet",
+        "Flagge mit 50 Sternen"
+      ],
+      "erklaerung": "1776, 1886, 1892 und 1960."
+    },
+    {
+      "id": "hauptstadt-1",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 0,
+      "frage": "Zu welchem Bundesstaat gehört Washington, D.C.?",
+      "optionen": [
+        "Zu keinem",
+        "Zum Staat Washington",
+        "Zu New York",
+        "Zu Virginia"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Hauptstadt ist ein eigener Bezirk."
+    },
+    {
+      "id": "hauptstadt-2",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 1,
+      "frage": "Wer wohnte als erster Präsident im Weißen Haus?",
+      "optionen": [
+        "John Adams",
+        "George Washington",
+        "Abraham Lincoln",
+        "Barack Obama"
+      ],
+      "richtig": 0,
+      "erklaerung": "John Adams zog 1800 ein."
+    },
+    {
+      "id": "hauptstadt-3",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 2,
+      "frage": "Wer arbeitet im Kapitol?",
+      "optionen": [
+        "Der Kongress",
+        "Der Präsident",
+        "Das oberste Gericht",
+        "Der Bürgermeister"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Kapitol tagt der Kongress, das Parlament."
+    },
+    {
+      "id": "hauptstadt-4",
+      "typ": "zuordnen",
+      "regel": "hauptstadt",
+      "karte": 3,
+      "frage": "Wer macht was?",
+      "paare": [
+        [
+          "Präsident",
+          "regiert"
+        ],
+        [
+          "Kongress",
+          "macht Gesetze"
+        ],
+        [
+          "Supreme Court",
+          "oberstes Gericht"
+        ]
+      ],
+      "erklaerung": "So ist die Macht auf drei Stellen verteilt."
+    },
+    {
+      "id": "hauptstadt-5",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 3,
+      "frage": "Wie nennt man es, wenn die Macht auf mehrere verteilt ist?",
+      "optionen": [
+        "Gewaltenteilung",
+        "Alleinherrschaft",
+        "Volksfest",
+        "Königreich"
+      ],
+      "richtig": 0,
+      "erklaerung": "Niemand soll allein alles bestimmen können."
+    },
+    {
+      "id": "hauptstadt-6",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 0,
+      "frage": "Wofür steht D.C.?",
+      "optionen": [
+        "District of Columbia",
+        "Direct Capital",
+        "Democratic Congress",
+        "Day City"
+      ],
+      "richtig": 0,
+      "erklaerung": "„District of Columbia“ heißt der Bezirk."
+    },
+    {
+      "id": "hauptstadt-7",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 2,
+      "frage": "Aus welchen zwei Teilen besteht der Kongress?",
+      "optionen": [
+        "Senat und Repräsentantenhaus",
+        "Weißes Haus und Kapitol",
+        "Bundestag und Bundesrat",
+        "Osten und Westen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Beide Teile zusammen bilden den Kongress."
+    },
+    {
+      "id": "hauptstadt-8",
+      "typ": "richtigfalsch",
+      "regel": "hauptstadt",
+      "karte": 0,
+      "aussage": "Der Bundesstaat Washington liegt am Pazifik.",
+      "richtig": true,
+      "erklaerung": "Ja, ganz im Nordwesten, weit weg von der Hauptstadt."
+    },
+    {
+      "id": "symbole-1",
+      "typ": "auswahl",
+      "regel": "symbole",
+      "karte": 0,
+      "frage": "Warum heißt der Adler auf Englisch „bald eagle“?",
+      "optionen": [
+        "„Bald“ meinte früher auch einen weißen Kopf",
+        "Weil er im Alter kahl wird",
+        "Weil er bald ausstirbt",
+        "Weil ihn ein Herr Bald entdeckte"
+      ],
+      "richtig": 0,
+      "erklaerung": "Heute heißt „bald“ kahl, früher auch „mit weißem Kopf“."
+    },
+    {
+      "id": "symbole-2",
+      "typ": "auswahl",
+      "regel": "symbole",
+      "karte": 1,
+      "frage": "Was bedeutet „E pluribus unum“?",
+      "optionen": [
+        "Aus vielen eins",
+        "Einer für alle",
+        "Freiheit für jeden",
+        "Gott schütze Amerika"
+      ],
+      "richtig": 0,
+      "erklaerung": "Aus vielen Staaten und Menschen wird ein Land."
+    },
+    {
+      "id": "symbole-3",
+      "typ": "auswahl",
+      "regel": "symbole",
+      "karte": 2,
+      "frage": "Wer ist auf dem 1-Dollar-Schein zu sehen?",
+      "optionen": [
+        "George Washington",
+        "Abraham Lincoln",
+        "Benjamin Franklin",
+        "John Adams"
+      ],
+      "richtig": 0,
+      "erklaerung": "George Washington, der erste Präsident."
+    },
+    {
+      "id": "symbole-4",
+      "typ": "auswahl",
+      "regel": "symbole",
+      "karte": 3,
+      "frage": "Wie heißt die Hymne der USA?",
+      "optionen": [
+        "The Star-Spangled Banner",
+        "Yankee Doodle",
+        "Born in the USA",
+        "Old Glory"
+      ],
+      "richtig": 0,
+      "erklaerung": "„Star-Spangled Banner“ heißt „sternenbesetztes Banner“."
+    },
+    {
+      "id": "symbole-5",
+      "typ": "zuordnen",
+      "regel": "symbole",
+      "karte": 1,
+      "frage": "Was bedeutet was auf dem Siegel?",
+      "paare": [
+        [
+          "Ölzweig",
+          "Frieden"
+        ],
+        [
+          "13 Pfeile",
+          "bereit zu kämpfen"
+        ],
+        [
+          "Spruch im Schnabel",
+          "Aus vielen eins"
+        ]
+      ],
+      "erklaerung": "Der Adler zeigt: Wir wollen Frieden, können uns aber wehren."
+    },
+    {
+      "id": "symbole-6",
+      "typ": "auswahl",
+      "regel": "symbole",
+      "karte": 3,
+      "frage": "Worum geht es in der Hymne?",
+      "optionen": [
+        "Um eine Flagge, die nach einer Kampfnacht noch weht",
+        "Um eine Reise zum Mond",
+        "Um die Entdeckung von Gold",
+        "Um die Freiheitsstatue"
+      ],
+      "richtig": 0,
+      "erklaerung": "Francis Scott Key sah am Morgen die Flagge über dem Fort."
+    },
+    {
+      "id": "symbole-7",
+      "typ": "richtigfalsch",
+      "regel": "symbole",
+      "karte": 3,
+      "aussage": "Das Lied ist erst seit 1931 offiziell die Hymne.",
+      "richtig": true,
+      "erklaerung": "Der Text ist aber schon von 1814."
+    },
+    {
+      "id": "symbole-8",
+      "typ": "richtigfalsch",
+      "regel": "symbole",
+      "karte": 2,
+      "aussage": "Ein Dollar hat 100 Cent.",
+      "richtig": true,
+      "erklaerung": "Genau wie beim Euro."
+    }
+  ]
+}

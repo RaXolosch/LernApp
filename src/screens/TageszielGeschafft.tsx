@@ -17,6 +17,7 @@ const SYMBOL: Record<VorschlagArt, IconName> = {
   fehler: 'nochmal',
   arbeit: 'spickzettel',
   wochencheck: 'stern',
+  lektion: 'spickzettel',
   karten: 'wechseln',
   abzeichen: 'abzeichen',
   woche: 'stundenplan',

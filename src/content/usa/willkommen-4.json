@@ -1,0 +1,545 @@
+{
+  "id": "usa-willkommen-4",
+  "fach": "USA",
+  "titel": "Willkommen in den USA",
+  "klasse": 4,
+  "check": 10,
+  "kapitel": 1,
+  "merkzettel": "# Willkommen in den USA\n\n- **USA** heißt „United States of America“ – Vereinigte Staaten von Amerika.\n- Nachbarn: **Kanada** im Norden, **Mexiko** im Süden.\n- Es gibt **50 Bundesstaaten**. Alaska und Hawaii liegen getrennt vom Rest.\n\n## Flagge\n- **50 Sterne** = 50 Bundesstaaten\n- **13 Streifen** = 13 Kolonien, mit denen alles anfing\n- Spitzname: „Stars and Stripes“ (Sterne und Streifen)\n\n## Freiheitsstatue\n- steht in New York, war ein Geschenk aus **Frankreich**\n- ist aus **Kupfer**, deshalb ist sie grün geworden\n\n## Hauptstadt und Symbole\n- Hauptstadt: **Washington, D.C.** (nicht New York!)\n- Der Präsident wohnt im **Weißen Haus**.\n- Wappentier: der **Weißkopfseeadler**",
+  "regeln": [
+    {
+      "id": "land",
+      "titel": "Wo liegen die USA?",
+      "text": "Die USA liegen in Nordamerika, zwischen Kanada und Mexiko. Sie bestehen aus 50 Bundesstaaten.",
+      "beispiel": "USA = United States of America",
+      "karten": [
+        {
+          "titel": "Ein riesiges Land",
+          "text": "USA ist eine Abkürzung für „United States of America“. Auf Deutsch heißt das: Vereinigte Staaten von Amerika. Das Land liegt auf dem Kontinent Nordamerika. Deutschland würde ungefähr 27-mal hineinpassen!",
+          "merke": "USA = Vereinigte Staaten von Amerika",
+          "bild": "karte"
+        },
+        {
+          "titel": "Zwei Nachbarn, zwei Ozeane",
+          "text": "Oben im Norden liegt Kanada. Unten im Süden liegt Mexiko. Links ist der Pazifik und rechts der Atlantik. Wer von Deutschland in die USA fliegt, fliegt meistens über den Atlantik.",
+          "merke": "Kanada im Norden, Mexiko im Süden",
+          "bild": "karte-nachbarn"
+        },
+        {
+          "titel": "50 Staaten – ein Land",
+          "text": "Die USA bestehen aus 50 Bundesstaaten. 48 davon liegen direkt nebeneinander. Alaska liegt weit oben im Norden und ist eiskalt. Hawaii ist eine Inselgruppe mitten im Pazifik, dort ist es immer warm.",
+          "merke": "50 Bundesstaaten, zwei davon weit weg: Alaska und Hawaii",
+          "bild": "karte-alle"
+        },
+        {
+          "titel": "Frühstück oder Mittagessen?",
+          "text": "Die USA sind so breit, dass die Uhren nicht überall gleich gehen. Wenn die Kinder in New York zu Mittag essen, frühstücken die Kinder in Kalifornien gerade erst. Der Unterschied sind drei Stunden.",
+          "bild": "karte-zeit"
+        }
+      ]
+    },
+    {
+      "id": "flagge",
+      "titel": "Die Flagge und ihr Geheimnis",
+      "text": "Jeder Stern steht für einen Bundesstaat, jeder Streifen für eine der 13 ersten Kolonien.",
+      "beispiel": "50 Sterne, 13 Streifen",
+      "karten": [
+        {
+          "titel": "Stars and Stripes",
+          "text": "Diese Flagge kennst du bestimmt! Sie ist rot, weiß und blau. Ihr Spitzname ist „Stars and Stripes“. Das heißt: Sterne und Streifen. In den USA hängt sie an Schulen, an Häusern und in vielen Gärten.",
+          "merke": "Stars and Stripes = Sterne und Streifen",
+          "bild": "flagge"
+        },
+        {
+          "titel": "Das Geheimnis der Sterne",
+          "text": "Zähl mal die Sterne! Es sind 50. Jeder Stern steht für einen Bundesstaat. Kam früher ein neuer Staat dazu, bekam die Flagge einen neuen Stern. Der 50. Stern ist für Hawaii.",
+          "merke": "50 Sterne = 50 Bundesstaaten",
+          "bild": "flagge-sterne"
+        },
+        {
+          "titel": "Das Geheimnis der Streifen",
+          "text": "Die Flagge hat 13 Streifen: 7 rote und 6 weiße. Sie erinnern an den Anfang. Zuerst gab es nämlich nur 13 Kolonien. Das waren Gebiete, die damals zu Großbritannien gehörten.",
+          "merke": "13 Streifen = 13 Kolonien am Anfang",
+          "bild": "flagge-streifen"
+        }
+      ]
+    },
+    {
+      "id": "statue",
+      "titel": "Die Freiheitsstatue",
+      "text": "Die Freiheitsstatue steht im Hafen von New York. Sie war ein Geschenk aus Frankreich.",
+      "beispiel": "Statue of Liberty",
+      "karten": [
+        {
+          "titel": "Eine Riesin im Hafen",
+          "text": "Im Hafen von New York steht eine riesige Frau: die Freiheitsstatue. Auf Englisch heißt sie „Statue of Liberty“. In einer Hand hält sie eine Fackel hoch. Auf dem Kopf trägt sie eine Krone mit 7 Zacken.",
+          "merke": "Die Freiheitsstatue steht in New York.",
+          "bild": "statue"
+        },
+        {
+          "titel": "Ein Geschenk in Kisten",
+          "text": "Die Statue war ein Geschenk aus Frankreich. Sie wurde dort gebaut und wieder auseinandergenommen. Dann fuhr sie in vielen Kisten mit dem Schiff über den Atlantik. In New York setzte man sie zusammen wie ein riesiges Puzzle.",
+          "merke": "Ein Geschenk aus Frankreich",
+          "bild": "schiff"
+        },
+        {
+          "titel": "Warum ist sie grün?",
+          "text": "Niemand hat die Statue grün angemalt! Sie ist außen aus Kupfer. Das war am Anfang rotbraun wie eine Cent-Münze. Durch Regen und Luft bekam das Kupfer mit den Jahren eine grüne Schicht. Die schützt es sogar.",
+          "merke": "Kupfer wird draußen mit der Zeit grün.",
+          "bild": "statue"
+        }
+      ]
+    },
+    {
+      "id": "hauptstadt",
+      "titel": "Hauptstadt, Adler und Hymne",
+      "text": "Die Hauptstadt ist Washington, D.C. Das Wappentier ist der Weißkopfseeadler.",
+      "beispiel": "Washington, D.C. – nicht New York",
+      "karten": [
+        {
+          "titel": "Die Hauptstadt",
+          "text": "Viele denken, New York ist die Hauptstadt. Stimmt aber nicht! Die Hauptstadt heißt Washington, D.C. Sie ist nach George Washington benannt. Er war der allererste Präsident der USA.",
+          "merke": "Hauptstadt = Washington, D.C.",
+          "bild": "karte-washington"
+        },
+        {
+          "titel": "Das Weiße Haus",
+          "text": "In Washington, D.C. steht das Weiße Haus. Dort wohnt und arbeitet der Präsident. Auf Englisch heißt es „White House“. Es hat 132 Zimmer!",
+          "merke": "Im Weißen Haus wohnt der Präsident.",
+          "bild": "weisseshaus"
+        },
+        {
+          "titel": "Der Weißkopfseeadler",
+          "text": "Das Wappentier der USA ist der Weißkopfseeadler. Sein Kopf ist weiß, sein Schnabel gelb und sein Körper dunkelbraun. Er frisst am liebsten Fisch. Du findest ihn auch auf Münzen und Geldscheinen.",
+          "merke": "Wappentier = Weißkopfseeadler",
+          "bild": "adler"
+        },
+        {
+          "titel": "Das Lied der USA",
+          "text": "Jedes Land hat ein eigenes Lied, die Hymne. In den USA geht es darin um die Flagge mit den Sternen. Die Hymne wird vor vielen Sportspielen gesungen. Dann stehen alle auf, und viele legen die Hand aufs Herz.",
+          "bild": "hymne"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "land-1",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 0,
+      "frage": "Wofür steht die Abkürzung USA?",
+      "optionen": [
+        "Vereinigte Staaten von Amerika",
+        "Unser Schönes Amerika",
+        "Union der Städte Amerikas"
+      ],
+      "richtig": 0,
+      "erklaerung": "USA kommt von „United States of America“, also Vereinigte Staaten von Amerika."
+    },
+    {
+      "id": "land-2",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 1,
+      "frage": "Welches Land liegt im Norden der USA?",
+      "optionen": [
+        "Kanada",
+        "Mexiko",
+        "Frankreich"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kanada liegt im Norden, Mexiko im Süden."
+    },
+    {
+      "id": "land-3",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 2,
+      "frage": "Wie viele Bundesstaaten haben die USA?",
+      "optionen": [
+        "50",
+        "13",
+        "16"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es sind 50. In Deutschland gibt es 16 Bundesländer."
+    },
+    {
+      "id": "land-4",
+      "typ": "richtigfalsch",
+      "regel": "land",
+      "karte": 2,
+      "aussage": "Hawaii ist eine Inselgruppe im Pazifik.",
+      "richtig": true,
+      "erklaerung": "Genau: Hawaii liegt weit weg vom Rest der USA, mitten im Pazifik."
+    },
+    {
+      "id": "land-5",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 3,
+      "frage": "In New York ist es 12 Uhr mittags. Wie spät ist es in Kalifornien?",
+      "optionen": [
+        "9 Uhr morgens",
+        "12 Uhr mittags",
+        "3 Uhr nachmittags"
+      ],
+      "richtig": 0,
+      "erklaerung": "In Kalifornien ist es drei Stunden früher als in New York."
+    },
+    {
+      "id": "land-6",
+      "typ": "auswahl",
+      "regel": "land",
+      "karte": 1,
+      "frage": "Welcher Ozean liegt zwischen Deutschland und den USA?",
+      "optionen": [
+        "Der Atlantik",
+        "Der Pazifik",
+        "Der Indische Ozean"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Atlantik liegt zwischen Europa und Amerika."
+    },
+    {
+      "id": "land-7",
+      "typ": "zuordnen",
+      "regel": "land",
+      "karte": 1,
+      "frage": "Was liegt wo? Verbinde.",
+      "paare": [
+        [
+          "Norden",
+          "Kanada"
+        ],
+        [
+          "Süden",
+          "Mexiko"
+        ],
+        [
+          "Westen",
+          "Pazifik"
+        ],
+        [
+          "Osten",
+          "Atlantik"
+        ]
+      ],
+      "erklaerung": "Kanada im Norden, Mexiko im Süden, Pazifik im Westen, Atlantik im Osten."
+    },
+    {
+      "id": "land-8",
+      "typ": "richtigfalsch",
+      "regel": "land",
+      "karte": 0,
+      "aussage": "Die USA sind kleiner als Deutschland.",
+      "richtig": false,
+      "erklaerung": "Sie sind viel größer: Deutschland passt ungefähr 27-mal hinein."
+    },
+    {
+      "id": "flagge-1",
+      "typ": "auswahl",
+      "regel": "flagge",
+      "karte": 0,
+      "frage": "Wie heißt der Spitzname der Flagge?",
+      "optionen": [
+        "Stars and Stripes",
+        "Red and Blue",
+        "Big Star"
+      ],
+      "richtig": 0,
+      "erklaerung": "„Stars and Stripes“ heißt „Sterne und Streifen“."
+    },
+    {
+      "id": "flagge-2",
+      "typ": "auswahl",
+      "regel": "flagge",
+      "karte": 1,
+      "frage": "Wofür stehen die Sterne?",
+      "optionen": [
+        "Für die Bundesstaaten",
+        "Für die Präsidenten",
+        "Für die großen Städte"
+      ],
+      "richtig": 0,
+      "erklaerung": "Jeder Stern steht für einen Bundesstaat."
+    },
+    {
+      "id": "flagge-3",
+      "typ": "auswahl",
+      "regel": "flagge",
+      "karte": 2,
+      "frage": "Wofür stehen die Streifen?",
+      "optionen": [
+        "Für die 13 ersten Kolonien",
+        "Für 13 Flüsse",
+        "Für 13 Könige"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am Anfang gab es 13 Kolonien, daran erinnern die Streifen."
+    },
+    {
+      "id": "flagge-4",
+      "typ": "richtigfalsch",
+      "regel": "flagge",
+      "karte": 1,
+      "aussage": "Auf der Flagge sind 50 Sterne.",
+      "richtig": true,
+      "erklaerung": "Ja, für jeden Bundesstaat einer."
+    },
+    {
+      "id": "flagge-5",
+      "typ": "auswahl",
+      "regel": "flagge",
+      "karte": 2,
+      "frage": "Wie viele Streifen hat die Flagge?",
+      "optionen": [
+        "13",
+        "50",
+        "10"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es sind 13: 7 rote und 6 weiße."
+    },
+    {
+      "id": "flagge-6",
+      "typ": "auswahl",
+      "regel": "flagge",
+      "karte": 1,
+      "frage": "Was passierte früher, wenn ein neuer Staat dazukam?",
+      "optionen": [
+        "Die Flagge bekam einen neuen Stern",
+        "Die Flagge bekam eine neue Farbe",
+        "Ein Stern wurde gestrichen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Für jeden neuen Staat kam ein Stern dazu."
+    },
+    {
+      "id": "flagge-7",
+      "typ": "zuordnen",
+      "regel": "flagge",
+      "karte": 1,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "50",
+          "Sterne"
+        ],
+        [
+          "13",
+          "Streifen"
+        ],
+        [
+          "3",
+          "Farben"
+        ]
+      ],
+      "erklaerung": "50 Sterne, 13 Streifen und die 3 Farben Rot, Weiß und Blau."
+    },
+    {
+      "id": "statue-1",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 0,
+      "frage": "In welcher Stadt steht die Freiheitsstatue?",
+      "optionen": [
+        "New York",
+        "Washington, D.C.",
+        "Los Angeles"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie steht im Hafen von New York."
+    },
+    {
+      "id": "statue-2",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 1,
+      "frage": "Welches Land hat die Statue verschenkt?",
+      "optionen": [
+        "Frankreich",
+        "England",
+        "Deutschland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Statue war ein Geschenk aus Frankreich."
+    },
+    {
+      "id": "statue-3",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 2,
+      "frage": "Warum ist die Statue grün?",
+      "optionen": [
+        "Weil Kupfer draußen grün wird",
+        "Weil sie grün angemalt wurde",
+        "Weil Moos darauf wächst"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kupfer bekommt durch Luft und Regen eine grüne Schicht."
+    },
+    {
+      "id": "statue-4",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 0,
+      "frage": "Was hält die Freiheitsstatue hoch in der Hand?",
+      "optionen": [
+        "Eine Fackel",
+        "Ein Schwert",
+        "Eine Flagge"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie hält eine Fackel hoch."
+    },
+    {
+      "id": "statue-5",
+      "typ": "richtigfalsch",
+      "regel": "statue",
+      "karte": 1,
+      "aussage": "Die Statue kam in Kisten mit dem Schiff nach New York.",
+      "richtig": true,
+      "erklaerung": "Ja, und dort wurde sie wieder zusammengebaut."
+    },
+    {
+      "id": "statue-6",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 0,
+      "frage": "Wie heißt die Freiheitsstatue auf Englisch?",
+      "optionen": [
+        "Statue of Liberty",
+        "Lady of New York",
+        "Big Ben"
+      ],
+      "richtig": 0,
+      "erklaerung": "„Liberty“ heißt Freiheit."
+    },
+    {
+      "id": "statue-7",
+      "typ": "auswahl",
+      "regel": "statue",
+      "karte": 0,
+      "frage": "Wie viele Zacken hat ihre Krone?",
+      "optionen": [
+        "7",
+        "3",
+        "50"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Krone hat 7 Zacken."
+    },
+    {
+      "id": "hauptstadt-1",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 0,
+      "frage": "Wie heißt die Hauptstadt der USA?",
+      "optionen": [
+        "Washington, D.C.",
+        "New York",
+        "Los Angeles"
+      ],
+      "richtig": 0,
+      "erklaerung": "New York ist größer, aber die Hauptstadt ist Washington, D.C."
+    },
+    {
+      "id": "hauptstadt-2",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 1,
+      "frage": "Wer wohnt im Weißen Haus?",
+      "optionen": [
+        "Der Präsident",
+        "Der König",
+        "Der Bürgermeister von New York"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Weiße Haus ist das Zuhause des Präsidenten."
+    },
+    {
+      "id": "hauptstadt-3",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 2,
+      "frage": "Welches Tier ist das Wappentier der USA?",
+      "optionen": [
+        "Der Weißkopfseeadler",
+        "Der Bär",
+        "Der Löwe"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Weißkopfseeadler ist das Wappentier."
+    },
+    {
+      "id": "hauptstadt-4",
+      "typ": "richtigfalsch",
+      "regel": "hauptstadt",
+      "karte": 3,
+      "aussage": "In der Hymne der USA geht es um die Flagge.",
+      "richtig": true,
+      "erklaerung": "Ja, um die Flagge mit den Sternen."
+    },
+    {
+      "id": "hauptstadt-5",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 0,
+      "frage": "Nach wem ist die Hauptstadt benannt?",
+      "optionen": [
+        "Nach dem ersten Präsidenten",
+        "Nach einem Fluss",
+        "Nach einem Adler"
+      ],
+      "richtig": 0,
+      "erklaerung": "George Washington war der erste Präsident der USA."
+    },
+    {
+      "id": "hauptstadt-6",
+      "typ": "auswahl",
+      "regel": "hauptstadt",
+      "karte": 2,
+      "frage": "Was frisst der Weißkopfseeadler am liebsten?",
+      "optionen": [
+        "Fisch",
+        "Gras",
+        "Beeren"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er fängt vor allem Fische."
+    },
+    {
+      "id": "hauptstadt-7",
+      "typ": "zuordnen",
+      "regel": "hauptstadt",
+      "karte": 1,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "Hauptstadt",
+          "Washington, D.C."
+        ],
+        [
+          "Wappentier",
+          "Weißkopfseeadler"
+        ],
+        [
+          "Haus des Präsidenten",
+          "Weißes Haus"
+        ]
+      ],
+      "erklaerung": "Das sind drei wichtige Zeichen der USA."
+    },
+    {
+      "id": "hauptstadt-8",
+      "typ": "richtigfalsch",
+      "regel": "hauptstadt",
+      "karte": 0,
+      "aussage": "New York ist die Hauptstadt der USA.",
+      "richtig": false,
+      "erklaerung": "Das denken viele. Die Hauptstadt ist Washington, D.C."
+    }
+  ]
+}

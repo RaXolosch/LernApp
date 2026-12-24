@@ -1,6 +1,7 @@
 // Prüft Modul-Dateien. Wird von der App (Modul-Lader) und vor jedem Build
 // (scripts/check-content.ts) benutzt. Andere Dateien nur mit Endung „.ts“
 // importieren, damit Node die Datei direkt ausführen kann.
+import { KURS_BILDER } from './kursbilder.ts';
 import { pruefeNotenbild } from './noten.ts';
 import { GENERATOR_ARTEN } from './mathe/generatoren.ts';
 import type { Aufgabe, AufgabenTyp, Klassenarbeit, Modul, Regel } from './types';
@@ -35,8 +36,10 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
   }
   if (typeof roh.klasse !== 'number') f('Feld "klasse" muss eine Zahl sein.');
   if (roh.check !== undefined && !(Number.isInteger(roh.check) && (roh.check as number) >= 5 && (roh.check as number) <= 40)) f('"check" muss eine ganze Zahl von 5 bis 40 sein.');
+  if (roh.kapitel !== undefined && !(Number.isInteger(roh.kapitel) && (roh.kapitel as number) >= 1)) f('"kapitel" muss eine ganze Zahl ab 1 sein.');
 
   const regelIds = new Set<string>();
+  const kartenZahl = new Map<string, number>();
   if (!Array.isArray(roh.regeln) || roh.regeln.length === 0) {
     f('"regeln" muss eine Liste mit mindestens einer Regel sein.');
   } else {
@@ -47,6 +50,19 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
       }
       for (const feld of ['merkspruch', 'anders']) {
         if (r[feld] !== undefined && !istText(r[feld])) f(`regeln[${i}]: "${feld}" muss Text sein.`);
+      }
+      if (r.karten !== undefined) {
+        if (roh.kapitel === undefined) f(`regeln[${i}]: "karten" gibt es nur in Modulen mit "kapitel".`);
+        if (!Array.isArray(r.karten) || r.karten.length < 2 || r.karten.length > 7) f(`regeln[${i}]: "karten" muss eine Liste mit 2–7 Karten sein.`);
+        else {
+          r.karten.forEach((k: unknown, n) => {
+            if (!istObj(k) || !istText(k.titel) || !istText(k.text)) return f(`regeln[${i}].karten[${n}]: "titel" und "text" fehlen.`);
+            if (k.text.length > 320) f(`regeln[${i}].karten[${n}]: "text" ist zu lang (${k.text.length} von höchstens 320 Zeichen).`);
+            if (k.bild !== undefined && !(KURS_BILDER as readonly unknown[]).includes(k.bild)) f(`regeln[${i}].karten[${n}]: Bild "${String(k.bild)}" gibt es nicht.`);
+            for (const feld of ['merke']) if (k[feld] !== undefined && !istText(k[feld])) f(`regeln[${i}].karten[${n}]: "${feld}" muss Text sein.`);
+          });
+          if (istText(r.id)) kartenZahl.set(r.id, r.karten.length);
+        }
       }
       if (istText(r.id)) {
         if (regelIds.has(r.id)) f(`Regel-id "${r.id}" kommt doppelt vor.`);
@@ -78,6 +94,9 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
       }
       if (!istText(a.regel)) f(`${wo}: Feld "regel" fehlt.`);
       else if (!regelIds.has(a.regel)) f(`${wo}: Regel "${a.regel}" gibt es in "regeln" nicht.`);
+
+      if (a.karte !== undefined && !(Number.isInteger(a.karte) && (a.karte as number) >= 0 && (a.karte as number) < (kartenZahl.get(String(a.regel)) ?? 0)))
+        f(`${wo}: "karte" passt zu keiner Karte der Regel.`);
 
       switch (a.typ) {
         case 'komma': {
@@ -166,6 +185,7 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
       klasse: roh.klasse as number,
       merkzettel: roh.merkzettel as string,
       ...(roh.check !== undefined ? { check: roh.check as number } : {}),
+      ...(roh.kapitel !== undefined ? { kapitel: roh.kapitel as number } : {}),
       regeln: roh.regeln as Regel[],
       aufgaben: roh.aufgaben as Aufgabe[],
     },

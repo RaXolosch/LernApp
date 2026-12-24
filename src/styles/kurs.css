@@ -1,0 +1,69 @@
+/* Kurse (z. B. USA): Reisepass mit Stempeln, Entdecker-Karten, Lektion */
+.kurs-bild { display: block; width: 100%; aspect-ratio: 16 / 10; }
+.kurs-bild text { font-family: var(--font-display); }
+.kurs-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+
+
+.kurs-naechste { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; }
+.kurs-naechste h2 { margin: 4px 0; }
+.kurs-naechste p { margin: 0; }
+.kurs-naechste .k { flex: none; }
+.kurs-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.kurs-kapitel > .f { gap: 6px !important; padding: 10px !important; }
+.k.kurs-kapitel > .f > .kurs-bild { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.kurs-kapitel .small { color: var(--text-muted); }
+.kurs-kapitel:disabled .kurs-bild { filter: grayscale(1); opacity: 0.35; }
+.kurs-kapitel-titel { font: 700 15px/1.25 var(--font-display); }
+.kurs-kapitel .kurs-stempel { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.k.kurs-kapitel .kurs-stempel .kurs-bild { width: auto; height: 84%; }
+
+/* Stempel: runder Abdruck, leicht schräg */
+.kurs-stempel { position: relative; display: grid; place-items: center; width: 200px; height: 200px; color: var(--akzent); }
+.kurs-stempel::before { content: ''; position: absolute; height: 100%; aspect-ratio: 1; border: 3px solid currentColor; border-radius: 50%; outline: 2px dashed currentColor; outline-offset: -9px; transform: rotate(-10deg); }
+.kurs-stempel .kurs-bild { position: absolute; width: auto; height: 84%; aspect-ratio: 1; border-radius: 50%; opacity: 0.65; }
+.kurs-stempel b, .kurs-stempel small { position: relative; grid-area: 1 / 1; padding: 1px 8px; color: currentColor; background: var(--surface); transform: rotate(-10deg) translateY(35%); font: 800 16px/1.2 var(--font-display); }
+.kurs-stempel small { font-size: 10px; transform: rotate(-10deg) translateY(205%); }
+.kurs-stempel.neu { animation: kurs-stempeln 0.5s var(--kurve) both; }
+.kurs-stempel.neu b { font-size: 30px; }
+.kurs-stempel.neu small { font-size: 15px; transform: rotate(-10deg) translateY(250%); }
+@keyframes kurs-stempeln { from { transform: scale(2.2); opacity: 0; } }
+
+.kurs-lektionen { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.kurs-lektionen h2 { margin: 0; }
+.kurs-lektionen ol { list-style: none; margin: 0; padding: 0; }
+.kurs-lektionen .c-modul { justify-content: flex-start; gap: 14px; }
+.kurs-lektionen .c-modul:disabled { opacity: 0.55; cursor: not-allowed; }
+.kurs-zahl { flex: none; width: 34px; height: 34px; display: grid; place-items: center; font: 700 16px var(--font-display); color: var(--akzent); box-shadow: inset 0 0 0 2px currentColor; }
+.kurs-zahl.fertig { color: var(--success); }
+.kurs-sterne { display: inline-flex; gap: 2px; color: var(--track); }
+.kurs-sterne .an { color: var(--warning); }
+
+.kurs-schritte { display: flex; gap: 5px; }
+.kurs-schritte i { flex: 1; height: 8px; background: var(--track); }
+.kurs-schritte i.an { background: var(--akzent); }
+.kurs-schritte i.jetzt { box-shadow: inset 0 0 0 2px var(--akzent); }
+.kurs-schritte i.frage { transform: skewX(-24deg); }
+.kurs-karte { min-height: 390px; align-items: center; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding: 0; overflow: hidden; animation: kurs-karte-rein 0.25s var(--kurve); }
+@keyframes kurs-karte-rein { from { opacity: 0; transform: translateX(24px); } }
+.kurs-karte .kurs-bild { margin: 22px 0 22px 22px; width: calc(100% - 22px); }
+.kurs-karte .vorlesen { flex: none; }
+.kurs-karte-text { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 26px; min-width: 0; }
+.kurs-karte-text p { margin: 0; font-size: 19px; line-height: 1.5; }
+html.gs .kurs-karte-text p { font-size: 21px; }
+.kurs-karte-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.kurs-karte-kopf h2 { margin: 0; font-size: 26px; line-height: 1.2; }
+.kurs-merke { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; font-weight: 600; background: color-mix(in srgb, var(--akzent) 12%, transparent); }
+.kurs-fertig { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 36px 24px; text-align: center; }
+.kurs-fertig h2, .kurs-fertig p { margin: 0; }
+.kurs-fertig-haken { color: var(--success); }
+
+@media (max-width: 700px) {
+  .kurs-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kurs-karte { grid-template-columns: minmax(0, 1fr); }
+  .kurs-karte { min-height: 0; }
+  .kurs-karte .kurs-bild { margin: 0; width: 100%; }
+  .kurs-naechste { flex-direction: column; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-stempel.neu, .kurs-karte { animation: none; }
+}

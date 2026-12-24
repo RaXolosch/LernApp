@@ -1,6 +1,7 @@
 // Speicher auf dem Gerät (IndexedDB über Dexie). Nur Spitzname + Avatar, keine echten Namen.
 import { Dexie, type EntityTable, type Table } from 'dexie';
 import { merkeAusgeblendet, setzeAusgeblendet, vergissAusgeblendet } from './ausgeblendet';
+import { merkeGelernt, setzeGelernt, vergissGelernt } from './lektionen';
 import { naechsterZustand, type KartenZustand } from './lernkartei';
 import { klassenarbeiten, module as alleModule, setzeEigeneArbeiten, setzeEigeneModule, setzeKlasse, setzeNoten } from './content';
 import { themenAusRegeln } from './kalender';
@@ -119,6 +120,7 @@ export const db = new Dexie('lernapp') as Dexie & {
   abendChecks: Table<AbendCheck, [number, string]>;
   runden: EntityTable<RundenEintrag, 'id'>;
   tickets: Table<Ticket, [number, string, number]>;
+  lektionen: Table<LektionEintrag, [number, string, string]>;
 };
 
 /** Eine beendete Lernrunde (ab Version 1.4 gespeichert) – für die Abzeichen. */
@@ -296,6 +298,29 @@ db.version(10).stores({
 
 // Version 11: YouTube-Tickets (nicht genannte Tabellen bleiben unverändert)
 db.version(11).stores({ tickets: '[profilId+datum+nr], profilId' });
+
+// Version 12: geschaffte Lektionen der Kurse (z. B. USA)
+db.version(12).stores({ lektionen: '[profilId+modulId+regelId], profilId, [profilId+modulId]' });
+
+/** Eine geschaffte Lektion (= Regel eines Kurs-Moduls). */
+export interface LektionEintrag {
+  profilId: number;
+  modulId: string;
+  regelId: string;
+  zeit: number;
+}
+
+export async function ladeLektionen(profilId: number) {
+  setzeGelernt(await db.lektionen.where('profilId').equals(profilId).toArray());
+}
+
+/** Beim ersten Mal wird der Tag gemerkt (steht im Stempel); Wiederholen ändert ihn nicht. */
+export async function speichereLektion(profilId: number, modulId: string, regelId: string) {
+  const alt = await db.lektionen.get([profilId, modulId, regelId]);
+  const eintrag = alt ?? { profilId, modulId, regelId, zeit: Date.now() };
+  if (!alt) await db.lektionen.put(eintrag);
+  merkeGelernt(eintrag);
+}
 
 /** Alle Tickets eines Profils, neueste zuerst. */
 export async function ticketsVon(profilId: number): Promise<Ticket[]> {
@@ -477,7 +502,7 @@ export async function loescheArbeit(profilId: number, id: string) {
 /** Alles, was ein Profil vor dem ersten Anzeigen braucht. */
 export async function ladeProfilDaten(profilId: number) {
   setzeKlasse((await db.profile.get(profilId))?.klasse ?? null);
-  await Promise.all([ladeAusgeblendet(profilId), ladeArbeiten(profilId), ladeNoten(profilId), ladeEigeneModule(profilId)]);
+  await Promise.all([ladeAusgeblendet(profilId), ladeArbeiten(profilId), ladeNoten(profilId), ladeEigeneModule(profilId), ladeLektionen(profilId)]);
 }
 
 /** Tage (JJJJ-MM-TT), an denen das Profil geübt hat – für die Punkte im Kalender. */
@@ -564,7 +589,9 @@ export async function kartenFuerModul(profilId: number, modulId: string): Promis
  * und Antworten (Statistik) dieses Moduls werden gelöscht. Andere Module bleiben.
  */
 export async function setzeModulZurueck(profilId: number, modulId: string) {
-  await db.transaction('rw', [db.antworten, db.karten, db.probearbeiten, db.lernzeit], async () => {
+  await db.transaction('rw', [db.antworten, db.karten, db.probearbeiten, db.lernzeit, db.lektionen], async () => {
+    vergissGelernt(modulId);
+    await db.lektionen.where('[profilId+modulId]').equals([profilId, modulId]).delete();
     await db.lernzeit.where('[profilId+modulId]').equals([profilId, modulId]).delete();
     await db.karten.where('[profilId+modulId]').equals([profilId, modulId]).delete();
     await db.antworten.where('[profilId+modulId]').equals([profilId, modulId]).delete();

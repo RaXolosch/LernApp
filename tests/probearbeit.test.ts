@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { gruppenAusModul, noteFuer, schwaecheJeGruppe, vorratReicht, waehleProbe, type ProbeGruppe } from '../src/lib/probearbeit.ts';
+import { setzeGelernt } from '../src/lib/lektionen.ts';
 import type { Modul } from '../src/lib/types.ts';
 import { module } from './inhalte.ts';
 
@@ -61,6 +62,8 @@ test('Notenschlüssel', () => {
 
 for (const m of module)
   test(`Probearbeit aus ${m.id} lässt sich zusammenstellen`, () => {
+    // Kurse: Aufgaben gibt es erst, wenn die Lektionen geschafft sind
+    setzeGelernt(m.kapitel === undefined ? [] : m.regeln.map((r) => ({ modulId: m.id, regelId: r.id, zeit: 1 })));
     const p = waehleProbe(gruppenAusModul(m));
     assert.ok(p.length > 0);
     assert.ok(p.every((x) => x.aufgabe.typ !== 'generator' || x.erzeugt), 'Rechenaufgabe ohne Zahlen');

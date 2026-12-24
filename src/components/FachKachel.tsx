@@ -1,6 +1,8 @@
 // Fach-Kachel (Vorlage .k.tile in docs/design/seiten/01-startseite.html) und die aufklappbare Modulliste darunter.
 import type { CSSProperties } from 'react';
 import { sichtbar } from '../lib/ausgeblendet';
+import { kursFuer } from '../lib/content';
+import { kapitelGeschafft, kapitelModule } from '../lib/lektionen';
 import { fachVars } from '../lib/faecher';
 import type { ModulStatus } from '../lib/fortschritt';
 import { tageBis } from '../lib/klassenarbeit';
@@ -35,13 +37,14 @@ export function FachKachel({ fach, liste, status, arbeit, jetzt, offen, onClick 
   const wert = mittel(liste, status);
   const faellig = liste.reduce((s, m) => s + (status[m.id]?.faellig ?? 0), 0);
   const tage = arbeit ? tageBis(arbeit.datum, jetzt) : null;
-  const info = [`${liste.length} ${liste.length === 1 ? 'Modul' : 'Module'}`, tage !== null ? arbeitWann(tage) : liste.length === 1 ? liste[0].titel : ''].filter(Boolean).join(' · ');
+  const kurs = kursFuer(fach);
+  const info = kurs ? `Reisepass · ${kapitelModule(kurs, liste).filter(kapitelGeschafft).length} von ${kurs.kapitel.length} Stempeln` : [`${liste.length} ${liste.length === 1 ? 'Modul' : 'Module'}`, tage !== null ? arbeitWann(tage) : liste.length === 1 ? liste[0].titel : ''].filter(Boolean).join(' · ');
   return (
     <Knopf
       k={'tile' + (offen ? ' sel' : '')}
       className="fach-thema fach-kachel"
       style={fachStil(fach)}
-      aria-expanded={liste.length > 1 ? offen : undefined}
+      aria-expanded={liste.length > 1 && !kurs ? offen : undefined}
       onClick={onClick}
     >
       <span className="th">

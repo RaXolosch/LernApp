@@ -5,6 +5,26 @@
 
 :root {
   color-scheme: dark;
+  /* Gezeichnete Bilder der Kurse (KursBild.tsx), hell und dunkel gleich */
+  --bild-rot: #c8344a;
+  --bild-blau: #2b3f77;
+  --bild-weiss: #f7f5f0;
+  --bild-schrift: #1f2530;
+  --bild-himmel: #a9d3ea;
+  --bild-wasser: #3f8fb8;
+  --bild-land: #8fbf7a;
+  --bild-wiese: #79b06a;
+  --bild-nachbar: #d9cfae;
+  --bild-gold: #f0b93a;
+  --bild-kupfer: #7fc0a8;
+  --bild-kupfer-dunkel: #4d8f7a;
+  --bild-stein: #cbb99a;
+  --bild-grau: #a9afba;
+  --bild-braun: #7a4a2c;
+  --bild-bronze: #b9793f;
+  --bild-nacht: #1d2747;
+  --bild-fenster: #56708f;
+  --bild-schein: #cfe3c8;
   --bg: #111318;
   --bg2: #0b0d11;
   --surface: #1a1e26;

@@ -22,6 +22,7 @@ import './styles/startbildschirm.css';
 import './styles/tagesziel.css';
 import './styles/tafel.css';
 import './styles/ticket.css';
+import './styles/kurs.css';
 
 starteThema(aktivesProfilId());
 
