@@ -1,7 +1,7 @@
 // Prüft Modul-Dateien. Wird von der App (Modul-Lader) und vor jedem Build
 // (scripts/check-content.ts) benutzt. Andere Dateien nur mit Endung „.ts“
 // importieren, damit Node die Datei direkt ausführen kann.
-import { KURS_BILDER } from './kursbilder.ts';
+import { KURS_BILDER, mitKarte } from './kursbilder.ts';
 import { pruefeNotenbild } from './noten.ts';
 import { GENERATOR_ARTEN } from './mathe/generatoren.ts';
 import type { Aufgabe, AufgabenTyp, Klassenarbeit, Modul, Regel } from './types';
@@ -59,6 +59,11 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
             if (!istObj(k) || !istText(k.titel) || !istText(k.text)) return f(`regeln[${i}].karten[${n}]: "titel" und "text" fehlen.`);
             if (k.text.length > 320) f(`regeln[${i}].karten[${n}]: "text" ist zu lang (${k.text.length} von höchstens 320 Zeichen).`);
             if (k.bild !== undefined && !(KURS_BILDER as readonly unknown[]).includes(k.bild)) f(`regeln[${i}].karten[${n}]: Bild "${String(k.bild)}" gibt es nicht.`);
+            if (k.orte !== undefined) {
+              const gut = (o: unknown) => Array.isArray(o) && o.length === 3 && istText(o[0]) && typeof o[1] === 'number' && typeof o[2] === 'number' && o[1] >= -125 && o[1] <= -66 && o[2] >= 24 && o[2] <= 50;
+              if (!Array.isArray(k.orte) || k.orte.length === 0 || !k.orte.every(gut)) f(`regeln[${i}].karten[${n}]: "orte" muss eine Liste aus [Name, Länge, Breite] innerhalb der Karte sein.`);
+              else if (!istText(k.bild) || !mitKarte(k.bild)) f(`regeln[${i}].karten[${n}]: "orte" geht nur auf Karten-Bildern.`);
+            }
             for (const feld of ['merke']) if (k[feld] !== undefined && !istText(k[feld])) f(`regeln[${i}].karten[${n}]: "${feld}" muss Text sein.`);
           });
           if (istText(r.id)) kartenZahl.set(r.id, r.karten.length);

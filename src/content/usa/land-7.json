@@ -1,0 +1,785 @@
+{
+  "id": "usa-land-7",
+  "fach": "USA",
+  "titel": "Das Land",
+  "klasse": 7,
+  "check": 15,
+  "kapitel": 2,
+  "merkzettel": "# Das Land\n\n## Die 5 Regionen\n- **Northeast**: klein, dicht besiedelt, alte Großstädte\n- **Southeast**: warm und feucht, früher Baumwolle\n- **Midwest**: Prärie, Mais, Great Lakes\n- **Southwest**: heiß, trocken, viel Einfluss aus Mexiko\n- **West**: Gebirge, Wüste, Pazifik, dazu Alaska und Hawaii\n\n## Landschaft\n- **Great Lakes**: fünf Seen, nur der Lake Michigan liegt ganz in den USA\n- **Mississippi**: rund 3770 km, mündet in den Golf von Mexiko\n- **Rocky Mountains**: höchster Gipfel Mount Elbert (rund 4400 m)\n- **Denali** in Alaska: höchster Berg Nordamerikas (rund 6190 m)\n\n## Nationalparks\n- **Yellowstone** (1872): der erste der Welt, viele Geysire\n- **Grand Canyon**: 446 km lang, vom Colorado River gegraben\n- **Sequoia**: Riesenmammutbäume, darunter „General Sherman“\n\n## Wetter\n- **Tornado**: Wirbelsturm über Land, schmal und kurz\n- **Hurrikan**: riesiger Wirbelsturm, entsteht über warmem Meer\n- **Death Valley**: 86 m unter dem Meeresspiegel, extrem heiß",
+  "regeln": [
+    {
+      "id": "regionen",
+      "titel": "Fünf Regionen, fünf Welten",
+      "text": "Northeast, Southeast, Midwest, Southwest und West unterscheiden sich stark in Klima, Landschaft und Geschichte.",
+      "beispiel": "Prärie im Midwest, Wüste im Southwest",
+      "karten": [
+        {
+          "titel": "Der Überblick",
+          "text": "Amerikaner sprechen oft von fünf Regionen. Das ist keine amtliche Einteilung, deshalb verlaufen die Grenzen je nach Buch etwas anders. Praktisch ist sie trotzdem, denn jede Region hat ihren eigenen Charakter.",
+          "merke": "Northeast, Southeast, Midwest, Southwest, West",
+          "bild": "regionen"
+        },
+        {
+          "titel": "Northeast und Southeast",
+          "text": "Im Northeast liegen auf wenig Platz viele alte Großstädte wie Boston, New York City und Philadelphia. Im Southeast ist es wärmer. Dort gab es früher riesige Baumwollplantagen, auf denen versklavte Menschen arbeiten mussten.",
+          "merke": "Northeast = alte Großstädte, Southeast = früher Baumwolle",
+          "bild": "region-northeast",
+          "orte": [
+            [
+              "Boston",
+              -71.1,
+              42.4
+            ],
+            [
+              "Philadelphia",
+              -75.2,
+              40
+            ]
+          ]
+        },
+        {
+          "titel": "Der Midwest",
+          "text": "Hier ist das Land flach und fruchtbar. Früher war es Prärie mit Millionen Bisons. Heute wachsen dort vor allem Mais und Sojabohnen. Deshalb nennt man den Midwest auch die Kornkammer der USA.",
+          "merke": "Midwest = Prärie und Mais",
+          "bild": "region-midwest",
+          "orte": [
+            [
+              "Chicago",
+              -87.7,
+              41.9
+            ]
+          ]
+        },
+        {
+          "titel": "Southwest und West",
+          "text": "Der Southwest ist heiß und trocken. Große Teile gehörten bis 1848 zu Mexiko, das merkst du an spanischen Namen wie „Santa Fe“. Zum West gehören die Rocky Mountains, die Pazifikküste, Alaska und Hawaii.",
+          "merke": "Southwest = Wüste und spanische Namen",
+          "bild": "region-southwest",
+          "orte": [
+            [
+              "Santa Fe",
+              -105.9,
+              35.7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "landschaft",
+      "titel": "Flüsse, Seen, Gipfel",
+      "text": "Great Lakes, Mississippi, Rocky Mountains und Denali prägen die Landkarte.",
+      "beispiel": "Der Denali ist mit rund 6190 m der höchste Berg Nordamerikas.",
+      "karten": [
+        {
+          "titel": "Fünf Seen wie ein Meer",
+          "text": "Die fünf Great Lakes heißen Superior, Michigan, Huron, Erie und Ontario. Vier davon teilen sich die USA mit Kanada. Nur der Lake Michigan liegt ganz in den USA. Zwischen Lake Erie und Lake Ontario stürzen die Niagarafälle hinab.",
+          "merke": "Nur der Lake Michigan liegt ganz in den USA.",
+          "bild": "karte-seen"
+        },
+        {
+          "titel": "Der Mississippi",
+          "text": "Er entspringt in Minnesota und mündet nach rund 3770 Kilometern bei New Orleans in den Golf von Mexiko. Er war lange der wichtigste Transportweg des Landes. Bis heute fahren dort Schiffe mit Getreide und Kohle.",
+          "merke": "Quelle in Minnesota, Mündung in Louisiana",
+          "bild": "karte-fluss",
+          "orte": [
+            [
+              "New Orleans",
+              -90.1,
+              29.95
+            ]
+          ]
+        },
+        {
+          "titel": "Die Rocky Mountains",
+          "text": "Das Gebirge zieht sich von Kanada bis New Mexico. Der höchste Gipfel ist der Mount Elbert in Colorado mit rund 4400 Metern. Regen von der Westseite fließt zum Pazifik, Regen von der Ostseite Richtung Atlantik.",
+          "merke": "Die Rockies sind eine Wasserscheide.",
+          "bild": "berge"
+        },
+        {
+          "titel": "Der König der Berge",
+          "text": "Der höchste Berg Nordamerikas steht in Alaska: der Denali mit rund 6190 Metern. In der Sprache der Ureinwohner bedeutet der Name ungefähr „der Hohe“. Zum Vergleich: Die Zugspitze ist 2962 Meter hoch.",
+          "merke": "Denali = höchster Berg Nordamerikas",
+          "bild": "berge"
+        }
+      ]
+    },
+    {
+      "id": "parks",
+      "titel": "Nationalparks: Natur unter Schutz",
+      "text": "1872 wurde Yellowstone der erste Nationalpark der Welt.",
+      "beispiel": "Yellowstone, Grand Canyon, Sequoia",
+      "karten": [
+        {
+          "titel": "Eine amerikanische Idee",
+          "text": "1872 wurde Yellowstone unter Schutz gestellt. Er gilt als der erste Nationalpark der Welt. Unter dem Park liegt ein riesiger Vulkan. Seine Hitze treibt hunderte Geysire an, der bekannteste heißt „Old Faithful“.",
+          "merke": "Yellowstone, 1872 = erster Nationalpark der Welt",
+          "bild": "geysir"
+        },
+        {
+          "titel": "Grand Canyon",
+          "text": "Die Schlucht in Arizona ist 446 Kilometer lang und an der tiefsten Stelle über 1800 Meter tief. Der Colorado River hat sie in Millionen Jahren gegraben. An den Wänden siehst du die Gesteinsschichten wie in einem Geschichtsbuch.",
+          "merke": "Grand Canyon: 446 km lang, über 1800 m tief",
+          "bild": "canyon"
+        },
+        {
+          "titel": "Riesen im Wald",
+          "text": "In California wachsen die Riesenmammutbäume, auf Englisch „giant sequoias“. „General Sherman“ ist etwa 84 Meter hoch und gilt als der Baum mit dem größten Stamm der Welt. Er ist über 2000 Jahre alt.",
+          "merke": "General Sherman = Baum mit dem meisten Holz",
+          "bild": "mammutbaum"
+        }
+      ]
+    },
+    {
+      "id": "wetter",
+      "titel": "Wetter extrem",
+      "text": "Tornados, Hurrikans, Hitze und Erdbeben: In den USA kommt vieles zusammen.",
+      "beispiel": "Rund 1200 Tornados im Jahr",
+      "karten": [
+        {
+          "titel": "Tornados",
+          "text": "In keinem Land gibt es so viele Tornados, etwa 1200 im Jahr. Sie entstehen oft in der Mitte des Landes, wo warme, feuchte Luft auf kalte, trockene trifft. Die Gegend heißt „Tornado Alley“. Viele Häuser haben dort einen Schutzraum.",
+          "merke": "Tornado = schmaler Wirbelsturm über Land",
+          "bild": "tornado"
+        },
+        {
+          "titel": "Hurrikans",
+          "text": "Hurrikans entstehen über warmem Meer und sind oft hunderte Kilometer breit. Sie treffen vor allem den Südosten. 2005 überflutete der Hurrikan Katrina große Teile von New Orleans. In der Mitte, im „Auge“, ist es fast windstill.",
+          "merke": "Hurrikan = riesiger Wirbelsturm vom Meer",
+          "bild": "hurrikan"
+        },
+        {
+          "titel": "Death Valley",
+          "text": "Das „Tal des Todes“ in California liegt bis zu 86 Meter unter dem Meeresspiegel. Es ist der tiefste Punkt Nordamerikas. 1913 wurden dort 56,7 Grad gemessen. Das gilt bis heute als Hitzerekord der Erde.",
+          "merke": "Death Valley = tiefster Punkt Nordamerikas",
+          "bild": "wueste"
+        },
+        {
+          "titel": "Wenn die Erde bebt",
+          "text": "Durch California läuft ein langer Riss in der Erdkruste: die San-Andreas-Verwerfung. Dort schieben sich zwei Erdplatten aneinander vorbei. 1906 zerstörten ein Erdbeben und das Feuer danach große Teile von San Francisco.",
+          "merke": "San-Andreas-Verwerfung = Erdbeben in California",
+          "bild": "region-west",
+          "orte": [
+            [
+              "San Francisco",
+              -122.4,
+              37.8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staedte",
+      "titel": "Fünf Städte, die du kennen solltest",
+      "text": "New York City, Los Angeles, Chicago und Houston sind die vier größten Städte der USA.",
+      "beispiel": "New York City hat über 8 Millionen Einwohner.",
+      "karten": [
+        {
+          "titel": "New York City",
+          "text": "Mit über 8 Millionen Menschen ist sie die größte Stadt des Landes. Sie besteht aus fünf Stadtteilen: Manhattan, Brooklyn, Queens, Bronx und Staten Island. An der Wall Street sitzt die wichtigste Börse der Welt.",
+          "merke": "Fünf Stadtteile, der bekannteste ist Manhattan",
+          "bild": "skyline"
+        },
+        {
+          "titel": "Los Angeles",
+          "text": "„L.A.“ ist die zweitgrößte Stadt der USA. In Hollywood entstehen seit über 100 Jahren Filme. Früher zog das sonnige Wetter die Filmleute an, denn sie drehten meistens draußen.",
+          "merke": "Los Angeles = Hollywood",
+          "bild": "region-west",
+          "orte": [
+            [
+              "Los Angeles",
+              -118.2,
+              34.05
+            ]
+          ]
+        },
+        {
+          "titel": "Chicago",
+          "text": "Nach einem riesigen Brand im Jahr 1871 wurde Chicago neu aufgebaut, und zwar in die Höhe. Hier entstand in den 1880er-Jahren eines der ersten Hochhäuser der Welt. Der Spitzname ist „Windy City“, windige Stadt.",
+          "merke": "Chicago = Windy City, Wiege der Hochhäuser",
+          "bild": "region-midwest",
+          "orte": [
+            [
+              "Chicago",
+              -87.7,
+              41.9
+            ]
+          ]
+        },
+        {
+          "titel": "Houston und San Francisco",
+          "text": "In Houston sitzt das Kontrollzentrum der NASA für bemannte Raumflüge. Bei San Francisco liegt das Silicon Valley, dort sitzen Firmen wie Apple und Google. Die Golden Gate Bridge ist seit 1937 das Wahrzeichen der Stadt.",
+          "merke": "Houston = NASA, San Francisco = Silicon Valley",
+          "bild": "karte",
+          "orte": [
+            [
+              "Houston",
+              -95.4,
+              29.8
+            ],
+            [
+              "San Francisco",
+              -122.4,
+              37.8
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "regionen-1",
+      "typ": "richtigfalsch",
+      "regel": "regionen",
+      "karte": 0,
+      "aussage": "Die Einteilung in fünf Regionen ist amtlich festgelegt.",
+      "richtig": false,
+      "erklaerung": "Sie ist üblich, aber nicht amtlich. Je nach Buch verlaufen die Grenzen anders."
+    },
+    {
+      "id": "regionen-2",
+      "typ": "auswahl",
+      "regel": "regionen",
+      "karte": 1,
+      "frage": "In welcher Region liegen Boston und Philadelphia?",
+      "optionen": [
+        "Northeast",
+        "Southwest",
+        "Midwest",
+        "West"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Northeast ist klein und dicht besiedelt."
+    },
+    {
+      "id": "regionen-3",
+      "typ": "auswahl",
+      "regel": "regionen",
+      "karte": 2,
+      "frage": "Wofür ist der Midwest bekannt?",
+      "optionen": [
+        "Riesige Maisfelder",
+        "Palmenstrände",
+        "Regenwald",
+        "Gletscher"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Boden der früheren Prärie ist sehr fruchtbar."
+    },
+    {
+      "id": "regionen-4",
+      "typ": "auswahl",
+      "regel": "regionen",
+      "karte": 3,
+      "frage": "Warum haben im Southwest viele Orte spanische Namen?",
+      "optionen": [
+        "Weil das Gebiet früher zu Mexiko gehörte",
+        "Weil Spanien es 1960 kaufte",
+        "Weil es die Hauptstadt so wollte",
+        "Weil dort nur Touristen wohnen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Große Teile gehörten bis 1848 zu Mexiko."
+    },
+    {
+      "id": "regionen-5",
+      "typ": "auswahl",
+      "regel": "regionen",
+      "karte": 1,
+      "frage": "Was wurde früher im Southeast auf großen Plantagen angebaut?",
+      "optionen": [
+        "Baumwolle",
+        "Kartoffeln",
+        "Kakao",
+        "Weizen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort mussten versklavte Menschen arbeiten. Mehr dazu im Kapitel über den Bürgerkrieg."
+    },
+    {
+      "id": "regionen-6",
+      "typ": "auswahl",
+      "regel": "regionen",
+      "karte": 2,
+      "frage": "Welche Tiere lebten früher in Millionen auf der Prärie?",
+      "optionen": [
+        "Bisons",
+        "Kängurus",
+        "Kamele",
+        "Eisbären"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im 19. Jahrhundert wurden sie fast ausgerottet."
+    },
+    {
+      "id": "regionen-7",
+      "typ": "zuordnen",
+      "regel": "regionen",
+      "karte": 0,
+      "frage": "Was passt zu welcher Region?",
+      "paare": [
+        [
+          "Northeast",
+          "alte Großstädte"
+        ],
+        [
+          "Midwest",
+          "Mais und Prärie"
+        ],
+        [
+          "Southwest",
+          "Wüste und spanische Namen"
+        ],
+        [
+          "West",
+          "Pazifikküste"
+        ]
+      ],
+      "erklaerung": "Jede Region hat ihren eigenen Charakter."
+    },
+    {
+      "id": "landschaft-1",
+      "typ": "auswahl",
+      "regel": "landschaft",
+      "karte": 0,
+      "frage": "Welcher der Great Lakes liegt ganz in den USA?",
+      "optionen": [
+        "Lake Michigan",
+        "Lake Superior",
+        "Lake Ontario",
+        "Lake Erie"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die anderen vier teilen sich die USA mit Kanada."
+    },
+    {
+      "id": "landschaft-2",
+      "typ": "auswahl",
+      "regel": "landschaft",
+      "karte": 1,
+      "frage": "Wohin mündet der Mississippi?",
+      "optionen": [
+        "In den Golf von Mexiko",
+        "In den Pazifik",
+        "In die Great Lakes",
+        "In die Hudson Bay"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er mündet bei New Orleans in den Golf von Mexiko."
+    },
+    {
+      "id": "landschaft-3",
+      "typ": "auswahl",
+      "regel": "landschaft",
+      "karte": 2,
+      "frage": "In welchem Staat steht der höchste Gipfel der Rocky Mountains?",
+      "optionen": [
+        "Colorado",
+        "Florida",
+        "Illinois",
+        "Texas"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Mount Elbert in Colorado ist rund 4400 Meter hoch."
+    },
+    {
+      "id": "landschaft-4",
+      "typ": "auswahl",
+      "regel": "landschaft",
+      "karte": 3,
+      "frage": "Wie heißt der höchste Berg Nordamerikas?",
+      "optionen": [
+        "Denali",
+        "Mount Elbert",
+        "Mount Rushmore",
+        "Zugspitze"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Denali in Alaska ist rund 6190 Meter hoch."
+    },
+    {
+      "id": "landschaft-5",
+      "typ": "richtigfalsch",
+      "regel": "landschaft",
+      "karte": 1,
+      "aussage": "Der Mississippi entspringt in Minnesota.",
+      "richtig": true,
+      "erklaerung": "Ja, ganz im Norden, und dann fließt er nach Süden."
+    },
+    {
+      "id": "landschaft-6",
+      "typ": "auswahl",
+      "regel": "landschaft",
+      "karte": 0,
+      "frage": "Wo liegen die Niagarafälle?",
+      "optionen": [
+        "Zwischen Lake Erie und Lake Ontario",
+        "Im Grand Canyon",
+        "In Alaska",
+        "An der Mündung des Mississippi"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort stürzt das Wasser aus dem Lake Erie Richtung Lake Ontario."
+    },
+    {
+      "id": "landschaft-7",
+      "typ": "zuordnen",
+      "regel": "landschaft",
+      "karte": 0,
+      "frage": "Was ist was?",
+      "paare": [
+        [
+          "Lake Superior",
+          "See"
+        ],
+        [
+          "Mississippi",
+          "Fluss"
+        ],
+        [
+          "Denali",
+          "Berg"
+        ],
+        [
+          "Rocky Mountains",
+          "Gebirge"
+        ]
+      ],
+      "erklaerung": "Lake heißt See, Mountains heißt Berge."
+    },
+    {
+      "id": "parks-1",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 0,
+      "frage": "Was war an Yellowstone 1872 besonders?",
+      "optionen": [
+        "Er wurde der erste Nationalpark der Welt",
+        "Dort wurde Gold entdeckt",
+        "Dort brach ein Krieg aus",
+        "Er wurde an Kanada verkauft"
+      ],
+      "richtig": 0,
+      "erklaerung": "Danach übernahmen viele Länder die Idee."
+    },
+    {
+      "id": "parks-2",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 1,
+      "frage": "Welcher Fluss hat den Grand Canyon gegraben?",
+      "optionen": [
+        "Der Colorado River",
+        "Der Mississippi",
+        "Der Hudson River",
+        "Der Rio Grande"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Colorado River fließt heute noch unten in der Schlucht."
+    },
+    {
+      "id": "parks-3",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 2,
+      "frage": "Was ist „General Sherman“?",
+      "optionen": [
+        "Ein riesiger Mammutbaum",
+        "Ein Geysir",
+        "Ein Berg",
+        "Ein Wasserfall"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er steht in California und ist etwa 84 Meter hoch."
+    },
+    {
+      "id": "parks-4",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 0,
+      "frage": "Woher kommt die Hitze für die Geysire in Yellowstone?",
+      "optionen": [
+        "Von einem Vulkan unter dem Park",
+        "Von der Sonne",
+        "Von einem Kraftwerk",
+        "Von Waldbränden"
+      ],
+      "richtig": 0,
+      "erklaerung": "Unter dem Park liegt ein riesiger Vulkan."
+    },
+    {
+      "id": "parks-5",
+      "typ": "richtigfalsch",
+      "regel": "parks",
+      "karte": 1,
+      "aussage": "Der Grand Canyon ist an der tiefsten Stelle über 1800 Meter tief.",
+      "richtig": true,
+      "erklaerung": "Das ist mehr als fünfmal die Höhe des Eiffelturms."
+    },
+    {
+      "id": "parks-6",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 2,
+      "frage": "In welchem Staat wachsen die Riesenmammutbäume?",
+      "optionen": [
+        "California",
+        "Florida",
+        "Texas",
+        "New York"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie wachsen in den Bergen von California."
+    },
+    {
+      "id": "parks-7",
+      "typ": "zuordnen",
+      "regel": "parks",
+      "karte": 0,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "Yellowstone",
+          "Geysire"
+        ],
+        [
+          "Grand Canyon",
+          "Schlucht"
+        ],
+        [
+          "Sequoia",
+          "Riesenbäume"
+        ]
+      ],
+      "erklaerung": "Drei der bekanntesten Nationalparks."
+    },
+    {
+      "id": "wetter-1",
+      "typ": "auswahl",
+      "regel": "wetter",
+      "karte": 0,
+      "frage": "Wie heißt die Gegend mit besonders vielen Tornados?",
+      "optionen": [
+        "Tornado Alley",
+        "Death Valley",
+        "Silicon Valley",
+        "Windy Lake"
+      ],
+      "richtig": 0,
+      "erklaerung": "Alley heißt Gasse. Sie liegt in der Mitte des Landes."
+    },
+    {
+      "id": "wetter-2",
+      "typ": "auswahl",
+      "regel": "wetter",
+      "karte": 1,
+      "frage": "Wo entstehen Hurrikans?",
+      "optionen": [
+        "Über warmem Meer",
+        "In den Bergen",
+        "Über Eis",
+        "In der Wüste"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das warme Wasser gibt ihnen die Kraft."
+    },
+    {
+      "id": "wetter-3",
+      "typ": "auswahl",
+      "regel": "wetter",
+      "karte": 2,
+      "frage": "Was ist am Death Valley besonders?",
+      "optionen": [
+        "Es ist der tiefste Punkt Nordamerikas",
+        "Es ist der höchste Berg",
+        "Dort regnet es jeden Tag",
+        "Dort liegt immer Schnee"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es liegt bis zu 86 Meter unter dem Meeresspiegel."
+    },
+    {
+      "id": "wetter-4",
+      "typ": "auswahl",
+      "regel": "wetter",
+      "karte": 3,
+      "frage": "Warum gibt es in California oft Erdbeben?",
+      "optionen": [
+        "Zwei Erdplatten schieben sich aneinander vorbei",
+        "Der Pazifik ist zu tief",
+        "Dort stehen zu viele Hochhäuser",
+        "Tornados lösen sie aus"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Riss heißt San-Andreas-Verwerfung."
+    },
+    {
+      "id": "wetter-5",
+      "typ": "richtigfalsch",
+      "regel": "wetter",
+      "karte": 1,
+      "aussage": "Im Auge eines Hurrikans ist es fast windstill.",
+      "richtig": true,
+      "erklaerung": "Rundherum tobt der Sturm aber am stärksten."
+    },
+    {
+      "id": "wetter-6",
+      "typ": "auswahl",
+      "regel": "wetter",
+      "karte": 1,
+      "frage": "Welche Stadt überflutete der Hurrikan Katrina 2005?",
+      "optionen": [
+        "New Orleans",
+        "Chicago",
+        "Denver",
+        "Seattle"
+      ],
+      "richtig": 0,
+      "erklaerung": "Große Teile von New Orleans standen unter Wasser."
+    },
+    {
+      "id": "wetter-7",
+      "typ": "zuordnen",
+      "regel": "wetter",
+      "karte": 0,
+      "frage": "Was passt zusammen?",
+      "paare": [
+        [
+          "Tornado",
+          "schmal, über Land"
+        ],
+        [
+          "Hurrikan",
+          "riesig, vom Meer"
+        ],
+        [
+          "Death Valley",
+          "extreme Hitze"
+        ],
+        [
+          "San Francisco",
+          "Erdbeben 1906"
+        ]
+      ],
+      "erklaerung": "Vier Naturgewalten, vier verschiedene Gegenden."
+    },
+    {
+      "id": "staedte-1",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 0,
+      "frage": "Was ist Manhattan?",
+      "optionen": [
+        "Ein Stadtteil von New York City",
+        "Ein Bundesstaat",
+        "Ein Fluss",
+        "Eine Stadt in Texas"
+      ],
+      "richtig": 0,
+      "erklaerung": "New York City hat fünf Stadtteile, Manhattan ist der bekannteste."
+    },
+    {
+      "id": "staedte-2",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 1,
+      "frage": "Warum kamen früher so viele Filmleute nach Los Angeles?",
+      "optionen": [
+        "Wegen des sonnigen Wetters",
+        "Wegen des Schnees",
+        "Wegen der alten Burgen",
+        "Wegen der Börse"
+      ],
+      "richtig": 0,
+      "erklaerung": "Gedreht wurde meistens draußen, da war Sonne wichtig."
+    },
+    {
+      "id": "staedte-3",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 2,
+      "frage": "Wie heißt der Spitzname von Chicago?",
+      "optionen": [
+        "Windy City",
+        "Big Apple",
+        "Sin City",
+        "Mile High City"
+      ],
+      "richtig": 0,
+      "erklaerung": "„Windy City“ heißt windige Stadt."
+    },
+    {
+      "id": "staedte-4",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 3,
+      "frage": "In welcher Stadt sitzt das Kontrollzentrum der NASA?",
+      "optionen": [
+        "Houston",
+        "Chicago",
+        "Boston",
+        "Los Angeles"
+      ],
+      "richtig": 0,
+      "erklaerung": "Daher kommt der Satz „Houston, wir haben ein Problem“."
+    },
+    {
+      "id": "staedte-5",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 3,
+      "frage": "Was ist das Silicon Valley?",
+      "optionen": [
+        "Eine Gegend mit vielen Computerfirmen",
+        "Eine Wüste",
+        "Ein Freizeitpark",
+        "Ein Nationalpark"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort sitzen zum Beispiel Apple und Google."
+    },
+    {
+      "id": "staedte-6",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 2,
+      "frage": "Was geschah 1871 in Chicago?",
+      "optionen": [
+        "Ein riesiger Brand",
+        "Ein Erdbeben",
+        "Eine Flut",
+        "Ein Vulkanausbruch"
+      ],
+      "richtig": 0,
+      "erklaerung": "Danach wurde die Stadt mit hohen Häusern neu gebaut."
+    },
+    {
+      "id": "staedte-7",
+      "typ": "zuordnen",
+      "regel": "staedte",
+      "karte": 0,
+      "frage": "Was gehört zu welcher Stadt?",
+      "paare": [
+        [
+          "New York City",
+          "Wall Street"
+        ],
+        [
+          "Los Angeles",
+          "Hollywood"
+        ],
+        [
+          "Houston",
+          "NASA"
+        ],
+        [
+          "San Francisco",
+          "Golden Gate Bridge"
+        ]
+      ],
+      "erklaerung": "Vier Städte und wofür sie bekannt sind."
+    }
+  ]
+}

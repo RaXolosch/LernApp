@@ -20,7 +20,7 @@ type Props = { modul: Modul; regel: Regel; profil: Profil; onNaechste: (regelId:
 function KarteAnsicht({ karte }: { karte: LernKarte }) {
   return (
     <article className="card kurs-karte">
-      {karte.bild && <KursBild name={karte.bild} />}
+      {karte.bild && <KursBild name={karte.bild} orte={karte.orte} />}
       <div className="kurs-karte-text">
         <div className="kurs-karte-kopf">
           <h2>{karte.titel}</h2>

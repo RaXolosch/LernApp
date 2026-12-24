@@ -4,7 +4,12 @@
 import type { KursBildName } from './kursbilder.ts';
 import type { Aufgabe, Modul, Regel } from './types.ts';
 
-export type Kurs = { fach: string; titel: string; kapitel: { nr: number; titel: string; text: string; bild: KursBildName }[] };
+export type Kurs = { fach: string; titel: string; kapitel: { nr: number; titel: string; text: string; bild: KursBildName; /** nur für diese Klasse (Bonus-Kapitel) */ klasse?: number }[] };
+
+/** Kapitel, die eine Klasse sieht. */
+export function kapitelFuer(kurs: Kurs, klasse: number | undefined): Kurs['kapitel'] {
+  return kurs.kapitel.filter((k) => k.klasse === undefined || k.klasse === klasse);
+}
 
 let gelernt = new Map<string, number>();
 const schluessel = (modulId: string, regelId: string) => `${modulId}/${regelId}`;

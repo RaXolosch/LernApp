@@ -36,10 +36,10 @@ test('Klasse 7: 50 Staaten, 50 verschiedene Hauptstädte, beide Richtungen passe
 
 test('Klasse 4: Hauptstädte stimmen mit der großen Liste überein', () => {
   const alle = hauptstaedte(lade('staaten-7.json').aufgaben);
-  for (const [staat, stadt] of hauptstaedte(lade('staaten-4.json').aufgaben)) assert.equal(alle.get(staat), stadt);
+  for (const [staat, stadt] of hauptstaedte(lade('land-4.json').aufgaben)) assert.equal(alle.get(staat), stadt);
 });
 
 test('Jede Auswahl hat verschiedene Antworten', () => {
-  for (const d of ['staaten-4.json', 'staaten-7.json'])
+  for (const d of ['land-4.json', 'staaten-7.json'])
     for (const a of lade(d).aufgaben) if (a.typ === 'auswahl') assert.equal(new Set(a.optionen).size, a.optionen.length, a.frage);
 });

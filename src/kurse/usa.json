@@ -9,6 +9,7 @@
     { "nr": 5, "titel": "Präsidenten", "text": "Von Washington bis heute", "bild": "weisseshaus" },
     { "nr": 6, "titel": "Berühmte Leute", "text": "Erfinder, Flieger und die Mondlandung", "bild": "rakete" },
     { "nr": 7, "titel": "Sport", "text": "Football, Basketball, Baseball und Eishockey", "bild": "football" },
-    { "nr": 8, "titel": "Feste und Alltag", "text": "4. Juli, Thanksgiving und Schule", "bild": "feuerwerk" }
+    { "nr": 8, "titel": "Feste und Alltag", "text": "4. Juli, Thanksgiving und Schule", "bild": "feuerwerk" },
+    { "nr": 9, "titel": "Bonus: Alle 50 Staaten", "text": "Jeder Staat mit Hauptstadt", "bild": "regionen", "klasse": 7 }
   ]
 }

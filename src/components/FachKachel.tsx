@@ -2,7 +2,7 @@
 import type { CSSProperties } from 'react';
 import { sichtbar } from '../lib/ausgeblendet';
 import { kursFuer } from '../lib/content';
-import { kapitelGeschafft, kapitelModule } from '../lib/lektionen';
+import { kapitelFuer, kapitelGeschafft, kapitelModule } from '../lib/lektionen';
 import { fachVars } from '../lib/faecher';
 import type { ModulStatus } from '../lib/fortschritt';
 import { tageBis } from '../lib/klassenarbeit';
@@ -38,7 +38,7 @@ export function FachKachel({ fach, liste, status, arbeit, jetzt, offen, onClick 
   const faellig = liste.reduce((s, m) => s + (status[m.id]?.faellig ?? 0), 0);
   const tage = arbeit ? tageBis(arbeit.datum, jetzt) : null;
   const kurs = kursFuer(fach);
-  const info = kurs ? `Reisepass · ${kapitelModule(kurs, liste).filter(kapitelGeschafft).length} von ${kurs.kapitel.length} Stempeln` : [`${liste.length} ${liste.length === 1 ? 'Modul' : 'Module'}`, tage !== null ? arbeitWann(tage) : liste.length === 1 ? liste[0].titel : ''].filter(Boolean).join(' · ');
+  const info = kurs ? `Reisepass · ${kapitelModule(kurs, liste).filter(kapitelGeschafft).length} von ${kapitelFuer(kurs, liste[0].klasse).length} Stempeln` : [`${liste.length} ${liste.length === 1 ? 'Modul' : 'Module'}`, tage !== null ? arbeitWann(tage) : liste.length === 1 ? liste[0].titel : ''].filter(Boolean).join(' · ');
   return (
     <Knopf
       k={'tile' + (offen ? ' sel' : '')}

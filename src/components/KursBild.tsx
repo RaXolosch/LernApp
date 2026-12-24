@@ -59,7 +59,64 @@ function Wort({ x, y, children, gross = 7, farbe = 'schrift', dreh }: { x: numbe
   );
 }
 
-function Karte({ art }: { art?: 'nachbarn' | 'alle' | 'zeit' | 'washington' }) {
+type Ort = [string, number, number];
+type Region = 'northeast' | 'southeast' | 'midwest' | 'southwest' | 'west';
+const REGION_FARBE: Record<Region, string> = { northeast: 'region-nordost', southeast: 'region-suedost', midwest: 'region-mitte', southwest: 'region-suedwest', west: 'region-west' };
+
+// Grenzen der Regionen (Länge, Breite), grob nach den Staatsgrenzen; die Reihenfolge zählt, spätere Flächen liegen oben
+const REGION_FLAECHE: [Region, [number, number][]][] = [
+  ['west', [[-126, 23], [-66, 23], [-66, 50], [-126, 50]]],
+  ['southeast', [[-95, 24], [-66, 24], [-66, 40.7], [-95, 40.7]]],
+  ['southwest', [[-114.05, 37], [-114.6, 36.1], [-114.7, 35], [-114.1, 34.3], [-114.7, 32.7], [-115, 30], [-115, 24], [-93.8, 24], [-93.8, 29.7], [-93.5, 31], [-94.04, 31.9], [-94.04, 33.5], [-94.5, 33.6], [-94.4, 35.4], [-94.6, 37]]],
+  ['midwest', [[-104.05, 50], [-104.05, 41], [-102.05, 41], [-102.05, 37], [-94.6, 37], [-94.6, 36.5], [-90.2, 36.5], [-90.4, 36], [-89.7, 36], [-89.5, 36.5], [-89.1, 37], [-88, 37.8], [-86, 38], [-84.8, 39.1], [-82.6, 38.4], [-81.7, 39.2], [-80.6, 40.6], [-80.5, 42.3], [-80.5, 50]]],
+  ['northeast', [[-80.5, 39.7], [-75.8, 39.7], [-75.4, 39.8], [-75.5, 39.4], [-74.8, 38.7], [-66, 38], [-66, 50], [-80.5, 50]]],
+];
+
+/** nur: diese Regionen leuchten, die anderen sind blass */
+function Regionen({ nur }: { nur?: Region[] }) {
+  return (
+    <g>
+      <rect width={W} height={H} fill={c('wasser')} />
+      <clipPath id="kb-regionen">
+        <polygon points={punkte} />
+      </clipPath>
+      <g clipPath="url(#kb-regionen)">
+        {REGION_FLAECHE.map(([r, flaeche]) => (
+          <polygon key={r} points={flaeche.map(([l, b]) => `${px(l).toFixed(1)},${py(b).toFixed(1)}`).join(' ')} fill={!nur || nur.includes(r) ? c(REGION_FARBE[r]) : c('stein')} stroke={c('weiss')} strokeWidth={0.8} />
+        ))}
+      </g>
+      <polygon points={punkte} fill="none" stroke={c('weiss')} strokeWidth={1} strokeLinejoin="round" />
+      {([['West', 38, 40, 'west'], ['Southwest', 60, 61, 'southwest'], ['Midwest', 85, 34, 'midwest'], ['Southeast', 104, 57, 'southeast'], ['Northeast', 122, 33, 'northeast']] as const).map(([wort, x, y, r]) =>
+        !nur ? (
+          <Wort key={r} x={x} y={y} gross={5.5}>
+            {wort}
+          </Wort>
+        ) : null,
+      )}
+    </g>
+  );
+}
+
+/** Städte als Stern; Schrift links vom Stern, wenn rechts kein Platz ist */
+function Orte({ orte }: { orte: Ort[] }) {
+  return (
+    <g>
+      {orte.map(([name, l, b]) => {
+        const links = px(l) > 92;
+        return (
+          <g key={name}>
+            <polygon points={stern(px(l), py(b), 4)} fill={c('rot')} stroke={c('weiss')} strokeWidth={0.6} />
+            <text x={px(l) + (links ? -5 : 5)} y={py(b) + 2} textAnchor={links ? 'end' : 'start'} fontSize={6} fontWeight={700} fill={c('schrift')} stroke={c('weiss')} strokeWidth={1.6} strokeLinejoin="round" paintOrder="stroke">
+              {name}
+            </text>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+function Karte({ art }: { art?: 'nachbarn' | 'alle' | 'zeit' | 'washington' | 'fluss' | 'seen' }) {
   const land = <polygon points={punkte} fill={c('land')} stroke={c('weiss')} strokeWidth={1} strokeLinejoin="round" />;
   return (
     <g>
@@ -109,6 +166,21 @@ function Karte({ art }: { art?: 'nachbarn' | 'alle' | 'zeit' | 'washington' }) {
           <Wort x={80} y={94} farbe="weiss" gross={6.5}>Uhrzeit zur selben Zeit</Wort>
         </>
       )}
+      {art === 'fluss' && (
+        <>
+          <polyline points={[[-95.2, 47.2], [-93.2, 45], [-91.2, 43.5], [-90.2, 41.8], [-91.4, 40], [-90.2, 38.7], [-89.2, 37], [-90, 35.1], [-91, 33], [-91.2, 31], [-89.3, 29.1]].map(([l, b]) => `${px(l)},${py(b)}`).join(' ')} fill="none" stroke={c('blau')} strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round" />
+          <Wort x={64} y={48} gross={7}>Mississippi</Wort>
+        </>
+      )}
+      {art === 'seen' && (
+        <g fill={c('blau')}>
+          {([[-87.5, 47.8, 7, 2.6, 0], [-87, 43.8, 1.9, 5.6, 8], [-82.4, 44.9, 3.6, 4, 0], [-81.2, 42.3, 4.4, 1.6, -18], [-77.9, 43.7, 3.4, 1.4, 0]] as const).map(([l, b, rx, ry, w]) => (
+            <ellipse key={l} cx={px(l)} cy={py(b)} rx={rx} ry={ry} transform={`rotate(${w} ${px(l)} ${py(b)})`} />
+          ))}
+          <Wort x={62} y={48} gross={7}>Great Lakes</Wort>
+          <path d="M84 43l8-9" stroke={c('schrift')} strokeWidth={1.2} />
+        </g>
+      )}
       {art === 'washington' && (
         <>
           <polygon points={stern(px(-77), py(38.9), 6)} fill={c('rot')} stroke={c('weiss')} strokeWidth={0.8} />
@@ -145,6 +217,109 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
   'karte-alle': () => <Karte art="alle" />,
   'karte-zeit': () => <Karte art="zeit" />,
   'karte-washington': () => <Karte art="washington" />,
+  'karte-fluss': () => <Karte art="fluss" />,
+  'karte-seen': () => <Karte art="seen" />,
+  regionen: () => <Regionen />,
+  'region-northeast': () => <Regionen nur={['northeast']} />,
+  'region-southeast': () => <Regionen nur={['southeast']} />,
+  'region-midwest': () => <Regionen nur={['midwest']} />,
+  'region-southwest': () => <Regionen nur={['southwest']} />,
+  'region-west': () => <Regionen nur={['west']} />,
+  'region-norden': () => <Regionen nur={['northeast', 'midwest']} />,
+  'region-sueden': () => <Regionen nur={['southeast', 'southwest']} />,
+  berge: () => (
+    <g>
+      <Himmel />
+      <path d="M0 84l30-44 22 28 30-52 34 48 16-22 28 42z" fill={c('fenster')} />
+      <path d="M30 40l-9 13 7-2 4 5 4-4 5 1zM82 16l-13 22 9-4 5 7 6-6 8 5zM132 42l-7 9 6-1 4 4 3-4z" fill={c('weiss')} />
+      {[12, 24, 100, 114, 146].map((x) => (
+        <path key={x} d={`M${x} 68l7 20h-14z`} fill={c('tanne')} />
+      ))}
+    </g>
+  ),
+  canyon: () => (
+    <g>
+      <Himmel boden="fels-dunkel" />
+      <path d="M0 34h50l4 14h8l4 18h6l4 34H0zM160 34h-44l-4 14h-8l-4 18h-6l-6 34h72z" fill={c('fels')} />
+      <path d="M0 48h54M0 66h66M160 48h-48M160 66h-60M0 82h73M160 82H92" stroke={c('fels-dunkel')} strokeWidth={2.4} />
+      <path d="M78 66c6 8-4 14 2 22 2 4 0 8-2 12h12c2-10-6-14-2-22 2-6-2-8-4-12z" fill={c('wasser')} />
+    </g>
+  ),
+  geysir: () => (
+    <g>
+      <Himmel boden="stein" />
+      <path d="M0 84l24-26 22 18 20-14 24 22zM90 84l30-30 40 30z" fill={c('tanne')} />
+      <path d="M74 86c2-24 0-40-8-56 6 4 8 8 10 14 0-14 2-24 6-34 2 12 2 22 2 34 4-8 6-12 12-14-8 14-10 32-8 56z" fill={c('weiss')} />
+      <circle cx={64} cy={26} r={8} fill={c('weiss')} />
+      <circle cx={98} cy={27} r={9} fill={c('weiss')} />
+      <circle cx={82} cy={14} r={11} fill={c('weiss')} />
+      <ellipse cx={81} cy={87} rx={22} ry={4} fill={c('wasser')} />
+    </g>
+  ),
+  mammutbaum: () => (
+    <g>
+      <Himmel />
+      <path d="M66 92c4-20 4-50 5-92h18c1 42 1 72 5 92z" fill={c('fels-dunkel')} />
+      <path d="M76 92c1-30 1-60 1-92M84 92c0-30-1-60-1-92" stroke={c('braun')} strokeWidth={1.4} />
+      <path d="M71 12L44 20l27-1zM89 6l28 9-28-1zM70 26l-22 9 22-2z" fill={c('tanne')} />
+      {[18, 36, 124, 144].map((x, i) => (
+        <path key={x} d={`M${x} ${48 + i * 3}l10 38h-20z`} fill={c('tanne')} />
+      ))}
+      <circle cx={104} cy={80} r={2.4} fill={c('stein')} />
+      <path d="M101.500 83h5v9h-5z" fill={c('rot')} />
+    </g>
+  ),
+  wueste: () => (
+    <g>
+      <rect width={W} height={H} fill={c('region-mitte')} />
+      <circle cx={122} cy={26} r={12} fill={c('fels')} />
+      <path d="M0 66q40-14 80 0t80-4v38H0z" fill={c('fels')} />
+      <path d="M46 84V34a6 6 0 0 1 12 0v50zM30 44a4 4 0 0 1 8 0v10h10v8H36a6 6 0 0 1-6-6zM74 38a4 4 0 0 0-8 0v10H56v8h12a6 6 0 0 0 6-6z" fill={c('tanne')} />
+    </g>
+  ),
+  tornado: () => (
+    <g>
+      <rect width={W} height={H} fill={c('fenster')} />
+      <rect y={84} width={W} height={16} fill={c('wiese')} />
+      <path d="M0 0h160v18q-20 10-40 2-20 10-44 2-20 8-40 0-20 6-36-2z" fill={c('nacht')} />
+      <path d="M52 18h60c-4 10-14 14-14 24s2 12-6 20 0 12-8 24c0-12-8-14-6-24s-6-10-8-20-14-12-18-24z" fill={c('grau')} />
+      <path d="M60 28q24 6 44 0M68 42q16 5 30 0M74 56q10 4 20 0M78 70q6 2 10 0" stroke={c('schrift')} strokeWidth={1.600} fill="none" />
+      <path d="M22 74h18v12H22z" fill={c('rot')} />
+      <path d="M19 74l12-9 12 9z" fill={c('schrift')} />
+    </g>
+  ),
+  hurrikan: () => (
+    <g>
+      <rect width={W} height={H} fill={c('wasser')} />
+      <path d="M80 12c26 0 42 18 40 40-2 14-12 24-24 28 8-8 12-18 10-28 14 20-2 42-30 42 6-2 10-4 14-8-28 6-50-10-50-34 2-14 12-26 26-30-8 8-12 16-10 26C46 30 58 12 80 12z" fill={c('weiss')} />
+      <circle cx={80} cy={50} r={24} fill={c('weiss')} />
+      <path d="M62 54a18 18 0 1 1 30 10M68 40a16 16 0 0 1 26 6" stroke={c('grau')} strokeWidth={2} fill="none" />
+      <circle cx={80} cy={50} r={6} fill={c('blau')} />
+    </g>
+  ),
+  skyline: () => (
+    <g>
+      <Himmel boden="wasser" />
+      <path d="M4 84V52h14v32zM22 84V40h12v44zM112 84V44h14v40zM130 84V56h12v28zM144 84V38h12v46z" fill={c('fenster')} />
+      <path d="M38 84V30h16v54zM90 84V34h18v50z" fill={c('blau')} />
+      <path d="M58 84V34h5V24h5v-8h3V4h2v12h3v8h5v10h5v50z" fill={c('stein')} />
+      {[42, 48, 94, 100].map((x) => [36, 44, 52, 60, 68, 76].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width={3} height={4} fill={c('gold')} />))}
+      {[63, 70, 77].map((x) => [40, 48, 56, 64, 72].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width={3} height={4} fill={c('braun')} />))}
+    </g>
+  ),
+  bruecke: () => (
+    <g>
+      <Himmel boden="wasser" />
+      <path d="M0 84l20-22 24 22zM160 84l-26-30-20 30z" fill={c('wiese')} />
+      <path d="M0 40Q28 66 48 18q32 84 64 0 20 48 48 22" fill="none" stroke={c('rot')} strokeWidth={2} />
+      <path d="M0 66h160v5H0z" fill={c('rot')} />
+      <path d="M44 16h8v74h-8zM108 16h8v74h-8z" fill={c('rot')} />
+      {[58, 66, 74, 82, 90, 98].map((x) => (
+        <path key={x} d={`M${x + 2} ${60 - Math.abs(80 - x - 2) * 0.9}V66`} stroke={c('rot')} strokeWidth={1} />
+      ))}
+      <path d="M0 80q12-7 26 0t30-2 30 2 28-1 46 1v5H0z" fill={c('weiss')} opacity={0.6} />
+    </g>
+  ),
   flagge: () => (<><rect width={W} height={H} fill={c('himmel')} /><Flagge /></>),
   'flagge-sterne': () => (<><rect width={W} height={H} fill={c('himmel')} /><Flagge betont="sterne" /></>),
   'flagge-streifen': () => (<><rect width={W} height={H} fill={c('himmel')} /><Flagge betont="streifen" /></>),
@@ -317,10 +492,11 @@ const BILDER: Record<KursBildName, () => ReactNode> = {
   ),
 };
 
-export function KursBild({ name, className }: { name: KursBildName; className?: string }) {
+export function KursBild({ name, className, orte }: { name: KursBildName; className?: string; orte?: Ort[] }) {
   return (
     <svg className={'kurs-bild' + (className ? ' ' + className : '')} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       {BILDER[name]()}
+      {orte && <Orte orte={orte} />}
     </svg>
   );
 }

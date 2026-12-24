@@ -11,6 +11,8 @@ export type LernKarte = {
   merke?: string;
   /** Bild aus src/components/KursBild.tsx */
   bild?: KursBildName;
+  /** Nur auf Karten-Bildern: Städte als Stern, [Name, Längengrad, Breitengrad] (Westen negativ) */
+  orte?: [string, number, number][];
 };
 
 export type Regel = {

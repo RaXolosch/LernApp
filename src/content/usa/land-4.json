@@ -1,0 +1,785 @@
+{
+  "id": "usa-land-4",
+  "fach": "USA",
+  "titel": "Das Land",
+  "klasse": 4,
+  "check": 12,
+  "kapitel": 2,
+  "merkzettel": "# Das Land\n\n## Die 5 Regionen\n- **Northeast** = Nordosten (New York, Pennsylvania)\n- **Midwest** = Mittlerer Westen (Illinois)\n- **Southeast** = Südosten (Florida, Louisiana)\n- **Southwest** = Südwesten (Texas, Arizona)\n- **West** = Westen (California, Nevada, auch Alaska und Hawaii)\n\n## Natur\n- **Grand Canyon**: riesige Schlucht in Arizona\n- **Mississippi**: großer Fluss von Norden nach Süden\n- **Rocky Mountains**: hohes Gebirge im Westen\n- **Yellowstone**: Park mit heißen Springquellen (Geysiren)\n\n## Hauptstädte\n- New York → **Albany**\n- California → **Sacramento**\n- Texas → **Austin**\n- Florida → **Tallahassee**\n- Hawaii → **Honolulu**\n\n**Merkspruch:** Berühmt heißt nicht Hauptstadt.",
+  "regeln": [
+    {
+      "id": "regionen",
+      "titel": "Fünf große Teile",
+      "text": "Man teilt die USA oft in fünf Regionen: Northeast, Southeast, Midwest, Southwest und West.",
+      "beispiel": "New York liegt im Northeast, California im West.",
+      "karten": [
+        {
+          "titel": "Fünf Regionen",
+          "text": "Weil die USA so riesig sind, teilt man sie oft in fünf Teile. Die heißen Regionen. In ihren Namen stecken die Himmelsrichtungen: North ist Norden, South ist Süden, East ist Osten und West ist Westen.",
+          "merke": "North = Norden, South = Süden, East = Osten, West = Westen",
+          "bild": "regionen"
+        },
+        {
+          "titel": "Oben: Northeast und Midwest",
+          "text": "Rechts oben liegt der Northeast, der Nordosten. Dort sind New York und Pennsylvania. Links daneben ist der Midwest, der Mittlere Westen. Dort liegt Illinois und es gibt riesige Maisfelder.",
+          "merke": "New York = Northeast, Illinois = Midwest",
+          "bild": "region-norden"
+        },
+        {
+          "titel": "Unten: Southeast und Southwest",
+          "text": "Rechts unten liegt der Southeast mit Florida und Louisiana. Dort ist es warm und feucht. Links daneben ist der Southwest mit Texas und Arizona. Dort ist es heiß und oft sehr trocken.",
+          "merke": "Florida = Southeast, Texas = Southwest",
+          "bild": "region-sueden"
+        },
+        {
+          "titel": "Links: der Westen",
+          "text": "Zum West gehören California und Nevada. Hier gibt es hohe Berge, Wüste und den Pazifik mit seinen Stränden. Auch Alaska und Hawaii zählt man dazu, obwohl sie weit weg liegen.",
+          "merke": "California, Nevada, Alaska und Hawaii = West",
+          "bild": "region-west"
+        }
+      ]
+    },
+    {
+      "id": "natur",
+      "titel": "Wilde Natur",
+      "text": "In den USA gibt es riesige Schluchten, Flüsse, Berge und heiße Quellen.",
+      "beispiel": "Grand Canyon, Mississippi, Rocky Mountains, Yellowstone",
+      "karten": [
+        {
+          "titel": "Der Grand Canyon",
+          "text": "In Arizona gibt es eine gewaltige Schlucht: den Grand Canyon. Er ist an vielen Stellen über einen Kilometer tief! Ein Fluss, der Colorado River, hat ihn in Millionen Jahren in den Stein gegraben.",
+          "merke": "Der Grand Canyon ist eine riesige Schlucht in Arizona.",
+          "bild": "canyon"
+        },
+        {
+          "titel": "Der Mississippi",
+          "text": "Der Mississippi fließt von ganz oben im Norden bis hinunter ans Meer. Er ist fast 3800 Kilometer lang, etwa dreimal so lang wie der Rhein. Früher fuhren dort viele große Schaufelraddampfer.",
+          "merke": "Der Mississippi fließt von Norden nach Süden.",
+          "bild": "karte-fluss"
+        },
+        {
+          "titel": "Die Rocky Mountains",
+          "text": "Im Westen stehen die Rocky Mountains. Das ist ein sehr langes und hohes Gebirge. Rocky heißt felsig. Dort leben Bären, Elche und Pumas. Im Winter kann man toll Ski fahren.",
+          "merke": "Rocky Mountains = felsige Berge im Westen",
+          "bild": "berge"
+        },
+        {
+          "titel": "Wasser, das in die Luft schießt",
+          "text": "Im Yellowstone-Nationalpark ist es unter der Erde sehr heiß. Deshalb schießt immer wieder kochendes Wasser aus dem Boden hoch in die Luft. So eine Quelle heißt Geysir. Der bekannteste heißt „Old Faithful“.",
+          "merke": "Geysir = heiße Quelle, die in die Luft spritzt",
+          "bild": "geysir"
+        }
+      ]
+    },
+    {
+      "id": "staaten",
+      "titel": "Staaten mit Superkraft",
+      "text": "Viele Staaten erkennst du an etwas Besonderem.",
+      "beispiel": "Alaska ist der größte Staat, Hawaii besteht aus Inseln.",
+      "karten": [
+        {
+          "titel": "Alaska und Hawaii",
+          "text": "Alaska ist der größte Staat von allen. Dort gibt es Eisbären, und im Sommer wird es ganz im Norden nachts nicht dunkel. Hawaii besteht nur aus Inseln. Sie sind durch Vulkane entstanden.",
+          "merke": "Alaska = der größte, Hawaii = Vulkaninseln",
+          "bild": "karte-alle"
+        },
+        {
+          "titel": "Florida",
+          "text": "Florida heißt „Sunshine State“, also Sonnenschein-Staat. In den Sümpfen leben Alligatoren. Von Florida aus starten auch Raketen ins Weltall! In Orlando steht Disney World.",
+          "merke": "Florida = Sunshine State",
+          "bild": "region-southeast",
+          "orte": [
+            [
+              "Orlando",
+              -81.4,
+              28.5
+            ]
+          ]
+        },
+        {
+          "titel": "Texas",
+          "text": "Texas ist der zweitgrößte Staat. Er ist bekannt für Cowboys und große Rinderherden. Auf seiner Flagge ist nur ein einziger Stern. Deshalb heißt er „Lone Star State“, der Staat mit dem einzelnen Stern.",
+          "merke": "Texas = Lone Star State",
+          "bild": "region-southwest",
+          "orte": [
+            [
+              "Texas",
+              -99.5,
+              31.2
+            ]
+          ]
+        },
+        {
+          "titel": "California",
+          "text": "In keinem Staat leben mehr Menschen als in California. Dort liegt Hollywood, wo viele Filme gemacht werden. Der Spitzname ist „Golden State“, goldener Staat. Dort wurde nämlich einmal viel Gold gefunden.",
+          "merke": "California = Hollywood und Gold",
+          "bild": "region-west",
+          "orte": [
+            [
+              "Hollywood",
+              -118.3,
+              34.1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staedte",
+      "titel": "Berühmte Städte",
+      "text": "Zu einer Stadt sagt man in den USA oft den Staat dazu.",
+      "beispiel": "„Chicago, Illinois“ heißt: Chicago liegt im Staat Illinois.",
+      "karten": [
+        {
+          "titel": "New York City",
+          "text": "New York City ist die größte Stadt der USA. Über 8 Millionen Menschen leben dort. Überall stehen Wolkenkratzer. Sehr berühmt ist das Empire State Building. Mitten in der Stadt liegt ein großer Park, der Central Park.",
+          "merke": "New York City = größte Stadt der USA",
+          "bild": "skyline"
+        },
+        {
+          "titel": "Chicago",
+          "text": "Chicago liegt im Staat Illinois an einem See, der so groß ist, dass du das andere Ufer nicht siehst. Er heißt Lake Michigan. In Chicago bauten die Menschen schon vor über 130 Jahren sehr hohe Häuser.",
+          "merke": "Chicago liegt in Illinois am Lake Michigan.",
+          "bild": "region-midwest",
+          "orte": [
+            [
+              "Chicago",
+              -87.7,
+              41.9
+            ]
+          ]
+        },
+        {
+          "titel": "San Francisco",
+          "text": "San Francisco liegt in California am Meer. Dort steht die Golden Gate Bridge. Golden heißt golden, aber die Brücke ist orangerot. So sieht man sie auch gut im Nebel, und den gibt es dort oft.",
+          "merke": "Golden Gate Bridge = rote Brücke in San Francisco",
+          "bild": "bruecke"
+        },
+        {
+          "titel": "Las Vegas",
+          "text": "Las Vegas liegt im Staat Nevada, mitten in der Wüste. Nachts leuchtet die Stadt in allen Farben. Dort stehen riesige Hotels, und es gibt viele Shows.",
+          "merke": "Las Vegas liegt in Nevada in der Wüste.",
+          "bild": "wueste"
+        }
+      ]
+    },
+    {
+      "id": "hauptstaedte",
+      "titel": "Achtung, Falle!",
+      "text": "Jeder Staat hat eine eigene Hauptstadt. Oft ist das nicht die bekannteste Stadt.",
+      "beispiel": "Die Hauptstadt von New York heißt Albany.",
+      "karten": [
+        {
+          "titel": "Berühmt heißt nicht Hauptstadt",
+          "text": "Jeder der 50 Staaten hat eine eigene Hauptstadt. Welche hat wohl der Staat New York? New York City? Falsch! Es ist Albany. Diese Stadt ist viel kleiner und kaum bekannt.",
+          "merke": "New York → Albany",
+          "bild": "region-northeast",
+          "orte": [
+            [
+              "Albany",
+              -73.8,
+              42.7
+            ]
+          ]
+        },
+        {
+          "titel": "Noch zwei Fallen",
+          "text": "In California ist es nicht Los Angeles, sondern Sacramento. In Texas ist es nicht Houston, sondern Austin. Die Hauptstädte hat man oft dort gebaut, wo man sie von überall gut erreichen konnte.",
+          "merke": "California → Sacramento, Texas → Austin",
+          "bild": "karte",
+          "orte": [
+            [
+              "Sacramento",
+              -121.5,
+              38.6
+            ],
+            [
+              "Austin",
+              -97.7,
+              30.3
+            ]
+          ]
+        },
+        {
+          "titel": "Ein Name zum Üben",
+          "text": "Die Hauptstadt von Florida ist nicht Miami. Sie heißt Tallahassee. Sprich mal: Tä-la-hä-si. Die Hauptstadt von Hawaii heißt Honolulu. Dort kann man an einem berühmten Strand surfen.",
+          "merke": "Florida → Tallahassee, Hawaii → Honolulu",
+          "bild": "region-southeast",
+          "orte": [
+            [
+              "Tallahassee",
+              -84.3,
+              30.4
+            ]
+          ]
+        },
+        {
+          "titel": "Manchmal ist es einfach",
+          "text": "Bei manchen Staaten ist die bekannteste Stadt auch die Hauptstadt. Boston ist die Hauptstadt von Massachusetts und Atlanta die von Georgia. Denver gehört zu Colorado und Phoenix zu Arizona.",
+          "bild": "karte",
+          "orte": [
+            [
+              "Boston",
+              -71.1,
+              42.4
+            ],
+            [
+              "Atlanta",
+              -84.4,
+              33.7
+            ],
+            [
+              "Denver",
+              -105,
+              39.7
+            ],
+            [
+              "Phoenix",
+              -112.1,
+              33.4
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "regionen-1",
+      "typ": "zuordnen",
+      "regel": "regionen",
+      "karte": 0,
+      "frage": "Was bedeuten die Namen der Regionen?",
+      "paare": [
+        [
+          "Northeast",
+          "Nordosten"
+        ],
+        [
+          "Southeast",
+          "Südosten"
+        ],
+        [
+          "Midwest",
+          "Mittlerer Westen"
+        ],
+        [
+          "Southwest",
+          "Südwesten"
+        ]
+      ],
+      "erklaerung": "North heißt Norden, South heißt Süden, East heißt Osten."
+    },
+    {
+      "id": "regionen-2",
+      "typ": "auswahl",
+      "regel": "regionen",
+      "karte": 1,
+      "frage": "In welcher Region liegt New York?",
+      "optionen": [
+        "Northeast",
+        "Southwest",
+        "West"
+      ],
+      "richtig": 0,
+      "erklaerung": "New York liegt rechts oben, im Nordosten."
+    },
+    {
+      "id": "regionen-3",
+      "typ": "auswahl",
+      "regel": "regionen",
+      "karte": 2,
+      "frage": "In welcher Region liegt Florida?",
+      "optionen": [
+        "Southeast",
+        "Midwest",
+        "West"
+      ],
+      "richtig": 0,
+      "erklaerung": "Florida liegt rechts unten, im Südosten."
+    },
+    {
+      "id": "regionen-4",
+      "typ": "auswahl",
+      "regel": "regionen",
+      "karte": 3,
+      "frage": "In welcher Region liegt California?",
+      "optionen": [
+        "West",
+        "Northeast",
+        "Southeast"
+      ],
+      "richtig": 0,
+      "erklaerung": "California liegt links am Pazifik."
+    },
+    {
+      "id": "regionen-5",
+      "typ": "richtigfalsch",
+      "regel": "regionen",
+      "karte": 3,
+      "aussage": "Hawaii zählt man zum Westen.",
+      "richtig": true,
+      "erklaerung": "Hawaii liegt weit draußen im Pazifik und zählt zum West."
+    },
+    {
+      "id": "regionen-6",
+      "typ": "zuordnen",
+      "regel": "regionen",
+      "karte": 0,
+      "frage": "Welcher Staat liegt in welcher Region?",
+      "paare": [
+        [
+          "New York",
+          "Northeast"
+        ],
+        [
+          "Florida",
+          "Southeast"
+        ],
+        [
+          "Illinois",
+          "Midwest"
+        ],
+        [
+          "Texas",
+          "Southwest"
+        ],
+        [
+          "California",
+          "West"
+        ]
+      ],
+      "erklaerung": "So hast du für jede Region ein Beispiel im Kopf."
+    },
+    {
+      "id": "regionen-7",
+      "typ": "richtigfalsch",
+      "regel": "regionen",
+      "karte": 2,
+      "aussage": "Texas liegt im Northeast.",
+      "richtig": false,
+      "erklaerung": "Texas liegt unten im Southwest."
+    },
+    {
+      "id": "natur-1",
+      "typ": "auswahl",
+      "regel": "natur",
+      "karte": 0,
+      "frage": "Was ist der Grand Canyon?",
+      "optionen": [
+        "Eine riesige Schlucht",
+        "Ein hoher Berg",
+        "Eine große Stadt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Grand Canyon ist eine Schlucht in Arizona."
+    },
+    {
+      "id": "natur-2",
+      "typ": "auswahl",
+      "regel": "natur",
+      "karte": 1,
+      "frage": "Was ist der Mississippi?",
+      "optionen": [
+        "Ein langer Fluss",
+        "Ein See",
+        "Ein Gebirge"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Mississippi ist ein Fluss, fast 3800 Kilometer lang."
+    },
+    {
+      "id": "natur-3",
+      "typ": "auswahl",
+      "regel": "natur",
+      "karte": 2,
+      "frage": "Wo stehen die Rocky Mountains?",
+      "optionen": [
+        "Im Westen",
+        "In Florida",
+        "Mitten in New York"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Gebirge zieht sich durch den Westen."
+    },
+    {
+      "id": "natur-4",
+      "typ": "auswahl",
+      "regel": "natur",
+      "karte": 3,
+      "frage": "Was macht ein Geysir?",
+      "optionen": [
+        "Er spritzt heißes Wasser hoch",
+        "Er speit Feuer",
+        "Er macht Schnee"
+      ],
+      "richtig": 0,
+      "erklaerung": "Heißes Wasser schießt aus dem Boden in die Luft."
+    },
+    {
+      "id": "natur-5",
+      "typ": "richtigfalsch",
+      "regel": "natur",
+      "karte": 0,
+      "aussage": "Ein Fluss hat den Grand Canyon gegraben.",
+      "richtig": true,
+      "erklaerung": "Der Colorado River hat dafür Millionen Jahre gebraucht."
+    },
+    {
+      "id": "natur-6",
+      "typ": "zuordnen",
+      "regel": "natur",
+      "karte": 0,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "Grand Canyon",
+          "Schlucht"
+        ],
+        [
+          "Mississippi",
+          "Fluss"
+        ],
+        [
+          "Rocky Mountains",
+          "Gebirge"
+        ],
+        [
+          "Old Faithful",
+          "Geysir"
+        ]
+      ],
+      "erklaerung": "Vier berühmte Orte in der Natur der USA."
+    },
+    {
+      "id": "natur-7",
+      "typ": "auswahl",
+      "regel": "natur",
+      "karte": 0,
+      "frage": "In welchem Staat liegt der Grand Canyon?",
+      "optionen": [
+        "Arizona",
+        "Florida",
+        "New York"
+      ],
+      "richtig": 0,
+      "erklaerung": "Arizona heißt deshalb auch „Grand Canyon State“."
+    },
+    {
+      "id": "staaten-1",
+      "typ": "auswahl",
+      "regel": "staaten",
+      "karte": 0,
+      "frage": "Welcher Staat ist der größte?",
+      "optionen": [
+        "Alaska",
+        "Texas",
+        "California",
+        "Florida"
+      ],
+      "richtig": 0,
+      "erklaerung": "Alaska ist mit Abstand am größten. Texas kommt auf Platz 2."
+    },
+    {
+      "id": "staaten-2",
+      "typ": "auswahl",
+      "regel": "staaten",
+      "karte": 1,
+      "frage": "Welcher Staat heißt „Sunshine State“?",
+      "optionen": [
+        "Florida",
+        "Alaska",
+        "Texas"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sunshine heißt Sonnenschein."
+    },
+    {
+      "id": "staaten-3",
+      "typ": "auswahl",
+      "regel": "staaten",
+      "karte": 2,
+      "frage": "Welcher Staat heißt „Lone Star State“?",
+      "optionen": [
+        "Texas",
+        "Hawaii",
+        "Florida"
+      ],
+      "richtig": 0,
+      "erklaerung": "Auf der Flagge von Texas ist nur ein Stern."
+    },
+    {
+      "id": "staaten-4",
+      "typ": "auswahl",
+      "regel": "staaten",
+      "karte": 3,
+      "frage": "In welchem Staat liegt Hollywood?",
+      "optionen": [
+        "California",
+        "Texas",
+        "Alaska"
+      ],
+      "richtig": 0,
+      "erklaerung": "Hollywood gehört zu Los Angeles in California."
+    },
+    {
+      "id": "staaten-5",
+      "typ": "auswahl",
+      "regel": "staaten",
+      "karte": 0,
+      "frage": "Welcher Staat besteht nur aus Inseln?",
+      "optionen": [
+        "Hawaii",
+        "Florida",
+        "Alaska"
+      ],
+      "richtig": 0,
+      "erklaerung": "Hawaii liegt mitten im Pazifik."
+    },
+    {
+      "id": "staaten-6",
+      "typ": "zuordnen",
+      "regel": "staaten",
+      "karte": 0,
+      "frage": "Was gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Alaska",
+          "Eisbären"
+        ],
+        [
+          "Florida",
+          "Alligatoren"
+        ],
+        [
+          "Texas",
+          "Cowboys"
+        ],
+        [
+          "Hawaii",
+          "Vulkaninseln"
+        ]
+      ],
+      "erklaerung": "Jeder Staat hat etwas Besonderes."
+    },
+    {
+      "id": "staaten-7",
+      "typ": "richtigfalsch",
+      "regel": "staaten",
+      "karte": 3,
+      "aussage": "California heißt „Golden State“, weil dort Gold gefunden wurde.",
+      "richtig": true,
+      "erklaerung": "Damals zogen sehr viele Menschen nach California, um Gold zu suchen."
+    },
+    {
+      "id": "staaten-8",
+      "typ": "richtigfalsch",
+      "regel": "staaten",
+      "karte": 1,
+      "aussage": "Von Florida aus starten Raketen ins Weltall.",
+      "richtig": true,
+      "erklaerung": "Ja, vom Kennedy Space Center."
+    },
+    {
+      "id": "staedte-1",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 0,
+      "frage": "Welche Stadt ist die größte der USA?",
+      "optionen": [
+        "New York City",
+        "Chicago",
+        "Las Vegas"
+      ],
+      "richtig": 0,
+      "erklaerung": "In New York City leben über 8 Millionen Menschen."
+    },
+    {
+      "id": "staedte-2",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 1,
+      "frage": "An welchem See liegt Chicago?",
+      "optionen": [
+        "Lake Michigan",
+        "Bodensee",
+        "Loch Ness"
+      ],
+      "richtig": 0,
+      "erklaerung": "Lake heißt See."
+    },
+    {
+      "id": "staedte-3",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 2,
+      "frage": "Was ist die Golden Gate Bridge?",
+      "optionen": [
+        "Eine Brücke",
+        "Ein Hotel",
+        "Ein goldenes Tor"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bridge heißt Brücke. Sie steht in San Francisco."
+    },
+    {
+      "id": "staedte-4",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 3,
+      "frage": "Wo liegt Las Vegas?",
+      "optionen": [
+        "Mitten in der Wüste",
+        "Am Meer",
+        "Auf einer Insel"
+      ],
+      "richtig": 0,
+      "erklaerung": "Las Vegas liegt in der Wüste von Nevada."
+    },
+    {
+      "id": "staedte-5",
+      "typ": "richtigfalsch",
+      "regel": "staedte",
+      "karte": 2,
+      "aussage": "Die Golden Gate Bridge ist aus Gold.",
+      "richtig": false,
+      "erklaerung": "Sie ist aus Stahl und orangerot gestrichen."
+    },
+    {
+      "id": "staedte-6",
+      "typ": "zuordnen",
+      "regel": "staedte",
+      "karte": 1,
+      "frage": "In welchem Staat liegt die Stadt?",
+      "paare": [
+        [
+          "Chicago",
+          "Illinois"
+        ],
+        [
+          "San Francisco",
+          "California"
+        ],
+        [
+          "Las Vegas",
+          "Nevada"
+        ]
+      ],
+      "erklaerung": "Man sagt zum Beispiel „Chicago, Illinois“."
+    },
+    {
+      "id": "staedte-7",
+      "typ": "auswahl",
+      "regel": "staedte",
+      "karte": 0,
+      "frage": "Wie heißt der große Park mitten in New York City?",
+      "optionen": [
+        "Central Park",
+        "Yellowstone",
+        "Disney World"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Central Park liegt mitten zwischen den Hochhäusern."
+    },
+    {
+      "id": "hauptstaedte-1",
+      "typ": "auswahl",
+      "regel": "hauptstaedte",
+      "karte": 0,
+      "frage": "Wie heißt die Hauptstadt von New York?",
+      "optionen": [
+        "Albany",
+        "New York City",
+        "Boston"
+      ],
+      "richtig": 0,
+      "erklaerung": "New York City ist viel bekannter, aber Albany ist die Hauptstadt."
+    },
+    {
+      "id": "hauptstaedte-2",
+      "typ": "auswahl",
+      "regel": "hauptstaedte",
+      "karte": 1,
+      "frage": "Wie heißt die Hauptstadt von California?",
+      "optionen": [
+        "Sacramento",
+        "Los Angeles",
+        "San Francisco"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die anderen sind bekannter, aber Sacramento ist die Hauptstadt."
+    },
+    {
+      "id": "hauptstaedte-3",
+      "typ": "auswahl",
+      "regel": "hauptstaedte",
+      "karte": 2,
+      "frage": "Wie heißt die Hauptstadt von Hawaii?",
+      "optionen": [
+        "Honolulu",
+        "Miami",
+        "Albany"
+      ],
+      "richtig": 0,
+      "erklaerung": "Honolulu liegt auf der Insel Oahu."
+    },
+    {
+      "id": "hauptstaedte-4",
+      "typ": "zuordnen",
+      "regel": "hauptstaedte",
+      "karte": 3,
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Massachusetts",
+          "Boston"
+        ],
+        [
+          "Georgia",
+          "Atlanta"
+        ],
+        [
+          "Arizona",
+          "Phoenix"
+        ],
+        [
+          "Colorado",
+          "Denver"
+        ]
+      ],
+      "erklaerung": "Hier ist die Hauptstadt auch eine sehr bekannte Stadt."
+    },
+    {
+      "id": "hauptstaedte-5",
+      "typ": "auswahl",
+      "regel": "hauptstaedte",
+      "karte": 1,
+      "frage": "Wie heißt die Hauptstadt von Texas?",
+      "optionen": [
+        "Austin",
+        "Houston",
+        "Atlanta"
+      ],
+      "richtig": 0,
+      "erklaerung": "Houston ist größer, aber Austin ist die Hauptstadt."
+    },
+    {
+      "id": "hauptstaedte-6",
+      "typ": "richtigfalsch",
+      "regel": "hauptstaedte",
+      "karte": 2,
+      "aussage": "Miami ist die Hauptstadt von Florida.",
+      "richtig": false,
+      "erklaerung": "Die Hauptstadt von Florida heißt Tallahassee."
+    },
+    {
+      "id": "hauptstaedte-7",
+      "typ": "richtigfalsch",
+      "regel": "hauptstaedte",
+      "karte": 0,
+      "aussage": "Jeder Bundesstaat hat eine eigene Hauptstadt.",
+      "richtig": true,
+      "erklaerung": "50 Staaten, also 50 Hauptstädte. Dazu kommt Washington, D.C. für das ganze Land."
+    }
+  ]
+}

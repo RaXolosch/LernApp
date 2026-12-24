@@ -9,7 +9,7 @@ import { sichtbar } from '../lib/ausgeblendet';
 import { sichtbareModule } from '../lib/content';
 import { letzteProbe, type Profil } from '../lib/db';
 import { fachVars } from '../lib/faecher';
-import { gelerntAm, kapitelGeschafft, kapitelModule, lektionen, lektionOffen, naechsteLektion, type Kurs } from '../lib/lektionen';
+import { gelerntAm, kapitelFuer, kapitelGeschafft, kapitelModule, lektionen, lektionOffen, naechsteLektion, type Kurs } from '../lib/lektionen';
 import { sterneFuer } from '../lib/wochencheck';
 
 type Props = {
@@ -25,6 +25,7 @@ type Props = {
 
 export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, onZurueck }: Props) {
   const module = kapitelModule(kurs, sichtbareModule());
+  const kapitel = kapitelFuer(kurs, profil.klasse);
   const naechste = naechsteLektion(kurs, module);
   const [gewaehlt, setGewaehlt] = useState(() => (module.find((m) => m.id === modulId) ?? naechste?.modul ?? module[0])?.id);
   const [sterne, setSterne] = useState<Record<string, number>>({});
@@ -42,7 +43,7 @@ export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, o
     <main className="seite c-seite fach-thema kurs-pass" style={fachVars(kurs.fach)}>
       <SeitenKopf label="Reisepass" titel={kurs.titel} onZurueck={onZurueck}>
         <span className="tag o">
-          {stempel} von {kurs.kapitel.length} Stempeln
+          {stempel} von {kapitel.length} Stempeln
         </span>
       </SeitenKopf>
 
@@ -62,7 +63,7 @@ export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, o
       )}
 
       <div className="kurs-raster">
-        {kurs.kapitel.map((k) => {
+        {kapitel.map((k) => {
           const m = module.find((x) => x.kapitel === k.nr);
           const l = m ? lektionen(m) : [];
           const fertig = m ? kapitelGeschafft(m) : false;
