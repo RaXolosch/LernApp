@@ -5,7 +5,7 @@
    ========================================================== */
 .c-start.st { gap: 14px; padding-top: calc(22px + env(safe-area-inset-top)); }
 .st-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.st-navs { display: grid; grid-template-columns: repeat(7, minmax(0, 108px)); gap: 8px; }
+.st-navs { display: grid; grid-template-columns: repeat(7, minmax(max-content, 118px)); gap: 8px; }
 .st-navs .k > .f { font-size: 14px; text-transform: none; letter-spacing: 0.02em; padding: 0 6px; min-height: 44px; gap: 6px; white-space: nowrap; }
 .st-navs .k .icon { flex: none; }
 
@@ -43,6 +43,7 @@ html.light .card.st-gc { background: radial-gradient(600px 120px at 0% 50%, rgba
 .st-name-zeile { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .st-gsub { font: 500 14px var(--font-sans); color: var(--dim); margin-top: 3px; }
 .st-wechseln { flex: none; }
+.k.st-wechseln > .f { width: 40px; }
 .st-today-kopf { gap: 8px; justify-content: flex-end; }
 .st-mid { display: flex; flex-direction: column; gap: 6px; padding: 0 18px; border-left: 1px solid var(--line); flex: none; }
 .st-cds { display: flex; gap: 8px; align-items: center; }
@@ -81,7 +82,7 @@ html.light .st-cd b { text-shadow: none; }
 .st-arbeit-titel { font-size: 26px; font-weight: 700; line-height: 1.15; }
 .st-arbeit-text { gap: 3px; }
 .st-arbeit-knoepfe { margin-top: auto; align-items: flex-end; flex-wrap: wrap; }
-.st-arbeit-knoepfe .k.grow { flex: 1 1 200px; }
+.st-arbeit-knoepfe .k.grow { flex: 1 1 200px; min-width: max-content; }
 .st-arbeit-knoepfe .k > .f { white-space: nowrap; }
 .st-weiter { --c: var(--akzent); }
 .st-weiter-titel { font-size: 20px; font-weight: 700; line-height: 1.2; }
@@ -124,6 +125,7 @@ html.light .fach-kachel .pct { text-shadow: none; }
    ========================================================== */
 .alle-faecher { max-width: 1200px; }
 .alle-sortieren { gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.alle-sortieren .chip { min-height: 44px; }
 .alle-raster { grid-auto-rows: minmax(112px, auto); }
 .alle-hinweis { margin: -4px 0 0; }
 .fach-kachel.leer { cursor: default; }

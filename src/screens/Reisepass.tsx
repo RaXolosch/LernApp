@@ -1,5 +1,5 @@
 // Startseite eines Kurses (z. B. USA) als Reisepass: Kapitel mit Stempeln, darunter die Lektionen des gewählten Kapitels.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { Knopf } from '../components/Knopf';
 import { KursBild } from '../components/KursBild';
@@ -29,6 +29,7 @@ export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, o
   const kapitel = kapitelFuer(kurs, profil.klasse);
   const naechste = naechsteLektion(kurs, module);
   const [gewaehlt, setGewaehlt] = useState(() => (module.find((m) => m.id === modulId) ?? naechste?.modul ?? module[0])?.id);
+  const liste = useRef<HTMLElement>(null);
   const [sterne, setSterne] = useState<Record<string, number>>({});
   const stempel = module.filter(kapitelGeschafft).length;
   const modul = module.find((m) => m.id === gewaehlt);
@@ -39,6 +40,13 @@ export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, o
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profil.id]);
+
+  // Die Lektionen stehen unter den Kapiteln, oft außerhalb des Bildschirms: nach dem Antippen dorthin rollen
+  const waehle = (id: string) => {
+    setGewaehlt(id);
+    const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(() => liste.current?.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'nearest' }));
+  };
 
   return (
     <main className="seite c-seite fach-thema kurs-pass" style={fachVars(kurs.fach)}>
@@ -74,10 +82,10 @@ export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, o
           const l = m ? lektionen(m) : [];
           const fertig = m ? kapitelGeschafft(m) : false;
           return (
-            <Knopf key={k.nr} k={'tile' + (m && m.id === gewaehlt ? ' sel' : '')} className="kurs-kapitel" disabled={!m} aria-pressed={m ? m.id === gewaehlt : undefined} onClick={() => m && setGewaehlt(m.id)}>
+            <Knopf key={k.nr} k={'tile' + (m && m.id === gewaehlt ? ' sel' : '')} className="kurs-kapitel" disabled={!m} aria-pressed={m ? m.id === gewaehlt : undefined} onClick={() => m && waehle(m.id)}>
               {m && fertig ? <Stempel modul={m} /> : <KursBild name={k.bild} />}
               <span className="kurs-kapitel-titel">
-                {k.nr}. {k.titel}
+                {k.titel.startsWith('Bonus') ? k.titel : `${k.nr}. ${k.titel}`}
               </span>
               <span className="small">{!m ? 'kommt bald' : fertig ? 'Geschafft' : `${l.filter((r) => gelerntAm(m.id, r.id) !== undefined).length} von ${l.length} Lektionen`}</span>
             </Knopf>
@@ -86,7 +94,7 @@ export function Reisepass({ kurs, modulId, profil, onLektion, onUeben, onQuiz, o
       </div>
 
       {modul && (
-        <section className="card kurs-lektionen" aria-label={`Lektionen in ${modul.titel}`}>
+        <section ref={liste} className="card kurs-lektionen" aria-label={`Lektionen in ${modul.titel}`}>
           <h2>{modul.titel}</h2>
           <ol>
             {lektionen(modul).map((r, i) => {

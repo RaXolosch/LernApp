@@ -182,6 +182,10 @@ html.light .k.pri { --glow: rgba(224, 118, 26, 0.35); --fc: #ffffff; animation-n
 html.light .k.pri > .f { text-shadow: 0 1px 0 rgba(120, 50, 0, 0.35); background: radial-gradient(circle at 50% 120%, rgba(255, 220, 170, 0.35), transparent 60%), var(--face); }
 html.light .k.pri > .r { background: conic-gradient(from var(--na), #b8590a 0 62%, #ffe2b8 76%, #b8590a 90%); }
 html.light .k.pri > .b { background: #8a4108; }
+html.light .k.pri:disabled { filter: none; animation: none; }
+html.light .k.pri:disabled > .f { background: var(--k-aus-flaeche); color: var(--k-aus-schrift); text-shadow: none; }
+html.light .k.pri:disabled > .r { background: var(--k-aus-rand); }
+html.light .k.pri:disabled > .b { background: var(--k-aus-fuss); }
 @keyframes k-atmen-hell { 50% { filter: drop-shadow(0 0 14px rgba(224, 118, 26, 0.55)) drop-shadow(0 6px 8px rgba(60, 50, 35, 0.16)); } }
 html.light .k.sel { --glow: rgba(224, 118, 26, 0.3); --fc: var(--accent2); }
 html.light .k.sel > .f { background: var(--face); }
@@ -259,7 +263,7 @@ html.light .c-marke { box-shadow: 0 0 6px rgba(224, 118, 26, 0.5); }
 .cap.o { color: var(--accent); }
 .muted { color: var(--muted); } .dim { color: var(--dim); } .o { color: var(--accent); } .o3 { color: var(--accent3); }
 .ok { color: var(--ok); } .bad { color: var(--bad); }
-.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-top: 0.15em; margin-top: -0.15em; } /* Platz für Ä Ö Ü, sonst schneidet overflow die Punkte ab */
 .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .clamp2 { -webkit-line-clamp: 2; line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; line-clamp: 3; }
 .row { display: flex; align-items: center; gap: 12px; min-width: 0; }

@@ -510,7 +510,7 @@ export async function loescheProfil(profilId: number) {
   const weg: string[] = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k?.startsWith(`lernapp.tagesplan.${profilId}.`) || k === abzeichenKey(profilId) || k === `lernapp.thema.${profilId}`) weg.push(k);
+    if (k?.startsWith(`lernapp.tagesplan.${profilId}.`) || [abzeichenKey(profilId), `lernapp.thema.${profilId}`, `lernapp.fokus.${profilId}`, `lernapp.tageszielGezeigt.${profilId}`].includes(k ?? '')) weg.push(k!);
   }
   for (const k of weg) localStorage.removeItem(k);
   if (aktivesProfilId() === profilId) setzeAktivesProfil(null);
@@ -662,7 +662,7 @@ export async function setzeModulZurueck(profilId: number, modulId: string) {
     await db.lernzeit.where('[profilId+modulId]').equals([profilId, modulId]).delete();
     await db.karten.where('[profilId+modulId]').equals([profilId, modulId]).delete();
     await db.antworten.where('[profilId+modulId]').equals([profilId, modulId]).delete();
-    await db.probearbeiten.where('[profilId+ziel]').equals([profilId, `modul:${modulId}`]).delete();
+    await db.probearbeiten.where('[profilId+ziel]').anyOf([profilId, `modul:${modulId}`], [profilId, `check:${modulId}`]).delete();
   });
 }
 

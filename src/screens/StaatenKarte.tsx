@@ -21,7 +21,7 @@ export function StaatenKarte({ profil, onEnde }: { profil: Profil; onEnde: () =>
   const [getippt, setGetippt] = useState<string | null>(null);
   const [treffer, setTreffer] = useState(0);
   // Zählt wie das Allgemeinwissen: höchstens 5 Minuten am Tag
-  const { gezaehlt } = useLernzeit(profil.id, WISSEN_ID, WISSEN_LERNZEIT_MS);
+  const { gezaehlt, neueRunde } = useLernzeit(profil.id, WISSEN_ID, WISSEN_LERNZEIT_MS);
   useEnterTaste();
 
   const fertig = !!runde && nr >= runde.length;
@@ -29,6 +29,7 @@ export function StaatenKarte({ profil, onEnde }: { profil: Profil; onEnde: () =>
   const info = !runde && offen ? staat(offen) : null;
 
   const starten = () => {
+    neueRunde();
     setRunde(suchRunde(region));
     setNr(0);
     setTreffer(0);

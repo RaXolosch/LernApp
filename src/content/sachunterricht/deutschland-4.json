@@ -275,7 +275,7 @@
       "id": "laender-17",
       "typ": "auswahl",
       "regel": "laender",
-      "frage": "Wie heißt die Hauptstadt von Saarland?",
+      "frage": "Wie heißt die Hauptstadt des Saarlandes?",
       "optionen": [
         "Saarbrücken",
         "Berlin",
@@ -283,7 +283,7 @@
         "Bremen"
       ],
       "richtig": 0,
-      "erklaerung": "Saarbrücken ist die Hauptstadt von Saarland."
+      "erklaerung": "Saarbrücken ist die Hauptstadt des Saarlandes."
     },
     {
       "id": "laender-18",
@@ -297,7 +297,7 @@
         "Hamburg"
       ],
       "richtig": 0,
-      "erklaerung": "Saarbrücken liegt in Saarland."
+      "erklaerung": "Saarbrücken liegt im Saarland."
     },
     {
       "id": "laender-19",
