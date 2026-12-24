@@ -1,0 +1,544 @@
+{
+  "id": "sachunterricht-arbeit-berufe-4",
+  "fach": "Sachunterricht",
+  "titel": "Arbeit und Berufe",
+  "klasse": 4,
+  "merkzettel": "# Arbeit und Berufe\nWer arbeitet was – und wie stellst du einen Beruf vor?\n\n## Wer macht was?\nIn jedem Beruf gibt es bestimmte Aufgaben, Arbeitsorte und Werkzeuge. Daran erkennst du den Beruf.\n\n**Beispiel:** Eine Tischlerin baut in der Werkstatt Möbel aus Holz – mit Säge und Hobel.\n\n**Merkspruch:** Was? Wo? Womit? – So beschreibst du jeden Beruf.\n\n## Drei Arbeitsbereiche\nManche Menschen gewinnen Rohstoffe aus der Natur, manche stellen Waren her und manche helfen oder arbeiten für andere. Das Letzte heißt Dienstleistung.\n\n**Beispiel:** Landwirt: Getreide anbauen · Mühle: Mehl herstellen · Verkäuferin: Brot verkaufen\n\n**Merkspruch:** Gewinnen, herstellen, helfen.\n\n## Zusammenarbeit\nFür fast alles arbeiten viele Menschen zusammen. Jeder übernimmt einen Teil. Das heißt Arbeitsteilung.\n\n**Beispiel:** Für ein Haus braucht man Architektin, Maurer, Dachdeckerin, Elektriker und Maler.\n\n**Merkspruch:** Jeder macht einen Teil – zusammen wird es fertig.\n\n## Arbeit früher und heute\nFrüher wurde viel von Hand gemacht. Heute helfen Maschinen, Computer und Roboter. Manche Berufe verschwinden, neue kommen dazu.\n\n**Beispiel:** Früher wurde Getreide mit der Sense gemäht, heute mit dem Mähdrescher.\n\n## Bezahlte Arbeit und keine Arbeit\nMit Erwerbsarbeit verdienen Menschen Geld. Wer seine Arbeit verliert, ist arbeitslos und bekommt Hilfe vom Staat. Hausarbeit und Ehrenamt sind auch Arbeit, aber meist ohne Lohn.\n\n**Beispiel:** Die Agentur für Arbeit hilft bei der Suche nach einer neuen Stelle.\n\n## Einen Beruf vorstellen\nSammle Fragen, befrage jemanden, schreib Stichwörter auf und ordne sie. Beim Vortrag sprichst du frei, langsam und schaust die anderen an.\n\n**Beispiel:** Fragen: Was machst du den ganzen Tag? Was brauchst du dafür? Wie lernt man das?\n\n**Merkspruch:** Fragen, notieren, ordnen, vortragen.",
+  "regeln": [
+    {
+      "id": "berufe",
+      "titel": "Wer macht was?",
+      "text": "In jedem Beruf gibt es bestimmte Aufgaben, Arbeitsorte und Werkzeuge. Daran erkennst du den Beruf.",
+      "beispiel": "Eine Tischlerin baut in der Werkstatt Möbel aus Holz – mit Säge und Hobel.",
+      "merkspruch": "Was? Wo? Womit? – So beschreibst du jeden Beruf."
+    },
+    {
+      "id": "bereiche",
+      "titel": "Drei Arbeitsbereiche",
+      "text": "Manche Menschen gewinnen Rohstoffe aus der Natur, manche stellen Waren her und manche helfen oder arbeiten für andere. Das Letzte heißt Dienstleistung.",
+      "beispiel": "Landwirt: Getreide anbauen · Mühle: Mehl herstellen · Verkäuferin: Brot verkaufen",
+      "merkspruch": "Gewinnen, herstellen, helfen.",
+      "anders": "Frag dich: Kommt es aus der Natur? Wird etwas gebaut oder gemacht? Oder tut jemand etwas für andere?"
+    },
+    {
+      "id": "zusammen",
+      "titel": "Zusammenarbeit",
+      "text": "Für fast alles arbeiten viele Menschen zusammen. Jeder übernimmt einen Teil. Das heißt Arbeitsteilung.",
+      "beispiel": "Für ein Haus braucht man Architektin, Maurer, Dachdeckerin, Elektriker und Maler.",
+      "merkspruch": "Jeder macht einen Teil – zusammen wird es fertig."
+    },
+    {
+      "id": "frueher",
+      "titel": "Arbeit früher und heute",
+      "text": "Früher wurde viel von Hand gemacht. Heute helfen Maschinen, Computer und Roboter. Manche Berufe verschwinden, neue kommen dazu.",
+      "beispiel": "Früher wurde Getreide mit der Sense gemäht, heute mit dem Mähdrescher."
+    },
+    {
+      "id": "arbeitslos",
+      "titel": "Bezahlte Arbeit und keine Arbeit",
+      "text": "Mit Erwerbsarbeit verdienen Menschen Geld. Wer seine Arbeit verliert, ist arbeitslos und bekommt Hilfe vom Staat. Hausarbeit und Ehrenamt sind auch Arbeit, aber meist ohne Lohn.",
+      "beispiel": "Die Agentur für Arbeit hilft bei der Suche nach einer neuen Stelle."
+    },
+    {
+      "id": "erkunden",
+      "titel": "Einen Beruf vorstellen",
+      "text": "Sammle Fragen, befrage jemanden, schreib Stichwörter auf und ordne sie. Beim Vortrag sprichst du frei, langsam und schaust die anderen an.",
+      "beispiel": "Fragen: Was machst du den ganzen Tag? Was brauchst du dafür? Wie lernt man das?",
+      "merkspruch": "Fragen, notieren, ordnen, vortragen."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "a1",
+      "typ": "zuordnen",
+      "regel": "berufe",
+      "frage": "Wer benutzt welches Werkzeug?",
+      "paare": [
+        [
+          "Friseurin",
+          "Schere und Kamm"
+        ],
+        [
+          "Maurer",
+          "Kelle und Wasserwaage"
+        ],
+        [
+          "Ärztin",
+          "Stethoskop"
+        ],
+        [
+          "Malerin",
+          "Farbrolle"
+        ]
+      ],
+      "erklaerung": "Am Werkzeug erkennst du oft den Beruf."
+    },
+    {
+      "id": "a2",
+      "typ": "zuordnen",
+      "regel": "berufe",
+      "frage": "Wer arbeitet wo?",
+      "paare": [
+        [
+          "Pilot",
+          "im Flugzeug"
+        ],
+        [
+          "Laborantin",
+          "im Labor"
+        ],
+        [
+          "Koch",
+          "in der Küche"
+        ],
+        [
+          "Försterin",
+          "im Wald"
+        ]
+      ],
+      "erklaerung": "Zu jedem Beruf gehört ein typischer Arbeitsort."
+    },
+    {
+      "id": "a3",
+      "typ": "auswahl",
+      "regel": "berufe",
+      "frage": "Wer repariert Heizungen und Wasserleitungen?",
+      "optionen": [
+        "der Installateur",
+        "der Optiker",
+        "die Floristin",
+        "der Schreiner"
+      ],
+      "richtig": 0,
+      "erklaerung": "Installateure kümmern sich um Wasser, Heizung und Bad."
+    },
+    {
+      "id": "a4",
+      "typ": "auswahl",
+      "regel": "berufe",
+      "frage": "Was macht eine Optikerin?",
+      "optionen": [
+        "Sie passt Brillen an.",
+        "Sie backt Torten.",
+        "Sie repariert Autos.",
+        "Sie pflegt Tiere."
+      ],
+      "richtig": 0,
+      "erklaerung": "Optikerinnen messen, wie gut du siehst, und passen Brillen an."
+    },
+    {
+      "id": "a5",
+      "typ": "auswahl",
+      "regel": "berufe",
+      "frage": "Wer schneidet Haare?",
+      "optionen": [
+        "die Friseurin",
+        "die Floristin",
+        "die Schneiderin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Schneiderin schneidet Stoff, die Friseurin schneidet Haare."
+    },
+    {
+      "id": "a6",
+      "typ": "luecke",
+      "regel": "berufe",
+      "frage": "Er backt Brot und Brötchen und fängt oft mitten in der Nacht an. Wie heißt der Beruf?",
+      "loesungen": [
+        "Bäcker",
+        "Bäckerin"
+      ],
+      "erklaerung": "Damit es morgens frische Brötchen gibt, beginnt die Arbeit sehr früh."
+    },
+    {
+      "id": "a7",
+      "typ": "richtigfalsch",
+      "regel": "berufe",
+      "aussage": "Jeder Beruf kann von Frauen und von Männern ausgeübt werden.",
+      "richtig": true,
+      "erklaerung": "Es kommt darauf an, was jemand kann und gern macht. Es gibt Pilotinnen und Erzieher."
+    },
+    {
+      "id": "a8",
+      "typ": "richtigfalsch",
+      "regel": "berufe",
+      "aussage": "Manche Menschen arbeiten auch nachts und am Wochenende.",
+      "richtig": true,
+      "erklaerung": "Zum Beispiel im Krankenhaus, bei der Polizei und bei der Feuerwehr. Das heißt oft Schichtarbeit."
+    },
+    {
+      "id": "a9",
+      "typ": "zuordnen",
+      "regel": "bereiche",
+      "frage": "Ordne zu: Was passiert in dem Beruf?",
+      "paare": [
+        [
+          "Fischer",
+          "aus der Natur gewinnen"
+        ],
+        [
+          "Möbelbauerin",
+          "Waren herstellen"
+        ],
+        [
+          "Busfahrer",
+          "für andere arbeiten"
+        ]
+      ],
+      "erklaerung": "Fische kommen aus der Natur, Möbel werden hergestellt, Busfahren ist eine Dienstleistung."
+    },
+    {
+      "id": "a10",
+      "typ": "auswahl",
+      "regel": "bereiche",
+      "frage": "Was ist eine Dienstleistung?",
+      "optionen": [
+        "Jemand tut etwas für andere Menschen.",
+        "Jemand baut eine Maschine.",
+        "Jemand erntet Kartoffeln."
+      ],
+      "richtig": 0,
+      "erklaerung": "Bei einer Dienstleistung entsteht keine Ware. Jemand hilft, berät, fährt oder pflegt."
+    },
+    {
+      "id": "a11",
+      "typ": "auswahl",
+      "regel": "bereiche",
+      "frage": "Welcher Beruf gehört zu den Dienstleistungen?",
+      "optionen": [
+        "Krankenpfleger",
+        "Landwirtin",
+        "Bergmann"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Krankenpfleger arbeitet für andere Menschen. Die beiden anderen gewinnen etwas aus der Natur."
+    },
+    {
+      "id": "a12",
+      "typ": "auswahl",
+      "regel": "bereiche",
+      "frage": "Wer gewinnt etwas aus der Natur?",
+      "optionen": [
+        "die Landwirtin",
+        "der Lehrer",
+        "die Verkäuferin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Landwirtin baut zum Beispiel Getreide an oder hält Kühe."
+    },
+    {
+      "id": "a13",
+      "typ": "richtigfalsch",
+      "regel": "bereiche",
+      "aussage": "In einer Autofabrik werden Waren hergestellt.",
+      "richtig": true,
+      "erklaerung": "Autos sind Waren. Sie entstehen in der Fabrik aus vielen Teilen."
+    },
+    {
+      "id": "a14",
+      "typ": "richtigfalsch",
+      "regel": "bereiche",
+      "aussage": "Eine Lehrerin stellt Waren her.",
+      "richtig": false,
+      "erklaerung": "Sie unterrichtet Kinder. Das ist eine Dienstleistung."
+    },
+    {
+      "id": "a15",
+      "typ": "ordnen",
+      "regel": "zusammen",
+      "frage": "Wie kommt das Brot auf den Tisch?",
+      "teile": [
+        "Getreide anbauen",
+        "Getreide ernten",
+        "Mehl mahlen",
+        "Brot backen",
+        "Brot verkaufen"
+      ],
+      "erklaerung": "Viele Berufe sind beteiligt: Landwirtin, Müller, Bäckerin und Verkäufer."
+    },
+    {
+      "id": "a16",
+      "typ": "ordnen",
+      "regel": "zusammen",
+      "frage": "In welcher Reihenfolge wird ein Haus gebaut?",
+      "teile": [
+        "Haus planen",
+        "Keller und Wände bauen",
+        "Dach decken",
+        "Zimmer streichen"
+      ],
+      "erklaerung": "Erst der Plan, dann der Rohbau, dann das Dach. Gestrichen wird fast am Schluss."
+    },
+    {
+      "id": "a17",
+      "typ": "zuordnen",
+      "regel": "zusammen",
+      "frage": "Wer macht was beim Hausbau?",
+      "paare": [
+        [
+          "Architektin",
+          "zeichnet den Plan"
+        ],
+        [
+          "Maurer",
+          "baut die Wände"
+        ],
+        [
+          "Dachdeckerin",
+          "legt die Ziegel"
+        ],
+        [
+          "Elektriker",
+          "verlegt die Stromkabel"
+        ]
+      ],
+      "erklaerung": "Jeder kann etwas anderes gut. Zusammen entsteht das Haus."
+    },
+    {
+      "id": "a18",
+      "typ": "luecke",
+      "regel": "zusammen",
+      "frage": "Jeder übernimmt einen Teil der Arbeit. Wie nennt man das?",
+      "loesungen": [
+        "Arbeitsteilung"
+      ],
+      "erklaerung": "Die Arbeit wird aufgeteilt, deshalb heißt es Arbeitsteilung."
+    },
+    {
+      "id": "a19",
+      "typ": "auswahl",
+      "regel": "zusammen",
+      "frage": "Warum teilen sich Menschen die Arbeit?",
+      "optionen": [
+        "Weil es schneller geht und jeder etwas anderes gut kann.",
+        "Weil es dann länger dauert.",
+        "Weil einer allein keine Lust hat."
+      ],
+      "richtig": 0,
+      "erklaerung": "Wer einen Teil gut gelernt hat, schafft ihn schnell und ordentlich."
+    },
+    {
+      "id": "a20",
+      "typ": "richtigfalsch",
+      "regel": "zusammen",
+      "aussage": "Fällt in einer Fabrik ein Arbeitsschritt aus, kann das alle anderen aufhalten.",
+      "richtig": true,
+      "erklaerung": "Die Schritte bauen aufeinander auf. Fehlt ein Teil, müssen die anderen warten."
+    },
+    {
+      "id": "a21",
+      "typ": "zuordnen",
+      "regel": "frueher",
+      "frage": "Was wurde früher benutzt, was heute?",
+      "paare": [
+        [
+          "Sense",
+          "Mähdrescher"
+        ],
+        [
+          "Waschbrett",
+          "Waschmaschine"
+        ],
+        [
+          "Schreibmaschine",
+          "Computer"
+        ],
+        [
+          "Pferdewagen",
+          "Lastwagen"
+        ]
+      ],
+      "erklaerung": "Links steht früher, rechts heute. Maschinen nehmen den Menschen schwere Arbeit ab."
+    },
+    {
+      "id": "a22",
+      "typ": "auswahl",
+      "regel": "frueher",
+      "frage": "Welchen Beruf gibt es erst seit kurzer Zeit?",
+      "optionen": [
+        "App-Entwicklerin",
+        "Schmied",
+        "Müller",
+        "Hirtin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Apps gibt es erst, seit es Smartphones gibt. Die anderen Berufe sind sehr alt."
+    },
+    {
+      "id": "a23",
+      "typ": "auswahl",
+      "regel": "frueher",
+      "frage": "Was machte ein Köhler früher?",
+      "optionen": [
+        "Er stellte Holzkohle her.",
+        "Er züchtete Kohl.",
+        "Er kochte im Schloss."
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Köhler ließ Holz langsam verkohlen. Mit der Holzkohle wurde zum Beispiel Eisen geschmolzen."
+    },
+    {
+      "id": "a24",
+      "typ": "richtigfalsch",
+      "regel": "frueher",
+      "aussage": "Früher mussten auch in Deutschland viele Kinder arbeiten.",
+      "richtig": true,
+      "erklaerung": "Viele Kinder halfen auf dem Feld oder arbeiteten in Fabriken. Heute ist Kinderarbeit hier verboten."
+    },
+    {
+      "id": "a25",
+      "typ": "richtigfalsch",
+      "regel": "frueher",
+      "aussage": "Roboter erledigen heute alle Arbeiten allein.",
+      "richtig": false,
+      "erklaerung": "Roboter helfen zum Beispiel in Fabriken. Menschen müssen sie planen, bauen und überwachen."
+    },
+    {
+      "id": "a26",
+      "typ": "auswahl",
+      "regel": "frueher",
+      "frage": "Was heißt „Homeoffice“?",
+      "optionen": [
+        "Man arbeitet von zu Hause aus.",
+        "Man putzt das Haus.",
+        "Man baut Häuser."
+      ],
+      "richtig": 0,
+      "erklaerung": "Das geht vor allem bei Berufen, die man am Computer machen kann."
+    },
+    {
+      "id": "a27",
+      "typ": "luecke",
+      "regel": "arbeitslos",
+      "frage": "Wer seine Arbeit verliert und eine neue sucht, ist …",
+      "loesungen": [
+        "arbeitslos"
+      ],
+      "erklaerung": "Das kann viele Gründe haben, zum Beispiel wenn eine Firma schließt."
+    },
+    {
+      "id": "a28",
+      "typ": "richtigfalsch",
+      "regel": "arbeitslos",
+      "aussage": "Wer arbeitslos ist, ist selbst schuld.",
+      "richtig": false,
+      "erklaerung": "Oft schließt eine Firma, oder Maschinen übernehmen die Arbeit. Dafür können die Menschen nichts."
+    },
+    {
+      "id": "a29",
+      "typ": "auswahl",
+      "regel": "arbeitslos",
+      "frage": "Wer hilft bei der Suche nach einer neuen Stelle?",
+      "optionen": [
+        "die Agentur für Arbeit",
+        "die Bücherei",
+        "das Fundbüro"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort bekommt man Beratung und Vorschläge für freie Stellen."
+    },
+    {
+      "id": "a30",
+      "typ": "auswahl",
+      "regel": "arbeitslos",
+      "frage": "Was ist ein Ehrenamt?",
+      "optionen": [
+        "Man hilft freiwillig und ohne Lohn.",
+        "Man bekommt besonders viel Geld.",
+        "Man arbeitet beim Bürgermeister."
+      ],
+      "richtig": 0,
+      "erklaerung": "Viele Menschen helfen ehrenamtlich, zum Beispiel im Sportverein oder bei der Freiwilligen Feuerwehr."
+    },
+    {
+      "id": "a31",
+      "typ": "richtigfalsch",
+      "regel": "arbeitslos",
+      "aussage": "Kochen, Putzen und Kinderbetreuung zu Hause sind auch Arbeit.",
+      "richtig": true,
+      "erklaerung": "Man bekommt dafür meist kein Geld, aber es ist wichtige Arbeit."
+    },
+    {
+      "id": "a32",
+      "typ": "auswahl",
+      "regel": "arbeitslos",
+      "frage": "Wofür brauchen Familien den Lohn vor allem?",
+      "optionen": [
+        "für Wohnung, Essen und Kleidung",
+        "nur für Urlaub",
+        "nur für Spielzeug"
+      ],
+      "richtig": 0,
+      "erklaerung": "Zuerst müssen die wichtigen Dinge bezahlt werden. Was übrig bleibt, ist für Wünsche da."
+    },
+    {
+      "id": "a33",
+      "typ": "ordnen",
+      "regel": "erkunden",
+      "frage": "Du stellst einen Beruf vor. Was machst du nacheinander?",
+      "teile": [
+        "Beruf aussuchen",
+        "Fragen überlegen",
+        "Interview führen",
+        "Plakat gestalten",
+        "Vortrag halten"
+      ],
+      "erklaerung": "Erst sammeln, dann gestalten, zum Schluss vortragen."
+    },
+    {
+      "id": "a34",
+      "typ": "auswahl",
+      "regel": "erkunden",
+      "frage": "Welche Frage passt am besten in ein Berufs-Interview?",
+      "optionen": [
+        "Was machst du an einem normalen Arbeitstag?",
+        "Magst du Pizza?",
+        "Wie heißt dein Haustier?"
+      ],
+      "richtig": 0,
+      "erklaerung": "Gute Fragen passen zum Thema und lassen die Person erzählen."
+    },
+    {
+      "id": "a35",
+      "typ": "auswahl",
+      "regel": "erkunden",
+      "frage": "Was gehört auf einen Forscherbogen über einen Beruf?",
+      "optionen": [
+        "Aufgaben, Arbeitsort und Werkzeuge",
+        "die Lieblingsfarbe",
+        "das Wetter am Montag"
+      ],
+      "richtig": 0,
+      "erklaerung": "Was? Wo? Womit? – Mit diesen Fragen beschreibst du den Beruf."
+    },
+    {
+      "id": "a36",
+      "typ": "richtigfalsch",
+      "regel": "erkunden",
+      "aussage": "Beim Vortrag liest du am besten alles schnell vom Blatt ab.",
+      "richtig": false,
+      "erklaerung": "Sprich frei mit Stichwörtern, langsam und deutlich. Schau dabei die anderen an."
+    },
+    {
+      "id": "a37",
+      "typ": "richtigfalsch",
+      "regel": "erkunden",
+      "aussage": "Auf ein Plakat gehören kurze Stichwörter, eine große Überschrift und Bilder.",
+      "richtig": true,
+      "erklaerung": "So können alle dein Plakat auch von hinten gut lesen."
+    },
+    {
+      "id": "a38",
+      "typ": "auswahl",
+      "regel": "erkunden",
+      "frage": "Welche Frage kann man nur mit Ja oder Nein beantworten?",
+      "optionen": [
+        "Arbeitest du gern?",
+        "Was gefällt dir an deiner Arbeit?",
+        "Wie sieht dein Arbeitstag aus?"
+      ],
+      "richtig": 0,
+      "erklaerung": "Fragen mit Was, Wie oder Warum bringen längere Antworten. Die sind im Interview besser."
+    }
+  ]
+}
