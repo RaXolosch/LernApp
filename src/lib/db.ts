@@ -15,6 +15,7 @@ import type { AbzeichenStand } from './abzeichen';
 import type { Stundenplan } from './stundenplan';
 import type { Packliste } from './abendcheck';
 import type { Ticket, TicketEinstellung } from './ticket';
+import { nachAntwort, type FragenStand } from './wissen';
 
 export interface Profil extends SchulAngaben {
   id: number;
@@ -121,6 +122,9 @@ export const db = new Dexie('lernapp') as Dexie & {
   runden: EntityTable<RundenEintrag, 'id'>;
   tickets: Table<Ticket, [number, string, number]>;
   lektionen: Table<LektionEintrag, [number, string, string]>;
+  wissen: Table<WissenEintrag, [number, string]>;
+  tagesfragen: Table<TagesfrageEintrag, [number, string]>;
+  leitern: Table<LeiterEintrag, [number, number]>;
 };
 
 /** Eine beendete Lernrunde (ab Version 1.4 gespeichert) – für die Abzeichen. */
@@ -302,6 +306,42 @@ db.version(11).stores({ tickets: '[profilId+datum+nr], profilId' });
 // Version 12: geschaffte Lektionen der Kurse (z. B. USA)
 db.version(12).stores({ lektionen: '[profilId+modulId+regelId], profilId, [profilId+modulId]' });
 
+// Version 13: Allgemeinwissen (Stand pro Frage, Frage des Tages, Spiele der Wissens-Leiter)
+db.version(13).stores({ wissen: '[profilId+frageId], profilId', tagesfragen: '[profilId+datum], profilId', leitern: '[profilId+start], profilId' });
+
+export interface WissenEintrag extends FragenStand {
+  profilId: number;
+  frageId: string;
+}
+/** Beantwortete Frage des Tages. */
+export interface TagesfrageEintrag {
+  profilId: number;
+  datum: string;
+  frageId: string;
+  antwort: string;
+  richtig: boolean;
+}
+/** Ein Spiel der Wissens-Leiter: wie viele Sprossen geschafft. */
+export interface LeiterEintrag {
+  profilId: number;
+  start: number;
+  geschafft: number;
+}
+
+export async function wissenStand(profilId: number): Promise<Map<string, FragenStand>> {
+  return new Map((await db.wissen.where('profilId').equals(profilId).toArray()).map((w) => [w.frageId, w]));
+}
+
+export async function speichereWissen(profilId: number, frageId: string, richtig: boolean) {
+  await db.transaction('rw', db.wissen, async () => {
+    await db.wissen.put({ ...nachAntwort(await db.wissen.get([profilId, frageId]), richtig, Date.now()), profilId, frageId });
+  });
+}
+
+export async function leiterRekord(profilId: number): Promise<number> {
+  return (await db.leitern.where('profilId').equals(profilId).toArray()).reduce((m, l) => Math.max(m, l.geschafft), 0);
+}
+
 /** Eine geschaffte Lektion (= Regel eines Kurs-Moduls). */
 export interface LektionEintrag {
   profilId: number;
@@ -478,9 +518,10 @@ export async function lernzeitEintraege(profilId: number): Promise<LernZeile[]> 
   return db.lernzeit.where('profilId').equals(profilId).toArray();
 }
 
-export async function lernzeitAm(profilId: number, datum: string): Promise<number> {
+/** Mit modulId nur die Zeit in diesem Modul. */
+export async function lernzeitAm(profilId: number, datum: string, modulId?: string): Promise<number> {
   const liste = await db.lernzeit.where('[profilId+datum]').equals([profilId, datum]).toArray();
-  return liste.reduce((s, z) => s + z.aktivMs, 0);
+  return liste.reduce((s, z) => s + (modulId === undefined || z.modulId === modulId ? z.aktivMs : 0), 0);
 }
 
 /** Lädt die Kalender-Arbeiten eines Profils in den Speicher. */

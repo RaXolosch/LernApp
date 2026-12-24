@@ -6,13 +6,16 @@ import { MINDEST_MS, anhalten, eingabe, laufend, neueUhr, tagIso, weiter } from 
 
 type Zeile = { aktivMs: number; aufgaben: number; richtig: number };
 
-/** modulId = Modul der Aufgabe, die gerade zu sehen ist (wechselt im Tagesplan). */
-export function useLernzeit(profilId: number, modulId: string | undefined) {
+/** modulId = Modul der Aufgabe, die gerade zu sehen ist (wechselt im Tagesplan).
+ *  tagesGrenze = so viel Lernzeit zählt für diese modulId höchstens pro Tag (Wissens-Leiter). */
+export function useLernzeit(profilId: number, modulId: string | undefined, tagesGrenze?: number) {
   const start = useRef(Date.now());
   const uhr = useRef(neueUhr(start.current));
   const modul = useRef(modulId);
   modul.current = modulId;
   const zeilen = useRef(new Map<string, Zeile>());
+  // Was von der Tagesgrenze noch übrig ist; null = noch nicht geladen
+  const uebrig = useRef<number | null>(tagesGrenze === undefined ? Infinity : null);
   const [heuteVorher, setHeuteVorher] = useState(0);
   const [, setTakt] = useState(0);
 
@@ -32,13 +35,18 @@ export function useLernzeit(profilId: number, modulId: string | undefined) {
   const sichern = () => {
     const datum = tagIso(start.current);
     for (const [modulId, z] of zeilen.current) {
-      if (z.aktivMs < MINDEST_MS) continue; // ganz kurze Sitzungen zählen nicht
-      void speichereLernzeit({ id: `${start.current}-${modulId}`, profilId, modulId, start: start.current, datum, ...z });
+      const aktivMs = Math.min(z.aktivMs, uebrig.current ?? 0);
+      if (aktivMs < MINDEST_MS) continue; // ganz kurze Sitzungen zählen nicht
+      void speichereLernzeit({ id: `${start.current}-${modulId}`, profilId, modulId, start: start.current, datum, ...z, aktivMs });
     }
   };
 
   useEffect(() => {
     lernzeitAm(profilId, tagIso(Date.now())).then(setHeuteVorher);
+    if (tagesGrenze !== undefined && modulId && uebrig.current === null)
+      lernzeitAm(profilId, tagIso(start.current), modulId).then((ms) => {
+        uebrig.current ??= Math.max(0, tagesGrenze - ms);
+      });
     // Uhr (wieder) starten – z. B. nach erneutem Einhängen der Seite
     if (uhr.current.letzte === null) weiter(uhr.current, Date.now());
     const aktiv = () => gutschreiben(eingabe(uhr.current, Date.now()));
@@ -82,6 +90,7 @@ export function useLernzeit(profilId: number, modulId: string | undefined) {
     let summe = 0;
     for (const z of zeilen.current.values()) summe += z.aktivMs;
     setHeuteVorher((v) => v + summe);
+    if (uebrig.current !== null) uebrig.current = Math.max(0, uebrig.current - summe);
     zeilen.current = new Map();
     start.current = Date.now();
   };

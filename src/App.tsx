@@ -27,6 +27,7 @@ import { Lernzettel } from './screens/Lernzettel';
 import { AlleFaecher } from './screens/AlleFaecher';
 import { TageszielGeschafft } from './screens/TageszielGeschafft';
 import { TicketSeite } from './screens/TicketSeite';
+import { WissensLeiter } from './screens/WissensLeiter';
 import { Lektion } from './screens/Lektion';
 import { Reisepass } from './screens/Reisepass';
 import { lektionOffen } from './lib/lektionen';
@@ -53,6 +54,7 @@ type Ansicht =
   | { name: 'probe'; quelle: 'modul' | 'arbeit'; id: string }
   | { name: 'lektion'; modulId: string; regelId: string }
   | { name: 'wochencheck' }
+  | { name: 'leiter' }
   | { name: 'check'; modulId: string }
   | { name: 'tagesziel'; modulIds: string[] };
 
@@ -180,6 +182,8 @@ export function App() {
         onZurueck={() => setAnsicht({ name: 'start' })}
       />
     );
+  } else if (ansicht.name === 'leiter') {
+    inhalt = <WissensLeiter profil={profil} onEnde={() => nachProbe({ name: 'start' })} />;
   } else if (ansicht.name === 'wochencheck') {
     inhalt = <WochenCheck profil={profil} onEnde={() => nachProbe({ name: 'start' })} />;
   } else if (ansicht.name === 'check' && modul?.check) {
@@ -267,6 +271,7 @@ export function App() {
         onSicherung={() => setAnsicht({ name: 'sicherung' })}
         onLernzettel={() => setAnsicht({ name: 'lernzettel' })}
         onAlleFaecher={() => setAnsicht({ name: 'faecher' })}
+        onLeiter={() => setAnsicht({ name: 'leiter' })}
         onWochenCheck={istGrundschule(profil) ? () => setAnsicht({ name: 'wochencheck' }) : undefined}
         onProfilAendern={profilAendern}
         onProfilWechsel={() => {

@@ -9,6 +9,7 @@ import { WOCHENTAGE, datumLang } from '../lib/kalender';
 import { dauerText, tagIso, zeitFuerModule, zusammenfassen, type LernEintrag } from '../lib/lernzeit';
 import { useBelohnung } from '../lib/useBelohnung';
 import { Knopf } from '../components/Knopf';
+import { WISSEN_ID } from '../lib/wissen';
 
 type Props = { profil: Profil; onZurueck: () => void };
 
@@ -41,7 +42,7 @@ export function Statistik({ profil, onZurueck }: Props) {
   const wochenStart = new Date(mj, mm - 1, mt).getTime();
   const heuteIndex = z.balken.findIndex((b) => b.datum === heute);
   const zeigeIndex = gewaehlt ?? heuteIndex;
-  const fachVon = (id: string) => findeModul(id)?.fach;
+  const fachVon = (id: string) => (id === WISSEN_ID ? 'Allgemeinwissen' : findeModul(id)?.fach);
 
   // Minuten pro Tag und Fach (diese Woche)
   const proTagFach = z.balken.map((b) => {

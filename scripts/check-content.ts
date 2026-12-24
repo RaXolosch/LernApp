@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pruefeWissen } from '../src/lib/wissen.ts';
 import { pruefeAlle, pruefeKlassenarbeiten } from '../src/lib/validate.ts';
 
 const wurzel = fileURLToPath(new URL('..', import.meta.url));
@@ -37,6 +38,10 @@ fehler.push(...erg.fehler);
 const ka = pruefeKlassenarbeiten(existsSync(arbeitenDir) ? lesen(jsonDateien(arbeitenDir)) : [], erg.module);
 fehler.push(...ka.fehler);
 
+const wissenDir = join(wurzel, 'src', 'wissen');
+const wissen = lesen(jsonDateien(wissenDir));
+for (const w of wissen) fehler.push(...pruefeWissen(w.roh, w.datei));
+
 if (fehler.length > 0) {
   console.error(`\n✗ ${fehler.length} Fehler in Modulen oder Klassenarbeiten:\n`);
   for (const f of fehler) console.error('  - ' + f);
@@ -45,3 +50,4 @@ if (fehler.length > 0) {
 }
 console.log(`✓ ${erg.module.length} Modul(e) geprüft: ${erg.module.map((m) => m.id).join(', ')}`);
 console.log(`✓ ${ka.arbeiten.length} Klassenarbeit(en) geprüft: ${ka.arbeiten.map((a) => `${a.id} (${a.datum})`).join(', ') || '–'}`);
+console.log(`✓ ${wissen.reduce((s, w) => s + (w.roh as unknown[]).length, 0)} Wissensfragen geprüft`);

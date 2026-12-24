@@ -1,0 +1,44 @@
+/* Allgemeinwissen: Frage des Tages (Startseite) und Wissens-Leiter */
+.ws-start { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 14px; }
+.ws-tag-frage { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
+.ws-antworten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.k.ws-weg { opacity: 0.4; }
+.ws-tag .ws-antworten .k.antwort > .f { min-height: 48px; padding: 8px 14px; font-size: 15px; }
+.ws-fakt { margin: 0; padding: 10px 14px; line-height: 1.45; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.ws-fakt .gut { color: var(--success); }
+.ws-einstieg { justify-content: space-between; }
+.ws-einstieg-mitte { gap: 18px; }
+.ws-einstieg-mitte .col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ws-einstieg-titel { font-size: 18px; font-weight: 700; }
+.ws-mini { display: flex; flex-direction: column-reverse; gap: 3px; flex: none; width: 34px; }
+.ws-mini i { height: 4px; background: var(--track); }
+.ws-mini i.an { background: var(--accent); }
+
+.ws-leben { display: flex; gap: 4px; }
+.ws-leben path { fill: none; stroke: var(--border-strong); stroke-width: 2; }
+.ws-leben .an path { fill: var(--danger); stroke: var(--danger); }
+.ws-feld { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: start; }
+.ws-spiel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ws-leiter { list-style: none; margin: 0; padding: 0 8px; display: flex; flex-direction: column; gap: 7px; border-inline: 4px solid var(--border-strong); }
+.ws-leiter li { height: 29px; display: flex; align-items: center; justify-content: center; gap: 5px; background: var(--track); color: var(--text-muted); font: 700 14px var(--font-display); }
+.ws-leiter li.stufe { box-shadow: inset 0 -3px 0 var(--border-strong); }
+.ws-leiter li.an { background: color-mix(in srgb, var(--success) 32%, var(--surface)); color: var(--text); }
+.ws-leiter li.jetzt { background: color-mix(in srgb, var(--accent) 24%, var(--surface)); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+.ws-leiter .icon { color: var(--warning); }
+.ws-spiel .c-feedback .vorlesen { align-self: flex-start; }
+.ws-joker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ws-tipp { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; background: color-mix(in srgb, var(--info) 12%, transparent); }
+.ws-tipp .icon { flex: none; color: var(--info); }
+.ws-ende-zahl { font-size: 84px; font-weight: 800; line-height: 1; color: var(--accent); }
+
+@media (max-width: 760px) {
+  .ws-start { grid-template-columns: minmax(0, 1fr); }
+  .ws-feld { grid-template-columns: minmax(0, 1fr); }
+  /* Leiter liegend: Segmente von links nach rechts */
+  .ws-leiter { flex-direction: row-reverse; gap: 3px; padding: 4px 0; border-inline: 0; border-block: 3px solid var(--border-strong); }
+  .ws-leiter li { flex: 1; min-width: 0; font-size: 12px; }
+  .ws-leiter .icon { display: none; }
+}
+@media (max-width: 480px) {
+  .ws-antworten { grid-template-columns: minmax(0, 1fr); }
+}
