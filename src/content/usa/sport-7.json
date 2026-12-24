@@ -1,0 +1,742 @@
+{
+  "id": "usa-sport-7",
+  "fach": "USA",
+  "titel": "Sport",
+  "klasse": 7,
+  "check": 15,
+  "kapitel": 7,
+  "merkzettel": "# Sport\n\n## Die vier großen Ligen\n| Liga | Sport | Teams | Finale |\n|---|---|---|---|\n| NFL | Football | 32 | Super Bowl |\n| NBA | Basketball | 30 | NBA Finals |\n| MLB | Baseball | 30 | World Series |\n| NHL | Eishockey | 32 | Stanley Cup |\n\n## Punkte\n- **Touchdown** 6, **Field Goal** 3\n- **Korb** 2, von außen 3, Freiwurf 1\n- **Run** 1, nach **3 Strikes** ist man raus\n\n## Teams und Städte\n- NFL: Dallas Cowboys, Green Bay Packers, San Francisco 49ers, Pittsburgh Steelers\n- NBA: Chicago Bulls, Los Angeles Lakers, Boston Celtics, Dallas Mavericks\n- MLB: New York Yankees, Boston Red Sox, Los Angeles Dodgers\n- NHL: Pittsburgh Penguins, Boston Bruins, Edmonton Oilers\n\n## Mehr als Sport\nJesse Owens (1936), Jackie Robinson (1947), Muhammad Ali, Simone Biles",
+  "regeln": [
+    {
+      "id": "football",
+      "titel": "Football und der Super Bowl",
+      "text": "Vier Versuche für zehn Yards: So arbeitet sich ein Team bis zum Touchdown vor.",
+      "beispiel": "Touchdown 6 Punkte, Field Goal 3 Punkte",
+      "karten": [
+        {
+          "titel": "Elf gegen elf",
+          "text": "Beim American Football stehen elf gegen elf auf dem Feld. Das angreifende Team hat vier Versuche, „Downs“, um zehn Yards (gut neun Meter) nach vorn zu kommen. Klappt das, gibt es vier neue Versuche. Klappt es nicht, bekommt der Gegner den Ball.",
+          "merke": "4 Downs für 10 Yards",
+          "bild": "footballfeld"
+        },
+        {
+          "titel": "Punkte sammeln",
+          "text": "Kommt man mit dem Ball in die Endzone, ist das ein Touchdown: 6 Punkte. Danach darf man noch einen Zusatzpunkt kicken. Ein Field Goal, also ein Schuss durch die gelben Stangen, bringt 3 Punkte. Der Quarterback lenkt das Spiel und wirft die Pässe.",
+          "merke": "Der Quarterback ist der Spielmacher.",
+          "bild": "footballfeld"
+        },
+        {
+          "titel": "Super Bowl Sunday",
+          "text": "In der NFL spielen 32 Teams. Das Finale heißt Super Bowl und ist im Februar. 2025 schauten in den USA rund 127 Millionen Menschen zu. Der Sieger bekommt die Vince Lombardi Trophy, benannt nach einem berühmten Trainer.",
+          "merke": "Super Bowl = Finale der NFL im Februar",
+          "bild": "pokal"
+        },
+        {
+          "titel": "Teams erzählen Geschichte",
+          "text": "Viele Namen passen zur Stadt: Die San Francisco 49ers heißen nach den Goldsuchern von 1849. Die Pittsburgh Steelers erinnern an die Stahlwerke (steel = Stahl). Die Green Bay Packers kommen aus einer kleinen Stadt, und der Verein gehört seinen Fans.",
+          "merke": "49ers = Goldsucher, Steelers = Stahl",
+          "bild": "goldpfanne"
+        }
+      ]
+    },
+    {
+      "id": "basketball",
+      "titel": "Basketball und die NBA",
+      "text": "Ein Lehrer erfand Basketball 1891 für die Winterpause. Heute ist die NBA die stärkste Liga der Welt.",
+      "beispiel": "Dirk Nowitzki wurde 2011 Meister mit Dallas.",
+      "karten": [
+        {
+          "titel": "Pfirsichkörbe in der Turnhalle",
+          "text": "James Naismith kam aus Kanada und war Sportlehrer in Springfield, Massachusetts. 1891 brauchte er ein Hallenspiel für den Winter und nagelte zwei Pfirsichkörbe an die Wand. Der Boden war noch drin, also musste man den Ball jedes Mal herausholen.",
+          "merke": "1891, Springfield, James Naismith",
+          "bild": "pfirsichkorb"
+        },
+        {
+          "titel": "Die Regeln",
+          "text": "Fünf gegen fünf, der Korb hängt auf 3,05 Metern. Ein Treffer zählt 2 Punkte, von hinter der Dreierlinie 3, ein Freiwurf 1. In der NBA dauert ein Spiel viermal zwölf Minuten. Wer angreift, muss innerhalb von 24 Sekunden werfen.",
+          "merke": "2, 3 oder 1 Punkt",
+          "bild": "basketball"
+        },
+        {
+          "titel": "Michael Jordan",
+          "text": "Michael Jordan holte mit den Chicago Bulls in den 1990ern sechs Meisterschaften. 1992 durften zum ersten Mal NBA-Stars zu Olympia. Mit dem „Dream Team“ gewann Jordan Gold. Seitdem ist die NBA auf der ganzen Welt beliebt.",
+          "merke": "Jordan: 6 Titel mit den Chicago Bulls",
+          "bild": "basketball"
+        },
+        {
+          "titel": "Deutsche und Frauen",
+          "text": "Der Würzburger Dirk Nowitzki spielte 21 Saisons für die Dallas Mavericks, so viele wie kein anderer für ein einziges Team. 2011 wurde er Meister und bester Spieler der Finals. Seit 1997 haben auch die Frauen eine eigene Profiliga: die WNBA.",
+          "merke": "Nowitzki: 21 Saisons, ein Team",
+          "bild": "pokal"
+        }
+      ]
+    },
+    {
+      "id": "baseball",
+      "titel": "Baseball, das alte Lieblingsspiel",
+      "text": "Werfen, schlagen, rennen: Neun Innings lang wechseln sich Angriff und Verteidigung ab.",
+      "beispiel": "Drei Strikes, und man ist raus.",
+      "karten": [
+        {
+          "titel": "So funktioniert es",
+          "text": "Der Pitcher wirft, der Batter schlägt. Trifft er gut, rennt er zur ersten Base, vielleicht weiter. Wer alle vier Bases schafft, holt einen Punkt, einen „Run“. Nach drei Strikes ist der Batter raus. Nach drei Outs wechseln die Teams.",
+          "merke": "3 Strikes = 1 Out, 3 Outs = Wechsel",
+          "bild": "baseball"
+        },
+        {
+          "titel": "Neun Innings",
+          "text": "Ein Inning ist ein Durchgang, in dem beide Teams einmal schlagen dürfen. Ein Spiel hat neun davon. Steht es dann unentschieden, geht es weiter, bis jemand gewinnt. Im siebten Inning stehen alle auf und singen „Take Me Out to the Ball Game“.",
+          "merke": "9 Innings, kein Unentschieden",
+          "bild": "baseball"
+        },
+        {
+          "titel": "Babe Ruth und die Yankees",
+          "text": "Schlägt man den Ball über den Zaun, ist das ein Home Run. Babe Ruth schaffte 714 davon und machte die New York Yankees berühmt. Sie haben die World Series, die Endspiele, häufiger gewonnen als jedes andere Team.",
+          "merke": "World Series = Endspiele im Baseball",
+          "bild": "baseball"
+        },
+        {
+          "titel": "Baseball im Alltag",
+          "text": "Viele Redewendungen im amerikanischen Englisch kommen vom Baseball. „To hit a home run“ heißt: etwas richtig gut machen. „To strike out“ heißt: scheitern. Und „to touch base“ heißt: sich kurz bei jemandem melden.",
+          "merke": "to strike out = scheitern",
+          "bild": "sprechen"
+        }
+      ]
+    },
+    {
+      "id": "eishockey",
+      "titel": "Eishockey und die NHL",
+      "text": "In der NHL spielen Teams aus den USA und Kanada um den ältesten Pokal im Profisport.",
+      "beispiel": "Stanley Cup, seit 1893",
+      "karten": [
+        {
+          "titel": "Tempo auf dem Eis",
+          "text": "Sechs Spieler pro Team stehen auf dem Eis, einer davon ist der Torwart, der Goalie. Gespielt wird dreimal 20 Minuten. Der Puck ist aus Hartgummi und fliegt oft über 150 km/h schnell. Wer foult, muss auf die Strafbank. Dann spielt sein Team in Unterzahl.",
+          "merke": "3 × 20 Minuten, 6 Spieler",
+          "bild": "eishockey"
+        },
+        {
+          "titel": "Der Stanley Cup",
+          "text": "Den Pokal gibt es seit 1893. Er ist die älteste Trophäe, um die Profi-Teams spielen. Die Namen der Sieger werden eingraviert, und jeder Spieler darf den Cup einen Tag behalten. In der NHL spielen 25 Teams aus den USA und 7 aus Kanada.",
+          "merke": "Stanley Cup: der älteste Pokal der Profis",
+          "bild": "pokal"
+        },
+        {
+          "titel": "Das Wunder auf dem Eis",
+          "text": "Olympia 1980 in Lake Placid: Die Sowjetunion hatte das beste Team der Welt. Die USA traten mit jungen Amateuren und College-Spielern an und siegten 4:3. Mitten im Kalten Krieg war das eine Sensation. Danach holten sie auch Gold.",
+          "merke": "„Miracle on Ice“, 1980",
+          "bild": "eishockey"
+        },
+        {
+          "titel": "Ein Kölner ganz oben",
+          "text": "Leon Draisaitl aus Köln spielt für die Edmonton Oilers in Kanada. 2020 bekam er als erster Deutscher die Hart Trophy als wertvollster Spieler der NHL. Der Teamname kommt vom Erdöl (oil), das es in der Gegend gibt.",
+          "merke": "Draisaitl: Hart Trophy 2020",
+          "bild": "eishockey"
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "titel": "Mehr als Sport",
+      "text": "Manche Sportlerinnen und Sportler veränderten mehr als Rekorde: Sie zeigten Mut gegen Ungerechtigkeit.",
+      "beispiel": "Jackie Robinson, 15. April 1947",
+      "karten": [
+        {
+          "titel": "Jesse Owens, 1936",
+          "text": "Die Nazis wollten bei Olympia in Berlin zeigen, dass „Arier“ angeblich überlegen sind. Dann gewann der schwarze Amerikaner Jesse Owens viermal Gold. Der Deutsche Luz Long gratulierte ihm vor allen Zuschauern. Zu Hause in den USA wurde Owens trotzdem weiter benachteiligt.",
+          "merke": "4 × Gold in Berlin",
+          "bild": "laufbahn"
+        },
+        {
+          "titel": "Jackie Robinson, 1947",
+          "text": "Bis 1947 waren schwarze Spieler aus der großen Baseball-Liga ausgeschlossen. Dann lief Jackie Robinson für die Brooklyn Dodgers auf. Er wurde beschimpft und bedroht, hielt aber durch. Seine 42 wird heute in keinem Team mehr vergeben.",
+          "merke": "Nummer 42, für immer gesperrt",
+          "bild": "baseball"
+        },
+        {
+          "titel": "Muhammad Ali",
+          "text": "Als Cassius Clay gewann er 1960 Olympia-Gold im Boxen. Dreimal wurde er Weltmeister im Schwergewicht. 1967 weigerte er sich, in den Vietnamkrieg zu ziehen. Dafür verlor er seinen Titel und durfte jahrelang nicht boxen. Heute gilt er als Vorbild.",
+          "merke": "Ali sagte Nein zum Krieg.",
+          "bild": "pokal"
+        },
+        {
+          "titel": "Simone Biles",
+          "text": "Simone Biles holte elf Olympia-Medaillen, davon sieben goldene. Mehrere Turnelemente tragen ihren Namen. Bei den Spielen in Tokio stieg sie aus mehreren Wettkämpfen aus, um ihre Gesundheit zu schützen. In Paris 2024 gewann sie wieder dreimal Gold.",
+          "merke": "Gesundheit geht vor.",
+          "bild": "turnen"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "football-1",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 1,
+      "frage": "Wie viele Punkte bringt ein Touchdown?",
+      "optionen": [
+        "6",
+        "3",
+        "1",
+        "10"
+      ],
+      "richtig": 0,
+      "erklaerung": "Danach darf man noch einen Zusatzpunkt versuchen."
+    },
+    {
+      "id": "football-2",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 0,
+      "frage": "Wie viele Versuche hat man für zehn Yards?",
+      "optionen": [
+        "4",
+        "3",
+        "10",
+        "11"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Versuche heißen Downs."
+    },
+    {
+      "id": "football-3",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 2,
+      "frage": "Was ist der Super Bowl?",
+      "optionen": [
+        "Das Finale der NFL",
+        "Ein Stadion in Texas",
+        "Das Finale im Baseball",
+        "Eine Football-Schule"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er findet immer im Februar statt."
+    },
+    {
+      "id": "football-4",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 3,
+      "frage": "Woran erinnert der Name „49ers“?",
+      "optionen": [
+        "An die Goldsucher von 1849",
+        "An 49 Spieler",
+        "An den 49. Staat",
+        "An 49 Siege"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Goldrausch in Kalifornien begann richtig im Jahr 1849."
+    },
+    {
+      "id": "football-5",
+      "typ": "richtigfalsch",
+      "regel": "football",
+      "karte": 3,
+      "aussage": "Die Green Bay Packers gehören ihren Fans.",
+      "richtig": true,
+      "erklaerung": "Das ist in der NFL einmalig."
+    },
+    {
+      "id": "football-6",
+      "typ": "luecke",
+      "regel": "football",
+      "karte": 1,
+      "frage": "Wie heißt der Spielmacher, der die Pässe wirft?",
+      "loesungen": [
+        "Quarterback",
+        "der Quarterback"
+      ],
+      "erklaerung": "Er ist oft der bekannteste Spieler im Team."
+    },
+    {
+      "id": "football-7",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 1,
+      "frage": "Wie viele Punkte gibt ein Field Goal?",
+      "optionen": [
+        "3",
+        "6",
+        "2",
+        "7"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dafür kickt man den Ball durch die Stangen."
+    },
+    {
+      "id": "football-8",
+      "typ": "zuordnen",
+      "regel": "football",
+      "karte": 3,
+      "frage": "Welche Stadt gehört zum Team?",
+      "paare": [
+        [
+          "Cowboys",
+          "Dallas"
+        ],
+        [
+          "Steelers",
+          "Pittsburgh"
+        ],
+        [
+          "49ers",
+          "San Francisco"
+        ],
+        [
+          "Packers",
+          "Green Bay"
+        ]
+      ],
+      "erklaerung": "Alle vier spielen in der NFL."
+    },
+    {
+      "id": "basketball-1",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 0,
+      "frage": "Womit begann Basketball 1891?",
+      "optionen": [
+        "Mit Pfirsichkörben",
+        "Mit Eimern aus Blech",
+        "Mit Fußballtoren",
+        "Mit Fischernetzen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Körbe hatten noch einen Boden."
+    },
+    {
+      "id": "basketball-2",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 2,
+      "frage": "Mit welchem Team gewann Michael Jordan sechs Titel?",
+      "optionen": [
+        "Chicago Bulls",
+        "Los Angeles Lakers",
+        "Boston Celtics",
+        "Dallas Mavericks"
+      ],
+      "richtig": 0,
+      "erklaerung": "Alle in den 1990er-Jahren."
+    },
+    {
+      "id": "basketball-3",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 3,
+      "frage": "Für welches Team spielte Dirk Nowitzki?",
+      "optionen": [
+        "Dallas Mavericks",
+        "Chicago Bulls",
+        "New York Yankees",
+        "Miami Heat"
+      ],
+      "richtig": 0,
+      "erklaerung": "21 Saisons lang."
+    },
+    {
+      "id": "basketball-4",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 1,
+      "frage": "Wie viele Punkte gibt ein Treffer von hinter der Dreierlinie?",
+      "optionen": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "richtig": 0,
+      "erklaerung": "Daher hat die Linie ihren Namen."
+    },
+    {
+      "id": "basketball-5",
+      "typ": "richtigfalsch",
+      "regel": "basketball",
+      "karte": 1,
+      "aussage": "Ein Freiwurf zählt zwei Punkte.",
+      "richtig": false,
+      "erklaerung": "Er zählt einen Punkt."
+    },
+    {
+      "id": "basketball-6",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 2,
+      "frage": "Was war das „Dream Team“?",
+      "optionen": [
+        "Das US-Team bei Olympia 1992",
+        "Ein Film aus Hollywood",
+        "Das erste Team der NBA",
+        "Die Mannschaft von Naismith"
+      ],
+      "richtig": 0,
+      "erklaerung": "Zum ersten Mal waren NBA-Stars dabei."
+    },
+    {
+      "id": "basketball-7",
+      "typ": "luecke",
+      "regel": "basketball",
+      "karte": 3,
+      "frage": "Wie heißt die Profiliga der Frauen? Vier Buchstaben.",
+      "loesungen": [
+        "WNBA",
+        "die WNBA"
+      ],
+      "erklaerung": "Das W steht für Women’s."
+    },
+    {
+      "id": "basketball-8",
+      "typ": "zuordnen",
+      "regel": "basketball",
+      "karte": 2,
+      "frage": "Welche Stadt gehört zum Team?",
+      "paare": [
+        [
+          "Bulls",
+          "Chicago"
+        ],
+        [
+          "Lakers",
+          "Los Angeles"
+        ],
+        [
+          "Celtics",
+          "Boston"
+        ],
+        [
+          "Mavericks",
+          "Dallas"
+        ]
+      ],
+      "erklaerung": "In der NBA spielen 30 Teams, eines davon aus Kanada."
+    },
+    {
+      "id": "baseball-1",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 0,
+      "frage": "Wie nennt man den Werfer?",
+      "optionen": [
+        "Pitcher",
+        "Batter",
+        "Quarterback",
+        "Goalie"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Batter ist der Schläger."
+    },
+    {
+      "id": "baseball-2",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 1,
+      "frage": "Aus wie vielen Innings besteht ein Spiel normalerweise?",
+      "optionen": [
+        "9",
+        "4",
+        "3",
+        "12"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bei Gleichstand geht es weiter."
+    },
+    {
+      "id": "baseball-3",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 2,
+      "frage": "Wie heißen die Endspiele im Baseball?",
+      "optionen": [
+        "World Series",
+        "Super Bowl",
+        "Stanley Cup",
+        "Dream Team"
+      ],
+      "richtig": 0,
+      "erklaerung": "Trotz des Namens spielen nur Teams aus den USA und Kanada mit."
+    },
+    {
+      "id": "baseball-4",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 3,
+      "frage": "Was bedeutet „to hit a home run“ im Alltag?",
+      "optionen": [
+        "Etwas richtig gut machen",
+        "Nach Hause rennen",
+        "Etwas kaputt schlagen",
+        "Zu spät kommen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Redewendung kommt direkt vom Baseball."
+    },
+    {
+      "id": "baseball-5",
+      "typ": "richtigfalsch",
+      "regel": "baseball",
+      "karte": 0,
+      "aussage": "Nach drei Outs wechseln die Teams zwischen Schlagen und Fangen.",
+      "richtig": true,
+      "erklaerung": "So geht es neun Innings lang."
+    },
+    {
+      "id": "baseball-6",
+      "typ": "luecke",
+      "regel": "baseball",
+      "karte": 2,
+      "frage": "Wie viele Home Runs schaffte Babe Ruth? Schreibe die Zahl.",
+      "loesungen": [
+        "714"
+      ],
+      "erklaerung": "Das war fast 40 Jahre lang Rekord."
+    },
+    {
+      "id": "baseball-7",
+      "typ": "richtigfalsch",
+      "regel": "baseball",
+      "karte": 1,
+      "aussage": "Im Baseball endet ein Spiel nach neun Innings oft unentschieden.",
+      "richtig": false,
+      "erklaerung": "Es geht weiter, bis ein Team gewinnt."
+    },
+    {
+      "id": "baseball-8",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 2,
+      "frage": "Für welches Team wurde Babe Ruth berühmt?",
+      "optionen": [
+        "New York Yankees",
+        "Dallas Cowboys",
+        "Chicago Bulls",
+        "Boston Bruins"
+      ],
+      "richtig": 0,
+      "erklaerung": "Vorher spielte er bei den Boston Red Sox."
+    },
+    {
+      "id": "eishockey-1",
+      "typ": "auswahl",
+      "regel": "eishockey",
+      "karte": 0,
+      "frage": "Wie lange dauert ein Eishockeyspiel ohne Verlängerung?",
+      "optionen": [
+        "3 × 20 Minuten",
+        "2 × 45 Minuten",
+        "4 × 12 Minuten",
+        "9 Innings"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dazwischen wird das Eis neu gemacht."
+    },
+    {
+      "id": "eishockey-2",
+      "typ": "auswahl",
+      "regel": "eishockey",
+      "karte": 1,
+      "frage": "Seit wann gibt es den Stanley Cup?",
+      "optionen": [
+        "1893",
+        "1776",
+        "1945",
+        "2002"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er ist die älteste Trophäe im Profisport."
+    },
+    {
+      "id": "eishockey-3",
+      "typ": "auswahl",
+      "regel": "eishockey",
+      "karte": 2,
+      "frage": "Wen besiegten die USA beim „Miracle on Ice“?",
+      "optionen": [
+        "Die Sowjetunion",
+        "Deutschland",
+        "Kanada",
+        "Mexiko"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das war 1980 in Lake Placid."
+    },
+    {
+      "id": "eishockey-4",
+      "typ": "auswahl",
+      "regel": "eishockey",
+      "karte": 3,
+      "frage": "Für welches Team spielt Leon Draisaitl?",
+      "optionen": [
+        "Edmonton Oilers",
+        "Boston Bruins",
+        "Dallas Cowboys",
+        "Chicago Bulls"
+      ],
+      "richtig": 0,
+      "erklaerung": "Edmonton liegt in Kanada (Stand: Dezember 2026)."
+    },
+    {
+      "id": "eishockey-5",
+      "typ": "richtigfalsch",
+      "regel": "eishockey",
+      "karte": 2,
+      "aussage": "Das US-Team von 1980 bestand aus den teuersten Profis der Welt.",
+      "richtig": false,
+      "erklaerung": "Es waren junge Amateure und College-Spieler."
+    },
+    {
+      "id": "eishockey-6",
+      "typ": "zuordnen",
+      "regel": "eishockey",
+      "karte": 1,
+      "frage": "Welche Trophäe oder welches Finale passt?",
+      "paare": [
+        [
+          "NFL",
+          "Super Bowl"
+        ],
+        [
+          "MLB",
+          "World Series"
+        ],
+        [
+          "NHL",
+          "Stanley Cup"
+        ],
+        [
+          "NBA",
+          "NBA Finals"
+        ]
+      ],
+      "erklaerung": "Das sind die vier großen Ligen."
+    },
+    {
+      "id": "eishockey-7",
+      "typ": "luecke",
+      "regel": "eishockey",
+      "karte": 0,
+      "frage": "Wie heißt die Hartgummi-Scheibe beim Eishockey?",
+      "loesungen": [
+        "Puck",
+        "der Puck"
+      ],
+      "erklaerung": "Sie wird vor dem Spiel gekühlt, damit sie besser gleitet."
+    },
+    {
+      "id": "eishockey-8",
+      "typ": "richtigfalsch",
+      "regel": "eishockey",
+      "karte": 1,
+      "aussage": "In der NHL spielen nur Teams aus den USA.",
+      "richtig": false,
+      "erklaerung": "Sieben Teams kommen aus Kanada."
+    },
+    {
+      "id": "stars-1",
+      "typ": "auswahl",
+      "regel": "stars",
+      "karte": 0,
+      "frage": "Wie viele Goldmedaillen gewann Jesse Owens 1936?",
+      "optionen": [
+        "4",
+        "1",
+        "2",
+        "8"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Sprint, in der Staffel und im Weitsprung."
+    },
+    {
+      "id": "stars-2",
+      "typ": "auswahl",
+      "regel": "stars",
+      "karte": 1,
+      "frage": "Was änderte Jackie Robinson 1947?",
+      "optionen": [
+        "Er spielte als erster Schwarzer in der modernen großen Liga",
+        "Er erfand den Baseballschläger",
+        "Er wurde Präsident der Liga",
+        "Er brachte Baseball nach Deutschland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Seine Nummer 42 ist für alle Teams gesperrt."
+    },
+    {
+      "id": "stars-3",
+      "typ": "auswahl",
+      "regel": "stars",
+      "karte": 2,
+      "frage": "Warum durfte Muhammad Ali jahrelang nicht boxen?",
+      "optionen": [
+        "Er weigerte sich, in den Vietnamkrieg zu ziehen",
+        "Er hatte gedopt",
+        "Er war zu alt",
+        "Er war nach Kanada gezogen"
+      ],
+      "richtig": 0,
+      "erklaerung": "1971 gab ihm das oberste Gericht recht."
+    },
+    {
+      "id": "stars-4",
+      "typ": "auswahl",
+      "regel": "stars",
+      "karte": 3,
+      "frage": "Was tat Simone Biles bei den Spielen in Tokio?",
+      "optionen": [
+        "Sie stieg aus Wettkämpfen aus, um sich zu schützen",
+        "Sie wechselte zum Schwimmen",
+        "Sie trat für Kanada an",
+        "Sie gewann jeden Wettkampf"
+      ],
+      "richtig": 0,
+      "erklaerung": "Viele fanden das sehr mutig."
+    },
+    {
+      "id": "stars-5",
+      "typ": "richtigfalsch",
+      "regel": "stars",
+      "karte": 0,
+      "aussage": "Jesse Owens wurde nach seinen Siegen in den USA überall gleich behandelt.",
+      "richtig": false,
+      "erklaerung": "Die Trennung nach Hautfarbe galt dort weiter."
+    },
+    {
+      "id": "stars-6",
+      "typ": "luecke",
+      "regel": "stars",
+      "karte": 1,
+      "frage": "Welche Rückennummer trug Jackie Robinson?",
+      "loesungen": [
+        "42",
+        "die 42"
+      ],
+      "erklaerung": "Am 15. April tragen alle Spieler diese Nummer."
+    },
+    {
+      "id": "stars-7",
+      "typ": "ordnen",
+      "regel": "stars",
+      "karte": 2,
+      "frage": "Ordne nach der Zeit.",
+      "teile": [
+        "Jesse Owens gewinnt in Berlin",
+        "Jackie Robinson beginnt bei den Dodgers",
+        "Cassius Clay gewinnt Olympia-Gold",
+        "Miracle on Ice",
+        "Simone Biles gewinnt in Paris"
+      ],
+      "erklaerung": "1936, 1947, 1960, 1980 und 2024."
+    },
+    {
+      "id": "stars-8",
+      "typ": "richtigfalsch",
+      "regel": "stars",
+      "karte": 2,
+      "aussage": "Muhammad Ali hieß früher Cassius Clay.",
+      "richtig": true,
+      "erklaerung": "1964 nahm er den neuen Namen an, als er Muslim wurde."
+    }
+  ]
+}

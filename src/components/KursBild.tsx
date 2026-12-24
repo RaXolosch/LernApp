@@ -1,17 +1,8 @@
 // Selbst gezeichnete Bilder für Kurse (z. B. USA). Farben: --bild-… in tokens.css.
 import type { ReactNode } from 'react';
 import type { KursBildName } from '../lib/kursbilder';
-
-const W = 160;
-const H = 100;
-const c = (name: string) => `var(--bild-${name})`;
-
-const stern = (x: number, y: number, r: number) =>
-  Array.from({ length: 10 }, (_, i) => {
-    const w = (Math.PI / 5) * i - Math.PI / 2;
-    const l = i % 2 ? r * 0.4 : r;
-    return `${(x + l * Math.cos(w)).toFixed(2)},${(y + l * Math.sin(w)).toFixed(2)}`;
-  }).join(' ');
+import { c, H, Himmel, stern, W, Wort } from './kursBildTeile';
+import { MEHR_BILDER } from './KursBilderMehr';
 
 /** betont: nur die Sterne oder nur die Streifen leuchten, der Rest ist blass */
 function Flagge({ betont, x = 23, y = 20, b = 114 }: { betont?: 'sterne' | 'streifen'; x?: number; y?: number; b?: number }) {
@@ -50,14 +41,6 @@ const UMRISS: [number, number][] = [
 const px = (l: number) => 22 + (l + 125) * 2.0;
 const py = (b: number) => 17 + (49.4 - b) * 2.5;
 const punkte = UMRISS.map(([l, b]) => `${px(l).toFixed(1)},${py(b).toFixed(1)}`).join(' ');
-
-function Wort({ x, y, children, gross = 7, farbe = 'schrift', dreh }: { x: number; y: number; children: ReactNode; gross?: number; farbe?: string; dreh?: number }) {
-  return (
-    <text x={x} y={y} textAnchor="middle" fontSize={gross} fontWeight={700} fill={c(farbe)} transform={dreh ? `rotate(${dreh} ${x} ${y})` : undefined}>
-      {children}
-    </text>
-  );
-}
 
 type Ort = [string, number, number];
 type Region = 'northeast' | 'southeast' | 'midwest' | 'southwest' | 'west';
@@ -238,13 +221,6 @@ function Karte({ art }: { art?: 'nachbarn' | 'alle' | 'zeit' | 'washington' | 'f
   );
 }
 
-const Himmel = ({ boden = 'wiese' }: { boden?: string }) => (
-  <>
-    <rect width={W} height={H} fill={c('himmel')} />
-    <rect y={84} width={W} height={16} fill={c(boden)} />
-  </>
-);
-
 function Adler() {
   return (
     <g>
@@ -259,6 +235,7 @@ function Adler() {
 }
 
 const BILDER: Record<KursBildName, () => ReactNode> = {
+  ...MEHR_BILDER,
   karte: () => <Karte />,
   'karte-nachbarn': () => <Karte art="nachbarn" />,
   'karte-alle': () => <Karte art="alle" />,

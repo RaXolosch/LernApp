@@ -8,6 +8,11 @@ export const KURS_BILDER = [
   'statue', 'schiff', 'adler', 'siegel', 'kapitol', 'weisseshaus', 'hymne', 'dollar',
   'tipi', 'langhaus', 'felsenhaus', 'mais', 'atlantik', 'karavelle', 'karte-kolonien', 'karte-wachsen', 'karte-pfad', 'erntefest', 'teekisten', 'urkunde', 'dreispitz', 'planwagen', 'goldpfanne', 'eisenbahn',
   'karte-krieg', 'baumwolle', 'buch', 'nachtweg', 'tubman', 'blockhuette', 'lincoln', 'kette', 'brunnen', 'bus', 'schule', 'king', 'marsch',
+  'wahl', 'parteien', 'rushmore', 'teddy', 'airforce', 'radio', 'berlin', 'truthahn', 'gluehbirne',
+  'drachen', 'telefon', 'jeans', 'fliessband', 'doppeldecker', 'flugzeug', 'mond', 'tafel', 'shuttle',
+  'filmklappe', 'mikrofon', 'trompete', 'pumpe', 'computer', 'smartphone', 'footballfeld', 'basketball', 'pfirsichkorb',
+  'baseball', 'eishockey', 'pokal', 'turnen', 'laufbahn', 'kuerbis', 'weihnachten', 'schulbus', 'spinde',
+  'abschluss', 'murmeltier', 'parade', 'sprechen', 'highway',
   'glocke', 'zylinder', 'rakete', 'football', 'feuerwerk',
 ] as const;
 /** Bilder mit USA-Karte: Hier lassen sich mit `orte` Städte einzeichnen */

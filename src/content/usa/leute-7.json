@@ -1,0 +1,709 @@
+{
+  "id": "usa-leute-7",
+  "fach": "USA",
+  "titel": "Berühmte Leute",
+  "klasse": 7,
+  "check": 15,
+  "kapitel": 6,
+  "merkzettel": "# Berühmte Leute\n\n## Erfindungen\n| Wer | Was | Wann |\n|---|---|---|\n| Benjamin Franklin | Blitzableiter | um 1752 |\n| Alexander Graham Bell | Telefon-Patent | 1876 |\n| Thomas Edison | haltbare Glühbirne | 1879 |\n| Brüder Wright | Motorflug | 1903 |\n| Henry Ford | Fließband für Autos | 1913 |\n| Steve Jobs und Apple | iPhone | 2007 |\n\n## Weltall\n- **1969**: Apollo 11, Armstrong und Aldrin auf dem Mond\n- **Katherine Johnson**: Flugbahnen, **Margaret Hamilton**: Software\n- **2026**: Artemis II umrundet den Mond, ohne Landung\n\n## Kultur\n- **Jazz**: New Orleans, Louis Armstrong\n- **Rock ’n’ Roll**: Elvis Presley\n- **Hip-Hop**: Bronx in New York, 1973\n\n**Falle:** Das Internet begann in den USA (ARPANET, 1969), das World Wide Web in der Schweiz.",
+  "regeln": [
+    {
+      "id": "erfinder",
+      "titel": "Erfinder und wem was gehört",
+      "text": "Viele Erfindungen haben mehrere Väter. Berühmt wird oft, wer das Patent anmeldet.",
+      "beispiel": "Bell bekam 1876 das Patent auf das Telefon.",
+      "karten": [
+        {
+          "titel": "Benjamin Franklin",
+          "text": "Benjamin Franklin war Drucker, Politiker und Forscher. 1752 soll er bei Gewitter einen Drachen steigen lassen haben, um zu zeigen, dass Blitze Elektrizität sind. Er erfand den Blitzableiter und unterschrieb auch die Unabhängigkeitserklärung. Nie nachmachen!",
+          "merke": "Franklin: Blitzableiter und Politik",
+          "bild": "drachen"
+        },
+        {
+          "titel": "Edison und das Licht",
+          "text": "Thomas Edison erfand die Glühbirne nicht allein, aber er machte sie 1879 haltbar und alltagstauglich. Sein Team testete Tausende Materialien. Er baute auch den Phonographen, der Töne aufnahm. In den USA bekam er 1093 Patente.",
+          "merke": "Edison: 1093 Patente in den USA",
+          "bild": "gluehbirne"
+        },
+        {
+          "titel": "Bell gegen Reis",
+          "text": "Der Hesse Philipp Reis führte schon 1861 ein Gerät vor, das Töne übertrug. Er nannte es Telephon. Zum Testen sagte man Unsinnssätze wie „Das Pferd frisst keinen Gurkensalat“. Das Patent bekam 1876 aber Alexander Graham Bell. Er machte das Telefon zum Geschäft.",
+          "merke": "Reis 1861, Bell mit Patent 1876",
+          "bild": "telefon"
+        },
+        {
+          "titel": "Henry Ford",
+          "text": "Henry Ford wollte ein Auto, das sich viele leisten können: das Modell T. 1913 führte er dafür das Fließband ein. Jeder machte nur noch einen Handgriff. Statt über 12 Stunden dauerte der Zusammenbau bald nur noch rund 90 Minuten.",
+          "merke": "Fließband = schneller und billiger",
+          "bild": "fliessband"
+        }
+      ]
+    },
+    {
+      "id": "flieger",
+      "titel": "Pioniere der Luft",
+      "text": "Vom 12-Sekunden-Hüpfer 1903 bis zum Flug über den Atlantik 1927 vergingen nur 24 Jahre.",
+      "beispiel": "17. Dezember 1903, Kitty Hawk",
+      "karten": [
+        {
+          "titel": "Zwölf Sekunden, die alles ändern",
+          "text": "Am 17. Dezember 1903 flogen die Brüder Wilbur und Orville Wright bei Kitty Hawk in North Carolina. Der erste Motorflug dauerte 12 Sekunden und ging 37 Meter weit. Beim vierten Versuch waren es schon 59 Sekunden und 260 Meter.",
+          "merke": "1903: erster gesteuerter Motorflug",
+          "bild": "doppeldecker"
+        },
+        {
+          "titel": "Charles Lindbergh",
+          "text": "Am 20. Mai 1927 startete Charles Lindbergh in New York und landete nach über 33 Stunden in Paris. Er war der Erste, der allein und ohne Zwischenstopp über den Atlantik flog. Sein Flugzeug hieß „Spirit of St. Louis“. Später wurde er wegen seiner Haltung zu Nazi-Deutschland stark kritisiert.",
+          "merke": "New York–Paris, 33 Stunden, allein",
+          "bild": "flugzeug"
+        },
+        {
+          "titel": "Amelia Earhart",
+          "text": "1932 flog Amelia Earhart als erste Frau allein nonstop über den Atlantik. 1937 wollte sie die Erde umrunden. Am 2. Juli verschwand sie mit ihrem Navigator Fred Noonan über dem Pazifik. Trotz großer Suche wurde das Flugzeug nie sicher gefunden.",
+          "merke": "1937 im Pazifik verschollen",
+          "bild": "flugzeug"
+        }
+      ]
+    },
+    {
+      "id": "mond",
+      "titel": "Der Weg zum Mond",
+      "text": "Im Juli 1969 landete Apollo 11 auf dem Mond. Dafür arbeiteten Hunderttausende zusammen.",
+      "beispiel": "Armstrong, Aldrin und Collins",
+      "karten": [
+        {
+          "titel": "Das Wettrennen ins All",
+          "text": "Im Kalten Krieg wollten USA und Sowjetunion zeigen, wer die bessere Technik hat. Die Sowjetunion lag zuerst vorn: 1957 der erste Satellit, 1961 mit Juri Gagarin der erste Mensch im All. Darum setzte Kennedy ein großes Ziel: den Mond.",
+          "merke": "Gagarin 1961, Mondlandung 1969",
+          "bild": "rakete"
+        },
+        {
+          "titel": "Apollo 11",
+          "text": "Am 20. Juli 1969 landete Apollo 11. Neil Armstrong betrat als erster Mensch den Mond, Buzz Aldrin folgte. Michael Collins kreiste im Raumschiff. Rund 600 Millionen Menschen sahen zu. Bis 1972 waren insgesamt zwölf Menschen auf dem Mond.",
+          "merke": "12 Menschen waren auf dem Mond.",
+          "bild": "mond"
+        },
+        {
+          "titel": "Zwei Frauen im Hintergrund",
+          "text": "Katherine Johnson berechnete Flugbahnen. Der Astronaut John Glenn wollte erst starten, wenn sie die Zahlen des Computers geprüft hatte. Margaret Hamilton leitete das Team, das die Software für die Apollo-Raumschiffe schrieb.",
+          "merke": "Johnson rechnete, Hamilton programmierte.",
+          "bild": "tafel"
+        },
+        {
+          "titel": "Zurück zum Mond",
+          "text": "Im April 2026 flogen mit Artemis II wieder Menschen zum Mond, zum ersten Mal seit 1972. Drei Amerikaner und ein Kanadier umrundeten ihn in rund zehn Tagen, landeten aber nicht. Mit Christina Koch war zum ersten Mal eine Frau dabei. (Stand: Dezember 2026)",
+          "merke": "Artemis II: um den Mond, ohne Landung",
+          "bild": "rakete"
+        }
+      ]
+    },
+    {
+      "id": "digital",
+      "titel": "Computer, Netz und Smartphone",
+      "text": "Das Internet begann 1969 als kleines Netz in den USA. Firmen aus Kalifornien machten Computer für alle.",
+      "beispiel": "1969: ARPANET, 2007: iPhone",
+      "karten": [
+        {
+          "titel": "Zwei Buchstaben",
+          "text": "Am 29. Oktober 1969 schickten Forscher in Kalifornien die erste Nachricht zwischen zwei weit entfernten Computern. Sie wollten „LOGIN“ schreiben. Nach „LO“ stürzte der Rechner ab! Aus diesem Netz, dem ARPANET, wurde später das Internet.",
+          "merke": "Erste Nachricht: „LO“",
+          "bild": "computer"
+        },
+        {
+          "titel": "Internet ist nicht Web",
+          "text": "Oft verwechselt: Das Internet ist das Netz aus verbundenen Computern. Das World Wide Web mit Seiten und Links läuft darin. Das Web erfand der Brite Tim Berners-Lee um 1989 am Forschungszentrum CERN in der Schweiz, nicht in den USA.",
+          "merke": "Internet = Netz, Web = Seiten darin",
+          "bild": "computer"
+        },
+        {
+          "titel": "Hedy Lamarr",
+          "text": "Hedy Lamarr aus Wien war ein Star in Hollywood. Nebenbei tüftelte sie. 1942 bekam sie mit dem Komponisten George Antheil ein Patent: Funksignale springen ständig zwischen Frequenzen, damit niemand sie stören kann. Eine ähnliche Idee steckt heute in Bluetooth.",
+          "merke": "Filmstar und Erfinderin",
+          "bild": "filmklappe"
+        },
+        {
+          "titel": "Aus der Garage in die Hosentasche",
+          "text": "1976 gründeten Steve Jobs, Steve Wozniak und Ronald Wayne die Firma Apple. Die ersten Computer entstanden bei Jobs’ Eltern zu Hause. 2007 zeigte Jobs das iPhone: Telefon, Musik und Internet in einem Gerät, bedient mit dem Finger.",
+          "merke": "Apple 1976, iPhone 2007",
+          "bild": "smartphone"
+        }
+      ]
+    },
+    {
+      "id": "kultur",
+      "titel": "Filme, Hosen und Musik",
+      "text": "Vieles, was heute auf der ganzen Welt bekannt ist, begann in den USA. Oft waren Einwanderer dabei.",
+      "beispiel": "Jazz, Rock ’n’ Roll und Hip-Hop kommen aus den USA.",
+      "karten": [
+        {
+          "titel": "Levi Strauss",
+          "text": "Levi Strauss wurde 1829 im bayerischen Buttenheim geboren und wanderte nach Amerika aus. In San Francisco verkaufte er Stoffe. 1873 ließ er mit dem Schneider Jacob Davis Arbeitshosen mit Metallnieten patentieren. Die Blue Jeans war geboren.",
+          "merke": "Jeans: 1873, ein Bayer in San Francisco",
+          "bild": "jeans"
+        },
+        {
+          "titel": "Walt Disney",
+          "text": "1928 kam „Steamboat Willie“ mit der Micky Maus ins Kino, einer der ersten Zeichentrickfilme mit passendem Ton. 1937 folgte „Schneewittchen“, sein erster langer Zeichentrickfilm. Walt Disney gewann 22 Oscars im Wettbewerb, mehr als jeder andere.",
+          "merke": "Disney: 22 Oscars, Rekord",
+          "bild": "filmklappe"
+        },
+        {
+          "titel": "Jazz und Rock ’n’ Roll",
+          "text": "Der Jazz entstand um 1900 in New Orleans, vor allem durch schwarze Musiker. Sein größter Star war der Trompeter Louis Armstrong. In den 1950ern machte Elvis Presley den Rock ’n’ Roll weltberühmt. Auch der hat Wurzeln in schwarzer Musik. Als Soldat lebte Elvis in Bad Nauheim in Hessen.",
+          "merke": "Jazz = New Orleans, Elvis = Rock ’n’ Roll",
+          "bild": "trompete"
+        },
+        {
+          "titel": "Hip-Hop aus der Bronx",
+          "text": "Am 11. August 1973 legte DJ Kool Herc auf einer Party in der Bronx in New York auf. Er spielte die besten Trommelstellen immer wieder hintereinander. Dazu wurde gesprochen und getanzt. Dieser Abend gilt als Geburtsstunde des Hip-Hop.",
+          "merke": "Hip-Hop: Bronx, 1973",
+          "bild": "mikrofon"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "erfinder-1",
+      "typ": "auswahl",
+      "regel": "erfinder",
+      "karte": 1,
+      "frage": "Was gelang Edison 1879?",
+      "optionen": [
+        "Eine haltbare Glühbirne",
+        "Das erste Telefon",
+        "Der erste Motorflug",
+        "Der Blitzableiter"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Idee gab es schon vorher, aber seine Birne hielt lange."
+    },
+    {
+      "id": "erfinder-2",
+      "typ": "auswahl",
+      "regel": "erfinder",
+      "karte": 2,
+      "frage": "Wer bekam 1876 das Patent auf das Telefon?",
+      "optionen": [
+        "Alexander Graham Bell",
+        "Philipp Reis",
+        "Thomas Edison",
+        "Henry Ford"
+      ],
+      "richtig": 0,
+      "erklaerung": "Reis hatte schon 1861 ein Gerät vorgeführt."
+    },
+    {
+      "id": "erfinder-3",
+      "typ": "auswahl",
+      "regel": "erfinder",
+      "karte": 3,
+      "frage": "Was führte Henry Ford 1913 ein?",
+      "optionen": [
+        "Das Fließband für Autos",
+        "Den Führerschein",
+        "Das Elektroauto",
+        "Die Ampel"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dadurch wurden Autos viel billiger."
+    },
+    {
+      "id": "erfinder-4",
+      "typ": "auswahl",
+      "regel": "erfinder",
+      "karte": 0,
+      "frage": "Was wollte Franklin mit dem Drachen zeigen?",
+      "optionen": [
+        "Dass Blitze Elektrizität sind",
+        "Dass Drachen fliegen können",
+        "Wie schnell der Wind ist",
+        "Dass Regen salzig ist"
+      ],
+      "richtig": 0,
+      "erklaerung": "Daraus entstand der Blitzableiter."
+    },
+    {
+      "id": "erfinder-5",
+      "typ": "richtigfalsch",
+      "regel": "erfinder",
+      "karte": 2,
+      "aussage": "Philipp Reis kam aus Hessen.",
+      "richtig": true,
+      "erklaerung": "Er wurde in Gelnhausen geboren."
+    },
+    {
+      "id": "erfinder-6",
+      "typ": "zuordnen",
+      "regel": "erfinder",
+      "karte": 1,
+      "frage": "Wer gehört zu welcher Erfindung?",
+      "paare": [
+        [
+          "Benjamin Franklin",
+          "Blitzableiter"
+        ],
+        [
+          "Thomas Edison",
+          "Phonograph"
+        ],
+        [
+          "Alexander Graham Bell",
+          "Telefon-Patent"
+        ],
+        [
+          "Henry Ford",
+          "Modell T"
+        ]
+      ],
+      "erklaerung": "Der Phonograph war ein Vorläufer des Plattenspielers."
+    },
+    {
+      "id": "erfinder-7",
+      "typ": "richtigfalsch",
+      "regel": "erfinder",
+      "karte": 3,
+      "aussage": "Am Fließband baute jeder Arbeiter ein ganzes Auto allein.",
+      "richtig": false,
+      "erklaerung": "Jeder machte nur einen kleinen Arbeitsschritt."
+    },
+    {
+      "id": "erfinder-8",
+      "typ": "luecke",
+      "regel": "erfinder",
+      "karte": 3,
+      "frage": "Wie heißt Henry Fords berühmtes Auto? „Modell …“",
+      "loesungen": [
+        "T",
+        "Modell T",
+        "Model T",
+        "Ford T"
+      ],
+      "erklaerung": "Es wurden rund 15 Millionen Stück gebaut."
+    },
+    {
+      "id": "flieger-1",
+      "typ": "auswahl",
+      "regel": "flieger",
+      "karte": 0,
+      "frage": "Wo gelang den Brüdern Wright der erste Motorflug?",
+      "optionen": [
+        "Bei Kitty Hawk",
+        "In New York",
+        "In Paris",
+        "Am Grand Canyon"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kitty Hawk liegt in North Carolina."
+    },
+    {
+      "id": "flieger-2",
+      "typ": "auswahl",
+      "regel": "flieger",
+      "karte": 1,
+      "frage": "Was schaffte Charles Lindbergh 1927?",
+      "optionen": [
+        "Allein nonstop von New York nach Paris",
+        "Den ersten Motorflug",
+        "Eine Weltumrundung",
+        "Eine Landung auf dem Mond"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er war über 33 Stunden unterwegs."
+    },
+    {
+      "id": "flieger-3",
+      "typ": "auswahl",
+      "regel": "flieger",
+      "karte": 2,
+      "frage": "Was geschah 1937 mit Amelia Earhart?",
+      "optionen": [
+        "Sie verschwand über dem Pazifik",
+        "Sie flog zum Mond",
+        "Sie wurde Präsidentin",
+        "Sie baute die erste Rakete"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie wollte die Erde umrunden."
+    },
+    {
+      "id": "flieger-4",
+      "typ": "richtigfalsch",
+      "regel": "flieger",
+      "karte": 0,
+      "aussage": "Der erste Motorflug dauerte nur 12 Sekunden.",
+      "richtig": true,
+      "erklaerung": "Er war 37 Meter weit."
+    },
+    {
+      "id": "flieger-5",
+      "typ": "richtigfalsch",
+      "regel": "flieger",
+      "karte": 1,
+      "aussage": "Lindbergh machte auf dem Weg nach Paris mehrere Pausen.",
+      "richtig": false,
+      "erklaerung": "Er flog ohne Zwischenstopp und musste die ganze Zeit wach bleiben."
+    },
+    {
+      "id": "flieger-6",
+      "typ": "ordnen",
+      "regel": "flieger",
+      "karte": 2,
+      "frage": "Ordne nach der Zeit.",
+      "teile": [
+        "Erster Motorflug der Brüder Wright",
+        "Lindbergh fliegt nach Paris",
+        "Earhart fliegt allein über den Atlantik",
+        "Earhart verschwindet im Pazifik"
+      ],
+      "erklaerung": "1903, 1927, 1932 und 1937."
+    },
+    {
+      "id": "flieger-7",
+      "typ": "luecke",
+      "regel": "flieger",
+      "karte": 1,
+      "frage": "In welcher Stadt landete Lindbergh 1927?",
+      "loesungen": [
+        "Paris"
+      ],
+      "erklaerung": "Dort feierten ihn riesige Menschenmengen."
+    },
+    {
+      "id": "mond-1",
+      "typ": "auswahl",
+      "regel": "mond",
+      "karte": 1,
+      "frage": "Wer blieb bei Apollo 11 im Raumschiff?",
+      "optionen": [
+        "Michael Collins",
+        "Neil Armstrong",
+        "Buzz Aldrin",
+        "John Glenn"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er kreiste um den Mond, während die anderen landeten."
+    },
+    {
+      "id": "mond-2",
+      "typ": "auswahl",
+      "regel": "mond",
+      "karte": 0,
+      "frage": "Wer war 1961 der erste Mensch im All?",
+      "optionen": [
+        "Juri Gagarin",
+        "Neil Armstrong",
+        "Sally Ride",
+        "Charles Lindbergh"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er kam aus der Sowjetunion."
+    },
+    {
+      "id": "mond-3",
+      "typ": "auswahl",
+      "regel": "mond",
+      "karte": 2,
+      "frage": "Was machte Margaret Hamilton?",
+      "optionen": [
+        "Sie leitete das Team für die Apollo-Software",
+        "Sie flog zum Mond",
+        "Sie baute das erste Flugzeug",
+        "Sie erfand das Telefon"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ohne die Software hätte die Landung nicht geklappt."
+    },
+    {
+      "id": "mond-4",
+      "typ": "auswahl",
+      "regel": "mond",
+      "karte": 3,
+      "frage": "Was machte Artemis II im April 2026?",
+      "optionen": [
+        "Den Mond umrunden, ohne zu landen",
+        "Auf dem Mars landen",
+        "Eine Mondbasis bauen",
+        "Einen Satelliten abholen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es war der erste Flug mit Menschen zum Mond seit 1972."
+    },
+    {
+      "id": "mond-5",
+      "typ": "richtigfalsch",
+      "regel": "mond",
+      "karte": 1,
+      "aussage": "Insgesamt waren zwölf Menschen auf dem Mond.",
+      "richtig": true,
+      "erklaerung": "Alle zwischen 1969 und 1972."
+    },
+    {
+      "id": "mond-6",
+      "typ": "richtigfalsch",
+      "regel": "mond",
+      "karte": 0,
+      "aussage": "Die USA schickten den ersten Satelliten ins All.",
+      "richtig": false,
+      "erklaerung": "Das war 1957 die Sowjetunion mit Sputnik."
+    },
+    {
+      "id": "mond-7",
+      "typ": "zuordnen",
+      "regel": "mond",
+      "karte": 2,
+      "frage": "Wer hat was gemacht?",
+      "paare": [
+        [
+          "Neil Armstrong",
+          "erster Schritt auf dem Mond"
+        ],
+        [
+          "Katherine Johnson",
+          "Flugbahnen berechnet"
+        ],
+        [
+          "Margaret Hamilton",
+          "Software geleitet"
+        ],
+        [
+          "Christina Koch",
+          "erste Frau am Mond"
+        ]
+      ],
+      "erklaerung": "Hinter jedem Flug steht ein großes Team."
+    },
+    {
+      "id": "mond-8",
+      "typ": "ordnen",
+      "regel": "mond",
+      "karte": 3,
+      "frage": "Ordne nach der Zeit.",
+      "teile": [
+        "Erster Satellit im All",
+        "Erster Mensch im All",
+        "Erste Landung auf dem Mond",
+        "Artemis II umrundet den Mond"
+      ],
+      "erklaerung": "1957, 1961, 1969 und 2026."
+    },
+    {
+      "id": "digital-1",
+      "typ": "auswahl",
+      "regel": "digital",
+      "karte": 0,
+      "frage": "Wie lautete die erste Nachricht im ARPANET?",
+      "optionen": [
+        "LO",
+        "HELLO",
+        "OK",
+        "SOS"
+      ],
+      "richtig": 0,
+      "erklaerung": "Eigentlich sollte es „LOGIN“ werden."
+    },
+    {
+      "id": "digital-2",
+      "typ": "auswahl",
+      "regel": "digital",
+      "karte": 1,
+      "frage": "Wo wurde das World Wide Web erfunden?",
+      "optionen": [
+        "In der Schweiz",
+        "In Kalifornien",
+        "In New York",
+        "In Japan"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am Forschungszentrum CERN, von Tim Berners-Lee."
+    },
+    {
+      "id": "digital-3",
+      "typ": "auswahl",
+      "regel": "digital",
+      "karte": 2,
+      "frage": "Was war Hedy Lamarr neben ihrer Arbeit als Erfinderin?",
+      "optionen": [
+        "Filmstar",
+        "Astronautin",
+        "Präsidentin",
+        "Pilotin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie drehte viele Filme in Hollywood."
+    },
+    {
+      "id": "digital-4",
+      "typ": "auswahl",
+      "regel": "digital",
+      "karte": 3,
+      "frage": "Was stellte Steve Jobs 2007 vor?",
+      "optionen": [
+        "Das iPhone",
+        "Das Internet",
+        "Den ersten Computer der Welt",
+        "Das Telefon"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es verband Telefon, Musik und Internet."
+    },
+    {
+      "id": "digital-5",
+      "typ": "richtigfalsch",
+      "regel": "digital",
+      "karte": 1,
+      "aussage": "Internet und World Wide Web sind genau dasselbe.",
+      "richtig": false,
+      "erklaerung": "Das Web ist nur ein Teil dessen, was im Internet läuft."
+    },
+    {
+      "id": "digital-6",
+      "typ": "luecke",
+      "regel": "digital",
+      "karte": 0,
+      "frage": "Wie hieß der Vorläufer des Internets?",
+      "loesungen": [
+        "ARPANET",
+        "Arpa-Net",
+        "das ARPANET"
+      ],
+      "erklaerung": "Es verband zuerst nur wenige Universitäten."
+    },
+    {
+      "id": "digital-7",
+      "typ": "richtigfalsch",
+      "regel": "digital",
+      "karte": 3,
+      "aussage": "Apple wurde 1976 gegründet.",
+      "richtig": true,
+      "erklaerung": "Von Steve Jobs, Steve Wozniak und Ronald Wayne."
+    },
+    {
+      "id": "digital-8",
+      "typ": "ordnen",
+      "regel": "digital",
+      "karte": 3,
+      "frage": "Ordne nach der Zeit.",
+      "teile": [
+        "Patent von Hedy Lamarr",
+        "Erste Nachricht im ARPANET",
+        "Gründung von Apple",
+        "Das World Wide Web entsteht",
+        "Das erste iPhone"
+      ],
+      "erklaerung": "1942, 1969, 1976, um 1989 und 2007."
+    },
+    {
+      "id": "kultur-1",
+      "typ": "auswahl",
+      "regel": "kultur",
+      "karte": 0,
+      "frage": "Wo wurde Levi Strauss geboren?",
+      "optionen": [
+        "In Buttenheim in Bayern",
+        "In San Francisco",
+        "In New Orleans",
+        "In Wien"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort gibt es heute ein Museum in seinem Geburtshaus."
+    },
+    {
+      "id": "kultur-2",
+      "typ": "auswahl",
+      "regel": "kultur",
+      "karte": 1,
+      "frage": "In welchem Film wurde die Micky Maus 1928 bekannt?",
+      "optionen": [
+        "Steamboat Willie",
+        "Schneewittchen",
+        "Das Dschungelbuch",
+        "Bambi"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Film hatte schon passenden Ton."
+    },
+    {
+      "id": "kultur-3",
+      "typ": "auswahl",
+      "regel": "kultur",
+      "karte": 2,
+      "frage": "In welcher Stadt entstand der Jazz?",
+      "optionen": [
+        "New Orleans",
+        "Los Angeles",
+        "Chicago",
+        "Dallas"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Stadt liegt in Louisiana am Mississippi."
+    },
+    {
+      "id": "kultur-4",
+      "typ": "auswahl",
+      "regel": "kultur",
+      "karte": 3,
+      "frage": "Wo entstand der Hip-Hop?",
+      "optionen": [
+        "In der Bronx in New York",
+        "In Hollywood",
+        "In Berlin",
+        "In Nashville"
+      ],
+      "richtig": 0,
+      "erklaerung": "Auf einer Party im August 1973."
+    },
+    {
+      "id": "kultur-5",
+      "typ": "richtigfalsch",
+      "regel": "kultur",
+      "karte": 2,
+      "aussage": "Louis Armstrong und Neil Armstrong sind dieselbe Person.",
+      "richtig": false,
+      "erklaerung": "Louis spielte Trompete, Neil betrat den Mond."
+    },
+    {
+      "id": "kultur-6",
+      "typ": "zuordnen",
+      "regel": "kultur",
+      "karte": 3,
+      "frage": "Welche Musik passt?",
+      "paare": [
+        [
+          "Louis Armstrong",
+          "Jazz"
+        ],
+        [
+          "Elvis Presley",
+          "Rock ’n’ Roll"
+        ],
+        [
+          "DJ Kool Herc",
+          "Hip-Hop"
+        ]
+      ],
+      "erklaerung": "Alle drei Stile kommen aus den USA."
+    },
+    {
+      "id": "kultur-7",
+      "typ": "richtigfalsch",
+      "regel": "kultur",
+      "karte": 0,
+      "aussage": "Die Nieten an der Jeans sollten die Hosen haltbarer machen.",
+      "richtig": true,
+      "erklaerung": "Dafür gab es 1873 ein Patent."
+    },
+    {
+      "id": "kultur-8",
+      "typ": "luecke",
+      "regel": "kultur",
+      "karte": 1,
+      "frage": "Wie heißt der Mann, der die Micky Maus bekannt machte? Vor- und Nachname.",
+      "loesungen": [
+        "Walt Disney",
+        "Walter Disney"
+      ],
+      "erklaerung": "Zusammen mit dem Zeichner Ub Iwerks entwickelte er die Figur."
+    }
+  ]
+}

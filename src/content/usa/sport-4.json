@@ -1,0 +1,607 @@
+{
+  "id": "usa-sport-4",
+  "fach": "USA",
+  "titel": "Sport",
+  "klasse": 4,
+  "check": 12,
+  "kapitel": 7,
+  "merkzettel": "# Sport\n\n## Die vier großen Sportarten\n- **Football**: Touchdown = 6 Punkte\n- **Basketball**: 5 Spieler pro Team auf dem Feld\n- **Baseball**: ein Home Run fliegt über den Zaun\n- **Eishockey**: gespielt wird mit einem Puck\n\n## Die großen Spiele\n- **Super Bowl**: Endspiel im Football\n- **World Series**: Endspiele im Baseball\n- **Stanley Cup**: Pokal im Eishockey\n\n## Stars\n- **Dirk Nowitzki** aus Deutschland spielte in Dallas.\n- **Jackie Robinson** trug die Nummer 42.\n- **Simone Biles** ist eine der besten Turnerinnen aller Zeiten.",
+  "regeln": [
+    {
+      "id": "football",
+      "titel": "Football",
+      "text": "Beim Football trägt oder wirft man den Ball in die Endzone des Gegners. Das heißt Touchdown.",
+      "beispiel": "Ein Touchdown gibt 6 Punkte.",
+      "karten": [
+        {
+          "titel": "Ein Ball wie ein Ei",
+          "text": "Der Ball beim American Football sieht aus wie ein Ei. Man darf ihn werfen und tragen. Fußball heißt in den USA anders, nämlich „soccer“. Jedes Team hat 11 Spieler auf dem Feld, mit Helm und dicken Polstern.",
+          "merke": "Fußball heißt in den USA soccer.",
+          "bild": "football"
+        },
+        {
+          "titel": "Touchdown!",
+          "text": "An beiden Enden des Feldes liegt eine Endzone. Wer mit dem Ball dort hineinkommt, macht einen Touchdown. Das gibt 6 Punkte! Die Gegner versuchen, ihn vorher zu stoppen und auf den Boden zu bringen.",
+          "merke": "Touchdown = 6 Punkte",
+          "bild": "footballfeld"
+        },
+        {
+          "titel": "Der Super Bowl",
+          "text": "Das wichtigste Spiel des Jahres heißt Super Bowl. Es ist immer im Februar an einem Sonntag. Über 100 Millionen Menschen schauen zu. In der Pause gibt es eine riesige Show mit berühmten Sängerinnen und Sängern.",
+          "merke": "Super Bowl = das große Endspiel",
+          "bild": "pokal"
+        }
+      ]
+    },
+    {
+      "id": "basketball",
+      "titel": "Basketball",
+      "text": "Basketball wurde 1891 in den USA erfunden. Der erste Korb war ein Obstkorb.",
+      "beispiel": "Auf jeder Seite spielen fünf Leute.",
+      "karten": [
+        {
+          "titel": "Der Obstkorb",
+          "text": "1891 suchte der Lehrer James Naismith ein Spiel für den Winter, das man in der Halle spielen kann. Er hängte zwei Körbe für Pfirsiche auf. Die hatten noch einen Boden! Nach jedem Treffer musste man den Ball wieder herausholen.",
+          "merke": "Der erste Korb war für Pfirsiche.",
+          "bild": "pfirsichkorb"
+        },
+        {
+          "titel": "So geht es",
+          "text": "Jedes Team hat fünf Spieler auf dem Feld. Der Korb hängt über drei Meter hoch. Ein Treffer gibt meistens 2 Punkte, von weit weg sogar 3. Mit dem Ball laufen darf man nur, wenn man ihn dabei auf den Boden prellt.",
+          "merke": "Weit weg geworfen = 3 Punkte",
+          "bild": "basketball"
+        },
+        {
+          "titel": "Stars der NBA",
+          "text": "Die besten Basketballer spielen in der NBA. Michael Jordan aus Chicago konnte so hoch springen, dass es aussah, als ob er fliegt. Auch ein Deutscher wurde dort ein Superstar: Dirk Nowitzki aus Würzburg. Er spielte 21 Jahre lang in Dallas.",
+          "merke": "Dirk Nowitzki spielte in Dallas.",
+          "bild": "pokal"
+        }
+      ]
+    },
+    {
+      "id": "baseball",
+      "titel": "Baseball",
+      "text": "Beim Baseball schlägt man einen kleinen Ball mit einem Schläger und rennt um vier Bases.",
+      "beispiel": "Ein Schlag über den Zaun heißt Home Run.",
+      "karten": [
+        {
+          "titel": "Schlagen und rennen",
+          "text": "Einer wirft den Ball, ein anderer schlägt ihn mit einem Schläger weg. Dann rennt er los, von Base zu Base. Eine Base ist ein weißes Kissen auf dem Boden. Wer einmal ganz herum kommt, holt einen Punkt.",
+          "merke": "Einmal um alle vier Bases = 1 Punkt",
+          "bild": "baseball"
+        },
+        {
+          "titel": "Home Run!",
+          "text": "Fliegt der Ball über den Zaun, heißt das Home Run. Dann darf der Schläger ganz in Ruhe um alle Bases laufen, und alle jubeln. Babe Ruth war vor 100 Jahren berühmt dafür: Er schaffte 714 Home Runs!",
+          "merke": "Home Run = Ball über den Zaun",
+          "bild": "baseball"
+        },
+        {
+          "titel": "Drei Fehler, und du bist raus",
+          "text": "Wer dreimal nicht richtig trifft, ist raus. Man ruft: „Strike three, you’re out!“ Ein Spiel dauert oft fast drei Stunden. Deshalb stehen mittendrin alle auf, strecken sich und singen zusammen ein Lied.",
+          "merke": "Drei Strikes = raus",
+          "bild": "baseball"
+        }
+      ]
+    },
+    {
+      "id": "eishockey",
+      "titel": "Eishockey",
+      "text": "Eishockey spielt man auf Schlittschuhen. Statt eines Balls gibt es einen Puck.",
+      "beispiel": "Der Stanley Cup ist der berühmteste Pokal.",
+      "karten": [
+        {
+          "titel": "Schnell, schneller, Eishockey",
+          "text": "Beim Eishockey laufen die Spieler auf Schlittschuhen. Sie schießen eine kleine schwarze Scheibe ins Tor. Sie heißt Puck und ist aus hartem Gummi. Ein Schuss kann schneller sein als ein Auto auf der Autobahn!",
+          "merke": "Puck = Scheibe aus hartem Gummi",
+          "bild": "eishockey"
+        },
+        {
+          "titel": "USA und Kanada zusammen",
+          "text": "Die beste Liga heißt NHL. Dort spielen Teams aus zwei Ländern: 25 aus den USA und 7 aus Kanada. Auch Leon Draisaitl aus Köln spielt dort. Er wurde schon zum besten Spieler der ganzen Liga gewählt.",
+          "merke": "In der NHL spielen USA und Kanada.",
+          "bild": "karte-nachbarn"
+        },
+        {
+          "titel": "Der Stanley Cup",
+          "text": "Der Pokal der NHL heißt Stanley Cup. Er ist über 130 Jahre alt. Die Namen der Sieger werden hineingeschrieben. Jeder Spieler darf den Pokal für einen Tag mit nach Hause nehmen. Manche haben daraus schon Müsli gegessen!",
+          "merke": "Jeder Sieger darf ihn einen Tag haben.",
+          "bild": "pokal"
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "titel": "Mutige Sport-Stars",
+      "text": "Manche Sportler sind berühmt, weil sie gewonnen haben und weil sie mutig waren.",
+      "beispiel": "Jackie Robinson trug die Nummer 42.",
+      "karten": [
+        {
+          "titel": "Die Nummer 42",
+          "text": "Früher durften schwarze Spieler nicht in der großen Baseball-Liga mitspielen. 1947 war Jackie Robinson der Erste. Manche beschimpften ihn. Er blieb ruhig und spielte großartig. Heute tragen am 15. April alle Spieler seine Nummer: die 42.",
+          "merke": "Jackie Robinson, Nummer 42",
+          "bild": "baseball"
+        },
+        {
+          "titel": "Jesse Owens in Berlin",
+          "text": "1936 waren die Olympischen Spiele in Berlin. Dort gewann der Amerikaner Jesse Owens vier Goldmedaillen! Er konnte schnell rennen und weit springen. Der Deutsche Luz Long gratulierte ihm vor allen Leuten. Die beiden wurden Freunde.",
+          "merke": "Jesse Owens: 4 Goldmedaillen",
+          "bild": "laufbahn"
+        },
+        {
+          "titel": "Simone Biles",
+          "text": "Simone Biles ist nur etwa 1,42 Meter groß, aber sie springt höher als fast alle. Sie gewann elf Medaillen bei Olympia. Einmal machte sie bei Olympia eine Pause, weil es ihr nicht gut ging. Auch das war mutig. Danach kam sie zurück und gewann wieder.",
+          "merke": "Eine Pause zu machen ist auch mutig.",
+          "bild": "turnen"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "football-1",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 0,
+      "frage": "Wie sieht ein Football aus?",
+      "optionen": [
+        "Wie ein Ei",
+        "Wie ein Würfel",
+        "Wie ein Teller"
+      ],
+      "richtig": 0,
+      "erklaerung": "So kann man ihn gut werfen und tragen."
+    },
+    {
+      "id": "football-2",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 1,
+      "frage": "Wie viele Punkte gibt ein Touchdown?",
+      "optionen": [
+        "6",
+        "1",
+        "100"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dafür muss man mit dem Ball in die Endzone."
+    },
+    {
+      "id": "football-3",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 2,
+      "frage": "Wie heißt das große Endspiel im Football?",
+      "optionen": [
+        "Super Bowl",
+        "Super Ball",
+        "Bundesliga"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es findet immer im Februar statt."
+    },
+    {
+      "id": "football-4",
+      "typ": "richtigfalsch",
+      "regel": "football",
+      "karte": 0,
+      "aussage": "Fußball heißt in den USA „soccer“.",
+      "richtig": true,
+      "erklaerung": "Mit „football“ meint man dort den Sport mit dem Ei."
+    },
+    {
+      "id": "football-5",
+      "typ": "richtigfalsch",
+      "regel": "football",
+      "karte": 0,
+      "aussage": "Beim Football tragen die Spieler Helme.",
+      "richtig": true,
+      "erklaerung": "Und dazu dicke Polster, weil es oft kracht."
+    },
+    {
+      "id": "football-6",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 2,
+      "frage": "Was gibt es beim Super Bowl in der Pause?",
+      "optionen": [
+        "Eine große Show",
+        "Eine Mathearbeit",
+        "Ein Wettschwimmen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort treten berühmte Stars auf."
+    },
+    {
+      "id": "football-7",
+      "typ": "auswahl",
+      "regel": "football",
+      "karte": 1,
+      "frage": "Wie heißt der Bereich am Ende des Feldes?",
+      "optionen": [
+        "Endzone",
+        "Torhaus",
+        "Sandkasten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort macht man den Touchdown."
+    },
+    {
+      "id": "basketball-1",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 0,
+      "frage": "Was war der allererste Basketballkorb?",
+      "optionen": [
+        "Ein Korb für Pfirsiche",
+        "Ein Papierkorb aus Metall",
+        "Ein Vogelnest"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er hatte sogar noch einen Boden."
+    },
+    {
+      "id": "basketball-2",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 1,
+      "frage": "Wie viele Spieler hat ein Team auf dem Feld?",
+      "optionen": [
+        "5",
+        "11",
+        "2"
+      ],
+      "richtig": 0,
+      "erklaerung": "Auf der Bank sitzen noch mehr."
+    },
+    {
+      "id": "basketball-3",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 2,
+      "frage": "Aus welchem Land kommt Dirk Nowitzki?",
+      "optionen": [
+        "Deutschland",
+        "USA",
+        "Italien"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er kommt aus Würzburg."
+    },
+    {
+      "id": "basketball-4",
+      "typ": "richtigfalsch",
+      "regel": "basketball",
+      "karte": 1,
+      "aussage": "Ein Wurf von weit weg kann 3 Punkte geben.",
+      "richtig": true,
+      "erklaerung": "Dafür muss man hinter einer Linie stehen."
+    },
+    {
+      "id": "basketball-5",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 0,
+      "frage": "Wer erfand Basketball?",
+      "optionen": [
+        "Ein Lehrer",
+        "Ein Präsident",
+        "Ein Astronaut"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er hieß James Naismith."
+    },
+    {
+      "id": "basketball-6",
+      "typ": "richtigfalsch",
+      "regel": "basketball",
+      "karte": 1,
+      "aussage": "Man darf den Ball einfach unter den Arm nehmen und losrennen.",
+      "richtig": false,
+      "erklaerung": "Man muss ihn beim Laufen auf den Boden prellen."
+    },
+    {
+      "id": "basketball-7",
+      "typ": "auswahl",
+      "regel": "basketball",
+      "karte": 2,
+      "frage": "Wie heißt die Liga der besten Basketballer?",
+      "optionen": [
+        "NBA",
+        "ABC",
+        "USA"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort spielen 30 Teams."
+    },
+    {
+      "id": "baseball-1",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 1,
+      "frage": "Was ist ein Home Run?",
+      "optionen": [
+        "Der Ball fliegt über den Zaun",
+        "Alle gehen nach Hause",
+        "Der Ball ist kaputt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dann läuft der Schläger um alle Bases."
+    },
+    {
+      "id": "baseball-2",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 0,
+      "frage": "Womit wird der Ball beim Baseball geschlagen?",
+      "optionen": [
+        "Mit einem Schläger",
+        "Mit dem Fuß",
+        "Mit dem Kopf"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er ist aus Holz oder Metall und heißt „bat“."
+    },
+    {
+      "id": "baseball-3",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 2,
+      "frage": "Was passiert nach drei Strikes?",
+      "optionen": [
+        "Man ist raus",
+        "Man gewinnt",
+        "Man bekommt ein Eis"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dann ist der Nächste dran."
+    },
+    {
+      "id": "baseball-4",
+      "typ": "richtigfalsch",
+      "regel": "baseball",
+      "karte": 2,
+      "aussage": "Beim Baseball singen die Zuschauer mittendrin ein Lied.",
+      "richtig": true,
+      "erklaerung": "Dabei stehen alle auf und strecken sich."
+    },
+    {
+      "id": "baseball-5",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 0,
+      "frage": "Wie viele Bases gibt es?",
+      "optionen": [
+        "4",
+        "2",
+        "10"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die letzte heißt Home, also Zuhause."
+    },
+    {
+      "id": "baseball-6",
+      "typ": "auswahl",
+      "regel": "baseball",
+      "karte": 1,
+      "frage": "Wofür war Babe Ruth berühmt?",
+      "optionen": [
+        "Für seine vielen Home Runs",
+        "Für seine Lieder",
+        "Für seine Raketen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es waren 714 Stück."
+    },
+    {
+      "id": "baseball-7",
+      "typ": "richtigfalsch",
+      "regel": "baseball",
+      "karte": 0,
+      "aussage": "Eine Base ist ein großer Baum.",
+      "richtig": false,
+      "erklaerung": "Es ist ein flaches, weißes Kissen auf dem Boden."
+    },
+    {
+      "id": "eishockey-1",
+      "typ": "auswahl",
+      "regel": "eishockey",
+      "karte": 0,
+      "frage": "Womit spielt man beim Eishockey?",
+      "optionen": [
+        "Mit einem Puck",
+        "Mit einem Schneeball",
+        "Mit einem Luftballon"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Puck ist eine Scheibe aus hartem Gummi."
+    },
+    {
+      "id": "eishockey-2",
+      "typ": "auswahl",
+      "regel": "eishockey",
+      "karte": 1,
+      "frage": "Aus welchen Ländern kommen die Teams der NHL?",
+      "optionen": [
+        "USA und Kanada",
+        "USA und Deutschland",
+        "Nur aus den USA"
+      ],
+      "richtig": 0,
+      "erklaerung": "25 aus den USA und 7 aus Kanada."
+    },
+    {
+      "id": "eishockey-3",
+      "typ": "auswahl",
+      "regel": "eishockey",
+      "karte": 2,
+      "frage": "Wie heißt der berühmte Pokal im Eishockey?",
+      "optionen": [
+        "Stanley Cup",
+        "Super Bowl",
+        "Eis-Cup"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er ist über 130 Jahre alt."
+    },
+    {
+      "id": "eishockey-4",
+      "typ": "richtigfalsch",
+      "regel": "eishockey",
+      "karte": 2,
+      "aussage": "Jeder Sieger darf den Pokal einen Tag lang haben.",
+      "richtig": true,
+      "erklaerung": "Der Pokal hat auf seinen Reisen schon viel erlebt."
+    },
+    {
+      "id": "eishockey-5",
+      "typ": "auswahl",
+      "regel": "eishockey",
+      "karte": 1,
+      "frage": "Aus welcher Stadt kommt Leon Draisaitl?",
+      "optionen": [
+        "Aus Köln",
+        "Aus New York",
+        "Aus Rom"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er spielt in Kanada, in Edmonton."
+    },
+    {
+      "id": "eishockey-6",
+      "typ": "richtigfalsch",
+      "regel": "eishockey",
+      "karte": 0,
+      "aussage": "Eishockey spielt man in Turnschuhen.",
+      "richtig": false,
+      "erklaerung": "Man spielt auf Schlittschuhen."
+    },
+    {
+      "id": "eishockey-7",
+      "typ": "zuordnen",
+      "regel": "eishockey",
+      "karte": 0,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "Eishockey",
+          "Puck"
+        ],
+        [
+          "Baseball",
+          "Home Run"
+        ],
+        [
+          "Football",
+          "Touchdown"
+        ],
+        [
+          "Basketball",
+          "Korb"
+        ]
+      ],
+      "erklaerung": "Jetzt kennst du alle vier großen Sportarten."
+    },
+    {
+      "id": "stars-1",
+      "typ": "auswahl",
+      "regel": "stars",
+      "karte": 0,
+      "frage": "Welche Nummer trug Jackie Robinson?",
+      "optionen": [
+        "42",
+        "7",
+        "100"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am 15. April tragen alle Baseballer die 42."
+    },
+    {
+      "id": "stars-2",
+      "typ": "auswahl",
+      "regel": "stars",
+      "karte": 1,
+      "frage": "Wie viele Goldmedaillen gewann Jesse Owens in Berlin?",
+      "optionen": [
+        "4",
+        "1",
+        "20"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er war der große Star dieser Spiele."
+    },
+    {
+      "id": "stars-3",
+      "typ": "auswahl",
+      "regel": "stars",
+      "karte": 2,
+      "frage": "Welchen Sport macht Simone Biles?",
+      "optionen": [
+        "Turnen",
+        "Eishockey",
+        "Baseball"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie ist eine der besten Turnerinnen aller Zeiten."
+    },
+    {
+      "id": "stars-4",
+      "typ": "richtigfalsch",
+      "regel": "stars",
+      "karte": 2,
+      "aussage": "Eine Pause zu machen, wenn es einem nicht gut geht, ist mutig.",
+      "richtig": true,
+      "erklaerung": "Simone Biles hat das vor der ganzen Welt gezeigt."
+    },
+    {
+      "id": "stars-5",
+      "typ": "auswahl",
+      "regel": "stars",
+      "karte": 1,
+      "frage": "Wer gratulierte Jesse Owens?",
+      "optionen": [
+        "Der Deutsche Luz Long",
+        "George Washington",
+        "Dirk Nowitzki"
+      ],
+      "richtig": 0,
+      "erklaerung": "Luz Long wurde Zweiter im Weitsprung."
+    },
+    {
+      "id": "stars-6",
+      "typ": "richtigfalsch",
+      "regel": "stars",
+      "karte": 0,
+      "aussage": "Schwarze Spieler durften schon immer in der großen Baseball-Liga spielen.",
+      "richtig": false,
+      "erklaerung": "Erst Jackie Robinson änderte das 1947."
+    },
+    {
+      "id": "stars-7",
+      "typ": "zuordnen",
+      "regel": "stars",
+      "karte": 2,
+      "frage": "Wer macht welchen Sport?",
+      "paare": [
+        [
+          "Jackie Robinson",
+          "Baseball"
+        ],
+        [
+          "Jesse Owens",
+          "Laufen und Weitsprung"
+        ],
+        [
+          "Simone Biles",
+          "Turnen"
+        ],
+        [
+          "Dirk Nowitzki",
+          "Basketball"
+        ]
+      ],
+      "erklaerung": "Vier Stars, vier Sportarten."
+    }
+  ]
+}

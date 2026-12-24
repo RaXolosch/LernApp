@@ -1,0 +1,616 @@
+{
+  "id": "usa-feste-4",
+  "fach": "USA",
+  "titel": "Feste und Alltag",
+  "klasse": 4,
+  "check": 12,
+  "kapitel": 8,
+  "merkzettel": "# Feste und Alltag\n\n## Feste im Jahr\n- **2. Februar**: Murmeltiertag\n- **4. Juli**: Geburtstag der USA mit Feuerwerk\n- **31. Oktober**: Halloween\n- **vierter Donnerstag im November**: Thanksgiving\n- **25. Dezember**: Weihnachten, Geschenke am Morgen\n\n## Schule\n- gelbe Schulbusse\n- Noten von **A** (sehr gut) bis **F** (nicht geschafft)\n- lange Sommerferien\n\n## Wörter\n- soccer = Fußball, cookie = Keks, fall = Herbst\n\n**Merkspruch:** Am vierten Juli knallt es laut, im Herbst wird der Kürbis angeschaut.",
+  "regeln": [
+    {
+      "id": "juli",
+      "titel": "Der Geburtstag der USA",
+      "text": "Am 4. Juli feiern die USA, dass sie 1776 unabhängig wurden.",
+      "beispiel": "„Happy Fourth of July!“",
+      "karten": [
+        {
+          "titel": "Happy Birthday, USA!",
+          "text": "Am 4. Juli 1776 erklärten sich die USA für unabhängig. Deshalb feiert das ganze Land am 4. Juli Geburtstag. Am Abend gibt es überall riesige Feuerwerke. In Deutschland knallt es an Silvester, in den USA vor allem im Sommer.",
+          "merke": "4. Juli = Geburtstag der USA",
+          "bild": "feuerwerk"
+        },
+        {
+          "titel": "Rot, Weiß und Blau",
+          "text": "An diesem Tag hängen überall Flaggen. Viele Menschen ziehen Rot, Weiß und Blau an. Es gibt Umzüge mit Musik, die Parade heißen. Schulen und Büros haben frei. Man trifft sich mit der Familie im Garten oder im Park.",
+          "merke": "Umzug = parade",
+          "bild": "parade"
+        },
+        {
+          "titel": "250 Jahre!",
+          "text": "2026 war ein besonderer Geburtstag: Die USA wurden 250 Jahre alt. Das klingt alt, ist es aber gar nicht. Viele Städte in Deutschland sind viel älter. Die Stadt Trier wurde schon vor über 2000 Jahren von den Römern gegründet.",
+          "merke": "2026: 250 Jahre USA",
+          "bild": "flagge"
+        }
+      ]
+    },
+    {
+      "id": "herbst",
+      "titel": "Halloween und Thanksgiving",
+      "text": "Im Herbst gibt es zwei große Feste: Halloween am 31. Oktober und Thanksgiving im November.",
+      "beispiel": "„Trick or treat!“ heißt: Süßes oder Saures!",
+      "karten": [
+        {
+          "titel": "Trick or treat!",
+          "text": "Am 31. Oktober ist Halloween. Kinder verkleiden sich und gehen von Haus zu Haus. Sie rufen „Trick or treat!“, also Süßes oder Saures. Vor den Türen stehen Kürbisse mit geschnitzten Gesichtern. Darin brennt ein Licht.",
+          "merke": "31. Oktober = Halloween",
+          "bild": "kuerbis"
+        },
+        {
+          "titel": "Danke sagen",
+          "text": "Thanksgiving heißt Danksagung. Das Fest ist immer am vierten Donnerstag im November. Dann reisen Millionen Menschen zu ihren Familien. Viele erzählen am Tisch, wofür sie dankbar sind. Es ist fast so wichtig wie Weihnachten.",
+          "merke": "Thanksgiving = Danke sagen",
+          "bild": "truthahn"
+        },
+        {
+          "titel": "Ein Truthahn hat Glück",
+          "text": "Kurz vor Thanksgiving bringt man dem Präsidenten einen lebenden Truthahn ins Weiße Haus. Der Präsident sagt dann feierlich: Du wirst nicht gegessen! Der Truthahn darf auf einem Bauernhof weiterleben.",
+          "merke": "Der Präsident rettet einen Truthahn.",
+          "bild": "truthahn"
+        },
+        {
+          "titel": "Riesen in der Luft",
+          "text": "An Thanksgiving gibt es in New York eine berühmte Parade. Riesige Ballons in Form von Tieren und Comicfiguren schweben durch die Straßen. Viele Menschen halten sie an Seilen fest, damit sie nicht wegfliegen. Die Parade gibt es seit 1924.",
+          "merke": "Riesige Ballons in New York",
+          "bild": "parade"
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "titel": "Weihnachten und das Murmeltier",
+      "text": "In den USA gibt es die Geschenke am Morgen. Und im Februar sagt ein Murmeltier das Wetter voraus.",
+      "beispiel": "2. Februar: Groundhog Day",
+      "karten": [
+        {
+          "titel": "Geschenke am Morgen",
+          "text": "In Deutschland gibt es die Geschenke am Abend des 24. Dezember. In den USA müssen die Kinder länger warten: bis zum Morgen des 25. Dezember. Nachts kommt Santa Claus durch den Schornstein, so erzählt man es.",
+          "merke": "USA: Geschenke am 25. Dezember",
+          "bild": "weihnachten"
+        },
+        {
+          "titel": "Socken am Kamin",
+          "text": "Viele Kinder hängen große Socken an den Kamin. Darin stecken am Morgen kleine Geschenke. Manche stellen für Santa sogar Kekse und Milch hin. Und für die Rentiere gibt es eine Möhre.",
+          "merke": "Socken = stockings",
+          "bild": "weihnachten"
+        },
+        {
+          "titel": "Phil, das Murmeltier",
+          "text": "Am 2. Februar schauen alle auf Phil. Phil ist ein Waldmurmeltier in Pennsylvania. Sieht er seinen Schatten, bleibt noch sechs Wochen Winter. Sieht er ihn nicht, kommt bald der Frühling. Phil hat aber oft unrecht!",
+          "merke": "Schatten = noch 6 Wochen Winter",
+          "bild": "murmeltier"
+        }
+      ]
+    },
+    {
+      "id": "schule",
+      "titel": "Schule in den USA",
+      "text": "Viele Kinder fahren mit gelben Bussen. Statt Noten von 1 bis 6 gibt es Buchstaben.",
+      "beispiel": "Ein A ist die beste Note.",
+      "karten": [
+        {
+          "titel": "Der gelbe Bus",
+          "text": "Viele Kinder fahren mit dem Schulbus. Er ist im ganzen Land gelb, damit ihn jeder gut sieht. Hält er an, klappt er ein Stoppschild aus. Dann müssen die Autos warten, bis alle Kinder sicher über der Straße sind.",
+          "merke": "Schulbusse sind gelb.",
+          "bild": "schulbus"
+        },
+        {
+          "titel": "Ein A ist super",
+          "text": "In den USA gibt es Buchstaben als Noten. A ist die beste, dann kommen B, C und D. Ein F bedeutet: nicht geschafft. Die Grundschule heißt Elementary School. Sie dauert meistens länger als bei uns, oft bis zur fünften Klasse.",
+          "merke": "A = sehr gut, F = nicht geschafft",
+          "bild": "schule"
+        },
+        {
+          "titel": "Lange Ferien, viel los",
+          "text": "Die Sommerferien dauern oft zehn Wochen, also viel länger als in Deutschland. Dafür gibt es sonst weniger Ferien. Viele Kinder fahren im Sommer in ein Camp. Dort schwimmen, basteln und spielen sie mit anderen.",
+          "merke": "Sommerferien: ungefähr 10 Wochen",
+          "bild": "spinde"
+        }
+      ]
+    },
+    {
+      "id": "woerter",
+      "titel": "Sprich wie in den USA",
+      "text": "Manche englischen Wörter sind in den USA anders als in England.",
+      "beispiel": "Keks: cookie in den USA, biscuit in England",
+      "karten": [
+        {
+          "titel": "Zwei Wörter für ein Ding",
+          "text": "In den USA und in England spricht man Englisch. Aber manche Dinge heißen anders! Ein Keks ist in den USA ein „cookie“, in England ein „biscuit“. Der Herbst heißt in den USA „fall“, weil dann die Blätter fallen.",
+          "merke": "fall = Herbst",
+          "bild": "sprechen"
+        },
+        {
+          "titel": "Fußball ist nicht football",
+          "text": "Wenn ein Amerikaner „football“ sagt, meint er den Sport mit dem Ball, der wie ein Ei aussieht. Fußball heißt bei ihm „soccer“. Und ein Lastwagen ist in den USA ein „truck“, in England aber ein „lorry“.",
+          "merke": "soccer = Fußball, truck = Lastwagen",
+          "bild": "football"
+        },
+        {
+          "titel": "Mit dem Auto durchs Land",
+          "text": "Die USA sind riesig. Deshalb machen viele Familien im Urlaub einen „road trip“, also eine lange Reise mit dem Auto. Die große Straße heißt „highway“. Unterwegs zählen Kinder gern Nummernschilder aus verschiedenen Staaten.",
+          "merke": "road trip = Reise mit dem Auto",
+          "bild": "highway"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "juli-1",
+      "typ": "auswahl",
+      "regel": "juli",
+      "karte": 0,
+      "frage": "Was feiern die USA am 4. Juli?",
+      "optionen": [
+        "Ihren Geburtstag",
+        "Den ersten Schnee",
+        "Das Ende der Schule"
+      ],
+      "richtig": 0,
+      "erklaerung": "1776 wurden sie unabhängig."
+    },
+    {
+      "id": "juli-2",
+      "typ": "auswahl",
+      "regel": "juli",
+      "karte": 1,
+      "frage": "Welche Farben tragen viele am 4. Juli?",
+      "optionen": [
+        "Rot, Weiß und Blau",
+        "Schwarz, Rot und Gold",
+        "Grün und Lila"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das sind die Farben der Flagge."
+    },
+    {
+      "id": "juli-3",
+      "typ": "auswahl",
+      "regel": "juli",
+      "karte": 2,
+      "frage": "Wie alt wurden die USA 2026?",
+      "optionen": [
+        "250 Jahre",
+        "50 Jahre",
+        "1000 Jahre"
+      ],
+      "richtig": 0,
+      "erklaerung": "Von 1776 bis 2026 sind es 250 Jahre."
+    },
+    {
+      "id": "juli-4",
+      "typ": "richtigfalsch",
+      "regel": "juli",
+      "karte": 0,
+      "aussage": "Am 4. Juli gibt es in den USA große Feuerwerke.",
+      "richtig": true,
+      "erklaerung": "Fast jede Stadt hat ihr eigenes."
+    },
+    {
+      "id": "juli-5",
+      "typ": "auswahl",
+      "regel": "juli",
+      "karte": 1,
+      "frage": "Was heißt „parade“?",
+      "optionen": [
+        "Umzug",
+        "Torte",
+        "Rakete"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mit Musik, Wagen und vielen Menschen."
+    },
+    {
+      "id": "juli-6",
+      "typ": "richtigfalsch",
+      "regel": "juli",
+      "karte": 2,
+      "aussage": "Die USA sind älter als die Stadt Trier.",
+      "richtig": false,
+      "erklaerung": "Trier wurde schon von den Römern gegründet."
+    },
+    {
+      "id": "juli-7",
+      "typ": "luecke",
+      "regel": "juli",
+      "karte": 0,
+      "frage": "In welchem Monat haben die USA Geburtstag?",
+      "loesungen": [
+        "Juli",
+        "im Juli",
+        "July"
+      ],
+      "erklaerung": "Am 4. Juli."
+    },
+    {
+      "id": "herbst-1",
+      "typ": "auswahl",
+      "regel": "herbst",
+      "karte": 0,
+      "frage": "Was rufen Kinder an Halloween?",
+      "optionen": [
+        "Trick or treat!",
+        "Good night!",
+        "Touchdown!"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das heißt: Süßes oder Saures!"
+    },
+    {
+      "id": "herbst-2",
+      "typ": "auswahl",
+      "regel": "herbst",
+      "karte": 1,
+      "frage": "Was bedeutet Thanksgiving?",
+      "optionen": [
+        "Danksagung",
+        "Geburtstag",
+        "Schulanfang"
+      ],
+      "richtig": 0,
+      "erklaerung": "Man denkt daran, wofür man dankbar ist."
+    },
+    {
+      "id": "herbst-3",
+      "typ": "auswahl",
+      "regel": "herbst",
+      "karte": 2,
+      "frage": "Was macht der Präsident mit dem Truthahn?",
+      "optionen": [
+        "Er rettet ihn",
+        "Er malt ihn an",
+        "Er reitet auf ihm"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Truthahn darf auf einem Hof weiterleben."
+    },
+    {
+      "id": "herbst-4",
+      "typ": "auswahl",
+      "regel": "herbst",
+      "karte": 3,
+      "frage": "Was schwebt bei der Parade durch New York?",
+      "optionen": [
+        "Riesige Ballons",
+        "Echte Elefanten",
+        "Flugzeuge"
+      ],
+      "richtig": 0,
+      "erklaerung": "Viele Helfer halten sie an Seilen fest."
+    },
+    {
+      "id": "herbst-5",
+      "typ": "richtigfalsch",
+      "regel": "herbst",
+      "karte": 0,
+      "aussage": "Halloween ist am 31. Oktober.",
+      "richtig": true,
+      "erklaerung": "Dann stehen überall Kürbisse."
+    },
+    {
+      "id": "herbst-6",
+      "typ": "auswahl",
+      "regel": "herbst",
+      "karte": 1,
+      "frage": "An welchem Wochentag ist Thanksgiving?",
+      "optionen": [
+        "Immer an einem Donnerstag",
+        "Immer an einem Sonntag",
+        "Jedes Jahr anders"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am vierten Donnerstag im November."
+    },
+    {
+      "id": "herbst-7",
+      "typ": "zuordnen",
+      "regel": "herbst",
+      "karte": 0,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "Halloween",
+          "Kürbis"
+        ],
+        [
+          "Thanksgiving",
+          "Truthahn"
+        ],
+        [
+          "4. Juli",
+          "Feuerwerk"
+        ]
+      ],
+      "erklaerung": "Drei Feste, drei Zeichen."
+    },
+    {
+      "id": "winter-1",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 0,
+      "frage": "Wann bekommen Kinder in den USA ihre Geschenke?",
+      "optionen": [
+        "Am Morgen des 25. Dezember",
+        "Am Abend des 24. Dezember",
+        "Am 6. Januar"
+      ],
+      "richtig": 0,
+      "erklaerung": "Nachts war Santa Claus da."
+    },
+    {
+      "id": "winter-2",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 1,
+      "frage": "Was hängen viele Kinder an den Kamin?",
+      "optionen": [
+        "Große Socken",
+        "Ihre Schultasche",
+        "Eine Flagge"
+      ],
+      "richtig": 0,
+      "erklaerung": "Darin stecken kleine Geschenke."
+    },
+    {
+      "id": "winter-3",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 2,
+      "frage": "Was sagt Phil voraus?",
+      "optionen": [
+        "Wie lange der Winter dauert",
+        "Wer den Super Bowl gewinnt",
+        "Wann Ferien sind"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am 2. Februar schauen alle auf ihn."
+    },
+    {
+      "id": "winter-4",
+      "typ": "richtigfalsch",
+      "regel": "winter",
+      "karte": 2,
+      "aussage": "Phil hat mit seinem Wetter immer recht.",
+      "richtig": false,
+      "erklaerung": "Er liegt sogar ziemlich oft falsch. Es ist ein Spaß."
+    },
+    {
+      "id": "winter-5",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 2,
+      "frage": "Was bedeutet es, wenn Phil seinen Schatten sieht?",
+      "optionen": [
+        "Noch sechs Wochen Winter",
+        "Es schneit nie wieder",
+        "Ostern fällt aus"
+      ],
+      "richtig": 0,
+      "erklaerung": "So sagt es die alte Tradition."
+    },
+    {
+      "id": "winter-6",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 0,
+      "frage": "Wie heißt der Weihnachtsmann in den USA?",
+      "optionen": [
+        "Santa Claus",
+        "Uncle Sam",
+        "Mister Winter"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Name kommt vom Heiligen Nikolaus."
+    },
+    {
+      "id": "winter-7",
+      "typ": "richtigfalsch",
+      "regel": "winter",
+      "karte": 1,
+      "aussage": "Manche Kinder stellen Kekse und Milch für Santa hin.",
+      "richtig": true,
+      "erklaerung": "Und eine Möhre für die Rentiere."
+    },
+    {
+      "id": "schule-1",
+      "typ": "auswahl",
+      "regel": "schule",
+      "karte": 0,
+      "frage": "Welche Farbe haben Schulbusse in den USA?",
+      "optionen": [
+        "Gelb",
+        "Rosa",
+        "Grün"
+      ],
+      "richtig": 0,
+      "erklaerung": "So sieht man sie besonders gut."
+    },
+    {
+      "id": "schule-2",
+      "typ": "auswahl",
+      "regel": "schule",
+      "karte": 1,
+      "frage": "Welche Note ist in den USA die beste?",
+      "optionen": [
+        "A",
+        "F",
+        "6"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Abkürzung F steht für „fail“, nicht geschafft."
+    },
+    {
+      "id": "schule-3",
+      "typ": "auswahl",
+      "regel": "schule",
+      "karte": 2,
+      "frage": "Wie lange dauern die Sommerferien ungefähr?",
+      "optionen": [
+        "10 Wochen",
+        "2 Wochen",
+        "1 Jahr"
+      ],
+      "richtig": 0,
+      "erklaerung": "In Deutschland sind es etwa sechs Wochen."
+    },
+    {
+      "id": "schule-4",
+      "typ": "richtigfalsch",
+      "regel": "schule",
+      "karte": 0,
+      "aussage": "Wenn der Schulbus das Stoppschild ausklappt, müssen Autos warten.",
+      "richtig": true,
+      "erklaerung": "So kommen alle sicher über die Straße."
+    },
+    {
+      "id": "schule-5",
+      "typ": "auswahl",
+      "regel": "schule",
+      "karte": 1,
+      "frage": "Wie heißt die Grundschule auf Englisch?",
+      "optionen": [
+        "Elementary School",
+        "High School",
+        "Super School"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die High School ist für die Großen."
+    },
+    {
+      "id": "schule-6",
+      "typ": "auswahl",
+      "regel": "schule",
+      "karte": 2,
+      "frage": "Wohin fahren viele Kinder im Sommer?",
+      "optionen": [
+        "In ein Camp",
+        "Zum Nordpol",
+        "Ins Weiße Haus"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort gibt es viel Sport und Spiel."
+    },
+    {
+      "id": "schule-7",
+      "typ": "richtigfalsch",
+      "regel": "schule",
+      "karte": 1,
+      "aussage": "Ein F ist eine sehr gute Note.",
+      "richtig": false,
+      "erklaerung": "F heißt: nicht geschafft."
+    },
+    {
+      "id": "woerter-1",
+      "typ": "auswahl",
+      "regel": "woerter",
+      "karte": 0,
+      "frage": "Wie heißt ein Keks in den USA?",
+      "optionen": [
+        "cookie",
+        "lorry",
+        "soccer"
+      ],
+      "richtig": 0,
+      "erklaerung": "In England sagt man „biscuit“."
+    },
+    {
+      "id": "woerter-2",
+      "typ": "auswahl",
+      "regel": "woerter",
+      "karte": 1,
+      "frage": "Was bedeutet „soccer“?",
+      "optionen": [
+        "Fußball",
+        "Socken",
+        "Zucker"
+      ],
+      "richtig": 0,
+      "erklaerung": "„Football“ ist in den USA ein anderer Sport."
+    },
+    {
+      "id": "woerter-3",
+      "typ": "auswahl",
+      "regel": "woerter",
+      "karte": 2,
+      "frage": "Was ist ein „road trip“?",
+      "optionen": [
+        "Eine lange Reise mit dem Auto",
+        "Ein Flug zum Mond",
+        "Ein Umzug mit Ballons"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die USA sind so groß, dass man tagelang fahren kann."
+    },
+    {
+      "id": "woerter-4",
+      "typ": "richtigfalsch",
+      "regel": "woerter",
+      "karte": 0,
+      "aussage": "Der Herbst heißt in den USA „fall“.",
+      "richtig": true,
+      "erklaerung": "To fall heißt fallen, so wie die Blätter."
+    },
+    {
+      "id": "woerter-5",
+      "typ": "auswahl",
+      "regel": "woerter",
+      "karte": 1,
+      "frage": "Was ist ein „truck“?",
+      "optionen": [
+        "Ein Lastwagen",
+        "Ein Trick",
+        "Ein Truthahn"
+      ],
+      "richtig": 0,
+      "erklaerung": "In England sagt man „lorry“."
+    },
+    {
+      "id": "woerter-6",
+      "typ": "zuordnen",
+      "regel": "woerter",
+      "karte": 0,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "cookie",
+          "Keks"
+        ],
+        [
+          "fall",
+          "Herbst"
+        ],
+        [
+          "truck",
+          "Lastwagen"
+        ],
+        [
+          "soccer",
+          "Fußball"
+        ]
+      ],
+      "erklaerung": "So sprichst du wie in den USA."
+    },
+    {
+      "id": "woerter-7",
+      "typ": "luecke",
+      "regel": "woerter",
+      "karte": 1,
+      "frage": "Wie heißt Fußball in den USA?",
+      "loesungen": [
+        "soccer",
+        "Soccer"
+      ],
+      "erklaerung": "Und „football“ ist der Sport mit dem Touchdown."
+    }
+  ]
+}

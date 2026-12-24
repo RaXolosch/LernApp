@@ -1,0 +1,731 @@
+{
+  "id": "usa-praesidenten-7",
+  "fach": "USA",
+  "titel": "Präsidenten",
+  "klasse": 7,
+  "check": 15,
+  "kapitel": 5,
+  "merkzettel": "# Präsidenten\n\n## Das Amt\n- mindestens **35 Jahre** alt, als US-Bürger geboren\n- Amtszeit **4 Jahre**, höchstens **zweimal** gewählt (seit 1951)\n- **538** Wahlleute, **270** braucht man zum Sieg\n- Amtseinführung am **20. Januar**\n\n## Alle Präsidenten\n1 George Washington (1789–1797), 2 John Adams (1797–1801), 3 Thomas Jefferson (1801–1809), 4 James Madison (1809–1817), 5 James Monroe (1817–1825), 6 John Quincy Adams (1825–1829), 7 Andrew Jackson (1829–1837), 8 Martin Van Buren (1837–1841), 9 William Henry Harrison (1841), 10 John Tyler (1841–1845)\n\n11 James K. Polk (1845–1849), 12 Zachary Taylor (1849–1850), 13 Millard Fillmore (1850–1853), 14 Franklin Pierce (1853–1857), 15 James Buchanan (1857–1861), 16 Abraham Lincoln (1861–1865), 17 Andrew Johnson (1865–1869), 18 Ulysses S. Grant (1869–1877), 19 Rutherford B. Hayes (1877–1881), 20 James A. Garfield (1881)\n\n21 Chester A. Arthur (1881–1885), 22 Grover Cleveland (1885–1889), 23 Benjamin Harrison (1889–1893), 24 Grover Cleveland (1893–1897), 25 William McKinley (1897–1901), 26 Theodore Roosevelt (1901–1909), 27 William Howard Taft (1909–1913), 28 Woodrow Wilson (1913–1921), 29 Warren G. Harding (1921–1923), 30 Calvin Coolidge (1923–1929)\n\n31 Herbert Hoover (1929–1933), 32 Franklin D. Roosevelt (1933–1945), 33 Harry S. Truman (1945–1953), 34 Dwight D. Eisenhower (1953–1961), 35 John F. Kennedy (1961–1963), 36 Lyndon B. Johnson (1963–1969), 37 Richard Nixon (1969–1974), 38 Gerald Ford (1974–1977), 39 Jimmy Carter (1977–1981), 40 Ronald Reagan (1981–1989)\n\n41 George H. W. Bush (1989–1993), 42 Bill Clinton (1993–2001), 43 George W. Bush (2001–2009), 44 Barack Obama (2009–2017), 45 Donald Trump (2017–2021), 46 Joe Biden (2021–2025), 47 Donald Trump (seit 2025)\n\nStand: Dezember 2026",
+  "regeln": [
+    {
+      "id": "wahl",
+      "titel": "So wird man Präsident",
+      "text": "Die Menschen wählen in jedem Staat Wahlleute. Wer mindestens 270 von 538 bekommt, gewinnt.",
+      "beispiel": "Amtseinführung ist am 20. Januar.",
+      "karten": [
+        {
+          "titel": "Wer darf überhaupt?",
+          "text": "Wer Präsident werden will, muss mindestens 35 Jahre alt sein, seit seiner Geburt US-Bürger sein und 14 Jahre in den USA gelebt haben. Seit 1951 gilt außerdem: Niemand darf öfter als zweimal gewählt werden.",
+          "merke": "35 Jahre alt, höchstens zweimal gewählt",
+          "bild": "weisseshaus"
+        },
+        {
+          "titel": "Wahlleute statt direkter Wahl",
+          "text": "Gewählt wird alle vier Jahre im November. Jeder Staat hat eine bestimmte Zahl an Wahlleuten, große Staaten mehr als kleine. In fast allen Staaten bekommt der Sieger alle Wahlleute. Insgesamt sind es 538. Wer 270 hat, gewinnt.",
+          "merke": "270 von 538 Wahlleuten = Sieg",
+          "bild": "wahl"
+        },
+        {
+          "titel": "Weniger Stimmen und trotzdem Sieger?",
+          "text": "Weil die Wahlleute zählen, kann jemand gewinnen, der im ganzen Land weniger Stimmen bekommen hat. Das ist fünfmal passiert, zuletzt 2000 und 2016. Deshalb kämpfen die Kandidaten besonders um Staaten, in denen es knapp ist: die Swing States.",
+          "merke": "Swing States = Staaten mit knappem Ergebnis",
+          "bild": "regionen"
+        },
+        {
+          "titel": "Esel und Elefant",
+          "text": "Zwei Parteien bestimmen die Politik: die Demokraten und die Republikaner. Ihre Symbole sind Esel und Elefant. Berühmt wurden sie durch Zeitungs-Karikaturen von Thomas Nast. Er war als Kind aus Deutschland, aus Landau in der Pfalz, eingewandert.",
+          "merke": "Demokraten = Esel, Republikaner = Elefant",
+          "bild": "parteien"
+        }
+      ]
+    },
+    {
+      "id": "erste",
+      "titel": "Die ersten Präsidenten",
+      "text": "Washington wurde der erste Präsident. Seine Nachfolger bauten das junge Land auf.",
+      "beispiel": "Adams wohnte als Erster im Weißen Haus.",
+      "karten": [
+        {
+          "titel": "Washington setzt die Regeln",
+          "text": "1789 wurde George Washington einstimmig gewählt. Das schaffte später niemand mehr. Nach zwei Amtszeiten hörte er freiwillig auf, obwohl er noch keine Grenze hatte. Damit zeigte er: Ein Präsident ist kein König. Fast alle hielten sich daran.",
+          "merke": "Washington hörte nach zwei Amtszeiten auf.",
+          "bild": "dreispitz"
+        },
+        {
+          "titel": "Adams und das Weiße Haus",
+          "text": "John Adams war der zweite Präsident und der erste, der im Weißen Haus wohnte. Es war 1800 noch nicht fertig. 1814 zündeten britische Soldaten das Haus im Krieg an. Danach wurde es wieder aufgebaut.",
+          "merke": "1814 brannte das Weiße Haus.",
+          "bild": "weisseshaus"
+        },
+        {
+          "titel": "Jefferson kauft Land",
+          "text": "Thomas Jefferson hatte die Unabhängigkeitserklärung geschrieben. 1803 kaufte er als dritter Präsident von Frankreich ein riesiges Gebiet: Louisiana. Die USA waren danach ungefähr doppelt so groß. Jefferson hielt aber auch selbst Sklaven, obwohl er von Freiheit schrieb.",
+          "merke": "1803: Louisiana, das Land wird doppelt so groß",
+          "bild": "karte-wachsen"
+        },
+        {
+          "titel": "Der kürzeste Präsident",
+          "text": "William Henry Harrison war 1841 nur 31 Tage im Amt. Dann starb er an einer Krankheit. Zum ersten Mal übernahm ein Vizepräsident. Seitdem ist klar: Stirbt der Präsident oder tritt er zurück, rückt der Vizepräsident nach.",
+          "merke": "Harrison: nur 31 Tage im Amt",
+          "bild": "urkunde"
+        }
+      ]
+    },
+    {
+      "id": "rushmore",
+      "titel": "Mount Rushmore und Teddy Roosevelt",
+      "text": "Vier Präsidenten sind in den Fels gehauen. Einer davon gab dem Teddybären seinen Namen.",
+      "beispiel": "Washington, Jefferson, Roosevelt, Lincoln",
+      "karten": [
+        {
+          "titel": "Vier Köpfe, 18 Meter hoch",
+          "text": "Mount Rushmore steht in South Dakota. Die Köpfe von Washington, Jefferson, Theodore Roosevelt und Lincoln sind je rund 18 Meter hoch. Fast 400 Menschen arbeiteten von 1927 bis 1941 daran. Rund 90 Prozent des Gesteins sprengten sie mit Dynamit weg.",
+          "merke": "W – J – R – L, von links nach rechts",
+          "bild": "rushmore"
+        },
+        {
+          "titel": "Heiliges Land",
+          "text": "Der Berg liegt in den Black Hills. Ein Vertrag von 1868 versprach dieses Gebiet den Lakota. Als dort Gold gefunden wurde, nahm der Staat es ihnen weg. 1980 sprach das oberste Gericht ihnen Geld zu. Sie nahmen es nicht an, sie wollen das Land zurück.",
+          "merke": "Die Lakota wollen das Land, nicht das Geld.",
+          "bild": "rushmore"
+        },
+        {
+          "titel": "Der jüngste Präsident",
+          "text": "1901 wurde Präsident McKinley ermordet. Sein Vize Theodore Roosevelt übernahm mit 42 Jahren, so jung wie niemand sonst. Er schützte riesige Naturgebiete und schuf fünf neue Nationalparks. 1906 bekam er den Friedensnobelpreis.",
+          "merke": "Theodore Roosevelt: mit 42 im Amt",
+          "bild": "teddy"
+        },
+        {
+          "titel": "Wie der Teddy entstand",
+          "text": "1902 weigerte sich Roosevelt, einen angebundenen Bären zu erschießen. Eine Zeitung zeichnete die Szene, und ein Laden in New York verkaufte bald „Teddy’s Bear“. Fast gleichzeitig entwickelte die Firma Steiff in Deutschland ihren Stoffbären.",
+          "merke": "Teddy = Spitzname von Theodore",
+          "bild": "teddy"
+        }
+      ]
+    },
+    {
+      "id": "krise",
+      "titel": "Krisen und große Reden",
+      "text": "Franklin D. Roosevelt führte die USA durch Krise und Weltkrieg. Kennedy versprach den Mond.",
+      "beispiel": "Franklin D. Roosevelt wurde viermal gewählt.",
+      "karten": [
+        {
+          "titel": "Franklin D. Roosevelt",
+          "text": "1933 war jeder Vierte in den USA arbeitslos. Der neue Präsident Franklin D. Roosevelt, kurz FDR, ließ Straßen, Brücken und Schulen bauen, damit Menschen Arbeit fanden. Das Programm hieß New Deal. Im Radio erklärte er seine Pläne, als säße er mit im Wohnzimmer.",
+          "merke": "New Deal = Arbeit in der großen Krise",
+          "bild": "radio"
+        },
+        {
+          "titel": "Viermal gewählt",
+          "text": "FDR wurde viermal gewählt, so oft wie niemand sonst. Er führte die USA auch durch den Zweiten Weltkrieg. Seit einer Krankheit konnte er kaum gehen und saß oft im Rollstuhl. Das wussten nur wenige. 1951 wurde die Zahl der Wahlen auf zwei begrenzt.",
+          "merke": "FDR: 4 Wahlsiege, das geht heute nicht mehr",
+          "bild": "karte-alle"
+        },
+        {
+          "titel": "Kennedy",
+          "text": "John F. Kennedy wurde 1960 mit 43 Jahren gewählt. Er versprach, noch vor 1970 einen Menschen zum Mond zu bringen. Am 22. November 1963 wurde er in Dallas erschossen. Sein Ziel erreichten die USA im Juli 1969.",
+          "merke": "22. November 1963: Kennedy wird ermordet.",
+          "bild": "rakete"
+        },
+        {
+          "titel": "Zwei Sätze in Berlin",
+          "text": "Berlin war im Kalten Krieg geteilt. 1963 rief Kennedy dort: „Ich bin ein Berliner“. 1987 stand Präsident Ronald Reagan am Brandenburger Tor und forderte, die Mauer einzureißen. Zwei Jahre später fiel sie. Reagan war früher Schauspieler in Hollywood.",
+          "merke": "Kennedy 1963, Reagan 1987, Mauerfall 1989",
+          "bild": "berlin"
+        }
+      ]
+    },
+    {
+      "id": "heute",
+      "titel": "Die Präsidenten bis heute",
+      "text": "Nixon trat zurück, Obama war der erste schwarze Präsident, Trump war mit Pause zweimal im Amt.",
+      "beispiel": "Stand Dezember 2026: Donald Trump, 47. Präsident",
+      "karten": [
+        {
+          "titel": "Nixon tritt zurück",
+          "text": "1972 brachen Männer in ein Büro der Demokraten im Watergate-Gebäude ein. Präsident Richard Nixon versuchte, die Sache zu vertuschen. Zwei Reporter deckten viel davon auf. 1974 trat Nixon zurück, als bisher einziger Präsident.",
+          "merke": "Watergate-Skandal: Nixon tritt 1974 zurück.",
+          "bild": "weisseshaus"
+        },
+        {
+          "titel": "Barack Obama",
+          "text": "2008 wurde mit Barack Obama zum ersten Mal ein schwarzer Politiker zum Präsidenten gewählt. Er war der 44. Präsident und regierte von 2009 bis 2017. Seit Martin Luther Kings Rede waren da 45 Jahre vergangen.",
+          "merke": "Obama: erster schwarzer Präsident",
+          "bild": "kapitol"
+        },
+        {
+          "titel": "Zweimal mit Pause",
+          "text": "Donald Trump war von 2017 bis 2021 der 45. Präsident. Danach kam Joe Biden als 46. Seit Januar 2025 ist Trump der 47. Präsident. Zwei Amtszeiten mit einer Pause gab es vorher nur bei Grover Cleveland, dem 22. und 24. (Stand: Dezember 2026)",
+          "merke": "47 Präsidentschaften, aber nur 45 Personen",
+          "bild": "wahl"
+        },
+        {
+          "titel": "Was darf der Präsident?",
+          "text": "Der Präsident leitet die Regierung und ist Chef der Streitkräfte. Allein bestimmen kann er aber nicht: Gesetze beschließt der Kongress. Gerichte können Entscheidungen stoppen. Die nächste Präsidentenwahl ist im November 2028.",
+          "merke": "Gesetze macht der Kongress.",
+          "bild": "kapitol"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "wahl-1",
+      "typ": "auswahl",
+      "regel": "wahl",
+      "karte": 0,
+      "frage": "Wie alt muss man mindestens sein, um Präsident zu werden?",
+      "optionen": [
+        "35 Jahre",
+        "18 Jahre",
+        "21 Jahre",
+        "50 Jahre"
+      ],
+      "richtig": 0,
+      "erklaerung": "So steht es in der Verfassung."
+    },
+    {
+      "id": "wahl-2",
+      "typ": "auswahl",
+      "regel": "wahl",
+      "karte": 1,
+      "frage": "Wie viele Wahlleute braucht man zum Sieg?",
+      "optionen": [
+        "270",
+        "100",
+        "435",
+        "538"
+      ],
+      "richtig": 0,
+      "erklaerung": "270 ist mehr als die Hälfte von 538."
+    },
+    {
+      "id": "wahl-3",
+      "typ": "auswahl",
+      "regel": "wahl",
+      "karte": 3,
+      "frage": "Welches Tier steht für die Demokraten?",
+      "optionen": [
+        "Der Esel",
+        "Der Elefant",
+        "Der Adler",
+        "Der Büffel"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Elefant steht für die Republikaner."
+    },
+    {
+      "id": "wahl-4",
+      "typ": "richtigfalsch",
+      "regel": "wahl",
+      "karte": 2,
+      "aussage": "Man kann die Wahl gewinnen, obwohl man insgesamt weniger Stimmen hat.",
+      "richtig": true,
+      "erklaerung": "Das ist fünfmal passiert, zuletzt 2000 und 2016."
+    },
+    {
+      "id": "wahl-5",
+      "typ": "auswahl",
+      "regel": "wahl",
+      "karte": 2,
+      "frage": "Was sind Swing States?",
+      "optionen": [
+        "Staaten mit besonders knappem Ergebnis",
+        "Staaten mit vielen Spielplätzen",
+        "Staaten ohne Wahlleute",
+        "Staaten, in denen nicht gewählt wird"
+      ],
+      "richtig": 0,
+      "erklaerung": "Um sie wird im Wahlkampf besonders gekämpft."
+    },
+    {
+      "id": "wahl-6",
+      "typ": "luecke",
+      "regel": "wahl",
+      "karte": 0,
+      "frage": "Wie oft darf man höchstens zum Präsidenten gewählt werden? Schreibe eine Zahl.",
+      "loesungen": [
+        "2",
+        "zwei",
+        "zweimal",
+        "2 mal",
+        "2-mal"
+      ],
+      "erklaerung": "Das regelt seit 1951 der 22. Verfassungszusatz."
+    },
+    {
+      "id": "wahl-7",
+      "typ": "zuordnen",
+      "regel": "wahl",
+      "karte": 1,
+      "frage": "Welche Zahl passt?",
+      "paare": [
+        [
+          "Wahlleute insgesamt",
+          "538"
+        ],
+        [
+          "nötig zum Sieg",
+          "270"
+        ],
+        [
+          "Mindestalter",
+          "35"
+        ],
+        [
+          "Jahre pro Amtszeit",
+          "4"
+        ]
+      ],
+      "erklaerung": "Diese vier Zahlen erklären das ganze System."
+    },
+    {
+      "id": "wahl-8",
+      "typ": "richtigfalsch",
+      "regel": "wahl",
+      "karte": 1,
+      "aussage": "Kleine Staaten haben genauso viele Wahlleute wie große.",
+      "richtig": false,
+      "erklaerung": "Große Staaten haben deutlich mehr."
+    },
+    {
+      "id": "erste-1",
+      "typ": "auswahl",
+      "regel": "erste",
+      "karte": 0,
+      "frage": "Was war an Washingtons Wahl besonders?",
+      "optionen": [
+        "Er wurde einstimmig gewählt",
+        "Er war erst 20 Jahre alt",
+        "Er verlor zuerst",
+        "Er wurde vom König ernannt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Alle Wahlleute stimmten für ihn."
+    },
+    {
+      "id": "erste-2",
+      "typ": "auswahl",
+      "regel": "erste",
+      "karte": 1,
+      "frage": "Wer wohnte als erster Präsident im Weißen Haus?",
+      "optionen": [
+        "John Adams",
+        "George Washington",
+        "Thomas Jefferson",
+        "Abraham Lincoln"
+      ],
+      "richtig": 0,
+      "erklaerung": "1800 zog er ein, obwohl es noch nicht fertig war."
+    },
+    {
+      "id": "erste-3",
+      "typ": "auswahl",
+      "regel": "erste",
+      "karte": 2,
+      "frage": "Was kaufte Jefferson 1803 von Frankreich?",
+      "optionen": [
+        "Louisiana",
+        "Alaska",
+        "Hawaii",
+        "Die Freiheitsstatue"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dadurch wurden die USA ungefähr doppelt so groß."
+    },
+    {
+      "id": "erste-4",
+      "typ": "auswahl",
+      "regel": "erste",
+      "karte": 3,
+      "frage": "Wie lange war William Henry Harrison im Amt?",
+      "optionen": [
+        "31 Tage",
+        "4 Jahre",
+        "8 Jahre",
+        "1 Jahr"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das ist bis heute die kürzeste Amtszeit."
+    },
+    {
+      "id": "erste-5",
+      "typ": "richtigfalsch",
+      "regel": "erste",
+      "karte": 1,
+      "aussage": "Britische Soldaten zündeten das Weiße Haus an.",
+      "richtig": true,
+      "erklaerung": "Das war 1814."
+    },
+    {
+      "id": "erste-6",
+      "typ": "auswahl",
+      "regel": "erste",
+      "karte": 3,
+      "frage": "Wer wird Präsident, wenn der Präsident stirbt?",
+      "optionen": [
+        "Der Vizepräsident",
+        "Der älteste Senator",
+        "Niemand, bis neu gewählt wird",
+        "Der Sohn des Präsidenten"
+      ],
+      "richtig": 0,
+      "erklaerung": "So war es zum ersten Mal 1841."
+    },
+    {
+      "id": "erste-7",
+      "typ": "ordnen",
+      "regel": "erste",
+      "karte": 0,
+      "frage": "Bringe die ersten vier Präsidenten in die richtige Reihenfolge.",
+      "teile": [
+        "Washington",
+        "Adams",
+        "Jefferson",
+        "Madison"
+      ],
+      "erklaerung": "Merke dir die Anfangsbuchstaben: W, A, J, M."
+    },
+    {
+      "id": "erste-8",
+      "typ": "richtigfalsch",
+      "regel": "erste",
+      "karte": 2,
+      "aussage": "Jefferson schrieb über Freiheit, hielt aber selbst Sklaven.",
+      "richtig": true,
+      "erklaerung": "Dieser Widerspruch wird bis heute diskutiert."
+    },
+    {
+      "id": "rushmore-1",
+      "typ": "auswahl",
+      "regel": "rushmore",
+      "karte": 0,
+      "frage": "In welchem Staat steht der Mount Rushmore?",
+      "optionen": [
+        "South Dakota",
+        "North Carolina",
+        "Nevada",
+        "Texas"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er liegt in den Black Hills."
+    },
+    {
+      "id": "rushmore-2",
+      "typ": "auswahl",
+      "regel": "rushmore",
+      "karte": 2,
+      "frage": "Wie wurde Theodore Roosevelt Präsident?",
+      "optionen": [
+        "Er rückte als Vizepräsident nach",
+        "Er wurde einstimmig gewählt",
+        "Er kaufte das Amt",
+        "Er war der Sohn des Präsidenten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Präsident McKinley war 1901 ermordet worden."
+    },
+    {
+      "id": "rushmore-3",
+      "typ": "auswahl",
+      "regel": "rushmore",
+      "karte": 3,
+      "frage": "Was tat Roosevelt 1902 auf der Jagd?",
+      "optionen": [
+        "Er schoss nicht auf einen angebundenen Bären",
+        "Er fing einen Bären mit bloßen Händen",
+        "Er verbot alle Jagden",
+        "Er verirrte sich im Wald"
+      ],
+      "richtig": 0,
+      "erklaerung": "Daraus entstand der Name Teddybär."
+    },
+    {
+      "id": "rushmore-4",
+      "typ": "richtigfalsch",
+      "regel": "rushmore",
+      "karte": 1,
+      "aussage": "Die Lakota nahmen das Geld für die Black Hills an.",
+      "richtig": false,
+      "erklaerung": "Sie lehnen es bis heute ab, weil sie das Land zurückwollen."
+    },
+    {
+      "id": "rushmore-5",
+      "typ": "richtigfalsch",
+      "regel": "rushmore",
+      "karte": 0,
+      "aussage": "Der größte Teil des Gesteins wurde mit Dynamit entfernt.",
+      "richtig": true,
+      "erklaerung": "Es waren rund 90 Prozent."
+    },
+    {
+      "id": "rushmore-6",
+      "typ": "ordnen",
+      "regel": "rushmore",
+      "karte": 0,
+      "frage": "Wer ist am Mount Rushmore zu sehen? Ordne von links nach rechts.",
+      "teile": [
+        "Washington",
+        "Jefferson",
+        "Theodore Roosevelt",
+        "Lincoln"
+      ],
+      "erklaerung": "Achtung: Lincoln war vor Roosevelt Präsident, steht aber ganz rechts."
+    },
+    {
+      "id": "rushmore-7",
+      "typ": "luecke",
+      "regel": "rushmore",
+      "karte": 2,
+      "frage": "Welchen berühmten Preis bekam Theodore Roosevelt 1906?",
+      "loesungen": [
+        "Friedensnobelpreis",
+        "Nobelpreis",
+        "Friedens-Nobelpreis",
+        "den Friedensnobelpreis"
+      ],
+      "erklaerung": "Er hatte im Krieg zwischen Russland und Japan vermittelt."
+    },
+    {
+      "id": "rushmore-8",
+      "typ": "auswahl",
+      "regel": "rushmore",
+      "karte": 1,
+      "frage": "Was versprach der Vertrag von 1868 den Lakota?",
+      "optionen": [
+        "Das Gebiet der Black Hills",
+        "Vier Köpfe aus Stein",
+        "Sitze im Senat",
+        "Eine Eisenbahn"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Vertrag wurde nach dem Goldfund gebrochen."
+    },
+    {
+      "id": "krise-1",
+      "typ": "auswahl",
+      "regel": "krise",
+      "karte": 1,
+      "frage": "Wie oft wurde Franklin D. Roosevelt gewählt?",
+      "optionen": [
+        "Viermal",
+        "Einmal",
+        "Zweimal",
+        "Achtmal"
+      ],
+      "richtig": 0,
+      "erklaerung": "Heute wäre das nicht mehr erlaubt."
+    },
+    {
+      "id": "krise-2",
+      "typ": "auswahl",
+      "regel": "krise",
+      "karte": 0,
+      "frage": "Was war der New Deal?",
+      "optionen": [
+        "Ein Programm gegen Arbeitslosigkeit",
+        "Ein Kartenspiel",
+        "Ein Vertrag mit den Lakota",
+        "Ein Raumschiff"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Staat ließ bauen, damit Menschen Arbeit fanden."
+    },
+    {
+      "id": "krise-3",
+      "typ": "auswahl",
+      "regel": "krise",
+      "karte": 2,
+      "frage": "Welches Ziel setzte Kennedy?",
+      "optionen": [
+        "Einen Menschen zum Mond zu bringen",
+        "Alaska zu kaufen",
+        "Das Weiße Haus abzureißen",
+        "Den New Deal zu beenden"
+      ],
+      "richtig": 0,
+      "erklaerung": "1969 war es geschafft."
+    },
+    {
+      "id": "krise-4",
+      "typ": "auswahl",
+      "regel": "krise",
+      "karte": 3,
+      "frage": "Was forderte Reagan 1987 in Berlin?",
+      "optionen": [
+        "Die Mauer einzureißen",
+        "Einen neuen Flughafen",
+        "Die Olympischen Spiele",
+        "Mehr Wahlleute"
+      ],
+      "richtig": 0,
+      "erklaerung": "1989 fiel die Mauer wirklich."
+    },
+    {
+      "id": "krise-5",
+      "typ": "richtigfalsch",
+      "regel": "krise",
+      "karte": 1,
+      "aussage": "Viele Menschen wussten, dass Franklin D. Roosevelt im Rollstuhl saß.",
+      "richtig": false,
+      "erklaerung": "Das wurde kaum öffentlich gezeigt."
+    },
+    {
+      "id": "krise-6",
+      "typ": "zuordnen",
+      "regel": "krise",
+      "karte": 3,
+      "frage": "Wer gehört wozu?",
+      "paare": [
+        [
+          "Franklin D. Roosevelt",
+          "New Deal"
+        ],
+        [
+          "John F. Kennedy",
+          "„Ich bin ein Berliner“"
+        ],
+        [
+          "Ronald Reagan",
+          "vorher Schauspieler"
+        ],
+        [
+          "Theodore Roosevelt",
+          "Teddybär"
+        ]
+      ],
+      "erklaerung": "Vorsicht: Es gab zwei Präsidenten namens Roosevelt!"
+    },
+    {
+      "id": "krise-7",
+      "typ": "ordnen",
+      "regel": "krise",
+      "karte": 3,
+      "frage": "Ordne nach der Zeit.",
+      "teile": [
+        "Franklin D. Roosevelt wird Präsident",
+        "Kennedy hält seine Rede in Berlin",
+        "Menschen landen auf dem Mond",
+        "Reagan spricht am Brandenburger Tor",
+        "Die Berliner Mauer fällt"
+      ],
+      "erklaerung": "1933, 1963, 1969, 1987 und 1989."
+    },
+    {
+      "id": "krise-8",
+      "typ": "richtigfalsch",
+      "regel": "krise",
+      "karte": 0,
+      "aussage": "Franklin D. Roosevelt sprach im Radio zu den Menschen.",
+      "richtig": true,
+      "erklaerung": "Die Sendungen nannte man Fireside Chats, Gespräche am Kamin."
+    },
+    {
+      "id": "heute-1",
+      "typ": "auswahl",
+      "regel": "heute",
+      "karte": 1,
+      "frage": "Wer war der erste schwarze Präsident der USA?",
+      "optionen": [
+        "Barack Obama",
+        "Joe Biden",
+        "Bill Clinton",
+        "Ronald Reagan"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er regierte von 2009 bis 2017."
+    },
+    {
+      "id": "heute-2",
+      "typ": "auswahl",
+      "regel": "heute",
+      "karte": 0,
+      "frage": "Warum trat Richard Nixon zurück?",
+      "optionen": [
+        "Wegen des Watergate-Skandals",
+        "Weil er krank war",
+        "Weil er die Wahl verlor",
+        "Weil er zum Mond wollte"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er hatte versucht, einen Einbruch zu vertuschen."
+    },
+    {
+      "id": "heute-3",
+      "typ": "auswahl",
+      "regel": "heute",
+      "karte": 2,
+      "frage": "Wer war vor Donald Trump schon einmal mit Pause zweimal Präsident?",
+      "optionen": [
+        "Grover Cleveland",
+        "George Washington",
+        "John F. Kennedy",
+        "Abraham Lincoln"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er war der 22. und der 24. Präsident."
+    },
+    {
+      "id": "heute-4",
+      "typ": "auswahl",
+      "regel": "heute",
+      "karte": 3,
+      "frage": "Wer beschließt in den USA die Gesetze?",
+      "optionen": [
+        "Der Kongress",
+        "Der Präsident allein",
+        "Der Vizepräsident",
+        "Die Wahlleute"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Kongress besteht aus Senat und Repräsentantenhaus."
+    },
+    {
+      "id": "heute-5",
+      "typ": "richtigfalsch",
+      "regel": "heute",
+      "karte": 2,
+      "aussage": "Es gab genau 47 verschiedene Menschen im Amt.",
+      "richtig": false,
+      "erklaerung": "Cleveland und Trump werden doppelt gezählt. Also waren es 45 Personen (Stand: Dezember 2026)."
+    },
+    {
+      "id": "heute-6",
+      "typ": "ordnen",
+      "regel": "heute",
+      "karte": 2,
+      "frage": "Ordne die letzten Präsidenten. Beginne mit dem, der zuerst dran war.",
+      "teile": [
+        "Bill Clinton",
+        "George W. Bush",
+        "Barack Obama",
+        "Donald Trump (45.)",
+        "Joe Biden"
+      ],
+      "erklaerung": "Das sind die Nummern 42 bis 46. Danach kam wieder Donald Trump."
+    },
+    {
+      "id": "heute-7",
+      "typ": "luecke",
+      "regel": "heute",
+      "karte": 0,
+      "frage": "Wie heißt der Skandal, wegen dem Nixon zurücktrat?",
+      "loesungen": [
+        "Watergate",
+        "Watergate-Skandal",
+        "Watergate-Affäre",
+        "Watergate Affäre"
+      ],
+      "erklaerung": "Watergate ist der Name eines Gebäudes in Washington."
+    },
+    {
+      "id": "heute-8",
+      "typ": "richtigfalsch",
+      "regel": "heute",
+      "karte": 3,
+      "aussage": "Gerichte können Entscheidungen des Präsidenten stoppen.",
+      "richtig": true,
+      "erklaerung": "Das gehört zur Gewaltenteilung."
+    }
+  ]
+}

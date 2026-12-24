@@ -1,0 +1,698 @@
+{
+  "id": "usa-feste-7",
+  "fach": "USA",
+  "titel": "Feste und Alltag",
+  "klasse": 7,
+  "check": 15,
+  "kapitel": 8,
+  "merkzettel": "# Feste und Alltag\n\n## Feiertage\n| Tag | Wann |\n|---|---|\n| Martin Luther King Jr. Day | 3. Montag im Januar |\n| Memorial Day | letzter Montag im Mai |\n| Juneteenth | 19. Juni |\n| Independence Day | 4. Juli |\n| Labor Day | 1. Montag im September |\n| Thanksgiving | 4. Donnerstag im November |\n| Weihnachten | 25. Dezember |\n\n## High School\nFreshman (9), Sophomore (10), Junior (11), Senior (12)\n\n## Amerikanisches und britisches Englisch\n| USA | Großbritannien | Deutsch |\n|---|---|---|\n| fall | autumn | Herbst |\n| truck | lorry | Lastwagen |\n| apartment | flat | Wohnung |\n| elevator | lift | Aufzug |\n| sidewalk | pavement | Gehweg |\n| color, center | colour, centre | Farbe, Mitte |",
+  "regeln": [
+    {
+      "id": "feiertage",
+      "titel": "Feiertage mit Geschichte",
+      "text": "Viele Feiertage erinnern an Ereignisse, die du aus den ersten Kapiteln kennst.",
+      "beispiel": "Juneteenth erinnert an das Ende der Sklaverei.",
+      "karten": [
+        {
+          "titel": "Independence Day",
+          "text": "Am 4. Juli feiern die USA die Unabhängigkeitserklärung von 1776, mit Paraden, Konzerten und Feuerwerk. 2026 war der 250. Geburtstag. Kurios: Die Präsidenten Adams und Jefferson starben beide am selben Tag, am 4. Juli 1826, genau 50 Jahre danach.",
+          "merke": "4. Juli 1776 = Unabhängigkeit",
+          "bild": "feuerwerk"
+        },
+        {
+          "titel": "Erinnern und gedenken",
+          "text": "Am dritten Montag im Januar erinnert man an Martin Luther King. Der Memorial Day, der letzte Montag im Mai, ist der Gedenktag für gefallene Soldaten. Viele schmücken dann Gräber mit Flaggen. Er gilt auch als Beginn der Sommersaison.",
+          "merke": "Memorial Day = Gedenken im Mai",
+          "bild": "flagge"
+        },
+        {
+          "titel": "Juneteenth",
+          "text": "Am 19. Juni 1865 erfuhren die Sklaven in Galveston, Texas, dass sie frei sind. Das war über zwei Jahre nach Lincolns Erklärung! Der Name mischt „June“ und „nineteenth“. Seit 2021 ist der Tag ein nationaler Feiertag.",
+          "merke": "Juneteenth = 19. Juni 1865",
+          "bild": "kette"
+        },
+        {
+          "titel": "Labor Day",
+          "text": "Der Tag der Arbeit ist in Deutschland am 1. Mai. In den USA heißt er Labor Day und liegt auf dem ersten Montag im September. Für viele ist das der letzte Tag des Sommers. In vielen Orten beginnt danach die Schule.",
+          "merke": "Labor Day = 1. Montag im September",
+          "bild": "fliessband"
+        }
+      ]
+    },
+    {
+      "id": "herbst",
+      "titel": "Halloween bis Black Friday",
+      "text": "Im Herbst folgt ein Fest auf das andere: Halloween, Thanksgiving und Black Friday.",
+      "beispiel": "Thanksgiving: vierter Donnerstag im November",
+      "karten": [
+        {
+          "titel": "Halloween kam aus Irland",
+          "text": "Halloween brachten irische Einwanderer mit. In Irland schnitzte man Gesichter in Rüben. In Amerika gab es Kürbisse, und die sind viel leichter auszuhöhlen. Die Laterne heißt Jack-o’-Lantern, nach einer Sage über einen gewissen Jack.",
+          "merke": "Aus Rüben wurden Kürbisse.",
+          "bild": "kuerbis"
+        },
+        {
+          "titel": "Thanksgiving",
+          "text": "Das Vorbild war 1621: Siedler und Wampanoag aßen nach der Ernte gemeinsam. Lincoln machte den Tag 1863 mitten im Bürgerkrieg zum nationalen Fest. Manche Ureinwohner begehen ihn als Trauertag, weil ihre Völker später so viel verloren.",
+          "merke": "Seit 1863 jedes Jahr im ganzen Land",
+          "bild": "erntefest"
+        },
+        {
+          "titel": "Parade und Football",
+          "text": "Seit 1924 zieht in New York die große Parade eines Kaufhauses durch die Straßen, mit haushohen Ballons. Danach läuft Football im Fernsehen. Und der Präsident begnadigt feierlich einen Truthahn. Rund um das Fest sind Straßen und Flughäfen voll.",
+          "merke": "Der Präsident begnadigt einen Truthahn.",
+          "bild": "parade"
+        },
+        {
+          "titel": "Black Friday",
+          "text": "Der Freitag nach Thanksgiving heißt Black Friday. Viele haben frei, und die Geschäfte locken mit Rabatten. Der Name kam um 1960 in Philadelphia auf: Polizisten schimpften über das Verkehrschaos. Heute gibt es den Tag auch in Deutschland.",
+          "merke": "Black Friday = Freitag nach Thanksgiving",
+          "bild": "skyline"
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "titel": "Winterbräuche",
+      "text": "Geschenke am Morgen, eine Kugel am Times Square und ein Murmeltier als Wetterfrosch.",
+      "beispiel": "Groundhog Day, 2. Februar",
+      "karten": [
+        {
+          "titel": "Christmas",
+          "text": "In den USA ist nur der 25. Dezember ein Feiertag, der zweite Weihnachtstag nicht. Geschenke gibt es am Morgen. Viele Häuser leuchten bunt. Den Weihnachtsbaum machten vor allem deutsche Einwanderer in Amerika bekannt.",
+          "merke": "Bescherung am Morgen des 25.",
+          "bild": "weihnachten"
+        },
+        {
+          "titel": "Die Kugel am Times Square",
+          "text": "An Silvester treffen sich Hunderttausende am Times Square in New York. Genau zum Jahreswechsel sinkt dort eine leuchtende Kugel an einem Mast herab. Diesen „Ball Drop“ gibt es seit 1907. Millionen schauen im Fernsehen zu.",
+          "merke": "Ball Drop = Silvester in New York",
+          "bild": "skyline"
+        },
+        {
+          "titel": "Groundhog Day",
+          "text": "Am 2. Februar kommt in Punxsutawney, Pennsylvania, das Waldmurmeltier Phil aus dem Bau. Sieht es seinen Schatten, bleibt noch sechs Wochen Winter. Der Brauch kommt von deutschen Einwanderern, die an Lichtmess auf Dachs oder Igel achteten.",
+          "merke": "Schatten = 6 Wochen Winter",
+          "bild": "murmeltier"
+        }
+      ]
+    },
+    {
+      "id": "highschool",
+      "titel": "High School",
+      "text": "Alle gehen auf dieselbe Schulform. Die vier Jahre der High School haben eigene Namen.",
+      "beispiel": "Freshman, Sophomore, Junior, Senior",
+      "karten": [
+        {
+          "titel": "Eine Schule für alle",
+          "text": "In den USA gibt es keine Trennung in Gymnasium, Realschule und Hauptschule. Auf die Elementary School folgt die Middle School, dann von Klasse 9 bis 12 die High School. Noten sind Buchstaben: von A bis D, und F heißt nicht bestanden.",
+          "merke": "Klasse 9 bis 12 = High School",
+          "bild": "schulbus"
+        },
+        {
+          "titel": "Vier Jahre, vier Namen",
+          "text": "In der neunten Klasse ist man Freshman, dann Sophomore, Junior und Senior. Statt eines festen Klassenraums wechselt man die Räume. Deshalb hat jeder einen Spind im Flur. Viele Fächer darf man selbst wählen, zum Beispiel Theater oder Robotik.",
+          "merke": "Freshman – Sophomore – Junior – Senior",
+          "bild": "spinde"
+        },
+        {
+          "titel": "Die Pledge of Allegiance",
+          "text": "In vielen Schulen spricht man morgens zur Flagge das Treuegelöbnis, mit der rechten Hand auf dem Herzen. Der Text stammt von 1892. Niemand darf dazu gezwungen werden: Das entschied das oberste Gericht schon 1943.",
+          "merke": "Mitmachen ist freiwillig.",
+          "bild": "flagge"
+        },
+        {
+          "titel": "Teams, Prom und Abschluss",
+          "text": "Die Schule ist auch nachmittags wichtig: Sport-Teams, Band, Schülerzeitung. Bei Football-Spielen sitzt oft die halbe Stadt auf der Tribüne. Höhepunkte sind der Abschlussball, die Prom, und die Zeugnisfeier: Dabei wirft man die Hüte in die Luft.",
+          "merke": "Prom = festlicher Ball der High School",
+          "bild": "abschluss"
+        }
+      ]
+    },
+    {
+      "id": "englisch",
+      "titel": "American English",
+      "text": "Amerikanisches und britisches Englisch unterscheiden sich in Wörtern und in der Schreibweise.",
+      "beispiel": "color (USA), colour (Großbritannien)",
+      "karten": [
+        {
+          "titel": "Andere Wörter",
+          "text": "Für viele Dinge gibt es zwei Wörter. In den USA wohnt man im „apartment“, fährt „elevator“ und geht auf dem „sidewalk“. In Großbritannien sind es „flat“, „lift“ und „pavement“. Im Schulbuch steht meistens das britische Englisch.",
+          "merke": "apartment = flat, elevator = lift",
+          "bild": "sprechen"
+        },
+        {
+          "titel": "Andere Schreibweise",
+          "text": "Noah Webster schrieb das erste große Wörterbuch für die USA. Er wollte einfachere Schreibweisen. Deshalb heißt es in den USA „color“ statt „colour“ und „center“ statt „centre“. In einer Arbeit darfst du nicht mischen: Entscheide dich für eine Art.",
+          "merke": "color, center = USA",
+          "bild": "buch"
+        },
+        {
+          "titel": "Vorsicht, Falle!",
+          "text": "„Pants“ sind in den USA Hosen, in Großbritannien Unterhosen! Der „first floor“ ist in den USA das Erdgeschoss, in Großbritannien der erste Stock. Und „football“ ist einmal der Sport mit dem Ei und einmal Fußball.",
+          "merke": "first floor (USA) = Erdgeschoss",
+          "bild": "sprechen"
+        },
+        {
+          "titel": "Unterwegs",
+          "text": "Viele Jugendliche dürfen schon mit 16 allein Auto fahren, die Regeln sind je nach Staat verschieden. Getankt wird „gas“, in Großbritannien „petrol“. Auf dem Nummernschild steht oft ein Spitzname: „Sunshine State“ für Florida, „Garden State“ für New Jersey.",
+          "merke": "gas (USA) = petrol (GB) = Benzin",
+          "bild": "highway"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "feiertage-1",
+      "typ": "auswahl",
+      "regel": "feiertage",
+      "karte": 0,
+      "frage": "Was wird am 4. Juli gefeiert?",
+      "optionen": [
+        "Die Unabhängigkeitserklärung",
+        "Das Ende des Bürgerkriegs",
+        "Die Mondlandung",
+        "Washingtons Geburtstag"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie wurde 1776 beschlossen."
+    },
+    {
+      "id": "feiertage-2",
+      "typ": "auswahl",
+      "regel": "feiertage",
+      "karte": 2,
+      "frage": "Woran erinnert Juneteenth?",
+      "optionen": [
+        "An das Ende der Sklaverei",
+        "An den ersten Präsidenten",
+        "An die Mondlandung",
+        "An den Goldrausch"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am 19. Juni 1865 kam die Nachricht nach Galveston."
+    },
+    {
+      "id": "feiertage-3",
+      "typ": "auswahl",
+      "regel": "feiertage",
+      "karte": 3,
+      "frage": "Wann ist in den USA der Tag der Arbeit?",
+      "optionen": [
+        "Am ersten Montag im September",
+        "Am 1. Mai",
+        "Am 4. Juli",
+        "Am 31. Oktober"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er heißt Labor Day."
+    },
+    {
+      "id": "feiertage-4",
+      "typ": "auswahl",
+      "regel": "feiertage",
+      "karte": 1,
+      "frage": "Wem ist der Memorial Day gewidmet?",
+      "optionen": [
+        "Gefallenen Soldaten",
+        "Den Müttern",
+        "Den Präsidenten",
+        "Den Lehrkräften"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er ist immer am letzten Montag im Mai."
+    },
+    {
+      "id": "feiertage-5",
+      "typ": "richtigfalsch",
+      "regel": "feiertage",
+      "karte": 1,
+      "aussage": "Für Martin Luther King gibt es einen eigenen Feiertag.",
+      "richtig": true,
+      "erklaerung": "Am dritten Montag im Januar."
+    },
+    {
+      "id": "feiertage-6",
+      "typ": "ordnen",
+      "regel": "feiertage",
+      "karte": 1,
+      "frage": "Ordne die Feiertage nach dem Jahreslauf.",
+      "teile": [
+        "Martin Luther King Jr. Day",
+        "Memorial Day",
+        "Juneteenth",
+        "Independence Day",
+        "Labor Day"
+      ],
+      "erklaerung": "Januar, Mai, Juni, Juli und September."
+    },
+    {
+      "id": "feiertage-7",
+      "typ": "richtigfalsch",
+      "regel": "feiertage",
+      "karte": 0,
+      "aussage": "Adams und Jefferson starben am selben Tag.",
+      "richtig": true,
+      "erklaerung": "Am 4. Juli 1826, genau 50 Jahre nach der Erklärung."
+    },
+    {
+      "id": "feiertage-8",
+      "typ": "zuordnen",
+      "regel": "feiertage",
+      "karte": 2,
+      "frage": "Welches Datum passt?",
+      "paare": [
+        [
+          "Juneteenth",
+          "19. Juni"
+        ],
+        [
+          "Independence Day",
+          "4. Juli"
+        ],
+        [
+          "Memorial Day",
+          "letzter Montag im Mai"
+        ],
+        [
+          "Labor Day",
+          "1. Montag im September"
+        ]
+      ],
+      "erklaerung": "Viele US-Feiertage liegen auf einem Montag, dann gibt es ein langes Wochenende."
+    },
+    {
+      "id": "herbst-1",
+      "typ": "auswahl",
+      "regel": "herbst",
+      "karte": 0,
+      "frage": "Aus welchem Land kommt der Brauch Halloween?",
+      "optionen": [
+        "Aus Irland",
+        "Aus Italien",
+        "Aus Mexiko",
+        "Aus China"
+      ],
+      "richtig": 0,
+      "erklaerung": "Irische Einwanderer brachten ihn mit."
+    },
+    {
+      "id": "herbst-2",
+      "typ": "auswahl",
+      "regel": "herbst",
+      "karte": 1,
+      "frage": "Welcher Präsident machte Thanksgiving 1863 zum nationalen Fest?",
+      "optionen": [
+        "Abraham Lincoln",
+        "George Washington",
+        "Theodore Roosevelt",
+        "John F. Kennedy"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das war mitten im Bürgerkrieg."
+    },
+    {
+      "id": "herbst-3",
+      "typ": "auswahl",
+      "regel": "herbst",
+      "karte": 2,
+      "frage": "Was macht der Präsident vor Thanksgiving?",
+      "optionen": [
+        "Er begnadigt einen Truthahn",
+        "Er schnitzt einen Kürbis",
+        "Er eröffnet den Super Bowl",
+        "Er verteilt Süßigkeiten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Truthahn wird dann nicht gegessen."
+    },
+    {
+      "id": "herbst-4",
+      "typ": "auswahl",
+      "regel": "herbst",
+      "karte": 3,
+      "frage": "Wann ist Black Friday?",
+      "optionen": [
+        "Am Freitag nach Thanksgiving",
+        "Am Freitag vor Weihnachten",
+        "Am Karfreitag",
+        "Jeden Freitag im November"
+      ],
+      "richtig": 0,
+      "erklaerung": "Viele Geschäfte bieten Rabatte an."
+    },
+    {
+      "id": "herbst-5",
+      "typ": "richtigfalsch",
+      "regel": "herbst",
+      "karte": 1,
+      "aussage": "Für manche Ureinwohner ist Thanksgiving ein Trauertag.",
+      "richtig": true,
+      "erklaerung": "Ihre Völker verloren später Land und viele Menschen."
+    },
+    {
+      "id": "herbst-6",
+      "typ": "luecke",
+      "regel": "herbst",
+      "karte": 0,
+      "frage": "Woraus schnitzte man in Irland früher die Gesichter?",
+      "loesungen": [
+        "Rüben",
+        "Rübe",
+        "aus Rüben",
+        "Steckrüben",
+        "aus Steckrüben"
+      ],
+      "erklaerung": "Kürbisse nahm man erst in Amerika."
+    },
+    {
+      "id": "herbst-7",
+      "typ": "richtigfalsch",
+      "regel": "herbst",
+      "karte": 3,
+      "aussage": "Der Name Black Friday entstand in Philadelphia.",
+      "richtig": true,
+      "erklaerung": "Die Polizei stöhnte über den vielen Verkehr."
+    },
+    {
+      "id": "winter-1",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 0,
+      "frage": "Wann gibt es in den USA die Weihnachtsgeschenke?",
+      "optionen": [
+        "Am Morgen des 25. Dezember",
+        "Am Abend des 24. Dezember",
+        "Am 26. Dezember",
+        "Am 6. Dezember"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der 26. Dezember ist dort kein Feiertag."
+    },
+    {
+      "id": "winter-2",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 1,
+      "frage": "Was passiert an Silvester am Times Square?",
+      "optionen": [
+        "Eine leuchtende Kugel sinkt herab",
+        "Ein Truthahn wird begnadigt",
+        "Ein Football-Finale",
+        "Ein Kürbis wird angezündet"
+      ],
+      "richtig": 0,
+      "erklaerung": "Den Ball Drop gibt es seit 1907."
+    },
+    {
+      "id": "winter-3",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 2,
+      "frage": "Was bedeutet es, wenn Phil seinen Schatten sieht?",
+      "optionen": [
+        "Noch sechs Wochen Winter",
+        "Der Frühling kommt sofort",
+        "Es gibt eine gute Ernte",
+        "Er schläft ein Jahr weiter"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mit echter Wettervorhersage hat das nichts zu tun."
+    },
+    {
+      "id": "winter-4",
+      "typ": "richtigfalsch",
+      "regel": "winter",
+      "karte": 2,
+      "aussage": "Der Groundhog Day geht auf einen Brauch deutscher Einwanderer zurück.",
+      "richtig": true,
+      "erklaerung": "In der alten Heimat schaute man auf Dachs oder Igel."
+    },
+    {
+      "id": "winter-5",
+      "typ": "richtigfalsch",
+      "regel": "winter",
+      "karte": 0,
+      "aussage": "Der zweite Weihnachtstag ist in den USA ein Feiertag.",
+      "richtig": false,
+      "erklaerung": "Am 26. Dezember wird normal gearbeitet."
+    },
+    {
+      "id": "winter-6",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 2,
+      "frage": "In welchem Staat lebt das Murmeltier Phil?",
+      "optionen": [
+        "Pennsylvania",
+        "Florida",
+        "Kalifornien",
+        "Hawaii"
+      ],
+      "richtig": 0,
+      "erklaerung": "In der kleinen Stadt Punxsutawney."
+    },
+    {
+      "id": "winter-7",
+      "typ": "auswahl",
+      "regel": "winter",
+      "karte": 1,
+      "frage": "In welcher Stadt liegt der Times Square?",
+      "optionen": [
+        "New York",
+        "Washington, D.C.",
+        "Chicago",
+        "Boston"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er liegt in Manhattan."
+    },
+    {
+      "id": "highschool-1",
+      "typ": "auswahl",
+      "regel": "highschool",
+      "karte": 0,
+      "frage": "Welche Klassen gehören meist zur High School?",
+      "optionen": [
+        "9 bis 12",
+        "1 bis 4",
+        "5 bis 8",
+        "11 bis 13"
+      ],
+      "richtig": 0,
+      "erklaerung": "Davor kommt die Middle School."
+    },
+    {
+      "id": "highschool-2",
+      "typ": "auswahl",
+      "regel": "highschool",
+      "karte": 1,
+      "frage": "Wie nennt man jemanden im letzten Jahr der High School?",
+      "optionen": [
+        "Senior",
+        "Freshman",
+        "Junior",
+        "Sophomore"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Freshman ist der Neuling in Klasse 9."
+    },
+    {
+      "id": "highschool-3",
+      "typ": "auswahl",
+      "regel": "highschool",
+      "karte": 3,
+      "frage": "Was ist die Prom?",
+      "optionen": [
+        "Ein festlicher Ball",
+        "Eine Prüfung in Mathe",
+        "Ein Football-Pokal",
+        "Der erste Schultag"
+      ],
+      "richtig": 0,
+      "erklaerung": "Viele kommen in Abendkleid und Anzug."
+    },
+    {
+      "id": "highschool-4",
+      "typ": "auswahl",
+      "regel": "highschool",
+      "karte": 2,
+      "frage": "Was gilt für die Pledge of Allegiance?",
+      "optionen": [
+        "Niemand darf dazu gezwungen werden",
+        "Sie wird nur im Bus gesprochen",
+        "Sie ist seit 1943 verboten",
+        "Nur Senioren sprechen sie"
+      ],
+      "richtig": 0,
+      "erklaerung": "So hat es das oberste Gericht entschieden."
+    },
+    {
+      "id": "highschool-5",
+      "typ": "richtigfalsch",
+      "regel": "highschool",
+      "karte": 0,
+      "aussage": "In den USA werden Kinder nach der 4. Klasse auf verschiedene Schulformen verteilt.",
+      "richtig": false,
+      "erklaerung": "Alle besuchen die gleichen Schulstufen."
+    },
+    {
+      "id": "highschool-6",
+      "typ": "ordnen",
+      "regel": "highschool",
+      "karte": 1,
+      "frage": "Ordne die Jahre der High School. Beginne mit Klasse 9.",
+      "teile": [
+        "Freshman",
+        "Sophomore",
+        "Junior",
+        "Senior"
+      ],
+      "erklaerung": "Also Klasse 9, 10, 11 und 12."
+    },
+    {
+      "id": "highschool-7",
+      "typ": "luecke",
+      "regel": "highschool",
+      "karte": 1,
+      "frage": "Wie heißt jemand in der neunten Klasse?",
+      "loesungen": [
+        "Freshman",
+        "ein Freshman"
+      ],
+      "erklaerung": "Wörtlich: ein Frischling."
+    },
+    {
+      "id": "highschool-8",
+      "typ": "richtigfalsch",
+      "regel": "highschool",
+      "karte": 1,
+      "aussage": "Schülerinnen und Schüler wechseln oft den Raum und haben einen Spind.",
+      "richtig": true,
+      "erklaerung": "Darin bleiben Bücher und Jacke."
+    },
+    {
+      "id": "englisch-1",
+      "typ": "auswahl",
+      "regel": "englisch",
+      "karte": 0,
+      "frage": "Wie heißt „lift“ in den USA?",
+      "optionen": [
+        "elevator",
+        "truck",
+        "apartment",
+        "sidewalk"
+      ],
+      "richtig": 0,
+      "erklaerung": "Beides bedeutet Aufzug."
+    },
+    {
+      "id": "englisch-2",
+      "typ": "auswahl",
+      "regel": "englisch",
+      "karte": 1,
+      "frage": "Welche Schreibweise ist amerikanisch?",
+      "optionen": [
+        "color",
+        "colour",
+        "coulor",
+        "kolor"
+      ],
+      "richtig": 0,
+      "erklaerung": "In Großbritannien schreibt man „colour“."
+    },
+    {
+      "id": "englisch-3",
+      "typ": "auswahl",
+      "regel": "englisch",
+      "karte": 2,
+      "frage": "Was ist der „first floor“ in den USA?",
+      "optionen": [
+        "Das Erdgeschoss",
+        "Der erste Stock",
+        "Der Keller",
+        "Das Dach"
+      ],
+      "richtig": 0,
+      "erklaerung": "In Großbritannien ist es der erste Stock."
+    },
+    {
+      "id": "englisch-4",
+      "typ": "auswahl",
+      "regel": "englisch",
+      "karte": 3,
+      "frage": "Was bedeutet „gas“ an einer Tankstelle in den USA?",
+      "optionen": [
+        "Benzin",
+        "Luft",
+        "Wasser",
+        "Strom"
+      ],
+      "richtig": 0,
+      "erklaerung": "In Großbritannien sagt man „petrol“."
+    },
+    {
+      "id": "englisch-5",
+      "typ": "richtigfalsch",
+      "regel": "englisch",
+      "karte": 1,
+      "aussage": "In einer Englischarbeit sollte man beide Schreibweisen mischen.",
+      "richtig": false,
+      "erklaerung": "Man entscheidet sich für eine."
+    },
+    {
+      "id": "englisch-6",
+      "typ": "zuordnen",
+      "regel": "englisch",
+      "karte": 0,
+      "frage": "Welches britische Wort passt zum amerikanischen?",
+      "paare": [
+        [
+          "apartment",
+          "flat"
+        ],
+        [
+          "truck",
+          "lorry"
+        ],
+        [
+          "fall",
+          "autumn"
+        ],
+        [
+          "sidewalk",
+          "pavement"
+        ]
+      ],
+      "erklaerung": "Links USA, rechts Großbritannien."
+    },
+    {
+      "id": "englisch-7",
+      "typ": "luecke",
+      "regel": "englisch",
+      "karte": 0,
+      "frage": "Wie heißt „autumn“ in den USA?",
+      "loesungen": [
+        "fall",
+        "the fall"
+      ],
+      "erklaerung": "Denn dann fallen die Blätter."
+    },
+    {
+      "id": "englisch-8",
+      "typ": "auswahl",
+      "regel": "englisch",
+      "karte": 3,
+      "frage": "Welcher Staat hat den Spitznamen „Sunshine State“?",
+      "optionen": [
+        "Florida",
+        "Alaska",
+        "Ohio",
+        "Maine"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort scheint besonders oft die Sonne."
+    }
+  ]
+}

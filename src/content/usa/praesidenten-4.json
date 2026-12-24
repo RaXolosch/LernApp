@@ -1,0 +1,581 @@
+{
+  "id": "usa-praesidenten-4",
+  "fach": "USA",
+  "titel": "Präsidenten",
+  "klasse": 4,
+  "check": 12,
+  "kapitel": 5,
+  "merkzettel": "# Präsidenten\n\n## Das Amt\n- Der Präsident ist der Chef der Regierung.\n- Er wohnt im **Weißen Haus** in Washington, D.C.\n- Gewählt wird alle **vier Jahre**, höchstens **zweimal**.\n- Sein Flugzeug heißt **Air Force One**.\n\n## Berühmte Präsidenten\n- **George Washington**: der erste\n- **Abraham Lincoln**: der 16., im Bürgerkrieg\n- **Theodore Roosevelt**: nach ihm heißt der Teddy\n- **John F. Kennedy**: wollte Menschen zum Mond schicken\n\n## Mount Rushmore\nVier Köpfe im Fels: Washington, Jefferson, Roosevelt, Lincoln.\n\n**Heute** (Stand: Dezember 2026): Donald Trump, der 47. Präsident.",
+  "regeln": [
+    {
+      "id": "amt",
+      "titel": "Was macht ein Präsident?",
+      "text": "Der Präsident leitet die Regierung der USA. Die Menschen wählen ihn für vier Jahre.",
+      "beispiel": "Nach vier Jahren wird neu gewählt.",
+      "karten": [
+        {
+          "titel": "Der Chef der Regierung",
+          "text": "In den USA gibt es keinen König. Es gibt einen Präsidenten. Er leitet die Regierung, trifft wichtige Entscheidungen und besucht andere Länder. Er wohnt und arbeitet im Weißen Haus in Washington, D.C.",
+          "merke": "Der Präsident wohnt im Weißen Haus.",
+          "bild": "weisseshaus"
+        },
+        {
+          "titel": "Wählen!",
+          "text": "Alle vier Jahre wählen die Menschen, wer Präsident sein soll. Wählen darf man ab 18 Jahren. Wer gewinnt, ist vier Jahre im Amt. Dann wird neu gewählt. Man darf höchstens zweimal gewählt werden.",
+          "merke": "Gewählt wird alle 4 Jahre.",
+          "bild": "wahl"
+        },
+        {
+          "titel": "Das Flugzeug des Präsidenten",
+          "text": "Der Präsident reist mit einem riesigen Flugzeug. Darin gibt es ein Büro, Betten und sogar einen Raum für Ärzte. Sobald der Präsident darin fliegt, heißt es Air Force One. Man spricht das ungefähr so: Är Fors Wann.",
+          "merke": "Air Force One = Flug mit dem Präsidenten",
+          "bild": "airforce"
+        }
+      ]
+    },
+    {
+      "id": "washington",
+      "titel": "George Washington, der Erste",
+      "text": "George Washington war der erste Präsident der USA.",
+      "beispiel": "Die Hauptstadt heißt nach ihm: Washington, D.C.",
+      "karten": [
+        {
+          "titel": "General und Präsident",
+          "text": "George Washington führte die Soldaten an, als Amerika unabhängig werden wollte. Danach wurde er 1789 der erste Präsident. Alle Wahlmänner stimmten für ihn. Das hat danach nie wieder jemand geschafft!",
+          "merke": "George Washington war der erste Präsident.",
+          "bild": "dreispitz"
+        },
+        {
+          "titel": "Ein Name, überall",
+          "text": "Nach George Washington heißt die Hauptstadt: Washington, D.C. Auch ein ganzer Staat trägt seinen Namen. Und sein Gesicht ist auf dem Ein-Dollar-Schein. Er selbst hat aber nie im Weißen Haus gewohnt. Es war noch nicht fertig.",
+          "merke": "Hauptstadt und Staat heißen nach ihm.",
+          "bild": "karte-washington"
+        },
+        {
+          "titel": "Wahr oder erfunden?",
+          "text": "Viele erzählen: Der kleine George hackte einen Kirschbaum ab und gab es ehrlich zu. Diese Geschichte hat aber jemand erfunden! Man erzählt auch, er hatte Zähne aus Holz. Auch das stimmt nicht. Sein Gebiss war zum Beispiel aus Elfenbein.",
+          "merke": "Der Kirschbaum ist nur eine Geschichte.",
+          "bild": "dreispitz"
+        }
+      ]
+    },
+    {
+      "id": "rushmore",
+      "titel": "Vier Köpfe im Berg",
+      "text": "Am Mount Rushmore sind vier Präsidenten in den Fels gehauen.",
+      "beispiel": "Washington, Jefferson, Roosevelt, Lincoln",
+      "karten": [
+        {
+          "titel": "Riesen aus Stein",
+          "text": "In South Dakota gibt es einen Berg mit vier riesigen Gesichtern. Er heißt Mount Rushmore. Jeder Kopf ist ungefähr 18 Meter hoch. Das ist so hoch wie ein Haus mit sechs Stockwerken!",
+          "merke": "Mount Rushmore steht in South Dakota.",
+          "bild": "rushmore"
+        },
+        {
+          "titel": "Wer ist wer?",
+          "text": "Von links nach rechts siehst du: George Washington, Thomas Jefferson, Theodore Roosevelt und Abraham Lincoln. Lincoln erkennst du am Bart. Roosevelt erkennst du an Brille und Schnurrbart.",
+          "merke": "Lincoln hat den Bart.",
+          "bild": "rushmore"
+        },
+        {
+          "titel": "14 Jahre Arbeit",
+          "text": "Rund 400 Menschen arbeiteten von 1927 bis 1941 an den Köpfen. Den meisten Fels sprengten sie mit Dynamit weg. Der Berg war aber schon vorher wichtig: Für das Volk der Lakota ist er heilig. Viele sind bis heute traurig darüber.",
+          "merke": "Für die Lakota ist der Berg heilig.",
+          "bild": "rushmore"
+        }
+      ]
+    },
+    {
+      "id": "teddy",
+      "titel": "Roosevelt und der Teddybär",
+      "text": "Der Teddybär hat seinen Namen von Präsident Theodore „Teddy“ Roosevelt.",
+      "beispiel": "Teddy ist die Abkürzung von Theodore.",
+      "karten": [
+        {
+          "titel": "Der Bär, den er nicht erschoss",
+          "text": "1902 war Präsident Theodore Roosevelt auf der Jagd. Er fand keinen Bären. Da banden andere einen Bären an einen Baum, damit er schießen kann. Roosevelt sagte Nein! Das fand er unfair.",
+          "merke": "Roosevelt wollte fair sein.",
+          "bild": "teddy"
+        },
+        {
+          "titel": "So kam der Teddy zu seinem Namen",
+          "text": "Ein Zeichner malte die Geschichte für die Zeitung. Ein Laden nähte daraufhin einen Stoffbären und nannte ihn „Teddy’s Bear“, also Teddys Bär. Alle wollten einen haben! Fast zur selben Zeit nähte auch die Firma Steiff in Deutschland Bären.",
+          "merke": "Teddy = Spitzname von Theodore",
+          "bild": "teddy"
+        },
+        {
+          "titel": "Ein Freund der Natur",
+          "text": "Roosevelt liebte die Natur. Er schützte viele Wälder und machte neue Nationalparks. Seine sechs Kinder hatten im Weißen Haus ganz viele Tiere. Einmal fuhren sie sogar ein Pony mit dem Aufzug nach oben!",
+          "merke": "Roosevelt schützte Wälder und Tiere.",
+          "bild": "geysir"
+        }
+      ]
+    },
+    {
+      "id": "heute",
+      "titel": "Von Kennedy bis heute",
+      "text": "Kennedy wollte Menschen zum Mond schicken. Heute ist Donald Trump Präsident (Stand: Dezember 2026).",
+      "beispiel": "Donald Trump ist der 47. Präsident.",
+      "karten": [
+        {
+          "titel": "Kennedy und der Mond",
+          "text": "John F. Kennedy wurde mit 43 Jahren gewählt. So jung war vorher kein gewählter Präsident. Er sagte: Wir fliegen zum Mond! Das klang verrückt. Aber es klappte. 1963 wurde Kennedy ermordet. Die Mondlandung 1969 erlebte er nicht mehr.",
+          "merke": "Kennedy wollte Menschen zum Mond schicken.",
+          "bild": "rakete"
+        },
+        {
+          "titel": "„Ich bin ein Berliner“",
+          "text": "1963 besuchte Kennedy die Stadt Berlin. Damals teilte eine Mauer die Stadt. Kennedy wollte den Menschen Mut machen. Deshalb sagte er einen Satz auf Deutsch: „Ich bin ein Berliner.“ Der Satz ist bis heute berühmt.",
+          "merke": "Kennedy sagte in Berlin einen Satz auf Deutsch.",
+          "bild": "berlin"
+        },
+        {
+          "titel": "Wer ist heute Präsident?",
+          "text": "Barack Obama war der erste schwarze Präsident der USA. Er war der 44. Danach kamen Donald Trump und Joe Biden. Seit Januar 2025 ist wieder Donald Trump Präsident. Er ist die Nummer 45 und die Nummer 47. (Stand: Dezember 2026)",
+          "merke": "Seit 2025 ist Donald Trump der 47. Präsident.",
+          "bild": "weisseshaus"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "amt-1",
+      "typ": "auswahl",
+      "regel": "amt",
+      "karte": 0,
+      "frage": "Wo wohnt der Präsident der USA?",
+      "optionen": [
+        "Im Weißen Haus",
+        "In einem Schloss",
+        "In der Freiheitsstatue"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Weiße Haus steht in Washington, D.C."
+    },
+    {
+      "id": "amt-2",
+      "typ": "auswahl",
+      "regel": "amt",
+      "karte": 1,
+      "frage": "Wie oft wird der Präsident gewählt?",
+      "optionen": [
+        "Alle 4 Jahre",
+        "Jeden Monat",
+        "Alle 20 Jahre"
+      ],
+      "richtig": 0,
+      "erklaerung": "Nach vier Jahren wird neu gewählt."
+    },
+    {
+      "id": "amt-3",
+      "typ": "auswahl",
+      "regel": "amt",
+      "karte": 2,
+      "frage": "Wie heißt das Flugzeug, wenn der Präsident mitfliegt?",
+      "optionen": [
+        "Air Force One",
+        "Mayflower",
+        "Blauer Adler"
+      ],
+      "richtig": 0,
+      "erklaerung": "So heißt es immer dann, wenn er an Bord ist."
+    },
+    {
+      "id": "amt-4",
+      "typ": "richtigfalsch",
+      "regel": "amt",
+      "karte": 0,
+      "aussage": "Die USA haben einen König.",
+      "richtig": false,
+      "erklaerung": "Die USA haben einen Präsidenten. Er wird gewählt."
+    },
+    {
+      "id": "amt-5",
+      "typ": "auswahl",
+      "regel": "amt",
+      "karte": 1,
+      "frage": "Ab wie viel Jahren darf man in den USA wählen?",
+      "optionen": [
+        "Ab 18",
+        "Ab 6",
+        "Ab 40"
+      ],
+      "richtig": 0,
+      "erklaerung": "Genau wie bei der Bundestagswahl in Deutschland."
+    },
+    {
+      "id": "amt-6",
+      "typ": "richtigfalsch",
+      "regel": "amt",
+      "karte": 1,
+      "aussage": "Man darf höchstens zweimal zum Präsidenten gewählt werden.",
+      "richtig": true,
+      "erklaerung": "So steht es heute in der Verfassung."
+    },
+    {
+      "id": "amt-7",
+      "typ": "richtigfalsch",
+      "regel": "amt",
+      "karte": 2,
+      "aussage": "Im Flugzeug des Präsidenten gibt es Betten und ein Büro.",
+      "richtig": true,
+      "erklaerung": "So kann er unterwegs arbeiten und schlafen."
+    },
+    {
+      "id": "washington-1",
+      "typ": "auswahl",
+      "regel": "washington",
+      "karte": 0,
+      "frage": "Wer war der erste Präsident der USA?",
+      "optionen": [
+        "George Washington",
+        "Abraham Lincoln",
+        "Martin Luther King"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er begann 1789."
+    },
+    {
+      "id": "washington-2",
+      "typ": "auswahl",
+      "regel": "washington",
+      "karte": 1,
+      "frage": "Was heißt nach George Washington?",
+      "optionen": [
+        "Die Hauptstadt",
+        "Ein Ozean",
+        "Ein Planet"
+      ],
+      "richtig": 0,
+      "erklaerung": "Und dazu noch ein ganzer Staat."
+    },
+    {
+      "id": "washington-3",
+      "typ": "richtigfalsch",
+      "regel": "washington",
+      "karte": 2,
+      "aussage": "Die Geschichte mit dem Kirschbaum ist wirklich passiert.",
+      "richtig": false,
+      "erklaerung": "Ein Schriftsteller hat sie sich ausgedacht."
+    },
+    {
+      "id": "washington-4",
+      "typ": "auswahl",
+      "regel": "washington",
+      "karte": 0,
+      "frage": "Was war George Washington vorher?",
+      "optionen": [
+        "General",
+        "Pirat",
+        "Zauberer"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er führte die Soldaten im Kampf um die Unabhängigkeit."
+    },
+    {
+      "id": "washington-5",
+      "typ": "richtigfalsch",
+      "regel": "washington",
+      "karte": 1,
+      "aussage": "George Washington wohnte im Weißen Haus.",
+      "richtig": false,
+      "erklaerung": "Das Haus war damals noch nicht fertig."
+    },
+    {
+      "id": "washington-6",
+      "typ": "auswahl",
+      "regel": "washington",
+      "karte": 1,
+      "frage": "Auf welchem Geldschein ist George Washington?",
+      "optionen": [
+        "Auf dem 1-Dollar-Schein",
+        "Auf dem 5-Euro-Schein",
+        "Auf keinem"
+      ],
+      "richtig": 0,
+      "erklaerung": "Den Schein hast du schon in Kapitel 1 gesehen."
+    },
+    {
+      "id": "washington-7",
+      "typ": "richtigfalsch",
+      "regel": "washington",
+      "karte": 2,
+      "aussage": "George Washington hatte Zähne aus Holz.",
+      "richtig": false,
+      "erklaerung": "Das erzählt man nur. Sein Gebiss war aus anderen Sachen, zum Beispiel aus Elfenbein."
+    },
+    {
+      "id": "rushmore-1",
+      "typ": "auswahl",
+      "regel": "rushmore",
+      "karte": 0,
+      "frage": "Was sieht man am Mount Rushmore?",
+      "optionen": [
+        "Vier Präsidenten aus Stein",
+        "Vier Adler aus Gold",
+        "Eine große Glocke"
+      ],
+      "richtig": 0,
+      "erklaerung": "Jeder Kopf ist ungefähr 18 Meter hoch."
+    },
+    {
+      "id": "rushmore-2",
+      "typ": "auswahl",
+      "regel": "rushmore",
+      "karte": 1,
+      "frage": "Woran erkennst du Abraham Lincoln am Berg?",
+      "optionen": [
+        "Am Bart",
+        "An der Mütze",
+        "Am Ohrring"
+      ],
+      "richtig": 0,
+      "erklaerung": "Den Bart hatte ihm die elfjährige Grace vorgeschlagen."
+    },
+    {
+      "id": "rushmore-3",
+      "typ": "auswahl",
+      "regel": "rushmore",
+      "karte": 2,
+      "frage": "Womit wurde der meiste Fels entfernt?",
+      "optionen": [
+        "Mit Dynamit",
+        "Mit Löffeln",
+        "Mit Wasser"
+      ],
+      "richtig": 0,
+      "erklaerung": "Danach arbeitete man mit Bohrern und Meißeln weiter."
+    },
+    {
+      "id": "rushmore-4",
+      "typ": "richtigfalsch",
+      "regel": "rushmore",
+      "karte": 2,
+      "aussage": "Der Berg ist für das Volk der Lakota heilig.",
+      "richtig": true,
+      "erklaerung": "Viele Lakota finden es nicht richtig, dass der Berg verändert wurde."
+    },
+    {
+      "id": "rushmore-5",
+      "typ": "auswahl",
+      "regel": "rushmore",
+      "karte": 0,
+      "frage": "In welchem Staat steht der Mount Rushmore?",
+      "optionen": [
+        "South Dakota",
+        "Florida",
+        "Hawaii"
+      ],
+      "richtig": 0,
+      "erklaerung": "South Dakota liegt im Mittleren Westen."
+    },
+    {
+      "id": "rushmore-6",
+      "typ": "auswahl",
+      "regel": "rushmore",
+      "karte": 1,
+      "frage": "Welcher Präsident ist NICHT am Mount Rushmore?",
+      "optionen": [
+        "John F. Kennedy",
+        "George Washington",
+        "Theodore Roosevelt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kennedy wurde erst viel später Präsident."
+    },
+    {
+      "id": "rushmore-7",
+      "typ": "richtigfalsch",
+      "regel": "rushmore",
+      "karte": 0,
+      "aussage": "Jeder Kopf ist ungefähr so hoch wie ein sechsstöckiges Haus.",
+      "richtig": true,
+      "erklaerung": "Rund 18 Meter!"
+    },
+    {
+      "id": "teddy-1",
+      "typ": "auswahl",
+      "regel": "teddy",
+      "karte": 0,
+      "frage": "Was machte Roosevelt mit dem angebundenen Bären?",
+      "optionen": [
+        "Er schoss nicht",
+        "Er nahm ihn mit ins Büro",
+        "Er ritt auf ihm"
+      ],
+      "richtig": 0,
+      "erklaerung": "Auf ein angebundenes Tier zu schießen fand er unfair."
+    },
+    {
+      "id": "teddy-2",
+      "typ": "auswahl",
+      "regel": "teddy",
+      "karte": 1,
+      "frage": "Welches Spielzeug heißt nach Theodore Roosevelt?",
+      "optionen": [
+        "Der Teddybär",
+        "Der Kreisel",
+        "Die Puppe"
+      ],
+      "richtig": 0,
+      "erklaerung": "Teddy ist der Spitzname von Theodore."
+    },
+    {
+      "id": "teddy-3",
+      "typ": "auswahl",
+      "regel": "teddy",
+      "karte": 2,
+      "frage": "Was schützte Roosevelt besonders?",
+      "optionen": [
+        "Wälder und Natur",
+        "Burgen",
+        "Süßigkeiten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er machte mehrere neue Nationalparks."
+    },
+    {
+      "id": "teddy-4",
+      "typ": "richtigfalsch",
+      "regel": "teddy",
+      "karte": 2,
+      "aussage": "Die Kinder von Roosevelt fuhren mit einem Pony im Aufzug.",
+      "richtig": true,
+      "erklaerung": "Das Pony besuchte damit ein krankes Kind im Bett."
+    },
+    {
+      "id": "teddy-5",
+      "typ": "auswahl",
+      "regel": "teddy",
+      "karte": 1,
+      "frage": "Wovon ist „Teddy“ die Abkürzung?",
+      "optionen": [
+        "Theodore",
+        "Tobias",
+        "Tennessee"
+      ],
+      "richtig": 0,
+      "erklaerung": "Auch heute heißen manche Theodores Teddy."
+    },
+    {
+      "id": "teddy-6",
+      "typ": "richtigfalsch",
+      "regel": "teddy",
+      "karte": 1,
+      "aussage": "Auch in Deutschland wurden damals Stoffbären genäht.",
+      "richtig": true,
+      "erklaerung": "Bei der Firma Steiff, fast zur selben Zeit."
+    },
+    {
+      "id": "teddy-7",
+      "typ": "auswahl",
+      "regel": "teddy",
+      "karte": 2,
+      "frage": "Welches Tier fuhr im Weißen Haus Aufzug?",
+      "optionen": [
+        "Ein Pony",
+        "Ein Elefant",
+        "Ein Wal"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es gehörte einem Sohn von Roosevelt."
+    },
+    {
+      "id": "heute-1",
+      "typ": "auswahl",
+      "regel": "heute",
+      "karte": 0,
+      "frage": "Wohin wollte Kennedy Menschen schicken?",
+      "optionen": [
+        "Zum Mond",
+        "Zur Sonne",
+        "Zum Nordpol"
+      ],
+      "richtig": 0,
+      "erklaerung": "1969 klappte es wirklich."
+    },
+    {
+      "id": "heute-2",
+      "typ": "auswahl",
+      "regel": "heute",
+      "karte": 1,
+      "frage": "Welchen Satz sagte Kennedy auf Deutsch?",
+      "optionen": [
+        "„Ich bin ein Berliner“",
+        "„Guten Appetit“",
+        "„Ich mag Fußball“"
+      ],
+      "richtig": 0,
+      "erklaerung": "Damit machte er den Menschen in Berlin Mut."
+    },
+    {
+      "id": "heute-3",
+      "typ": "auswahl",
+      "regel": "heute",
+      "karte": 2,
+      "frage": "Wer war der erste schwarze Präsident der USA?",
+      "optionen": [
+        "Barack Obama",
+        "George Washington",
+        "John F. Kennedy"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er war von 2009 bis 2017 Präsident."
+    },
+    {
+      "id": "heute-4",
+      "typ": "richtigfalsch",
+      "regel": "heute",
+      "karte": 2,
+      "aussage": "Donald Trump ist die Nummer 45 und die Nummer 47.",
+      "richtig": true,
+      "erklaerung": "Er war zweimal Präsident, mit einer Pause dazwischen."
+    },
+    {
+      "id": "heute-5",
+      "typ": "richtigfalsch",
+      "regel": "heute",
+      "karte": 1,
+      "aussage": "Berlin war damals durch eine Mauer geteilt.",
+      "richtig": true,
+      "erklaerung": "Die Mauer fiel erst 1989."
+    },
+    {
+      "id": "heute-6",
+      "typ": "ordnen",
+      "regel": "heute",
+      "karte": 0,
+      "frage": "Wer war zuerst Präsident? Beginne mit dem ersten.",
+      "teile": [
+        "George Washington",
+        "Abraham Lincoln",
+        "John F. Kennedy",
+        "Barack Obama"
+      ],
+      "erklaerung": "Washington war der 1., Lincoln der 16., Kennedy der 35. und Obama der 44."
+    },
+    {
+      "id": "heute-7",
+      "typ": "zuordnen",
+      "regel": "heute",
+      "karte": 2,
+      "frage": "Was passt zusammen?",
+      "paare": [
+        [
+          "George Washington",
+          "der erste Präsident"
+        ],
+        [
+          "Theodore Roosevelt",
+          "der Teddybär"
+        ],
+        [
+          "John F. Kennedy",
+          "der Plan mit dem Mond"
+        ]
+      ],
+      "erklaerung": "Drei Präsidenten, drei Geschichten."
+    }
+  ]
+}

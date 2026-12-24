@@ -1,0 +1,610 @@
+{
+  "id": "usa-leute-4",
+  "fach": "USA",
+  "titel": "Berühmte Leute",
+  "klasse": 4,
+  "check": 12,
+  "kapitel": 6,
+  "merkzettel": "# Berühmte Leute\n\n## Erfinder\n- **Benjamin Franklin**: Blitzableiter\n- **Thomas Edison**: Glühbirne für alle\n- **Alexander Graham Bell**: Telefon\n\n## Fliegen und Weltall\n- **Brüder Wright**: erster Flug mit Motor, 1903\n- **Amelia Earhart**: allein über den Atlantik\n- **Neil Armstrong**: erster Mensch auf dem Mond, 1969\n- **Katherine Johnson**: rechnete die Wege ins All aus\n\n## Mut und Fantasie\n- **Helen Keller**: blind und taub, schrieb Bücher\n- **Walt Disney**: Micky Maus\n- **Levi Strauss**: Jeans\n- **Elvis Presley**: König des Rock ’n’ Roll",
+  "regeln": [
+    {
+      "id": "erfinder",
+      "titel": "Kluge Erfinder",
+      "text": "Blitzableiter, Glühbirne und Telefon: Diese Erfinder haben unser Leben verändert.",
+      "beispiel": "Thomas Edison verbesserte die Glühbirne.",
+      "karten": [
+        {
+          "titel": "Benjamin Franklin und der Blitz",
+          "text": "Benjamin Franklin wollte wissen, was ein Blitz ist. Man erzählt, dass er bei Gewitter einen Drachen steigen ließ. So fand er heraus: Blitze sind Strom! Er erfand den Blitzableiter. Mach das nie nach, es ist lebensgefährlich!",
+          "merke": "Franklin erfand den Blitzableiter.",
+          "bild": "drachen"
+        },
+        {
+          "titel": "Thomas Edison macht Licht",
+          "text": "Früher brannten abends Kerzen und Gaslampen. Thomas Edison probierte Tausende Materialien aus, bis eine Glühbirne lange leuchtete. Er erfand auch ein Gerät, das Töne aufnehmen konnte. Über 1000 Erfindungen meldete er an!",
+          "merke": "Edison gab nicht auf.",
+          "bild": "gluehbirne"
+        },
+        {
+          "titel": "Hallo? Das Telefon!",
+          "text": "1876 meldete Alexander Graham Bell das Telefon an. Zum ersten Mal konnte man mit jemandem in einem anderen Zimmer durch ein Kabel sprechen. Schon vorher hatte der Deutsche Philipp Reis ein ähnliches Gerät gebaut.",
+          "merke": "Bell meldete 1876 das Telefon an.",
+          "bild": "telefon"
+        }
+      ]
+    },
+    {
+      "id": "flieger",
+      "titel": "Die ersten Flieger",
+      "text": "Die Brüder Wright flogen 1903 als Erste mit einem Motorflugzeug. Amelia Earhart flog allein über den Atlantik.",
+      "beispiel": "Der erste Flug dauerte nur 12 Sekunden.",
+      "karten": [
+        {
+          "titel": "Zwei Brüder mit Fahrradladen",
+          "text": "Wilbur und Orville Wright hatten einen Laden für Fahrräder. In ihrer Freizeit bauten sie ein Flugzeug aus Holz und Stoff. Am 17. Dezember 1903 flog es wirklich! Der erste Flug dauerte nur 12 Sekunden.",
+          "merke": "1903: der erste Flug mit Motor",
+          "bild": "doppeldecker"
+        },
+        {
+          "titel": "Vier Flüge an einem Tag",
+          "text": "Beim ersten Flug schafften die Brüder nur ungefähr 37 Meter. Das ist kürzer als ein großes Flugzeug von heute! Aber sie versuchten es am selben Tag noch dreimal. Beim letzten Mal waren es schon 260 Meter.",
+          "merke": "Jeder Versuch wurde besser.",
+          "bild": "doppeldecker"
+        },
+        {
+          "titel": "Amelia Earhart",
+          "text": "Amelia Earhart liebte das Fliegen. 1932 flog sie als erste Frau ganz allein über den Atlantik. Später wollte sie um die ganze Welt fliegen. Dabei verschwand ihr Flugzeug über dem Pazifik. Bis heute weiß niemand genau, was passiert ist.",
+          "merke": "Erste Frau allein über den Atlantik",
+          "bild": "flugzeug"
+        }
+      ]
+    },
+    {
+      "id": "mond",
+      "titel": "Auf dem Mond",
+      "text": "1969 betrat Neil Armstrong als erster Mensch den Mond. Kluge Frauen rechneten dafür den Weg aus.",
+      "beispiel": "20. Juli 1969: Landung auf dem Mond",
+      "karten": [
+        {
+          "titel": "Der erste Schritt",
+          "text": "Im Juli 1969 flogen drei Männer mit der Rakete Apollo 11 zum Mond. Neil Armstrong stieg als Erster aus. Er sagte: Das ist ein kleiner Schritt für einen Menschen, aber ein riesiger Sprung für die Menschheit. Ungefähr 600 Millionen Menschen sahen zu.",
+          "merke": "Neil Armstrong war der Erste auf dem Mond.",
+          "bild": "mond"
+        },
+        {
+          "titel": "Drei Freunde, ein Flug",
+          "text": "Buzz Aldrin ging kurz nach Armstrong auf dem Mond spazieren. Michael Collins blieb im Raumschiff und kreiste um den Mond. Er passte auf, dass alle wieder nach Hause kommen. Sie brachten sogar Steine vom Mond mit.",
+          "merke": "Armstrong, Aldrin und Collins",
+          "bild": "mond"
+        },
+        {
+          "titel": "Katherine Johnson rechnet",
+          "text": "Woher wusste die Rakete, wohin sie fliegen muss? Das rechneten Menschen aus! Katherine Johnson war dabei eine der Besten. Der Astronaut John Glenn vertraute ihr mehr als dem Computer. Sie sollte alles noch einmal nachrechnen.",
+          "merke": "Mathe bringt Menschen ins All!",
+          "bild": "tafel"
+        },
+        {
+          "titel": "Sally Ride",
+          "text": "1983 flog Sally Ride als erste Amerikanerin ins Weltall. Ihr Raumschiff hieß Space Shuttle. Es startete wie eine Rakete und landete wie ein Flugzeug. Später schrieb Sally Ride Bücher über das Weltall für Kinder.",
+          "merke": "Sally Ride: erste Amerikanerin im All",
+          "bild": "shuttle"
+        }
+      ]
+    },
+    {
+      "id": "helen",
+      "titel": "Helen Keller gibt nicht auf",
+      "text": "Helen Keller konnte nicht sehen und nicht hören. Trotzdem lernte sie sprechen, lesen und schreiben.",
+      "beispiel": "Das erste Wort, das sie verstand, war „water“, also Wasser.",
+      "karten": [
+        {
+          "titel": "Dunkel und still",
+          "text": "Helen Keller wurde als kleines Kind sehr krank. Danach konnte sie nichts mehr sehen und nichts mehr hören. Sie war oft wütend, weil niemand sie verstand. Dann kam ihre Lehrerin Anne Sullivan. Sie konnte selbst schlecht sehen.",
+          "merke": "Helen war blind und taub.",
+          "bild": "pumpe"
+        },
+        {
+          "titel": "Wasser!",
+          "text": "Anne hielt Helens Hand unter eine Wasserpumpe. In die andere Hand malte sie Buchstaben: w-a-t-e-r. Plötzlich verstand Helen: Jedes Ding hat einen Namen! Noch am selben Tag wollte sie ganz viele neue Wörter lernen.",
+          "merke": "Water heißt Wasser.",
+          "bild": "pumpe"
+        },
+        {
+          "titel": "Bücher und Reisen",
+          "text": "Helen lernte Blindenschrift. Die liest man mit den Fingern. Sie ging zur Universität und schrieb mehrere Bücher. Sie reiste in viele Länder und kämpfte dafür, dass Menschen mit Behinderung die gleichen Rechte haben.",
+          "merke": "Blindenschrift liest man mit den Fingern.",
+          "bild": "buch"
+        }
+      ]
+    },
+    {
+      "id": "kultur",
+      "titel": "Micky, Jeans und Musik",
+      "text": "Walt Disney erfand die Micky Maus, Levi Strauss machte Jeans und Elvis wurde ein Weltstar.",
+      "beispiel": "Levi Strauss kam aus Deutschland.",
+      "karten": [
+        {
+          "titel": "Walt Disney",
+          "text": "Walt Disney zeichnete schon als Kind gern. 1928 kam sein Film mit der Micky Maus ins Kino. Die Stimme von Micky sprach er selbst! Später machte er lange Zeichentrickfilme und baute einen riesigen Freizeitpark: Disneyland.",
+          "merke": "Walt Disney erfand die Micky Maus.",
+          "bild": "filmklappe"
+        },
+        {
+          "titel": "Levi Strauss und die Jeans",
+          "text": "Levi Strauss kam aus einem Dorf in Bayern. Er wanderte nach Amerika aus. Die Arbeiter dort brauchten feste Hosen. Mit einem Schneider machte er 1873 blaue Hosen mit kleinen Nieten aus Metall. So rissen die Taschen nicht mehr.",
+          "merke": "Die Nieten halten die Taschen fest.",
+          "bild": "jeans"
+        },
+        {
+          "titel": "Elvis, der König",
+          "text": "Elvis Presley sang und tanzte so wild, dass alle über ihn redeten. Seine Musik heißt Rock ’n’ Roll. Man nennt ihn den König des Rock ’n’ Roll. Elvis war auch Soldat, und zwar in Deutschland!",
+          "merke": "Elvis = König des Rock ’n’ Roll",
+          "bild": "mikrofon"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "erfinder-1",
+      "typ": "auswahl",
+      "regel": "erfinder",
+      "karte": 0,
+      "frage": "Was erfand Benjamin Franklin?",
+      "optionen": [
+        "Den Blitzableiter",
+        "Den Regenschirm",
+        "Das Fahrrad"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er schützt Häuser vor Blitzen."
+    },
+    {
+      "id": "erfinder-2",
+      "typ": "auswahl",
+      "regel": "erfinder",
+      "karte": 1,
+      "frage": "Was verbesserte Thomas Edison?",
+      "optionen": [
+        "Die Glühbirne",
+        "Den Bleistift",
+        "Den Teddybären"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dafür probierte er Tausende Materialien aus."
+    },
+    {
+      "id": "erfinder-3",
+      "typ": "auswahl",
+      "regel": "erfinder",
+      "karte": 2,
+      "frage": "Was meldete Alexander Graham Bell 1876 an?",
+      "optionen": [
+        "Das Telefon",
+        "Das Auto",
+        "Den Fernseher"
+      ],
+      "richtig": 0,
+      "erklaerung": "Man konnte nun durch ein Kabel sprechen."
+    },
+    {
+      "id": "erfinder-4",
+      "typ": "richtigfalsch",
+      "regel": "erfinder",
+      "karte": 0,
+      "aussage": "Ein Blitz ist Strom.",
+      "richtig": true,
+      "erklaerung": "Deshalb ist er so gefährlich."
+    },
+    {
+      "id": "erfinder-5",
+      "typ": "richtigfalsch",
+      "regel": "erfinder",
+      "karte": 1,
+      "aussage": "Edison machte nur eine einzige Erfindung.",
+      "richtig": false,
+      "erklaerung": "Er meldete über 1000 Erfindungen an."
+    },
+    {
+      "id": "erfinder-6",
+      "typ": "zuordnen",
+      "regel": "erfinder",
+      "karte": 2,
+      "frage": "Wer gehört zu welcher Erfindung?",
+      "paare": [
+        [
+          "Franklin",
+          "Blitzableiter"
+        ],
+        [
+          "Edison",
+          "Glühbirne"
+        ],
+        [
+          "Bell",
+          "Telefon"
+        ]
+      ],
+      "erklaerung": "Drei Erfinder, drei wichtige Dinge."
+    },
+    {
+      "id": "erfinder-7",
+      "typ": "auswahl",
+      "regel": "erfinder",
+      "karte": 2,
+      "frage": "Aus welchem Land kam Philipp Reis?",
+      "optionen": [
+        "Deutschland",
+        "China",
+        "Brasilien"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er baute schon vor Bell ein ähnliches Gerät."
+    },
+    {
+      "id": "flieger-1",
+      "typ": "auswahl",
+      "regel": "flieger",
+      "karte": 0,
+      "frage": "Was verkauften die Brüder Wright in ihrem Laden?",
+      "optionen": [
+        "Fahrräder",
+        "Brot",
+        "Schuhe"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dabei lernten sie viel über Technik."
+    },
+    {
+      "id": "flieger-2",
+      "typ": "auswahl",
+      "regel": "flieger",
+      "karte": 1,
+      "frage": "Wie weit kam der allererste Flug ungefähr?",
+      "optionen": [
+        "37 Meter",
+        "37 Kilometer",
+        "Bis zum Mond"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er dauerte nur 12 Sekunden."
+    },
+    {
+      "id": "flieger-3",
+      "typ": "auswahl",
+      "regel": "flieger",
+      "karte": 2,
+      "frage": "Was schaffte Amelia Earhart 1932?",
+      "optionen": [
+        "Sie flog allein über den Atlantik",
+        "Sie landete auf dem Mond",
+        "Sie schwamm nach Hawaii"
+      ],
+      "richtig": 0,
+      "erklaerung": "Als erste Frau!"
+    },
+    {
+      "id": "flieger-4",
+      "typ": "richtigfalsch",
+      "regel": "flieger",
+      "karte": 0,
+      "aussage": "Das erste Flugzeug war aus Holz und Stoff.",
+      "richtig": true,
+      "erklaerung": "Es wog trotzdem fast 300 Kilogramm."
+    },
+    {
+      "id": "flieger-5",
+      "typ": "richtigfalsch",
+      "regel": "flieger",
+      "karte": 1,
+      "aussage": "Die Brüder Wright flogen am ersten Tag nur ein einziges Mal.",
+      "richtig": false,
+      "erklaerung": "Sie flogen viermal, und der letzte Flug war der längste."
+    },
+    {
+      "id": "flieger-6",
+      "typ": "auswahl",
+      "regel": "flieger",
+      "karte": 0,
+      "frage": "Wann war der erste Flug der Brüder Wright?",
+      "optionen": [
+        "1903",
+        "1776",
+        "2003"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am 17. Dezember 1903."
+    },
+    {
+      "id": "flieger-7",
+      "typ": "auswahl",
+      "regel": "flieger",
+      "karte": 2,
+      "frage": "Über welchem Ozean verschwand Amelia Earhart?",
+      "optionen": [
+        "Über dem Pazifik",
+        "Über der Nordsee",
+        "Über dem Bodensee"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Rätsel ist bis heute nicht gelöst."
+    },
+    {
+      "id": "mond-1",
+      "typ": "auswahl",
+      "regel": "mond",
+      "karte": 0,
+      "frage": "Wer betrat als erster Mensch den Mond?",
+      "optionen": [
+        "Neil Armstrong",
+        "George Washington",
+        "Walt Disney"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das war im Juli 1969."
+    },
+    {
+      "id": "mond-2",
+      "typ": "auswahl",
+      "regel": "mond",
+      "karte": 2,
+      "frage": "Was machte Katherine Johnson?",
+      "optionen": [
+        "Sie rechnete Flugwege aus",
+        "Sie malte Raketen an",
+        "Sie kochte im All"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ohne ihre Rechnungen wären die Flüge viel gefährlicher gewesen."
+    },
+    {
+      "id": "mond-3",
+      "typ": "auswahl",
+      "regel": "mond",
+      "karte": 3,
+      "frage": "Womit flog Sally Ride ins All?",
+      "optionen": [
+        "Mit einem Space Shuttle",
+        "Mit einem Drachen",
+        "Mit einem Segelschiff"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es landete wie ein Flugzeug."
+    },
+    {
+      "id": "mond-4",
+      "typ": "auswahl",
+      "regel": "mond",
+      "karte": 1,
+      "frage": "Was brachten die Astronauten vom Mond mit?",
+      "optionen": [
+        "Steine",
+        "Blumen",
+        "Wasserflaschen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Forscher untersuchen sie bis heute."
+    },
+    {
+      "id": "mond-5",
+      "typ": "richtigfalsch",
+      "regel": "mond",
+      "karte": 1,
+      "aussage": "Alle drei Astronauten von Apollo 11 gingen auf dem Mond spazieren.",
+      "richtig": false,
+      "erklaerung": "Michael Collins blieb im Raumschiff."
+    },
+    {
+      "id": "mond-6",
+      "typ": "auswahl",
+      "regel": "mond",
+      "karte": 0,
+      "frage": "In welchem Jahr war die erste Mondlandung?",
+      "optionen": [
+        "1969",
+        "1869",
+        "2019"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am 20. Juli 1969."
+    },
+    {
+      "id": "mond-7",
+      "typ": "ordnen",
+      "regel": "mond",
+      "karte": 3,
+      "frage": "Was passierte zuerst? Ordne.",
+      "teile": [
+        "Der erste Flug der Brüder Wright",
+        "Amelia Earhart fliegt über den Atlantik",
+        "Die Landung auf dem Mond",
+        "Sally Ride fliegt ins All"
+      ],
+      "erklaerung": "1903, 1932, 1969 und 1983."
+    },
+    {
+      "id": "helen-1",
+      "typ": "auswahl",
+      "regel": "helen",
+      "karte": 0,
+      "frage": "Was konnte Helen Keller nicht?",
+      "optionen": [
+        "Sehen und hören",
+        "Laufen und springen",
+        "Lachen und weinen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Eine Krankheit war schuld."
+    },
+    {
+      "id": "helen-2",
+      "typ": "auswahl",
+      "regel": "helen",
+      "karte": 1,
+      "frage": "Welches Wort verstand Helen an der Pumpe?",
+      "optionen": [
+        "Water (Wasser)",
+        "Tree (Baum)",
+        "Dog (Hund)"
+      ],
+      "richtig": 0,
+      "erklaerung": "Anne schrieb es ihr in die Hand."
+    },
+    {
+      "id": "helen-3",
+      "typ": "auswahl",
+      "regel": "helen",
+      "karte": 2,
+      "frage": "Womit liest man Blindenschrift?",
+      "optionen": [
+        "Mit den Fingern",
+        "Mit den Ohren",
+        "Mit einer Lupe"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie besteht aus kleinen Punkten, die man fühlt."
+    },
+    {
+      "id": "helen-4",
+      "typ": "auswahl",
+      "regel": "helen",
+      "karte": 0,
+      "frage": "Wie hieß Helens Lehrerin?",
+      "optionen": [
+        "Anne Sullivan",
+        "Rosa Parks",
+        "Sally Ride"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie blieb fast 50 Jahre lang bei Helen."
+    },
+    {
+      "id": "helen-5",
+      "typ": "richtigfalsch",
+      "regel": "helen",
+      "karte": 2,
+      "aussage": "Helen Keller schrieb Bücher.",
+      "richtig": true,
+      "erklaerung": "Und sie reiste durch viele Länder."
+    },
+    {
+      "id": "helen-6",
+      "typ": "richtigfalsch",
+      "regel": "helen",
+      "karte": 1,
+      "aussage": "Anne schrieb die Buchstaben in Helens Hand.",
+      "richtig": true,
+      "erklaerung": "So konnte Helen die Wörter fühlen."
+    },
+    {
+      "id": "helen-7",
+      "typ": "auswahl",
+      "regel": "helen",
+      "karte": 2,
+      "frage": "Wofür kämpfte Helen Keller?",
+      "optionen": [
+        "Für Menschen mit Behinderung",
+        "Für schnellere Autos",
+        "Für mehr Regen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Alle sollten die gleichen Rechte haben."
+    },
+    {
+      "id": "kultur-1",
+      "typ": "auswahl",
+      "regel": "kultur",
+      "karte": 0,
+      "frage": "Welche Figur erfand Walt Disney?",
+      "optionen": [
+        "Die Micky Maus",
+        "Den Pumuckl",
+        "Die Biene Maja"
+      ],
+      "richtig": 0,
+      "erklaerung": "1928 kam der erste bekannte Film mit ihr."
+    },
+    {
+      "id": "kultur-2",
+      "typ": "auswahl",
+      "regel": "kultur",
+      "karte": 1,
+      "frage": "Woher kam Levi Strauss?",
+      "optionen": [
+        "Aus Bayern",
+        "Aus China",
+        "Aus Mexiko"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er wanderte als junger Mann aus."
+    },
+    {
+      "id": "kultur-3",
+      "typ": "auswahl",
+      "regel": "kultur",
+      "karte": 2,
+      "frage": "Welche Musik machte Elvis Presley berühmt?",
+      "optionen": [
+        "Rock ’n’ Roll",
+        "Kinderlieder",
+        "Marschmusik"
+      ],
+      "richtig": 0,
+      "erklaerung": "Man nennt ihn sogar den König."
+    },
+    {
+      "id": "kultur-4",
+      "typ": "richtigfalsch",
+      "regel": "kultur",
+      "karte": 1,
+      "aussage": "Die Nieten an der Jeans sind nur Schmuck.",
+      "richtig": false,
+      "erklaerung": "Sie sorgen dafür, dass die Taschen nicht reißen."
+    },
+    {
+      "id": "kultur-5",
+      "typ": "richtigfalsch",
+      "regel": "kultur",
+      "karte": 2,
+      "aussage": "Elvis war als Soldat in Deutschland.",
+      "richtig": true,
+      "erklaerung": "Er war in Hessen und blieb rund eineinhalb Jahre."
+    },
+    {
+      "id": "kultur-6",
+      "typ": "zuordnen",
+      "regel": "kultur",
+      "karte": 0,
+      "frage": "Wer gehört wozu?",
+      "paare": [
+        [
+          "Walt Disney",
+          "Micky Maus"
+        ],
+        [
+          "Levi Strauss",
+          "Jeans"
+        ],
+        [
+          "Elvis Presley",
+          "Rock ’n’ Roll"
+        ]
+      ],
+      "erklaerung": "Alle drei kennt man auf der ganzen Welt."
+    },
+    {
+      "id": "kultur-7",
+      "typ": "auswahl",
+      "regel": "kultur",
+      "karte": 0,
+      "frage": "Wer sprach am Anfang die Stimme der Micky Maus?",
+      "optionen": [
+        "Walt Disney selbst",
+        "Elvis Presley",
+        "Neil Armstrong"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das machte er viele Jahre lang."
+    }
+  ]
+}
