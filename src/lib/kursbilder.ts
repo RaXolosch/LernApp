@@ -7,6 +7,7 @@ export const KURS_BILDER = [
   'flagge', 'flagge-sterne', 'flagge-streifen',
   'statue', 'schiff', 'adler', 'siegel', 'kapitol', 'weisseshaus', 'hymne', 'dollar',
   'tipi', 'langhaus', 'felsenhaus', 'mais', 'atlantik', 'karavelle', 'karte-kolonien', 'karte-wachsen', 'karte-pfad', 'erntefest', 'teekisten', 'urkunde', 'dreispitz', 'planwagen', 'goldpfanne', 'eisenbahn',
+  'karte-krieg', 'baumwolle', 'buch', 'nachtweg', 'tubman', 'blockhuette', 'lincoln', 'kette', 'brunnen', 'bus', 'schule', 'king', 'marsch',
   'glocke', 'zylinder', 'rakete', 'football', 'feuerwerk',
 ] as const;
 /** Bilder mit USA-Karte: Hier lassen sich mit `orte` Städte einzeichnen */

@@ -1,0 +1,622 @@
+{
+  "id": "usa-freiheit-4",
+  "fach": "USA",
+  "titel": "Bürgerkrieg und Freiheit",
+  "klasse": 4,
+  "check": 12,
+  "kapitel": 4,
+  "merkzettel": "# Bürgerkrieg und Freiheit\n\n## Wichtige Menschen\n- **Frederick Douglass** lernte heimlich lesen und kämpfte mit Worten\n- **Harriet Tubman** floh und rettete ungefähr 70 Menschen\n- **Abraham Lincoln** war Präsident im Bürgerkrieg\n- **Rosa Parks** blieb im Bus sitzen\n- **Ruby Bridges** ging mutig in eine neue Schule\n- **Martin Luther King** hatte einen Traum\n\n## Zeitleiste\n- **1861 bis 1865**: Bürgerkrieg, Norden gegen Süden\n- **1865**: Die Sklaverei wird verboten\n- **1955**: Rosa Parks bleibt sitzen\n- **1963**: Rede „I have a dream“\n\n**Merkspruch:** Alle Menschen sind gleich viel wert.",
+  "regeln": [
+    {
+      "id": "unfrei",
+      "titel": "Menschen ohne Freiheit",
+      "text": "In den USA wurden früher viele schwarze Menschen als Sklaven gehalten. Das war ein großes Unrecht.",
+      "beispiel": "Sie mussten ohne Lohn arbeiten und durften nichts selbst bestimmen.",
+      "karten": [
+        {
+          "titel": "Ein großes Unrecht",
+          "text": "Vor langer Zeit wurden Menschen aus Afrika gefangen und mit Schiffen nach Amerika gebracht. Dort verkaufte man sie wie Dinge. Man nannte sie Sklaven. Das war schlimmes Unrecht, denn kein Mensch darf einem anderen gehören.",
+          "merke": "Kein Mensch darf einem anderen gehören.",
+          "bild": "schiff"
+        },
+        {
+          "titel": "Arbeiten ohne Lohn",
+          "text": "Viele mussten im Süden der USA auf großen Feldern arbeiten. Dort wuchs Baumwolle, aus der man Stoff macht. Sie arbeiteten von früh bis spät und bekamen kein Geld. Oft wurden sogar Familien getrennt.",
+          "merke": "Sie arbeiteten hart und bekamen keinen Lohn.",
+          "bild": "baumwolle"
+        },
+        {
+          "titel": "Lesen war verboten",
+          "text": "In vielen Staaten durften Sklaven nicht lesen lernen. Frederick Douglass lernte es trotzdem, ganz heimlich. Später floh er in den Norden. Dort schrieb er Bücher und hielt Reden gegen die Sklaverei.",
+          "merke": "Frederick Douglass kämpfte mit Worten.",
+          "bild": "buch"
+        }
+      ]
+    },
+    {
+      "id": "tubman",
+      "titel": "Harriet Tubman, die Mutige",
+      "text": "Harriet Tubman floh aus der Sklaverei und half vielen anderen bei der Flucht.",
+      "beispiel": "Rund 13-mal ging sie zurück und rettete etwa 70 Menschen.",
+      "karten": [
+        {
+          "titel": "Flucht bei Nacht",
+          "text": "Harriet Tubman war eine Sklavin im Süden. 1849 lief sie weg. Sie ging nachts zu Fuß, damit niemand sie sah. Der Polarstern zeigte ihr den Weg nach Norden. Dort war sie endlich frei.",
+          "merke": "Der Polarstern zeigt nach Norden.",
+          "bild": "nachtweg"
+        },
+        {
+          "titel": "Eine Eisenbahn ohne Züge",
+          "text": "Mutige Menschen halfen bei der Flucht. Sie versteckten die Flüchtenden in ihren Häusern und zeigten ihnen den Weg. Das Ganze hieß „Underground Railroad“, also Untergrund-Eisenbahn. Echte Züge gab es dabei nicht. Es war ein Geheimname!",
+          "merke": "Underground Railroad = geheime Fluchthilfe",
+          "bild": "nachtweg"
+        },
+        {
+          "titel": "Sie ging zurück",
+          "text": "Harriet hätte im Norden bleiben können. Aber sie ging ungefähr 13-mal zurück in den Süden. Das war sehr gefährlich! So rettete sie etwa 70 Menschen, auch ihre eigene Familie. Heute ist sie eine Heldin.",
+          "merke": "Harriet Tubman rettete etwa 70 Menschen.",
+          "bild": "tubman"
+        }
+      ]
+    },
+    {
+      "id": "lincoln",
+      "titel": "Abraham Lincoln und der Bürgerkrieg",
+      "text": "Norden und Süden kämpften gegeneinander. Danach wurde die Sklaverei verboten.",
+      "beispiel": "1861 bis 1865: Bürgerkrieg",
+      "karten": [
+        {
+          "titel": "Der Junge aus der Blockhütte",
+          "text": "Abraham Lincoln wurde in einer kleinen Hütte aus Baumstämmen geboren. Seine Familie war arm, und er ging nur selten zur Schule. Aber er las jedes Buch, das er finden konnte. Später wurde er der 16. Präsident.",
+          "merke": "Lincoln war der 16. Präsident.",
+          "bild": "blockhuette"
+        },
+        {
+          "titel": "Ein Bart für den Präsidenten",
+          "text": "Lincoln war sehr groß und trug gern einen hohen Zylinder. Ein elfjähriges Mädchen namens Grace schrieb ihm einen Brief: Mit Bart sähe er besser aus! Und wirklich, Lincoln ließ sich einen Bart wachsen.",
+          "merke": "Grace, 11 Jahre, schlug ihm den Bart vor.",
+          "bild": "lincoln"
+        },
+        {
+          "titel": "Norden gegen Süden",
+          "text": "Die Staaten im Süden wollten die Sklaverei behalten. Sie wollten sogar ein eigenes Land gründen. Deshalb begann 1861 ein Krieg im eigenen Land. So etwas heißt Bürgerkrieg. Er dauerte vier Jahre, und sehr viele Menschen starben.",
+          "merke": "Bürgerkrieg = Krieg im eigenen Land",
+          "bild": "karte-krieg"
+        },
+        {
+          "titel": "Endlich frei",
+          "text": "Lincoln erklärte die Sklaven im Süden für frei. 1865 gewann der Norden. Danach wurde die Sklaverei in den ganzen USA verboten. Lincoln erlebte das nicht mehr: Ein Gegner hatte ihn einige Monate vorher getötet.",
+          "merke": "1865: Die Sklaverei wird verboten.",
+          "bild": "kette"
+        }
+      ]
+    },
+    {
+      "id": "getrennt",
+      "titel": "Frei, aber nicht gleich",
+      "text": "Auch nach der Sklaverei wurden schwarze Menschen ungerecht behandelt. Mutige Menschen wehrten sich.",
+      "beispiel": "Rosa Parks blieb im Bus einfach sitzen.",
+      "karten": [
+        {
+          "titel": "Alles getrennt",
+          "text": "Die Sklaverei war vorbei, aber gerecht ging es nicht zu. Im Süden mussten schwarze Menschen andere Schulen besuchen und sogar aus anderen Wasserhähnen trinken. Auf den Schildern stand „White“ für Weiße und „Colored“ für Schwarze.",
+          "merke": "Getrennt nach Hautfarbe: Das war ungerecht.",
+          "bild": "brunnen"
+        },
+        {
+          "titel": "Rosa Parks bleibt sitzen",
+          "text": "1955 saß Rosa Parks im Bus. Der Fahrer verlangte, dass sie für einen weißen Mann aufsteht, weil sie schwarz war. Sie sagte Nein! Dafür wurde sie verhaftet. Ihr Mut machte sie weltberühmt.",
+          "merke": "Rosa Parks sagte Nein.",
+          "bild": "bus"
+        },
+        {
+          "titel": "Ein Jahr ohne Bus",
+          "text": "Viele Menschen wollten Rosa Parks helfen. Über ein Jahr lang fuhren sie nicht mehr mit dem Bus. Sie gingen zu Fuß oder nahmen sich im Auto mit. Am Ende gewannen sie: Alle durften sitzen, wo sie wollten.",
+          "merke": "Zusammen kann man viel erreichen.",
+          "bild": "bus"
+        },
+        {
+          "titel": "Ruby geht zur Schule",
+          "text": "1960 kam Ruby Bridges mit sechs Jahren in eine Schule, in der bisher nur weiße Kinder waren. Wütende Leute schrien sie an. Vier Beamte passten auf sie auf. Ruby ging trotzdem jeden Tag hin.",
+          "merke": "Ruby Bridges war sechs und sehr mutig.",
+          "bild": "schule"
+        }
+      ]
+    },
+    {
+      "id": "king",
+      "titel": "Martin Luther King und sein Traum",
+      "text": "Martin Luther King kämpfte ohne Gewalt dafür, dass alle Menschen gleiche Rechte haben.",
+      "beispiel": "„I have a dream“ heißt: Ich habe einen Traum.",
+      "karten": [
+        {
+          "titel": "Kämpfen ohne Gewalt",
+          "text": "Martin Luther King war ein Pfarrer. Er wollte, dass alle Menschen gleich behandelt werden, egal welche Hautfarbe sie haben. Er sagte: Wir wehren uns, aber ohne Gewalt. Also marschierten die Menschen friedlich und hielten Reden.",
+          "merke": "Friedlich, aber mit starken Worten",
+          "bild": "king"
+        },
+        {
+          "titel": "„Ich habe einen Traum“",
+          "text": "1963 kamen ungefähr 250 000 Menschen nach Washington, D.C. Dort hielt King seine berühmteste Rede: „I have a dream“. Er träumte davon, dass schwarze und weiße Kinder einander die Hände reichen.",
+          "merke": "I have a dream = Ich habe einen Traum",
+          "bild": "marsch"
+        },
+        {
+          "titel": "Neue Gesetze",
+          "text": "Bald danach gab es neue Gesetze. Die Trennung nach Hautfarbe wurde verboten, und alle sollten wählen können. King bekam den Friedensnobelpreis. Das ist ein sehr wichtiger Preis für Menschen, die sich für Frieden einsetzen.",
+          "merke": "King bekam den Friedensnobelpreis.",
+          "bild": "urkunde"
+        },
+        {
+          "titel": "Ein Feiertag für King",
+          "text": "1968 wurde Martin Luther King erschossen. Viele Menschen auf der ganzen Welt waren traurig. Heute gibt es in den USA einen Feiertag für ihn, immer im Januar. Viele helfen an diesem Tag anderen Menschen.",
+          "merke": "Martin-Luther-King-Tag im Januar",
+          "bild": "king"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "unfrei-1",
+      "typ": "auswahl",
+      "regel": "unfrei",
+      "karte": 0,
+      "frage": "Woher wurden viele Menschen gewaltsam nach Amerika gebracht?",
+      "optionen": [
+        "Aus Afrika",
+        "Aus Australien",
+        "Vom Nordpol"
+      ],
+      "richtig": 0,
+      "erklaerung": "Man brachte sie mit Schiffen über den Atlantik."
+    },
+    {
+      "id": "unfrei-2",
+      "typ": "auswahl",
+      "regel": "unfrei",
+      "karte": 1,
+      "frage": "Was wuchs auf vielen großen Feldern im Süden?",
+      "optionen": [
+        "Baumwolle",
+        "Bananen",
+        "Tannenbäume"
+      ],
+      "richtig": 0,
+      "erklaerung": "Aus Baumwolle macht man Stoff, zum Beispiel für T-Shirts."
+    },
+    {
+      "id": "unfrei-3",
+      "typ": "auswahl",
+      "regel": "unfrei",
+      "karte": 2,
+      "frage": "Was lernte Frederick Douglass heimlich?",
+      "optionen": [
+        "Lesen",
+        "Schwimmen",
+        "Reiten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es war ihm verboten. Er tat es trotzdem."
+    },
+    {
+      "id": "unfrei-4",
+      "typ": "richtigfalsch",
+      "regel": "unfrei",
+      "karte": 1,
+      "aussage": "Sklaven bekamen für ihre Arbeit viel Geld.",
+      "richtig": false,
+      "erklaerung": "Sie bekamen keinen Lohn."
+    },
+    {
+      "id": "unfrei-5",
+      "typ": "richtigfalsch",
+      "regel": "unfrei",
+      "karte": 0,
+      "aussage": "Ein Mensch darf einem anderen gehören.",
+      "richtig": false,
+      "erklaerung": "Nein! Jeder Mensch gehört nur sich selbst."
+    },
+    {
+      "id": "unfrei-6",
+      "typ": "auswahl",
+      "regel": "unfrei",
+      "karte": 2,
+      "frage": "Womit kämpfte Frederick Douglass gegen die Sklaverei?",
+      "optionen": [
+        "Mit Büchern und Reden",
+        "Mit einem Flugzeug",
+        "Mit einem Schiff"
+      ],
+      "richtig": 0,
+      "erklaerung": "Seine Worte überzeugten viele Menschen."
+    },
+    {
+      "id": "unfrei-7",
+      "typ": "auswahl",
+      "regel": "unfrei",
+      "karte": 1,
+      "frage": "Wo mussten besonders viele Sklaven arbeiten?",
+      "optionen": [
+        "Im Süden der USA",
+        "In Alaska",
+        "In Kanada"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort lagen die großen Baumwollfelder."
+    },
+    {
+      "id": "tubman-1",
+      "typ": "auswahl",
+      "regel": "tubman",
+      "karte": 0,
+      "frage": "Was zeigte Harriet Tubman den Weg?",
+      "optionen": [
+        "Der Polarstern",
+        "Ein Handy",
+        "Ein Straßenschild"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Polarstern steht immer im Norden."
+    },
+    {
+      "id": "tubman-2",
+      "typ": "auswahl",
+      "regel": "tubman",
+      "karte": 1,
+      "frage": "Was war die Underground Railroad?",
+      "optionen": [
+        "Geheime Hilfe bei der Flucht",
+        "Eine U-Bahn in New York",
+        "Ein Spielzeugzug"
+      ],
+      "richtig": 0,
+      "erklaerung": "Züge gab es dabei nicht. Es war ein Geheimname."
+    },
+    {
+      "id": "tubman-3",
+      "typ": "auswahl",
+      "regel": "tubman",
+      "karte": 2,
+      "frage": "Wie viele Menschen rettete Harriet Tubman ungefähr?",
+      "optionen": [
+        "70",
+        "3",
+        "1000"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dafür ging sie ungefähr 13-mal zurück."
+    },
+    {
+      "id": "tubman-4",
+      "typ": "richtigfalsch",
+      "regel": "tubman",
+      "karte": 2,
+      "aussage": "Harriet Tubman ging mehrmals zurück in den Süden.",
+      "richtig": true,
+      "erklaerung": "Ungefähr 13-mal, obwohl es sehr gefährlich war."
+    },
+    {
+      "id": "tubman-5",
+      "typ": "auswahl",
+      "regel": "tubman",
+      "karte": 0,
+      "frage": "Warum ging Harriet nachts?",
+      "optionen": [
+        "Damit niemand sie sah",
+        "Weil sie tagsüber Schule hatte",
+        "Weil es dann wärmer war"
+      ],
+      "richtig": 0,
+      "erklaerung": "Wer floh und gefasst wurde, musste zurück."
+    },
+    {
+      "id": "tubman-6",
+      "typ": "auswahl",
+      "regel": "tubman",
+      "karte": 0,
+      "frage": "In welche Richtung floh sie?",
+      "optionen": [
+        "Nach Norden",
+        "Nach Süden",
+        "Nach Afrika"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Norden gab es keine Sklaverei mehr."
+    },
+    {
+      "id": "tubman-7",
+      "typ": "richtigfalsch",
+      "regel": "tubman",
+      "karte": 1,
+      "aussage": "Bei der Underground Railroad fuhr man mit der Dampflok.",
+      "richtig": false,
+      "erklaerung": "Man ging meistens zu Fuß und versteckte sich in Häusern."
+    },
+    {
+      "id": "lincoln-1",
+      "typ": "auswahl",
+      "regel": "lincoln",
+      "karte": 0,
+      "frage": "Wo wurde Abraham Lincoln geboren?",
+      "optionen": [
+        "In einer Blockhütte",
+        "In einem Schloss",
+        "Im Weißen Haus"
+      ],
+      "richtig": 0,
+      "erklaerung": "Seine Familie war arm."
+    },
+    {
+      "id": "lincoln-2",
+      "typ": "auswahl",
+      "regel": "lincoln",
+      "karte": 1,
+      "frage": "Was schlug die elfjährige Grace Lincoln vor?",
+      "optionen": [
+        "Einen Bart",
+        "Einen Hund",
+        "Eine Brille"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er ließ sich wirklich einen Bart wachsen."
+    },
+    {
+      "id": "lincoln-3",
+      "typ": "auswahl",
+      "regel": "lincoln",
+      "karte": 2,
+      "frage": "Wer kämpfte im Bürgerkrieg gegeneinander?",
+      "optionen": [
+        "Norden und Süden",
+        "USA und Deutschland",
+        "Cowboys und Piraten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Süden wollte die Sklaverei behalten."
+    },
+    {
+      "id": "lincoln-4",
+      "typ": "auswahl",
+      "regel": "lincoln",
+      "karte": 3,
+      "frage": "Was wurde 1865 verboten?",
+      "optionen": [
+        "Die Sklaverei",
+        "Der Krieg",
+        "Der Zylinder"
+      ],
+      "richtig": 0,
+      "erklaerung": "Seitdem darf in den USA niemand mehr Sklave sein."
+    },
+    {
+      "id": "lincoln-5",
+      "typ": "richtigfalsch",
+      "regel": "lincoln",
+      "karte": 2,
+      "aussage": "Ein Bürgerkrieg ist ein Krieg im eigenen Land.",
+      "richtig": true,
+      "erklaerung": "Menschen aus demselben Land kämpfen gegeneinander."
+    },
+    {
+      "id": "lincoln-6",
+      "typ": "auswahl",
+      "regel": "lincoln",
+      "karte": 3,
+      "frage": "Welche Seite gewann den Bürgerkrieg?",
+      "optionen": [
+        "Der Norden",
+        "Der Süden",
+        "Keine"
+      ],
+      "richtig": 0,
+      "erklaerung": "1865 war der Krieg zu Ende."
+    },
+    {
+      "id": "lincoln-7",
+      "typ": "richtigfalsch",
+      "regel": "lincoln",
+      "karte": 0,
+      "aussage": "Lincoln war der erste Präsident der USA.",
+      "richtig": false,
+      "erklaerung": "Der erste war George Washington. Lincoln war der 16."
+    },
+    {
+      "id": "getrennt-1",
+      "typ": "auswahl",
+      "regel": "getrennt",
+      "karte": 1,
+      "frage": "Was machte Rosa Parks im Bus?",
+      "optionen": [
+        "Sie blieb sitzen",
+        "Sie fuhr den Bus",
+        "Sie sang ein Lied"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie sollte aufstehen, weil sie schwarz war. Sie sagte Nein."
+    },
+    {
+      "id": "getrennt-2",
+      "typ": "auswahl",
+      "regel": "getrennt",
+      "karte": 3,
+      "frage": "Wie alt war Ruby Bridges, als sie in die neue Schule kam?",
+      "optionen": [
+        "6 Jahre",
+        "16 Jahre",
+        "60 Jahre"
+      ],
+      "richtig": 0,
+      "erklaerung": "Beamte brachten sie zur Schule, damit ihr nichts passierte."
+    },
+    {
+      "id": "getrennt-3",
+      "typ": "richtigfalsch",
+      "regel": "getrennt",
+      "karte": 0,
+      "aussage": "Früher gab es getrennte Wasserhähne für Weiße und Schwarze.",
+      "richtig": true,
+      "erklaerung": "Das war im Süden der USA so. Es war sehr ungerecht."
+    },
+    {
+      "id": "getrennt-4",
+      "typ": "auswahl",
+      "regel": "getrennt",
+      "karte": 2,
+      "frage": "Wie halfen die Menschen Rosa Parks?",
+      "optionen": [
+        "Sie fuhren nicht mehr Bus",
+        "Sie kauften einen Bus",
+        "Sie malten den Bus an"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das hielten sie über ein Jahr lang durch."
+    },
+    {
+      "id": "getrennt-5",
+      "typ": "auswahl",
+      "regel": "getrennt",
+      "karte": 3,
+      "frage": "Wer passte auf Ruby Bridges auf?",
+      "optionen": [
+        "Vier Beamte",
+        "Ein großer Hund",
+        "Niemand"
+      ],
+      "richtig": 0,
+      "erklaerung": "So kam sie sicher in die Schule."
+    },
+    {
+      "id": "getrennt-6",
+      "typ": "zuordnen",
+      "regel": "getrennt",
+      "karte": 1,
+      "frage": "Wer hat was gemacht?",
+      "paare": [
+        [
+          "Rosa Parks",
+          "blieb im Bus sitzen"
+        ],
+        [
+          "Ruby Bridges",
+          "ging in eine neue Schule"
+        ],
+        [
+          "Harriet Tubman",
+          "half bei der Flucht"
+        ]
+      ],
+      "erklaerung": "Drei mutige Heldinnen."
+    },
+    {
+      "id": "getrennt-7",
+      "typ": "richtigfalsch",
+      "regel": "getrennt",
+      "karte": 2,
+      "aussage": "Am Ende durften im Bus alle sitzen, wo sie wollten.",
+      "richtig": true,
+      "erklaerung": "Der gemeinsame Protest hatte Erfolg."
+    },
+    {
+      "id": "king-1",
+      "typ": "auswahl",
+      "regel": "king",
+      "karte": 0,
+      "frage": "Wie wollte Martin Luther King kämpfen?",
+      "optionen": [
+        "Ohne Gewalt",
+        "Mit Kanonen",
+        "Gar nicht"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er setzte auf friedliche Märsche und starke Worte."
+    },
+    {
+      "id": "king-2",
+      "typ": "auswahl",
+      "regel": "king",
+      "karte": 1,
+      "frage": "Was heißt „I have a dream“?",
+      "optionen": [
+        "Ich habe einen Traum",
+        "Ich habe einen Hund",
+        "Ich bin müde"
+      ],
+      "richtig": 0,
+      "erklaerung": "So heißt seine berühmteste Rede."
+    },
+    {
+      "id": "king-3",
+      "typ": "auswahl",
+      "regel": "king",
+      "karte": 2,
+      "frage": "Welchen Preis bekam King?",
+      "optionen": [
+        "Den Friedensnobelpreis",
+        "Eine Goldmedaille",
+        "Einen Filmpreis"
+      ],
+      "richtig": 0,
+      "erklaerung": "Den bekommt man, wenn man sich für Frieden einsetzt."
+    },
+    {
+      "id": "king-4",
+      "typ": "auswahl",
+      "regel": "king",
+      "karte": 3,
+      "frage": "In welchem Monat ist der Feiertag für Martin Luther King?",
+      "optionen": [
+        "Im Januar",
+        "Im Juli",
+        "Im Oktober"
+      ],
+      "richtig": 0,
+      "erklaerung": "King hatte im Januar Geburtstag."
+    },
+    {
+      "id": "king-5",
+      "typ": "richtigfalsch",
+      "regel": "king",
+      "karte": 0,
+      "aussage": "King wollte, dass alle Menschen gleich behandelt werden.",
+      "richtig": true,
+      "erklaerung": "Egal, welche Hautfarbe sie haben."
+    },
+    {
+      "id": "king-6",
+      "typ": "auswahl",
+      "regel": "king",
+      "karte": 1,
+      "frage": "Wo hielt King seine berühmte Rede?",
+      "optionen": [
+        "In Washington, D.C.",
+        "In Hollywood",
+        "In Berlin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ungefähr 250 000 Menschen hörten zu."
+    },
+    {
+      "id": "king-7",
+      "typ": "zuordnen",
+      "regel": "king",
+      "karte": 0,
+      "frage": "Was gehört zusammen?",
+      "paare": [
+        [
+          "Martin Luther King",
+          "I have a dream"
+        ],
+        [
+          "Abraham Lincoln",
+          "Präsident im Bürgerkrieg"
+        ],
+        [
+          "Frederick Douglass",
+          "lernte heimlich lesen"
+        ]
+      ],
+      "erklaerung": "Drei Menschen, die für Freiheit kämpften."
+    }
+  ]
+}

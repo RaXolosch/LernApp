@@ -1,0 +1,701 @@
+{
+  "id": "usa-freiheit-7",
+  "fach": "USA",
+  "titel": "Bürgerkrieg und Freiheit",
+  "klasse": 7,
+  "check": 15,
+  "kapitel": 4,
+  "merkzettel": "# Bürgerkrieg und Freiheit\n\n## Zeitleiste\n- **1852**: „Onkel Toms Hütte“ erscheint\n- **1860**: Lincoln wird zum Präsidenten gewählt\n- **1861 bis 1865**: Bürgerkrieg\n- **1. Januar 1863**: Lincoln erklärt die Sklaven der Südstaaten für frei\n- **Dezember 1865**: Der 13. Verfassungszusatz verbietet die Sklaverei\n- **1954**: Das oberste Gericht verbietet getrennte Schulen\n- **1955**: Rosa Parks, Busboykott in Montgomery\n- **28. August 1963**: Marsch auf Washington, „I have a dream“\n- **1964 / 1965**: Civil Rights Act und Voting Rights Act\n\n## Begriffe\n- **Union**: die Nordstaaten\n- **Konföderation**: die 11 abgefallenen Südstaaten\n- **Segregation**: Trennung nach Hautfarbe\n- **Jim Crow**: Gesetze zur Trennung im Süden\n- **Boykott**: etwas aus Protest nicht mehr kaufen oder benutzen\n- **Civil Rights Movement**: Bürgerrechtsbewegung",
+  "regeln": [
+    {
+      "id": "sklaverei",
+      "titel": "Ein Land mit zwei Gesichtern",
+      "text": "Die USA sprachen von Freiheit, hielten aber Millionen Menschen in Sklaverei.",
+      "beispiel": "Um 1860 lebten etwa 4 Millionen Menschen in Sklaverei.",
+      "karten": [
+        {
+          "titel": "Über den Atlantik verschleppt",
+          "text": "Vom 16. bis zum 19. Jahrhundert wurden rund 12,5 Millionen Menschen aus Afrika nach Amerika verschleppt, die meisten nach Brasilien und in die Karibik. Etwa 1,8 Millionen überlebten die Überfahrt in den engen Schiffen nicht.",
+          "merke": "Rund 12,5 Millionen Menschen wurden verschleppt.",
+          "bild": "atlantik"
+        },
+        {
+          "titel": "King Cotton",
+          "text": "Im Süden der USA wurde Baumwolle das große Geschäft. Die Arbeit auf den Feldern mussten versklavte Menschen machen. Sie galten vor dem Gesetz als Eigentum. Um 1860 waren es etwa 4 Millionen. Familien wurden oft auseinandergerissen.",
+          "merke": "1860: etwa 4 Millionen Menschen in Sklaverei",
+          "bild": "baumwolle"
+        },
+        {
+          "titel": "Norden und Süden",
+          "text": "Die Nordstaaten schafften die Sklaverei nach und nach ab. Dort entstanden viele Fabriken. Der Süden lebte vor allem von der Landwirtschaft und wollte die Sklaverei behalten. Bei jedem neuen Staat gab es Streit: mit oder ohne Sklaverei?",
+          "merke": "Streitfrage: Sklaverei in neuen Staaten?",
+          "bild": "karte-krieg"
+        }
+      ]
+    },
+    {
+      "id": "widerstand",
+      "titel": "Widerstand",
+      "text": "Viele kämpften gegen die Sklaverei: mit Flucht, mit Büchern und mit Reden.",
+      "beispiel": "Tubman, Douglass und Beecher Stowe",
+      "karten": [
+        {
+          "titel": "Underground Railroad",
+          "text": "So hieß ein geheimes Netz von Helfern. Sie nutzten Tarnwörter aus der Eisenbahn: Ein Versteck war eine „Station“, wer den Weg zeigte, war ein „Conductor“, also Schaffner. Züge gab es keine. Viele flohen bis nach Kanada.",
+          "merke": "Station = Versteck, Conductor = Fluchthelfer",
+          "bild": "nachtweg"
+        },
+        {
+          "titel": "Harriet Tubman",
+          "text": "Sie floh 1849 selbst aus Maryland. Danach kehrte sie rund 13-mal zurück und holte etwa 70 Menschen heraus. Im Bürgerkrieg war sie Spionin für den Norden. Bei einem Einsatz half sie, über 700 Menschen zu befreien.",
+          "merke": "Rund 13 Einsätze, etwa 70 Gerettete",
+          "bild": "tubman"
+        },
+        {
+          "titel": "Frederick Douglass",
+          "text": "Er lernte heimlich lesen und floh 1838 in den Norden. Mit seiner Lebensgeschichte wurde er berühmt. Er schrieb, hielt Reden und gab eine Zeitung heraus. Seine Bücher bewiesen, wie falsch die Vorurteile gegen Schwarze waren.",
+          "merke": "Douglass: vom Flüchtling zum berühmten Redner",
+          "bild": "buch"
+        },
+        {
+          "titel": "Ein Buch verändert das Land",
+          "text": "1852 erschien „Onkel Toms Hütte“ von Harriet Beecher Stowe. Der Roman erzählt vom Leid der Versklavten und wurde ein Riesenerfolg. Viele im Norden dachten nun anders. Heute kritisiert man, dass er auch Vorurteile verbreitete.",
+          "merke": "1852: „Onkel Toms Hütte“",
+          "bild": "buch"
+        }
+      ]
+    },
+    {
+      "id": "krieg",
+      "titel": "Der Bürgerkrieg 1861–1865",
+      "text": "Elf Südstaaten traten aus. Vier Jahre Krieg folgten, am Ende siegte der Norden.",
+      "beispiel": "1863: Gettysburg und die Befreiungserklärung",
+      "karten": [
+        {
+          "titel": "Das Land zerbricht",
+          "text": "1860 wurde Abraham Lincoln gewählt. Er wollte keine Sklaverei in neuen Gebieten. Insgesamt 11 Südstaaten traten aus und gründeten die Konföderation. Im April 1861 beschossen sie Fort Sumter. Der Bürgerkrieg begann.",
+          "merke": "1861: Beginn des Bürgerkriegs",
+          "bild": "lincoln"
+        },
+        {
+          "titel": "Union gegen Konföderation",
+          "text": "Der Norden, die Union, hatte mehr Menschen, Fabriken und Eisenbahnen. Der Süden hatte erfahrene Generäle wie Robert E. Lee. Im Krieg starben mehr als 600 000 Soldaten, viele davon an Krankheiten.",
+          "merke": "Norden = Union, Süden = Konföderation",
+          "bild": "karte-krieg"
+        },
+        {
+          "titel": "Frei auf dem Papier",
+          "text": "Am 1. Januar 1863 erklärte Lincoln alle Sklaven in den abtrünnigen Staaten für frei. Wirklich frei wurden sie erst, wenn die Truppen des Nordens kamen. Rund 180 000 Schwarze kämpften nun selbst für die Union.",
+          "merke": "1. Januar 1863: Emancipation Proclamation",
+          "bild": "kette"
+        },
+        {
+          "titel": "Zwei Minuten für die Ewigkeit",
+          "text": "Im Juli 1863 siegte der Norden in der großen Schlacht von Gettysburg. Im November hielt Lincoln dort eine Rede. Sie dauerte nur etwa zwei Minuten und ist doch weltberühmt: Regierung „des Volkes, durch das Volk, für das Volk“.",
+          "merke": "Gettysburg Address: kurz und weltberühmt",
+          "bild": "urkunde"
+        },
+        {
+          "titel": "Sieg und Trauer",
+          "text": "Am 9. April 1865 ergab sich General Lee, der Krieg war so gut wie vorbei. Nur fünf Tage später schoss ein Anhänger des Südens in einem Theater auf Lincoln. Er starb am nächsten Morgen, als erster ermordeter Präsident der USA.",
+          "merke": "April 1865: Kriegsende und Mord an Lincoln",
+          "bild": "zylinder"
+        }
+      ]
+    },
+    {
+      "id": "getrennt",
+      "titel": "Frei, aber nicht gleich",
+      "text": "Die Sklaverei wurde verboten, doch der Süden trennte Schwarze und Weiße fast 100 Jahre lang.",
+      "beispiel": "Jim-Crow-Gesetze und Segregation",
+      "karten": [
+        {
+          "titel": "Drei Zusätze zur Verfassung",
+          "text": "Der 13. Zusatz verbot im Dezember 1865 die Sklaverei. Der 14. machte die Befreiten zu Bürgern mit gleichen Rechten. Der 15. verbot 1870, jemandem wegen der Hautfarbe das Wählen zu verbieten. Frauen durften noch nicht wählen.",
+          "merke": "13 = frei, 14 = Bürger, 15 = Wahlrecht",
+          "bild": "urkunde"
+        },
+        {
+          "titel": "Juneteenth",
+          "text": "In Texas erfuhren viele Versklavte erst am 19. Juni 1865 von ihrer Freiheit, zweieinhalb Jahre nach Lincolns Erklärung. An diesen Tag erinnert „Juneteenth“, zusammengesetzt aus June und nineteenth. Seit 2021 ist er in den USA Feiertag.",
+          "merke": "Juneteenth = 19. Juni",
+          "bild": "kette"
+        },
+        {
+          "titel": "Jim Crow",
+          "text": "Der Süden fand neue Wege, Schwarze zu benachteiligen: getrennte Schulen, Wartezimmer, Busse und Trinkbrunnen. Diese Regeln nennt man Jim-Crow-Gesetze. Mit Tests, Gebühren und Gewalt hielt man Schwarze auch vom Wählen ab.",
+          "merke": "Segregation = Trennung nach Hautfarbe",
+          "bild": "brunnen"
+        },
+        {
+          "titel": "Schule für alle?",
+          "text": "1954 entschied das oberste Gericht: Getrennte Schulen sind verboten. Viele Weiße im Süden wehrten sich. 1960 ging die sechsjährige Ruby Bridges in New Orleans in eine bisher weiße Schule, begleitet von vier Beamten.",
+          "merke": "1954: Getrennte Schulen sind verboten.",
+          "bild": "schule"
+        }
+      ]
+    },
+    {
+      "id": "buergerrechte",
+      "titel": "Die Bürgerrechtsbewegung",
+      "text": "In den 1950er- und 1960er-Jahren erkämpften Millionen Menschen friedlich gleiche Rechte.",
+      "beispiel": "Rosa Parks, Martin Luther King, Marsch auf Washington",
+      "karten": [
+        {
+          "titel": "Montgomery, 1955",
+          "text": "Rosa Parks weigerte sich, ihren Platz im Bus für einen Weißen zu räumen. Sie wurde verhaftet. Daraufhin boykottierten Schwarze in Montgomery die Busse über ein Jahr lang, bis die Trennung dort endete.",
+          "merke": "Boykott = aus Protest nicht mehr benutzen",
+          "bild": "bus"
+        },
+        {
+          "titel": "Martin Luther King",
+          "text": "Den Boykott leitete ein junger Pfarrer: Martin Luther King. Sein Vorbild war Gandhi aus Indien. King rief zu gewaltlosem Widerstand auf, auch wenn man ihn angriff oder einsperrte. 1964 bekam er den Friedensnobelpreis.",
+          "merke": "Gewaltloser Widerstand nach dem Vorbild Gandhis",
+          "bild": "king"
+        },
+        {
+          "titel": "I have a dream",
+          "text": "Am 28. August 1963 zogen rund 250 000 Menschen durch Washington, D.C. Vor dem Denkmal für Lincoln hielt King seine berühmteste Rede. Er träumte von einem Land, in dem der Charakter zählt und nicht die Hautfarbe.",
+          "merke": "28. August 1963: Marsch auf Washington",
+          "bild": "marsch"
+        },
+        {
+          "titel": "Zwei große Gesetze",
+          "text": "Der Civil Rights Act verbot 1964 die Trennung in Restaurants, Hotels und anderen öffentlichen Orten. Der Voting Rights Act schützte 1965 das Wahlrecht. King wurde 1968 ermordet. Der dritte Montag im Januar ist heute sein Feiertag.",
+          "merke": "1964: Trennung verboten, 1965: Wahlrecht geschützt",
+          "bild": "urkunde"
+        },
+        {
+          "titel": "Und heute?",
+          "text": "2008 wurde Barack Obama zum ersten schwarzen Präsidenten der USA gewählt. Trotzdem gibt es weiter Benachteiligung und Rassismus. Unter dem Namen „Black Lives Matter“ protestieren seit 2013 viele Menschen dagegen.",
+          "merke": "2008: Barack Obama wird gewählt.",
+          "bild": "weisseshaus"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "sklaverei-1",
+      "typ": "auswahl",
+      "regel": "sklaverei",
+      "karte": 1,
+      "frage": "Welche Pflanze brachte dem Süden viel Geld?",
+      "optionen": [
+        "Baumwolle",
+        "Kartoffeln",
+        "Weizen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Deshalb sprach man von „King Cotton“."
+    },
+    {
+      "id": "sklaverei-2",
+      "typ": "auswahl",
+      "regel": "sklaverei",
+      "karte": 0,
+      "frage": "Von welchem Kontinent wurden die Menschen verschleppt?",
+      "optionen": [
+        "Afrika",
+        "Asien",
+        "Australien"
+      ],
+      "richtig": 0,
+      "erklaerung": "Rund 12,5 Millionen Menschen wurden auf Schiffe gezwungen."
+    },
+    {
+      "id": "sklaverei-3",
+      "typ": "auswahl",
+      "regel": "sklaverei",
+      "karte": 2,
+      "frage": "Worüber stritten Norden und Süden immer wieder?",
+      "optionen": [
+        "Ob neue Staaten Sklaverei erlauben",
+        "Welche Farbe die Flagge hat",
+        "Wo die Hauptstadt liegt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Streit wurde immer heftiger und führte zum Krieg."
+    },
+    {
+      "id": "sklaverei-4",
+      "typ": "richtigfalsch",
+      "regel": "sklaverei",
+      "karte": 1,
+      "aussage": "Versklavte Menschen galten vor dem Gesetz als Eigentum.",
+      "richtig": true,
+      "erklaerung": "Man konnte sie kaufen und verkaufen wie Dinge."
+    },
+    {
+      "id": "sklaverei-5",
+      "typ": "auswahl",
+      "regel": "sklaverei",
+      "karte": 1,
+      "frage": "Wie viele Menschen lebten um 1860 in den USA in Sklaverei?",
+      "optionen": [
+        "Etwa 4 Millionen",
+        "Etwa 40 000",
+        "Etwa 400"
+      ],
+      "richtig": 0,
+      "erklaerung": "Etwa jeder achte Mensch im Land."
+    },
+    {
+      "id": "sklaverei-6",
+      "typ": "richtigfalsch",
+      "regel": "sklaverei",
+      "karte": 0,
+      "aussage": "Die meisten Verschleppten kamen in das Gebiet der heutigen USA.",
+      "richtig": false,
+      "erklaerung": "Die meisten kamen nach Brasilien und in die Karibik."
+    },
+    {
+      "id": "sklaverei-7",
+      "typ": "auswahl",
+      "regel": "sklaverei",
+      "karte": 2,
+      "frage": "Wovon lebte der Süden vor allem?",
+      "optionen": [
+        "Von der Landwirtschaft",
+        "Von Fabriken",
+        "Vom Tourismus"
+      ],
+      "richtig": 0,
+      "erklaerung": "Fabriken standen vor allem im Norden."
+    },
+    {
+      "id": "widerstand-1",
+      "typ": "auswahl",
+      "regel": "widerstand",
+      "karte": 1,
+      "frage": "Was machte Harriet Tubman nach ihrer Flucht?",
+      "optionen": [
+        "Sie kehrte zurück und half anderen",
+        "Sie wurde Präsidentin",
+        "Sie zog nach Europa"
+      ],
+      "richtig": 0,
+      "erklaerung": "Rund 13-mal riskierte sie dafür ihre Freiheit."
+    },
+    {
+      "id": "widerstand-2",
+      "typ": "auswahl",
+      "regel": "widerstand",
+      "karte": 0,
+      "frage": "Was war bei der Underground Railroad eine „Station“?",
+      "optionen": [
+        "Ein Versteck",
+        "Ein Bahnhof",
+        "Ein Gefängnis"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Wörter aus der Eisenbahn waren nur Tarnung."
+    },
+    {
+      "id": "widerstand-3",
+      "typ": "auswahl",
+      "regel": "widerstand",
+      "karte": 2,
+      "frage": "Womit kämpfte Frederick Douglass gegen die Sklaverei?",
+      "optionen": [
+        "Mit Reden, Büchern und einer Zeitung",
+        "Mit einer eigenen Armee",
+        "Mit Geld vom König"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er wurde einer der berühmtesten Redner seiner Zeit."
+    },
+    {
+      "id": "widerstand-4",
+      "typ": "auswahl",
+      "regel": "widerstand",
+      "karte": 3,
+      "frage": "Wer schrieb „Onkel Toms Hütte“?",
+      "optionen": [
+        "Harriet Beecher Stowe",
+        "Harriet Tubman",
+        "Abraham Lincoln"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Roman erschien 1852."
+    },
+    {
+      "id": "widerstand-5",
+      "typ": "richtigfalsch",
+      "regel": "widerstand",
+      "karte": 0,
+      "aussage": "Bei der Underground Railroad fuhren Züge durch Tunnel.",
+      "richtig": false,
+      "erklaerung": "Es war ein geheimes Netz von Helfern, meist ging man zu Fuß."
+    },
+    {
+      "id": "widerstand-6",
+      "typ": "zuordnen",
+      "regel": "widerstand",
+      "karte": 1,
+      "frage": "Wer passt wozu?",
+      "paare": [
+        [
+          "Harriet Tubman",
+          "Fluchthelferin und Spionin"
+        ],
+        [
+          "Frederick Douglass",
+          "Redner und Autor"
+        ],
+        [
+          "Harriet Beecher Stowe",
+          "Onkel Toms Hütte"
+        ]
+      ],
+      "erklaerung": "Drei Wege, sich gegen Unrecht zu wehren."
+    },
+    {
+      "id": "widerstand-7",
+      "typ": "auswahl",
+      "regel": "widerstand",
+      "karte": 0,
+      "frage": "In welches Nachbarland flohen viele?",
+      "optionen": [
+        "Kanada",
+        "Mexiko",
+        "Kuba"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort konnte man sie nicht so leicht zurückholen."
+    },
+    {
+      "id": "krieg-1",
+      "typ": "auswahl",
+      "regel": "krieg",
+      "karte": 0,
+      "frage": "Welcher Präsident regierte während des Bürgerkriegs?",
+      "optionen": [
+        "Abraham Lincoln",
+        "George Washington",
+        "Thomas Jefferson"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er wurde 1860 gewählt."
+    },
+    {
+      "id": "krieg-2",
+      "typ": "auswahl",
+      "regel": "krieg",
+      "karte": 1,
+      "frage": "Wie nannte man die Seite des Nordens?",
+      "optionen": [
+        "Union",
+        "Konföderation",
+        "Kolonie"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Südstaaten hießen Konföderation."
+    },
+    {
+      "id": "krieg-3",
+      "typ": "auswahl",
+      "regel": "krieg",
+      "karte": 2,
+      "frage": "Was erklärte Lincoln am 1. Januar 1863?",
+      "optionen": [
+        "Die Sklaven im abtrünnigen Süden sind frei",
+        "Der Krieg ist vorbei",
+        "Der Süden darf austreten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Auf Englisch heißt sie „Emancipation Proclamation“."
+    },
+    {
+      "id": "krieg-4",
+      "typ": "auswahl",
+      "regel": "krieg",
+      "karte": 3,
+      "frage": "Wie lang war Lincolns Rede in Gettysburg?",
+      "optionen": [
+        "Etwa zwei Minuten",
+        "Etwa zwei Stunden",
+        "Zwei Tage"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kurz, aber eine der berühmtesten Reden überhaupt."
+    },
+    {
+      "id": "krieg-5",
+      "typ": "auswahl",
+      "regel": "krieg",
+      "karte": 4,
+      "frage": "Was geschah kurz nach Lees Kapitulation?",
+      "optionen": [
+        "Lincoln wurde ermordet",
+        "Der Krieg begann",
+        "Lincoln wurde gewählt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Nur fünf Tage später, in einem Theater in Washington, D.C."
+    },
+    {
+      "id": "krieg-6",
+      "typ": "ordnen",
+      "regel": "krieg",
+      "karte": 0,
+      "frage": "Bring die Ereignisse in die richtige Reihenfolge.",
+      "teile": [
+        "Wahl von Abraham Lincoln",
+        "Angriff auf Fort Sumter",
+        "Schlacht von Gettysburg",
+        "General Lee ergibt sich"
+      ],
+      "erklaerung": "1860, 1861, 1863 und 1865."
+    },
+    {
+      "id": "krieg-7",
+      "typ": "richtigfalsch",
+      "regel": "krieg",
+      "karte": 1,
+      "aussage": "Der Süden hatte mehr Fabriken als der Norden.",
+      "richtig": false,
+      "erklaerung": "Fabriken und Eisenbahnen gab es vor allem im Norden."
+    },
+    {
+      "id": "krieg-8",
+      "typ": "auswahl",
+      "regel": "krieg",
+      "karte": 0,
+      "frage": "Wie viele Südstaaten traten insgesamt aus?",
+      "optionen": [
+        "11",
+        "13",
+        "50",
+        "3"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie gründeten die Konföderation."
+    },
+    {
+      "id": "krieg-9",
+      "typ": "luecke",
+      "regel": "krieg",
+      "karte": 4,
+      "frage": "In welchem Jahr endete der Bürgerkrieg?",
+      "loesungen": [
+        "1865"
+      ],
+      "erklaerung": "Er dauerte von 1861 bis 1865."
+    },
+    {
+      "id": "getrennt-1",
+      "typ": "auswahl",
+      "regel": "getrennt",
+      "karte": 0,
+      "frage": "Was verbot der 13. Zusatz zur Verfassung?",
+      "optionen": [
+        "Die Sklaverei",
+        "Den Krieg",
+        "Getrennte Schulen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er gilt seit Dezember 1865."
+    },
+    {
+      "id": "getrennt-2",
+      "typ": "auswahl",
+      "regel": "getrennt",
+      "karte": 2,
+      "frage": "Was bedeutet „Segregation“?",
+      "optionen": [
+        "Trennung nach Hautfarbe",
+        "Wahl eines Präsidenten",
+        "Ein Boykott"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Gesetze dazu nennt man Jim-Crow-Gesetze."
+    },
+    {
+      "id": "getrennt-3",
+      "typ": "auswahl",
+      "regel": "getrennt",
+      "karte": 1,
+      "frage": "Woran erinnert „Juneteenth“?",
+      "optionen": [
+        "An das Ende der Sklaverei",
+        "An den Geburtstag von Lincoln",
+        "An den ersten Präsidenten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Am 19. Juni 1865 erfuhren viele in Texas von ihrer Freiheit."
+    },
+    {
+      "id": "getrennt-4",
+      "typ": "auswahl",
+      "regel": "getrennt",
+      "karte": 3,
+      "frage": "Wer war Ruby Bridges?",
+      "optionen": [
+        "Ein Kind an einer bisher weißen Schule",
+        "Eine Präsidentin",
+        "Eine Spionin im Bürgerkrieg"
+      ],
+      "richtig": 0,
+      "erklaerung": "1960 war sie erst sechs Jahre alt."
+    },
+    {
+      "id": "getrennt-5",
+      "typ": "richtigfalsch",
+      "regel": "getrennt",
+      "karte": 3,
+      "aussage": "Das oberste Gericht erlaubte 1954 getrennte Schulen.",
+      "richtig": false,
+      "erklaerung": "Im Gegenteil: Es verbot sie."
+    },
+    {
+      "id": "getrennt-6",
+      "typ": "zuordnen",
+      "regel": "getrennt",
+      "karte": 0,
+      "frage": "Welcher Zusatz regelt was?",
+      "paare": [
+        [
+          "13. Zusatz",
+          "Verbot der Sklaverei"
+        ],
+        [
+          "14. Zusatz",
+          "Bürger mit gleichen Rechten"
+        ],
+        [
+          "15. Zusatz",
+          "Wahlrecht unabhängig von der Hautfarbe"
+        ]
+      ],
+      "erklaerung": "So stand es in der Verfassung. Im Alltag sah es oft anders aus."
+    },
+    {
+      "id": "getrennt-7",
+      "typ": "richtigfalsch",
+      "regel": "getrennt",
+      "karte": 2,
+      "aussage": "Nach 1865 durften im Süden sofort alle problemlos wählen.",
+      "richtig": false,
+      "erklaerung": "Tests, Gebühren und Gewalt hielten viele Schwarze davon ab."
+    },
+    {
+      "id": "buergerrechte-1",
+      "typ": "auswahl",
+      "regel": "buergerrechte",
+      "karte": 0,
+      "frage": "Wofür wurde Rosa Parks verhaftet?",
+      "optionen": [
+        "Sie räumte ihren Platz im Bus nicht",
+        "Sie fuhr ohne Fahrkarte",
+        "Sie hielt eine Rede"
+      ],
+      "richtig": 0,
+      "erklaerung": "Danach begann der Busboykott von Montgomery."
+    },
+    {
+      "id": "buergerrechte-2",
+      "typ": "auswahl",
+      "regel": "buergerrechte",
+      "karte": 1,
+      "frage": "Was war Martin Luther King besonders wichtig?",
+      "optionen": [
+        "Widerstand ohne Gewalt",
+        "Ein eigener Staat",
+        "Schnelle Rache"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sein Vorbild war Gandhi aus Indien."
+    },
+    {
+      "id": "buergerrechte-3",
+      "typ": "auswahl",
+      "regel": "buergerrechte",
+      "karte": 2,
+      "frage": "Wo hielt King die Rede „I have a dream“?",
+      "optionen": [
+        "In Washington, D.C.",
+        "In Montgomery",
+        "In New York"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er stand vor dem Denkmal für Abraham Lincoln."
+    },
+    {
+      "id": "buergerrechte-4",
+      "typ": "auswahl",
+      "regel": "buergerrechte",
+      "karte": 3,
+      "frage": "Was verbot der Civil Rights Act von 1964?",
+      "optionen": [
+        "Die Trennung an öffentlichen Orten",
+        "Die Sklaverei",
+        "Das Demonstrieren"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Sklaverei war schon seit 1865 verboten."
+    },
+    {
+      "id": "buergerrechte-5",
+      "typ": "auswahl",
+      "regel": "buergerrechte",
+      "karte": 4,
+      "frage": "Wer war der erste schwarze Präsident der USA?",
+      "optionen": [
+        "Barack Obama",
+        "Martin Luther King",
+        "Frederick Douglass"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er wurde 2008 gewählt."
+    },
+    {
+      "id": "buergerrechte-6",
+      "typ": "ordnen",
+      "regel": "buergerrechte",
+      "karte": 0,
+      "frage": "Was kam zuerst? Bring alles in die richtige Reihenfolge.",
+      "teile": [
+        "Busboykott in Montgomery",
+        "Marsch auf Washington",
+        "Civil Rights Act",
+        "Wahl von Barack Obama"
+      ],
+      "erklaerung": "1955, 1963, 1964 und 2008."
+    },
+    {
+      "id": "buergerrechte-7",
+      "typ": "auswahl",
+      "regel": "buergerrechte",
+      "karte": 0,
+      "frage": "Was ist ein Boykott?",
+      "optionen": [
+        "Man benutzt oder kauft etwas aus Protest nicht",
+        "Man baut etwas gemeinsam",
+        "Man wählt eine Partei"
+      ],
+      "richtig": 0,
+      "erklaerung": "Den Busfirmen fehlte dadurch viel Geld."
+    },
+    {
+      "id": "buergerrechte-8",
+      "typ": "richtigfalsch",
+      "regel": "buergerrechte",
+      "karte": 3,
+      "aussage": "Der Voting Rights Act schützte das Wahlrecht.",
+      "richtig": true,
+      "erklaerung": "Er wurde 1965 unterschrieben."
+    },
+    {
+      "id": "buergerrechte-9",
+      "typ": "luecke",
+      "regel": "buergerrechte",
+      "karte": 2,
+      "frage": "In welchem Jahr hielt King die Rede „I have a dream“?",
+      "loesungen": [
+        "1963"
+      ],
+      "erklaerung": "Am 28. August 1963."
+    }
+  ]
+}
