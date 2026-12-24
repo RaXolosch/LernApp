@@ -10,7 +10,7 @@ export function useEnterTaste() {
       if (e.key !== 'Enter' || e.repeat || e.isComposing || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
       const ziel = e.target as HTMLElement | null;
       if (ziel && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ziel.tagName)) return;
-      const knopf = [...document.querySelectorAll<HTMLButtonElement>('main .knopf.haupt')].find(
+      const knopf = [...document.querySelectorAll<HTMLButtonElement>('main .k.pri')].find(
         (b) => !b.disabled && b.getClientRects().length > 0,
       );
       if (!knopf) return;

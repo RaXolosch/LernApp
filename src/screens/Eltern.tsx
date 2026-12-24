@@ -1,4 +1,5 @@
 // Eltern-Bereich: hinter einer 4-stelligen PIN. Übersicht pro Kind und Einstellungen.
+import { sterneFuer } from '../lib/wochencheck';
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { PinFeld } from '../components/PinFeld';
@@ -587,9 +588,12 @@ function AbendUebersicht({ p, abende, erster, heute }: { p: Profil; abende: Set<
   );
 }
 
+/** Wochen-Check und Wissens-Check geben Sterne, keine Note. */
+const mitSternen = (ziel: string) => /^(woche|check):/.test(ziel);
+
 function probeTitel(ziel: string): string {
   const [art, id] = ziel.split(':');
-  return art === 'modul' ? (findeModul(id)?.titel ?? id) : art === 'woche' ? 'Wochen-Check' : 'Klassenarbeit';
+  return art === 'modul' ? (findeModul(id)?.titel ?? id) : art === 'check' ? `Check: ${findeModul(id)?.titel ?? id}` : art === 'woche' ? 'Wochen-Check' : 'Klassenarbeit';
 }
 
 /** Grundschule: Seiten aus dem Wochenplan eintragen – die App ordnet sie den Themen im Buch zu. */
@@ -993,10 +997,10 @@ function ArbeitenReiter({ d }: { d: Daten }) {
           <div className="cap">Letzte Probearbeiten</div>
           {d.probe.slice(0, 5).map((x) => (
             <div key={x.id} className="li">
-              <span className="grow ell">{x.titel ?? probeTitel(x.ziel)}</span>
+              <span className="grow ell">{mitSternen(x.ziel) ? probeTitel(x.ziel) : (x.titel ?? probeTitel(x.ziel))}</span>
               <span className="small dim">{new Date(x.zeit).toLocaleDateString('de-DE')}</span>
               <span className="small">
-                {x.richtig}/{x.gesamt} · <strong>Note {x.note}</strong>
+                {x.richtig}/{x.gesamt} · <strong>{mitSternen(x.ziel) ? `${sterneFuer(x.richtig, x.gesamt)} von 3 Sternen` : `Note ${x.note}`}</strong>
               </span>
             </div>
           ))}

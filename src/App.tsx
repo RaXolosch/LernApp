@@ -47,6 +47,7 @@ type Ansicht =
   | { name: 'spickzettel'; arbeitId: string }
   | { name: 'probe'; quelle: 'modul' | 'arbeit'; id: string }
   | { name: 'wochencheck' }
+  | { name: 'check'; modulId: string }
   | { name: 'tagesziel'; modulIds: string[] };
 
 export function App() {
@@ -169,6 +170,21 @@ export function App() {
     );
   } else if (ansicht.name === 'wochencheck') {
     inhalt = <WochenCheck profil={profil} onEnde={() => nachProbe({ name: 'start' })} />;
+  } else if (ansicht.name === 'check' && modul?.check) {
+    inhalt = (
+      <Probearbeit
+        key={modul.id}
+        titel={modul.titel}
+        fach={modul.fach}
+        gruppen={gruppenAusModul(modul)}
+        ziel={`check:${modul.id}`}
+        profil={profil}
+        wochenCheck
+        check={{ name: 'Check', laenge: modul.check }}
+        onEnde={() => nachProbe({ name: 'modul', modulId: modul.id })}
+        onFehlerheft={() => setAnsicht({ name: 'runde', modulId: modul.id, art: 'fehlerheft' })}
+      />
+    );
   } else if (ansicht.name === 'probe' && (probeModul || probeArbeit)) {
     const zurueck = () =>
       nachProbe(probeModul ? { name: 'modul', modulId: probeModul.id } : { name: 'spickzettel', arbeitId: probeArbeit!.id });
@@ -218,7 +234,7 @@ export function App() {
         onZurueck={() => setAnsicht({ name: 'start' })}
       />
     );
-  } else if (ansicht.name === 'start' || ansicht.name === 'spickzettel' || ansicht.name === 'probe' || ansicht.name === 'tagesplan' || ansicht.name === 'thema' || !modul) {
+  } else if (ansicht.name === 'start' || ansicht.name === 'spickzettel' || ansicht.name === 'probe' || ansicht.name === 'check' || ansicht.name === 'tagesplan' || ansicht.name === 'thema' || !modul) {
     inhalt = (
       <Start
         profil={profil}
@@ -255,6 +271,7 @@ export function App() {
         onRegel={(regel) => setAnsicht({ name: 'runde', modulId: modul.id, art: 'normal', regel })}
         onBlatt={() => setAnsicht({ name: 'blatt', modulId: modul.id })}
         onProbe={() => setAnsicht({ name: 'probe', quelle: 'modul', id: modul.id })}
+        onCheck={() => setAnsicht({ name: 'check', modulId: modul.id })}
         onMerkzettel={() => setMerkzettel(modul.id)}
         onZurueck={() => setAnsicht({ name: 'start' })}
       />

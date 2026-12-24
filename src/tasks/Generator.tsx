@@ -4,8 +4,9 @@ import { gleich, leseAntwort, zahlText } from '../lib/mathe/bruch';
 import { erzeuge, ergebnisTeil, ergebnisText, type ErzeugteAufgabe, type Stufe, type Teil } from '../lib/mathe/generatoren';
 import type { GeneratorAufgabe } from '../lib/types';
 import { Knopf } from '../components/Knopf';
+import { Stellenwerttafel } from './Stellenwerttafel';
 
-type Props = { aufgabe: GeneratorAufgabe; stufe?: Stufe; vorgabe?: ErzeugteAufgabe; onAntwort: (richtig: boolean, antwort?: string) => void };
+type Props = { aufgabe: GeneratorAufgabe; stufe?: Stufe; vorgabe?: ErzeugteAufgabe; onAntwort: (richtig: boolean, antwort?: string, mitHilfe?: boolean) => void };
 
 /** Zeigt Text und Brüche (Zähler über Nenner). */
 export function Term({ teile }: { teile: Teil[] }) {
@@ -70,9 +71,21 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
           ))}
         </span>
       </p>
-      <p className="rechnung">
-        <Term teile={g.frage} />
-      </p>
+      {!g.tafel && (
+        <p className="rechnung">
+          <Term teile={g.frage} />
+        </p>
+      )}
+      {g.tafel ? (
+        <Stellenwerttafel
+          {...g.tafel}
+          onAntwort={(richtig, antwort, mitHilfe) => {
+            setErgebnis({ richtig, ungekuerzt: false });
+            setWegOffen(!richtig);
+            onAntwort(richtig, antwort, mitHilfe);
+          }}
+        />
+      ) : (
       <form
         className="luecke-form"
         onSubmit={(e) => {
@@ -105,6 +118,7 @@ export function Generator({ aufgabe, stufe: stufeStart = 1, vorgabe, onAntwort }
           </Knopf>
         )}
       </form>
+      )}
       {!ergebnis && !g.gross && (
         <div className="rechen-tasten" aria-label="Sonderzeichen">
           {TASTEN.map((t) => (

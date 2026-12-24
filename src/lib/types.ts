@@ -96,6 +96,8 @@ export type Modul = {
   merkzettel: string;
   regeln: Regel[];
   aufgaben: Aufgabe[];
+  /** Wissens-Check über alle Regeln: so viele Fragen, Auswertung pro Bereich mit Sternen */
+  check?: number;
   /** Nur eigene Module eines Profils (eingelesen, z. B. aus einem Lernzettel-Foto erstellt) */
   eigen?: boolean;
 };

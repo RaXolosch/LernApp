@@ -44,6 +44,8 @@ type Props = {
   onFehlerheft?: () => void;
   /** Grundschule: kürzer, Sterne statt Note */
   wochenCheck?: boolean;
+  /** Wissens-Check eines Moduls: Name und Anzahl der Fragen (nur mit wochenCheck) */
+  check?: { name: string; laenge: number };
 };
 
 /** Frage und Lösung für die Rückschau am Ende – ohne Mischen, damit es eindeutig ist. */
@@ -68,8 +70,8 @@ function rueckschau({ aufgabe: a, erzeugt }: ProbeAufgabe): { frage: string; loe
   }
 }
 
-export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehlerheft, wochenCheck }: Props) {
-  const name = wochenCheck ? 'Wochen-Check' : 'Probearbeit';
+export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehlerheft, wochenCheck, check }: Props) {
+  const name = check ? check.name : wochenCheck ? 'Wochen-Check' : 'Probearbeit';
   const [versuch, setVersuch] = useState(0);
   // Einmal zusammenstellen und festhalten – sonst würde jedes Neuzeichnen neu mischen
   const [geladen, setAufgaben] = useState<ProbeAufgabe[] | null>(null);
@@ -79,7 +81,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
   const zusammenstellen = async () => {
     const modulIds = [...new Set(gruppen.flatMap((g) => g.aufgaben.map((x) => x.modul.id)))];
     const [kuerzlich, antworten] = await Promise.all([letzteProbenAufgaben(profil.id, ziel, 3), antwortenFuerModule(profil.id, modulIds)]);
-    setAufgaben(waehleProbe(gruppen, wochenCheck ? WOCHEN_CHECK_LAENGE : undefined, undefined, { kuerzlich, schwach: schwaecheJeGruppe(gruppen, antworten) }));
+    setAufgaben(waehleProbe(gruppen, check ? check.laenge : wochenCheck ? WOCHEN_CHECK_LAENGE : undefined, undefined, { kuerzlich, schwach: schwaecheJeGruppe(gruppen, antworten) }));
   };
 
   useEffect(() => {
@@ -197,7 +199,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
       <main className="seite c-seite schmal fach-thema" style={fachVars(fach)}>
         <section className="c-karte c-leer-karte">
           <span className="c-label c-akzent">{name}</span>
-          <h1 className="c-ueberschrift-gross">Hier gibt es noch keine Aufgaben für {wochenCheck ? 'einen Wochen-Check' : 'eine Probearbeit'}.</h1>
+          <h1 className="c-ueberschrift-gross">Hier gibt es noch keine Aufgaben für {wochenCheck ? `einen ${name}` : 'eine Probearbeit'}.</h1>
           <div className="c-knoepfe">
             <Knopf type="button" k="pri" onClick={onEnde}>
               Zurück
@@ -219,7 +221,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
           </Knopf>
           <div className="t">
             <span className="cap o ell">{name} · {titel}</span>
-            <h1 className="ell">{wochenCheck ? 'Früherer Wochen-Check' : 'Frühere Probearbeit'}</h1>
+            <h1 className="ell">{wochenCheck ? `Früherer ${name}` : 'Frühere Probearbeit'}</h1>
           </div>
         </header>
         <ProbeAuswertung
@@ -245,7 +247,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
             Zurück
           </Knopf>
           <div className="t">
-            <span className="cap o ell">{wochenCheck ? 'Wochen-Check · Was kannst du schon?' : 'Probearbeit · wie in der Schule'}</span>
+            <span className="cap o ell">{wochenCheck ? `${name} · Was kannst du schon?` : 'Probearbeit · wie in der Schule'}</span>
             <h1 className="ell">{titel}</h1>
           </div>
         </header>
@@ -310,7 +312,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
       <main className="seite c-runde fach-thema" style={fachVars(fach)}>
         <header className="card hdr rd-kopf">
           <div className="t c-probe-name">
-            <div className="cap o ell">{wochenCheck ? 'Wochen-Check' : 'Probearbeit · wie in der Schule'}</div>
+            <div className="cap o ell">{wochenCheck ? name : 'Probearbeit · wie in der Schule'}</div>
             <h1 className="ell">{titel}</h1>
           </div>
           <span className="tag rd-uhr sp" aria-label={`Bisher ${uhrText(uhr - start.current)}`}>
@@ -354,7 +356,7 @@ export function Probearbeit({ titel, fach, gruppen, ziel, profil, onEnde, onFehl
             <div key={`${versuch}-${index}-${aufgaben.length}`} className="aufgabe-rahmen">
               <AufgabeView aufgabe={p.aufgabe} stufe={PROBE_STUFE} vorgabe={p.erzeugt} onAntwort={beantwortet} />
             </div>
-            <p className="c-klein c-muted c-probe-fuss">{wochenCheck ? 'Im Wochen-Check' : 'In der Probearbeit'} gibt es keine Tipps und keine Lösungen – die Auswertung kommt nach der Abgabe.</p>
+            <p className="c-klein c-muted c-probe-fuss">{wochenCheck ? `Im ${name}` : 'In der Probearbeit'} gibt es keine Tipps und keine Lösungen – die Auswertung kommt nach der Abgabe.</p>
           </section>
         )}
         {!abbrechen && (

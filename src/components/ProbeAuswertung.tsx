@@ -79,19 +79,23 @@ export function ProbeAuswertung({ note, zeilen, minuten, uebersprungen = 0, datu
         </section>
 
         <section className="c-karte c-probe-themen" aria-label="Themen">
-          <span className="c-label">{wackelig.length > 0 ? 'Das wackelt noch' : 'Alle Themen sitzen'}</span>
+          <span className="c-label">{sterne ? 'Was sitzt, was nicht?' : wackelig.length > 0 ? 'Das wackelt noch' : 'Alle Themen sitzen'}</span>
           {themen.map((t) => {
             const w = t.richtig / t.gesamt;
+            // Mit Sternen (Grundschule): sitzt ab 80 %, wackelt ab 50 %, sonst üben
+            const stand = w >= 0.8 ? 'sitzt' : w >= 0.5 ? 'wackelt' : 'üben';
+            const farbe = !sterne ? (wackelt(t) ? 'var(--danger)' : 'var(--success)') : stand === 'sitzt' ? 'var(--success)' : stand === 'wackelt' ? 'var(--warning)' : 'var(--danger)';
             return (
               <div key={t.titel} className="c-probe-thema">
                 <span className="c-zeile-zwischen">
                   <span>{t.titel}</span>
-                  <span className={'c-regel-zahl ' + (wackelt(t) ? 'c-falsch-farbe' : 'c-richtig-farbe')}>
+                  <span className="c-regel-zahl" style={{ color: farbe }}>
                     {t.richtig}/{t.gesamt}
+                    {sterne && ` · ${stand}`}
                   </span>
                 </span>
                 <span className="c-balken" aria-hidden="true">
-                  <span style={{ width: `${w * 100}%`, background: wackelt(t) ? 'var(--danger)' : 'var(--success)' }} />
+                  <span style={{ width: `${w * 100}%`, background: farbe }} />
                 </span>
               </div>
             );

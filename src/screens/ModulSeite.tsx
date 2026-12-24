@@ -22,6 +22,8 @@ type Props = {
   onRegel: (regelId: string) => void;
   onBlatt: () => void;
   onProbe: () => void;
+  /** Wissens-Check über alle Bereiche (nur Module mit `check`) */
+  onCheck: () => void;
   onMerkzettel: () => void;
   onZurueck: () => void;
 };
@@ -38,7 +40,7 @@ function standFarbe(wert: number | null): string {
 
 const KARTEI_FARBEN = ['var(--danger)', 'var(--warning)', 'var(--accent)', 'var(--info)', 'var(--success)'];
 
-export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBlatt, onProbe, onMerkzettel, onZurueck }: Props) {
+export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBlatt, onProbe, onCheck, onMerkzettel, onZurueck }: Props) {
   const [status, setStatus] = useState<ModulStatus | null>(null);
   const [neuLaden, setNeuLaden] = useState(0);
   const [probe, setProbe] = useState<ProbeErgebnis | undefined>();
@@ -172,6 +174,11 @@ export function ModulSeite({ modul, profil, onRunde, onFehlerheft, onRegel, onBl
             <Knopf k="sm nc" onClick={onMerkzettel}>
               Merkzettel
             </Knopf>
+            {modul.check && (
+              <Knopf k="sm nc" onClick={onCheck}>
+                Check: {modul.check} Fragen
+              </Knopf>
+            )}
             {!istGrundschule(profil) && (
               <Knopf k="sm nc" onClick={onProbe}>
                 Probearbeit

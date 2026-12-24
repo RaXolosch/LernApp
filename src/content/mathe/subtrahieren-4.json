@@ -1,0 +1,264 @@
+{
+  "id": "mathe-subtrahieren-4",
+  "fach": "Mathe",
+  "titel": "Subtrahieren mit Übertrag",
+  "klasse": 4,
+  "merkzettel": "# Subtrahieren mit Übertrag\nSchriftlich minus rechnen – Stelle für Stelle und mit der kleinen 1.\n\n## Von rechts nach links ergänzen\nSchreib die Zahlen genau untereinander. Fang bei den Einern an und rechne von der unteren Ziffer bis zur oberen.\n\n**Beispiel:** 85 − 32: von 2 bis 5 fehlen 3, von 3 bis 8 fehlen 5 → 53\n\n**Merkspruch:** Rechts fängt es an, von unten nach oben.\n\n## Ein Übertrag: 1 an\nIst die untere Ziffer größer, rechnest du bis zur nächsten Zehnerzahl weiter. Dafür kommt unten bei der nächsten Stelle links 1 dazu.\n\n**Beispiel:** 62 − 37: von 7 bis 12 fehlen 5, 1 an. Erst 3 + 1 = 4, von 4 bis 6 fehlen 2 → 25\n\n**Merkspruch:** Über den Zehner? Dann 1 an!\n\n## Mehrere Überträge\nPrüfe an jeder Stelle neu, ob ein Übertrag nötig ist. Zähl den alten Übertrag immer zuerst zur unteren Ziffer dazu.\n\n**Beispiel:** 732 − 458: Einer 4, 1 an · Zehner von 6 bis 13 sind 7, 1 an · Hunderter von 5 bis 7 sind 2 → 274\n\n**Merkspruch:** Erst den Übertrag dazu, dann rechnen.\n\n## Nullen oben\nSteht oben eine 0 und unten etwas Größeres, rechnest du bis 10. Dann gibt es immer einen Übertrag.\n\n**Beispiel:** 503 − 247: von 7 bis 13 sind 6, 1 an · von 5 bis 10 sind 5, 1 an · von 3 bis 5 sind 2 → 256\n\n**Merkspruch:** Oben null? Rechne bis zehn!\n\n## Probe machen\nRechne das Ergebnis plus die untere Zahl. Kommt die obere Zahl heraus, stimmt alles.\n\n**Beispiel:** 827 − 594 = 233, denn 233 + 594 = 827\n\n**Merkspruch:** Minus gerechnet, mit Plus geprüft.",
+  "regeln": [
+    {
+      "id": "ergaenzen",
+      "titel": "Von rechts nach links ergänzen",
+      "text": "Schreib die Zahlen genau untereinander. Fang bei den Einern an und rechne von der unteren Ziffer bis zur oberen.",
+      "beispiel": "85 − 32: von 2 bis 5 fehlen 3, von 3 bis 8 fehlen 5 → 53",
+      "merkspruch": "Rechts fängt es an, von unten nach oben.",
+      "anders": "Stell dir eine Treppe vor: Du stehst auf der unteren Zahl und zählst die Stufen bis zur oberen."
+    },
+    {
+      "id": "uebertrag",
+      "titel": "Ein Übertrag: 1 an",
+      "text": "Ist die untere Ziffer größer, rechnest du bis zur nächsten Zehnerzahl weiter. Dafür kommt unten bei der nächsten Stelle links 1 dazu.",
+      "beispiel": "62 − 37: von 7 bis 12 fehlen 5, 1 an. Erst 3 + 1 = 4, von 4 bis 6 fehlen 2 → 25",
+      "merkspruch": "Über den Zehner? Dann 1 an!",
+      "anders": "Du leihst dir oben 10 Einer. Damit es gerecht bleibt, ziehst du links daneben einen Zehner mehr ab."
+    },
+    {
+      "id": "mehrere",
+      "titel": "Mehrere Überträge",
+      "text": "Prüfe an jeder Stelle neu, ob ein Übertrag nötig ist. Zähl den alten Übertrag immer zuerst zur unteren Ziffer dazu.",
+      "beispiel": "732 − 458: Einer 4, 1 an · Zehner von 6 bis 13 sind 7, 1 an · Hunderter von 5 bis 7 sind 2 → 274",
+      "merkspruch": "Erst den Übertrag dazu, dann rechnen."
+    },
+    {
+      "id": "nullen",
+      "titel": "Nullen oben",
+      "text": "Steht oben eine 0 und unten etwas Größeres, rechnest du bis 10. Dann gibt es immer einen Übertrag.",
+      "beispiel": "503 − 247: von 7 bis 13 sind 6, 1 an · von 5 bis 10 sind 5, 1 an · von 3 bis 5 sind 2 → 256",
+      "merkspruch": "Oben null? Rechne bis zehn!"
+    },
+    {
+      "id": "probe",
+      "titel": "Probe machen",
+      "text": "Rechne das Ergebnis plus die untere Zahl. Kommt die obere Zahl heraus, stimmt alles.",
+      "beispiel": "827 − 594 = 233, denn 233 + 594 = 827",
+      "merkspruch": "Minus gerechnet, mit Plus geprüft."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "t1",
+      "typ": "generator",
+      "regel": "uebertrag",
+      "art": "tafel-ein-uebertrag"
+    },
+    {
+      "id": "t2",
+      "typ": "generator",
+      "regel": "uebertrag",
+      "art": "tafel-ein-uebertrag"
+    },
+    {
+      "id": "t3",
+      "typ": "generator",
+      "regel": "uebertrag",
+      "art": "tafel-ein-uebertrag"
+    },
+    {
+      "id": "t4",
+      "typ": "generator",
+      "regel": "mehrere",
+      "art": "tafel-uebertraege"
+    },
+    {
+      "id": "t5",
+      "typ": "generator",
+      "regel": "mehrere",
+      "art": "tafel-uebertraege"
+    },
+    {
+      "id": "t6",
+      "typ": "generator",
+      "regel": "nullen",
+      "art": "tafel-nullen"
+    },
+    {
+      "id": "t7",
+      "typ": "generator",
+      "regel": "nullen",
+      "art": "tafel-nullen"
+    },
+    {
+      "id": "a1",
+      "typ": "auswahl",
+      "regel": "ergaenzen",
+      "frage": "Wo fängst du beim schriftlichen Subtrahieren an?",
+      "optionen": [
+        "rechts bei den Einern",
+        "links bei der größten Stelle",
+        "bei der größten Ziffer"
+      ],
+      "richtig": 0,
+      "erklaerung": "Immer rechts bei den Einern. Nur so kannst du einen Übertrag nach links weitergeben."
+    },
+    {
+      "id": "a2",
+      "typ": "luecke",
+      "regel": "ergaenzen",
+      "frage": "Rechne im Kopf wie in der Tafel: 768 − 425 =",
+      "loesungen": [
+        "343"
+      ],
+      "erklaerung": "Von 5 bis 8 fehlen 3, von 2 bis 6 fehlen 4, von 4 bis 7 fehlen 3."
+    },
+    {
+      "id": "a3",
+      "typ": "richtigfalsch",
+      "regel": "ergaenzen",
+      "aussage": "Bei 4 829 − 516 steht die 5 unter der 4.",
+      "richtig": false,
+      "erklaerung": "Die 5 sind Hunderter, sie steht unter der 8. Einer unter Einer, Zehner unter Zehner."
+    },
+    {
+      "id": "a4",
+      "typ": "auswahl",
+      "regel": "uebertrag",
+      "frage": "Bei welcher Aufgabe brauchst du einen Übertrag?",
+      "optionen": [
+        "64 − 28",
+        "68 − 24",
+        "86 − 42"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bei 64 − 28 geht es von 8 bis 4 nicht. Du rechnest bis 14 und schreibst 1 an."
+    },
+    {
+      "id": "a5",
+      "typ": "auswahl",
+      "regel": "uebertrag",
+      "frage": "Wohin schreibst du den Übertrag?",
+      "optionen": [
+        "unten zur nächsten Stelle links",
+        "oben zur nächsten Stelle links",
+        "unten zur nächsten Stelle rechts"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die kleine 1 kommt eine Stelle weiter links nach unten. Dort zählst du sie dazu."
+    },
+    {
+      "id": "a6",
+      "typ": "auswahl",
+      "regel": "uebertrag",
+      "frage": "827 − 594: Ein Kind rechnet 333. Was ist passiert?",
+      "optionen": [
+        "Der Übertrag bei den Hundertern fehlt.",
+        "Die Einer sind falsch.",
+        "Es hat plus gerechnet."
+      ],
+      "richtig": 0,
+      "erklaerung": "Bei den Zehnern geht es von 9 bis 12, also 1 an. Dann 5 + 1 = 6, von 6 bis 8 fehlen 2. Richtig ist 233."
+    },
+    {
+      "id": "a7",
+      "typ": "auswahl",
+      "regel": "uebertrag",
+      "frage": "515 − 208: Ein Kind rechnet 207. Was ist passiert?",
+      "optionen": [
+        "Es hat bei den Hundertern einen Übertrag abgezogen, der dort nicht hingehört.",
+        "Es hat den Übertrag bei den Zehnern vergessen.",
+        "Die Einer sind falsch."
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Übertrag gehört nur zu den Zehnern: 0 + 1 = 1, von 1 bis 1 fehlen 0. Bei den Hundertern fehlen von 2 bis 5 genau 3. Richtig ist 307."
+    },
+    {
+      "id": "a8",
+      "typ": "richtigfalsch",
+      "regel": "uebertrag",
+      "aussage": "Bei 53 − 17 rechnest du bei den Einern von 7 bis 13.",
+      "richtig": true,
+      "erklaerung": "Von 7 bis 3 geht es nicht, also bis 13. Es fehlen 6, 1 an."
+    },
+    {
+      "id": "a9",
+      "typ": "luecke",
+      "regel": "mehrere",
+      "frage": "Zehner: unten steht 6, dazu kommt der Übertrag. Oben steht 4. Welche Ziffer schreibst du ins Ergebnis?",
+      "loesungen": [
+        "7"
+      ],
+      "erklaerung": "6 + 1 = 7. Von 7 bis 14 fehlen 7, 1 an."
+    },
+    {
+      "id": "a10",
+      "typ": "ordnen",
+      "regel": "mehrere",
+      "frage": "Was machst du an jeder Stelle nacheinander?",
+      "teile": [
+        "Übertrag dazuzählen",
+        "bis oben ergänzen",
+        "Ziffer aufschreiben",
+        "neuen Übertrag merken"
+      ],
+      "erklaerung": "Erst den alten Übertrag dazu, dann ergänzen. So vergisst du ihn nicht."
+    },
+    {
+      "id": "a11",
+      "typ": "richtigfalsch",
+      "regel": "mehrere",
+      "aussage": "Ist bei den Einern ein Übertrag nötig, dann auch bei den Zehnern.",
+      "richtig": false,
+      "erklaerung": "Jede Stelle prüfst du neu. Bei 571 − 238 gibt es nur bei den Einern einen Übertrag."
+    },
+    {
+      "id": "a12",
+      "typ": "auswahl",
+      "regel": "nullen",
+      "frage": "Oben steht 0, unten steht 4 und es gibt keinen alten Übertrag. Was rechnest du?",
+      "optionen": [
+        "von 4 bis 10, also 6 und 1 an",
+        "von 0 bis 4, also 4",
+        "0, weil oben nichts steht"
+      ],
+      "richtig": 0,
+      "erklaerung": "Von 4 bis 0 geht es nicht. Du rechnest bis 10."
+    },
+    {
+      "id": "a13",
+      "typ": "luecke",
+      "regel": "nullen",
+      "frage": "Rechne: 400 − 156 =",
+      "loesungen": [
+        "244"
+      ],
+      "erklaerung": "Von 6 bis 10 fehlen 4, 1 an. Von 6 bis 10 fehlen 4, 1 an. Von 2 bis 4 fehlen 2."
+    },
+    {
+      "id": "a14",
+      "typ": "auswahl",
+      "regel": "probe",
+      "frage": "Welche Rechnung ist die Probe zu 642 − 385 = 257?",
+      "optionen": [
+        "257 + 385",
+        "642 + 385",
+        "642 + 257"
+      ],
+      "richtig": 0,
+      "erklaerung": "Ergebnis plus untere Zahl: 257 + 385 = 642. Es stimmt."
+    },
+    {
+      "id": "a15",
+      "typ": "richtigfalsch",
+      "regel": "probe",
+      "aussage": "Die Probe zeigt: 731 − 264 = 467 ist richtig.",
+      "richtig": true,
+      "erklaerung": "467 + 264 = 731."
+    },
+    {
+      "id": "a16",
+      "typ": "richtigfalsch",
+      "regel": "probe",
+      "aussage": "Die Probe zeigt: 924 − 351 = 673 ist richtig.",
+      "richtig": false,
+      "erklaerung": "673 + 351 = 1 024, nicht 924. Richtig ist 573: Bei den Hundertern fehlte der Übertrag."
+    }
+  ]
+}

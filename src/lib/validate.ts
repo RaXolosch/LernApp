@@ -34,6 +34,7 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
     if (!istText(roh[feld])) f(`Feld "${feld}" fehlt oder ist leer.`);
   }
   if (typeof roh.klasse !== 'number') f('Feld "klasse" muss eine Zahl sein.');
+  if (roh.check !== undefined && !(Number.isInteger(roh.check) && (roh.check as number) >= 5 && (roh.check as number) <= 40)) f('"check" muss eine ganze Zahl von 5 bis 40 sein.');
 
   const regelIds = new Set<string>();
   if (!Array.isArray(roh.regeln) || roh.regeln.length === 0) {
@@ -164,6 +165,7 @@ export function pruefeModul(roh: unknown, datei: string): PruefErgebnis {
       titel: roh.titel as string,
       klasse: roh.klasse as number,
       merkzettel: roh.merkzettel as string,
+      ...(roh.check !== undefined ? { check: roh.check as number } : {}),
       regeln: roh.regeln as Regel[],
       aufgaben: roh.aufgaben as Aufgabe[],
     },

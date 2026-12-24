@@ -547,7 +547,11 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel, onTagesziel }: Pro
             className={'aufgabe-rahmen' + (zeigeLoesung ? ' gesperrt' : ergebnis === true ? ' hupf' : ergebnis === false ? ' wackel' : '')}
             inert={zeigeLoesung}
           >
-            <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(schluessel)?.fach ?? 0)} vorgabe={erzeugt} onAntwort={(richtig, gegeben) => beantwortet(richtig, tipp, gegeben)} />
+            <AufgabeView aufgabe={aufgabe} stufe={stufeAusFach(karten.get(schluessel)?.fach ?? 0)} vorgabe={erzeugt} onAntwort={(richtig, gegeben, mitHilfe) => {
+                const hilfe: TippStufe = mitHilfe && tipp === 0 ? 1 : tipp;
+                setTipp(hilfe);
+                beantwortet(richtig, hilfe, gegeben);
+              }} />
           </div>
         </section>
 
@@ -602,7 +606,7 @@ export function Runde({ quelle, profil, onEnde, onMerkzettel, onTagesziel }: Pro
                   ? 'So geht es'
                   : ergebnis
                     ? tipp > 0
-                      ? 'Richtig – mit Tipp zählt es halb'
+                      ? 'Richtig – mit Hilfe zählt es halb'
                       : LOB[(index + runde) % LOB.length]
                     : 'Leider falsch'}
               </span>

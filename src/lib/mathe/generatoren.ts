@@ -1,6 +1,7 @@
 // Mathe-Generatoren: erzeugen Aufgaben mit Zufallszahlen, Ergebnis und Rechenweg.
 // Stufe 1–3: Läuft es gut, werden die Aufgaben schwerer, nach Fehlern wieder leichter.
 import { bruch, ggt, kgv, zahlText, type Bruch } from './bruch.ts';
+import { spalten, spaltenLoesung, tafelZahlen, type TafelArt } from './tafel.ts';
 
 export const GENERATOR_ARTEN = [
   'brueche-addieren',
@@ -24,6 +25,9 @@ export const GENERATOR_ARTEN = [
   'laengen',
   'schriftlich-dividieren',
   'umfang-flaeche',
+  'tafel-ein-uebertrag',
+  'tafel-uebertraege',
+  'tafel-nullen',
 ] as const;
 export type GeneratorArt = (typeof GENERATOR_ARTEN)[number];
 
@@ -41,6 +45,8 @@ export type ErzeugteAufgabe = {
   rechenweg: Teil[][];
   /** Große Zahlen in der Lösung mit Leerzeichen gliedern (529 000) */
   gross?: boolean;
+  /** Subtrahieren in der Stellenwerttafel (oben − unten); schritte = jede Spalte wird einzeln geführt */
+  tafel?: { a: number; b: number; schritte: boolean };
 };
 
 export type GeneratorEinstellung = { art: GeneratorArt; nenner?: [number, number] };
@@ -495,6 +501,23 @@ function schriftlichSubtrahieren(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe 
   };
 }
 
+function subtraktionsTafel(art: TafelArt, stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
+  const [a, b] = tafelZahlen(art, stufe, zufall);
+  const weg: Teil[][] = spalten(a, b).map((s) => [
+    `${STELLEN[s.stelle]}: ${spaltenLoesung(s)}`,
+  ]);
+  weg.push([`Probe: ${gz3(a - b)} + ${gz3(b)} = ${gz3(a)}`]);
+  return {
+    anweisung: stufe === 1 ? 'Rechne Schritt für Schritt von rechts nach links.' : 'Füll die Tafel aus. Vergiss die Überträge nicht!',
+    frage: [`${gz3(a)} − ${gz3(b)} =`],
+    ergebnis: bruch(a - b),
+    eingabe: 'zahl',
+    gross: true,
+    rechenweg: weg,
+    tafel: { a, b, schritte: stufe === 1 },
+  };
+}
+
 function platzhalter(stufe: Stufe, zufall: Zufall): ErzeugteAufgabe {
   const L = '□';
   const art = zahl(zufall, 0, 3); // 0 plus, 1 minus, 2 mal, 3 geteilt
@@ -828,6 +851,10 @@ export function erzeuge(e: GeneratorEinstellung, stufe: Stufe, zufall: Zufall = 
       return schriftlichDividieren(stufe, zufall);
     case 'umfang-flaeche':
       return umfangFlaeche(stufe, zufall);
+    case 'tafel-ein-uebertrag':
+    case 'tafel-uebertraege':
+    case 'tafel-nullen':
+      return subtraktionsTafel(e.art, stufe, zufall);
   }
 }
 

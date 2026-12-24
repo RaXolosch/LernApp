@@ -20,6 +20,7 @@ import './styles/seiten.css';
 import './styles/abzeichen.css';
 import './styles/startbildschirm.css';
 import './styles/tagesziel.css';
+import './styles/tafel.css';
 
 starteThema(aktivesProfilId());
 

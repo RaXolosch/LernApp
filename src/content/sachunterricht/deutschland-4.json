@@ -1,0 +1,1157 @@
+{
+  "id": "sachunterricht-deutschland-4",
+  "fach": "Sachunterricht",
+  "titel": "Deutschland-Check",
+  "klasse": 4,
+  "check": 20,
+  "merkzettel": "# Deutschland-Check\nBundesländer, Hauptstädte, Gebirge, Flüsse und Karten auf einen Blick.\n\n## Bundesländer & Hauptstädte\nDeutschland hat 16 Bundesländer. Jedes hat eine Hauptstadt. Berlin, Hamburg und Bremen sind Stadt und Bundesland zugleich.\n\n**Beispiel:** Hessen → Wiesbaden, Bayern → München, Niedersachsen → Hannover\n\n**Merkspruch:** Die größte Stadt ist nicht immer die Hauptstadt.\n\n## Landschaften & Gebirge\nIm Norden ist Deutschland flach, nach Süden wird es immer höher: Tiefland, Mittelgebirge, Alpenvorland, Alpen.\n\n**Beispiel:** Die Zugspitze in den Alpen ist mit 2962 m der höchste Berg.\n\n**Merkspruch:** Norden flach, Süden hoch.\n\n## Flüsse & Meere\nIm Norden liegen Nordsee und Ostsee. Rhein, Elbe und Weser fließen in die Nordsee, die Oder in die Ostsee, die Donau ins Schwarze Meer.\n\n**Beispiel:** Der Main fließt durch Frankfurt und mündet bei Mainz in den Rhein.\n\n## Nachbarländer & Europa\nDeutschland hat 9 Nachbarländer: Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien und Niederlande.\n\n**Beispiel:** Im Norden liegt Dänemark, im Osten liegen Polen und Tschechien.\n\n## Karten lesen\nAuf Karten ist Norden meistens oben. Die Legende erklärt Farben und Zeichen, der Maßstab zeigt, wie stark alles verkleinert ist.\n\n**Beispiel:** Grün = tief und flach, braun = hoch, blau = Wasser\n\n**Merkspruch:** Nie Ohne Seife Waschen: Norden, Osten, Süden, Westen.\n\n## Unser Hessen\nDie Hauptstadt ist Wiesbaden, die größte Stadt ist Frankfurt am Main. Durch Hessen fließen zum Beispiel Main, Lahn und Fulda.\n\n**Beispiel:** Die Wasserkuppe in der Rhön ist mit 950 m der höchste Berg Hessens.\n\n## Alle Bundesländer und Hauptstädte\n- Baden-Württemberg: Stuttgart\n- Bayern: München\n- Berlin: Stadtstaat\n- Brandenburg: Potsdam\n- Bremen: Stadtstaat\n- Hamburg: Stadtstaat\n- Hessen: Wiesbaden\n- Mecklenburg-Vorpommern: Schwerin\n- Niedersachsen: Hannover\n- Nordrhein-Westfalen: Düsseldorf\n- Rheinland-Pfalz: Mainz\n- Saarland: Saarbrücken\n- Sachsen: Dresden\n- Sachsen-Anhalt: Magdeburg\n- Schleswig-Holstein: Kiel\n- Thüringen: Erfurt",
+  "regeln": [
+    {
+      "id": "laender",
+      "titel": "Bundesländer & Hauptstädte",
+      "text": "Deutschland hat 16 Bundesländer. Jedes hat eine Hauptstadt. Berlin, Hamburg und Bremen sind Stadt und Bundesland zugleich.",
+      "beispiel": "Hessen → Wiesbaden, Bayern → München, Niedersachsen → Hannover",
+      "merkspruch": "Die größte Stadt ist nicht immer die Hauptstadt."
+    },
+    {
+      "id": "land",
+      "titel": "Landschaften & Gebirge",
+      "text": "Im Norden ist Deutschland flach, nach Süden wird es immer höher: Tiefland, Mittelgebirge, Alpenvorland, Alpen.",
+      "beispiel": "Die Zugspitze in den Alpen ist mit 2962 m der höchste Berg.",
+      "merkspruch": "Norden flach, Süden hoch."
+    },
+    {
+      "id": "fluss",
+      "titel": "Flüsse & Meere",
+      "text": "Im Norden liegen Nordsee und Ostsee. Rhein, Elbe und Weser fließen in die Nordsee, die Oder in die Ostsee, die Donau ins Schwarze Meer.",
+      "beispiel": "Der Main fließt durch Frankfurt und mündet bei Mainz in den Rhein."
+    },
+    {
+      "id": "nachbar",
+      "titel": "Nachbarländer & Europa",
+      "text": "Deutschland hat 9 Nachbarländer: Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien und Niederlande.",
+      "beispiel": "Im Norden liegt Dänemark, im Osten liegen Polen und Tschechien."
+    },
+    {
+      "id": "karte",
+      "titel": "Karten lesen",
+      "text": "Auf Karten ist Norden meistens oben. Die Legende erklärt Farben und Zeichen, der Maßstab zeigt, wie stark alles verkleinert ist.",
+      "beispiel": "Grün = tief und flach, braun = hoch, blau = Wasser",
+      "merkspruch": "Nie Ohne Seife Waschen: Norden, Osten, Süden, Westen."
+    },
+    {
+      "id": "hessen",
+      "titel": "Unser Hessen",
+      "text": "Die Hauptstadt ist Wiesbaden, die größte Stadt ist Frankfurt am Main. Durch Hessen fließen zum Beispiel Main, Lahn und Fulda.",
+      "beispiel": "Die Wasserkuppe in der Rhön ist mit 950 m der höchste Berg Hessens."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "laender-1",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Baden-Württemberg?",
+      "optionen": [
+        "Stuttgart",
+        "Wiesbaden",
+        "Berlin",
+        "Mainz"
+      ],
+      "richtig": 0,
+      "erklaerung": "Stuttgart ist die Hauptstadt von Baden-Württemberg."
+    },
+    {
+      "id": "laender-2",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Stuttgart ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Baden-Württemberg",
+        "Bayern",
+        "Hessen",
+        "Schleswig-Holstein"
+      ],
+      "richtig": 0,
+      "erklaerung": "Stuttgart liegt in Baden-Württemberg."
+    },
+    {
+      "id": "laender-3",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Bayern?",
+      "optionen": [
+        "München",
+        "Düsseldorf",
+        "Stuttgart",
+        "Köln"
+      ],
+      "richtig": 0,
+      "erklaerung": "München ist die Hauptstadt von Bayern."
+    },
+    {
+      "id": "laender-4",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "München ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Bayern",
+        "Mecklenburg-Vorpommern",
+        "Sachsen",
+        "Berlin"
+      ],
+      "richtig": 0,
+      "erklaerung": "München liegt in Bayern."
+    },
+    {
+      "id": "laender-5",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Brandenburg?",
+      "optionen": [
+        "Potsdam",
+        "Schwerin",
+        "Hannover",
+        "Nürnberg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Potsdam ist die Hauptstadt von Brandenburg."
+    },
+    {
+      "id": "laender-6",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Potsdam ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Brandenburg",
+        "Niedersachsen",
+        "Hessen",
+        "Bremen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Potsdam liegt in Brandenburg."
+    },
+    {
+      "id": "laender-7",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Hessen?",
+      "optionen": [
+        "Wiesbaden",
+        "Nürnberg",
+        "Hannover",
+        "Erfurt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Wiesbaden ist die Hauptstadt von Hessen."
+    },
+    {
+      "id": "laender-8",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wiesbaden ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Hessen",
+        "Baden-Württemberg",
+        "Thüringen",
+        "Sachsen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Wiesbaden liegt in Hessen."
+    },
+    {
+      "id": "laender-9",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Mecklenburg-Vorpommern?",
+      "optionen": [
+        "Schwerin",
+        "Wiesbaden",
+        "Kassel",
+        "Erfurt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Schwerin ist die Hauptstadt von Mecklenburg-Vorpommern."
+    },
+    {
+      "id": "laender-10",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Schwerin ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Mecklenburg-Vorpommern",
+        "Berlin",
+        "Bayern",
+        "Brandenburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Schwerin liegt in Mecklenburg-Vorpommern."
+    },
+    {
+      "id": "laender-11",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Niedersachsen?",
+      "optionen": [
+        "Hannover",
+        "Augsburg",
+        "Berlin",
+        "Frankfurt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Hannover ist die Hauptstadt von Niedersachsen."
+    },
+    {
+      "id": "laender-12",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Hannover ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Niedersachsen",
+        "Schleswig-Holstein",
+        "Nordrhein-Westfalen",
+        "Berlin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Hannover liegt in Niedersachsen."
+    },
+    {
+      "id": "laender-13",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Nordrhein-Westfalen?",
+      "optionen": [
+        "Düsseldorf",
+        "München",
+        "Schwerin",
+        "Bremen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Düsseldorf ist die Hauptstadt von Nordrhein-Westfalen."
+    },
+    {
+      "id": "laender-14",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Düsseldorf ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Nordrhein-Westfalen",
+        "Baden-Württemberg",
+        "Bremen",
+        "Schleswig-Holstein"
+      ],
+      "richtig": 0,
+      "erklaerung": "Düsseldorf liegt in Nordrhein-Westfalen."
+    },
+    {
+      "id": "laender-15",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Rheinland-Pfalz?",
+      "optionen": [
+        "Mainz",
+        "Bremen",
+        "Wiesbaden",
+        "Magdeburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mainz ist die Hauptstadt von Rheinland-Pfalz."
+    },
+    {
+      "id": "laender-16",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Mainz ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Rheinland-Pfalz",
+        "Bayern",
+        "Nordrhein-Westfalen",
+        "Berlin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mainz liegt in Rheinland-Pfalz."
+    },
+    {
+      "id": "laender-17",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Saarland?",
+      "optionen": [
+        "Saarbrücken",
+        "Berlin",
+        "Nürnberg",
+        "Bremen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Saarbrücken ist die Hauptstadt von Saarland."
+    },
+    {
+      "id": "laender-18",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Saarbrücken ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Saarland",
+        "Berlin",
+        "Hessen",
+        "Hamburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Saarbrücken liegt in Saarland."
+    },
+    {
+      "id": "laender-19",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Sachsen?",
+      "optionen": [
+        "Dresden",
+        "Bremen",
+        "Wiesbaden",
+        "München"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dresden ist die Hauptstadt von Sachsen."
+    },
+    {
+      "id": "laender-20",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Dresden ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Sachsen",
+        "Schleswig-Holstein",
+        "Rheinland-Pfalz",
+        "Hamburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dresden liegt in Sachsen."
+    },
+    {
+      "id": "laender-21",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Sachsen-Anhalt?",
+      "optionen": [
+        "Magdeburg",
+        "Freiburg",
+        "Leipzig",
+        "Berlin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Magdeburg ist die Hauptstadt von Sachsen-Anhalt."
+    },
+    {
+      "id": "laender-22",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Magdeburg ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Sachsen-Anhalt",
+        "Mecklenburg-Vorpommern",
+        "Sachsen",
+        "Hamburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Magdeburg liegt in Sachsen-Anhalt."
+    },
+    {
+      "id": "laender-23",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Schleswig-Holstein?",
+      "optionen": [
+        "Kiel",
+        "Kassel",
+        "Leipzig",
+        "München"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kiel ist die Hauptstadt von Schleswig-Holstein."
+    },
+    {
+      "id": "laender-24",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Kiel ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Schleswig-Holstein",
+        "Hessen",
+        "Sachsen-Anhalt",
+        "Saarland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Kiel liegt in Schleswig-Holstein."
+    },
+    {
+      "id": "laender-25",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie heißt die Hauptstadt von Thüringen?",
+      "optionen": [
+        "Erfurt",
+        "Schwerin",
+        "Kassel",
+        "Freiburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Erfurt ist die Hauptstadt von Thüringen."
+    },
+    {
+      "id": "laender-26",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Erfurt ist die Hauptstadt von welchem Bundesland?",
+      "optionen": [
+        "Thüringen",
+        "Brandenburg",
+        "Hessen",
+        "Bayern"
+      ],
+      "richtig": 0,
+      "erklaerung": "Erfurt liegt in Thüringen."
+    },
+    {
+      "id": "laender-27",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Wie viele Bundesländer hat Deutschland?",
+      "optionen": [
+        "16",
+        "12",
+        "14",
+        "18"
+      ],
+      "richtig": 0,
+      "erklaerung": "Deutschland hat 16 Bundesländer."
+    },
+    {
+      "id": "laender-28",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Welche Bundesländer sind Stadtstaaten?",
+      "optionen": [
+        "Berlin, Hamburg, Bremen",
+        "Berlin, Hamburg, Frankfurt",
+        "Hamburg, Kiel, Bremen",
+        "Berlin, München, Köln"
+      ],
+      "richtig": 0,
+      "erklaerung": "Stadtstaaten sind Stadt und Bundesland zugleich: Berlin, Hamburg und Bremen."
+    },
+    {
+      "id": "laender-29",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Welches ist das größte Bundesland (Fläche)?",
+      "optionen": [
+        "Bayern",
+        "Nordrhein-Westfalen",
+        "Baden-Württemberg",
+        "Niedersachsen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bayern ist das größte Bundesland."
+    },
+    {
+      "id": "laender-30",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Welches ist das kleinste Bundesland?",
+      "optionen": [
+        "Bremen",
+        "Saarland",
+        "Berlin",
+        "Hamburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bremen ist das kleinste Bundesland."
+    },
+    {
+      "id": "laender-31",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Was ist die Hauptstadt von Deutschland?",
+      "optionen": [
+        "Berlin",
+        "Bonn",
+        "München",
+        "Frankfurt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Berlin ist die Hauptstadt von Deutschland."
+    },
+    {
+      "id": "laender-32",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Welches Bundesland reicht am weitesten nach Norden?",
+      "optionen": [
+        "Schleswig-Holstein",
+        "Niedersachsen",
+        "Hamburg",
+        "Mecklenburg-Vorpommern"
+      ],
+      "richtig": 0,
+      "erklaerung": "Schleswig-Holstein grenzt an Dänemark."
+    },
+    {
+      "id": "laender-33",
+      "typ": "auswahl",
+      "regel": "laender",
+      "frage": "Welches Bundesland reicht am weitesten nach Süden?",
+      "optionen": [
+        "Bayern",
+        "Hessen",
+        "Thüringen",
+        "Baden-Württemberg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bayern reicht am weitesten nach Süden, bis in die Alpen."
+    },
+    {
+      "id": "land-1",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Wie heißt der höchste Berg Deutschlands?",
+      "optionen": [
+        "Zugspitze",
+        "Brocken",
+        "Wasserkuppe",
+        "Feldberg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Zugspitze (2962 m) liegt in den Alpen in Bayern."
+    },
+    {
+      "id": "land-2",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "In welchem Gebirge liegt die Zugspitze?",
+      "optionen": [
+        "Alpen",
+        "Schwarzwald",
+        "Harz",
+        "Erzgebirge"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Zugspitze gehört zu den Alpen."
+    },
+    {
+      "id": "land-3",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Was liegt ganz im Norden Deutschlands?",
+      "optionen": [
+        "Norddeutsches Tiefland",
+        "Mittelgebirge",
+        "Alpenvorland",
+        "Alpen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Von Nord nach Süd: Tiefland – Mittelgebirge – Alpenvorland – Alpen."
+    },
+    {
+      "id": "land-4",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Welche Landschaft liegt direkt vor den Alpen?",
+      "optionen": [
+        "Alpenvorland",
+        "Mittelgebirge",
+        "Küste",
+        "Tiefland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Zwischen Donau und Alpen liegt das Alpenvorland."
+    },
+    {
+      "id": "land-5",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Was ist die richtige Reihenfolge von Norden nach Süden?",
+      "optionen": [
+        "Tiefland – Mittelgebirge – Alpenvorland – Alpen",
+        "Tiefland – Alpenvorland – Mittelgebirge – Alpen",
+        "Alpen – Mittelgebirge – Tiefland – Alpenvorland",
+        "Mittelgebirge – Tiefland – Alpen – Alpenvorland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Norden flach, nach Süden immer höher."
+    },
+    {
+      "id": "land-6",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Wie ist das Land im Norddeutschen Tiefland?",
+      "optionen": [
+        "flach",
+        "voller Gletscher",
+        "bergig mit Skigebieten",
+        "sehr hoch und felsig"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Tiefland ist es flach, die Berge kommen erst weiter südlich."
+    },
+    {
+      "id": "land-7",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Welches Gebirge ist ein Mittelgebirge?",
+      "optionen": [
+        "Harz",
+        "Himalaya",
+        "Alpen",
+        "Pyrenäen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Harz ist ein Mittelgebirge, sein höchster Berg ist der Brocken."
+    },
+    {
+      "id": "land-8",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Der Brocken ist der höchste Berg im …",
+      "optionen": [
+        "Harz",
+        "Taunus",
+        "Schwarzwald",
+        "Allgäu"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Brocken (1141 m) liegt im Harz."
+    },
+    {
+      "id": "land-9",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Der Schwarzwald liegt in welchem Bundesland?",
+      "optionen": [
+        "Baden-Württemberg",
+        "Bayern",
+        "Sachsen",
+        "Hessen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Schwarzwald ist im Südwesten, in Baden-Württemberg."
+    },
+    {
+      "id": "land-10",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Das Erzgebirge liegt an der Grenze zu …",
+      "optionen": [
+        "Tschechien",
+        "Frankreich",
+        "den Niederlanden",
+        "Dänemark"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Erzgebirge liegt in Sachsen an der Grenze zu Tschechien."
+    },
+    {
+      "id": "land-11",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Welche Insel ist die größte Insel Deutschlands?",
+      "optionen": [
+        "Rügen",
+        "Helgoland",
+        "Föhr",
+        "Sylt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Rügen liegt in der Ostsee."
+    },
+    {
+      "id": "land-12",
+      "typ": "auswahl",
+      "regel": "land",
+      "frage": "Wie heißt der größte See Deutschlands?",
+      "optionen": [
+        "Bodensee",
+        "Müritz",
+        "Edersee",
+        "Chiemsee"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Bodensee liegt an der Grenze zu Österreich und der Schweiz."
+    },
+    {
+      "id": "fluss-1",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "Welches ist der längste Fluss in Deutschland?",
+      "optionen": [
+        "Rhein",
+        "Elbe",
+        "Weser",
+        "Main"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Rhein fließt rund 865 km durch Deutschland."
+    },
+    {
+      "id": "fluss-2",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "Welche zwei Meere grenzen an Deutschland?",
+      "optionen": [
+        "Nordsee und Ostsee",
+        "Atlantik und Mittelmeer",
+        "Nordsee und Mittelmeer",
+        "Ostsee und Schwarzes Meer"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Norden liegen Nordsee (links) und Ostsee (rechts)."
+    },
+    {
+      "id": "fluss-3",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "Welcher Fluss fließt durch Frankfurt in Hessen?",
+      "optionen": [
+        "Main",
+        "Rhein",
+        "Lahn",
+        "Neckar"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Main fließt durch Frankfurt und mündet bei Mainz in den Rhein."
+    },
+    {
+      "id": "fluss-4",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "In welchen Fluss mündet der Main?",
+      "optionen": [
+        "Rhein",
+        "Elbe",
+        "Donau",
+        "Weser"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Main mündet bei Mainz in den Rhein."
+    },
+    {
+      "id": "fluss-5",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "In welche Richtung fließt die Donau?",
+      "optionen": [
+        "nach Osten",
+        "nach Westen",
+        "nach Süden",
+        "nach Norden"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Donau fließt nach Osten bis ins Schwarze Meer."
+    },
+    {
+      "id": "fluss-6",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "Welcher Fluss fließt durch Hamburg?",
+      "optionen": [
+        "Elbe",
+        "Rhein",
+        "Weser",
+        "Spree"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Elbe fließt durch Hamburg in die Nordsee."
+    },
+    {
+      "id": "fluss-7",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "Welcher Fluss fließt durch Berlin?",
+      "optionen": [
+        "Spree",
+        "Oder",
+        "Elbe",
+        "Weser"
+      ],
+      "richtig": 0,
+      "erklaerung": "Durch Berlin fließt die Spree."
+    },
+    {
+      "id": "fluss-8",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "Welcher Fluss bildet die Grenze zu Polen?",
+      "optionen": [
+        "Oder",
+        "Elbe",
+        "Mosel",
+        "Donau"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Oder (und Neiße) bilden die Grenze zu Polen."
+    },
+    {
+      "id": "fluss-9",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "Welcher Fluss fließt durch Bremen?",
+      "optionen": [
+        "Weser",
+        "Main",
+        "Ems",
+        "Elbe"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Weser fließt durch Bremen in die Nordsee."
+    },
+    {
+      "id": "fluss-10",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "Welcher Fluss fließt durch München?",
+      "optionen": [
+        "Isar",
+        "Main",
+        "Donau",
+        "Inn"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Isar fließt durch München."
+    },
+    {
+      "id": "fluss-11",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "In welches Meer fließt der Rhein?",
+      "optionen": [
+        "Nordsee",
+        "Schwarzes Meer",
+        "Ostsee",
+        "Mittelmeer"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Rhein mündet in den Niederlanden in die Nordsee."
+    },
+    {
+      "id": "fluss-12",
+      "typ": "auswahl",
+      "regel": "fluss",
+      "frage": "Welche Flüsse bilden zusammen die Weser?",
+      "optionen": [
+        "Werra und Fulda",
+        "Main und Lahn",
+        "Saale und Spree",
+        "Isar und Inn"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bei Hann. Münden fließen Werra und Fulda zur Weser zusammen."
+    },
+    {
+      "id": "nachbar-1",
+      "typ": "auswahl",
+      "regel": "nachbar",
+      "frage": "Wie viele Nachbarländer hat Deutschland?",
+      "optionen": [
+        "9",
+        "12",
+        "7",
+        "5"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien, Niederlande."
+    },
+    {
+      "id": "nachbar-2",
+      "typ": "auswahl",
+      "regel": "nachbar",
+      "frage": "Welches Land liegt nördlich von Deutschland?",
+      "optionen": [
+        "Dänemark",
+        "Belgien",
+        "Schweden",
+        "Polen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dänemark ist der einzige Nachbar im Norden."
+    },
+    {
+      "id": "nachbar-3",
+      "typ": "auswahl",
+      "regel": "nachbar",
+      "frage": "Welches Land ist KEIN Nachbarland von Deutschland?",
+      "optionen": [
+        "Italien",
+        "Frankreich",
+        "Österreich",
+        "Polen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Italien grenzt an Österreich und die Schweiz, aber nicht an Deutschland."
+    },
+    {
+      "id": "nachbar-4",
+      "typ": "auswahl",
+      "regel": "nachbar",
+      "frage": "Welches Nachbarland liegt im Osten?",
+      "optionen": [
+        "Polen",
+        "Belgien",
+        "Frankreich",
+        "Niederlande"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Osten liegen Polen und Tschechien."
+    },
+    {
+      "id": "nachbar-5",
+      "typ": "auswahl",
+      "regel": "nachbar",
+      "frage": "Welches Nachbarland liegt im Westen?",
+      "optionen": [
+        "Frankreich",
+        "Tschechien",
+        "Österreich",
+        "Polen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Westen: Niederlande, Belgien, Luxemburg, Frankreich."
+    },
+    {
+      "id": "nachbar-6",
+      "typ": "auswahl",
+      "regel": "nachbar",
+      "frage": "Welche Nachbarländer liegen im Süden?",
+      "optionen": [
+        "Österreich und Schweiz",
+        "Belgien und Frankreich",
+        "Dänemark und Schweden",
+        "Polen und Tschechien"
+      ],
+      "richtig": 0,
+      "erklaerung": "Im Süden liegen Österreich und die Schweiz."
+    },
+    {
+      "id": "nachbar-7",
+      "typ": "auswahl",
+      "regel": "nachbar",
+      "frage": "Wie heißt die Hauptstadt von Frankreich?",
+      "optionen": [
+        "Paris",
+        "Brüssel",
+        "Madrid",
+        "Rom"
+      ],
+      "richtig": 0,
+      "erklaerung": "Paris ist die Hauptstadt von Frankreich."
+    },
+    {
+      "id": "nachbar-8",
+      "typ": "auswahl",
+      "regel": "nachbar",
+      "frage": "Wie heißt die Hauptstadt von Österreich?",
+      "optionen": [
+        "Wien",
+        "Salzburg",
+        "Prag",
+        "Bern"
+      ],
+      "richtig": 0,
+      "erklaerung": "Wien ist die Hauptstadt von Österreich."
+    },
+    {
+      "id": "karte-1",
+      "typ": "auswahl",
+      "regel": "karte",
+      "frage": "Was zeigt die Legende einer Karte?",
+      "optionen": [
+        "Was die Zeichen und Farben bedeuten",
+        "Die Uhrzeit",
+        "Wie alt die Karte ist",
+        "Wer die Karte gemalt hat"
+      ],
+      "richtig": 0,
+      "erklaerung": "In der Legende wird erklärt, was Farben und Zeichen bedeuten."
+    },
+    {
+      "id": "karte-2",
+      "typ": "auswahl",
+      "regel": "karte",
+      "frage": "Wo ist auf einer Karte meistens Norden?",
+      "optionen": [
+        "oben",
+        "links",
+        "unten",
+        "rechts"
+      ],
+      "richtig": 0,
+      "erklaerung": "Norden ist oben, Süden unten, Westen links, Osten rechts."
+    },
+    {
+      "id": "karte-3",
+      "typ": "auswahl",
+      "regel": "karte",
+      "frage": "Auf der Karte ist Osten …",
+      "optionen": [
+        "rechts",
+        "links",
+        "unten",
+        "oben"
+      ],
+      "richtig": 0,
+      "erklaerung": "Eselsbrücke: „Nie Ohne Seife Waschen“ – im Uhrzeigersinn N, O, S, W."
+    },
+    {
+      "id": "karte-4",
+      "typ": "auswahl",
+      "regel": "karte",
+      "frage": "Welche Farbe haben auf einer Höhenkarte meist tiefe, flache Gebiete?",
+      "optionen": [
+        "grün",
+        "braun",
+        "rot",
+        "weiß"
+      ],
+      "richtig": 0,
+      "erklaerung": "Grün = tief und flach, gelb und braun = höher."
+    },
+    {
+      "id": "karte-5",
+      "typ": "auswahl",
+      "regel": "karte",
+      "frage": "Welche Farbe haben hohe Gebirge auf der Höhenkarte?",
+      "optionen": [
+        "dunkelbraun",
+        "gelb",
+        "grün",
+        "hellblau"
+      ],
+      "richtig": 0,
+      "erklaerung": "Je höher, desto dunkler braun."
+    },
+    {
+      "id": "karte-6",
+      "typ": "auswahl",
+      "regel": "karte",
+      "frage": "Was bedeutet Blau auf der Karte?",
+      "optionen": [
+        "Wasser (Flüsse, Seen, Meere)",
+        "Wald",
+        "Gebirge",
+        "Straßen"
+      ],
+      "richtig": 0,
+      "erklaerung": "Blau steht für Wasser."
+    },
+    {
+      "id": "karte-7",
+      "typ": "auswahl",
+      "regel": "karte",
+      "frage": "Was sagt der Maßstab einer Karte?",
+      "optionen": [
+        "Wie stark alles verkleinert ist",
+        "Wie hoch die Berge sind",
+        "Wie warm es ist",
+        "Wo Norden ist"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mit dem Maßstab kann man echte Entfernungen ausrechnen."
+    },
+    {
+      "id": "hessen-1",
+      "typ": "auswahl",
+      "regel": "hessen",
+      "frage": "Wie heißt die Hauptstadt von Hessen?",
+      "optionen": [
+        "Wiesbaden",
+        "Kassel",
+        "Darmstadt",
+        "Frankfurt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Wiesbaden ist die Hauptstadt, Frankfurt ist nur die größte Stadt."
+    },
+    {
+      "id": "hessen-2",
+      "typ": "auswahl",
+      "regel": "hessen",
+      "frage": "Welche ist die größte Stadt in Hessen?",
+      "optionen": [
+        "Frankfurt am Main",
+        "Gießen",
+        "Wiesbaden",
+        "Kassel"
+      ],
+      "richtig": 0,
+      "erklaerung": "Frankfurt ist die größte Stadt Hessens."
+    },
+    {
+      "id": "hessen-3",
+      "typ": "auswahl",
+      "regel": "hessen",
+      "frage": "Wie heißt der höchste Berg Hessens?",
+      "optionen": [
+        "Wasserkuppe",
+        "Großer Feldberg",
+        "Brocken",
+        "Zugspitze"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Wasserkuppe (950 m) liegt in der Rhön."
+    },
+    {
+      "id": "hessen-4",
+      "typ": "auswahl",
+      "regel": "hessen",
+      "frage": "Welches Mittelgebirge liegt nördlich von Frankfurt?",
+      "optionen": [
+        "Taunus",
+        "Harz",
+        "Odenwald",
+        "Rhön"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Taunus liegt nördlich von Frankfurt und Wiesbaden."
+    },
+    {
+      "id": "hessen-5",
+      "typ": "auswahl",
+      "regel": "hessen",
+      "frage": "Wie heißt der höchste Berg im Taunus?",
+      "optionen": [
+        "Großer Feldberg",
+        "Zugspitze",
+        "Wasserkuppe",
+        "Brocken"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Große Feldberg ist 879 m hoch."
+    },
+    {
+      "id": "hessen-6",
+      "typ": "auswahl",
+      "regel": "hessen",
+      "frage": "Welcher Fluss bildet im Südwesten die Grenze von Hessen?",
+      "optionen": [
+        "Rhein",
+        "Elbe",
+        "Donau",
+        "Oder"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bei Wiesbaden fließt der Rhein an Hessen vorbei."
+    },
+    {
+      "id": "hessen-7",
+      "typ": "auswahl",
+      "regel": "hessen",
+      "frage": "Welche Flüsse fließen durch Hessen?",
+      "optionen": [
+        "Main, Lahn und Fulda",
+        "Ems, Weser und Elbe",
+        "Isar, Inn und Donau",
+        "Elbe, Spree und Havel"
+      ],
+      "richtig": 0,
+      "erklaerung": "Main, Lahn, Fulda und Werra fließen durch Hessen."
+    }
+  ]
+}
