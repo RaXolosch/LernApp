@@ -1,0 +1,405 @@
+{
+  "id": "usa-roadtrip-7",
+  "fach": "USA",
+  "titel": "Bonus: Road Trip, Parks und Spitznamen",
+  "klasse": 7,
+  "check": 12,
+  "kapitel": 11,
+  "merkzettel": "# Road Trip, Parks und Spitznamen\n\n## Unterwegs\nNew York → Pittsburgh → St. Louis → Denver → Las Vegas → Los Angeles, rund **4500 km** und **4 Zeitzonen**\n\n## Nationalparks\n| Park | Staat | Bekannt für |\n|---|---|---|\n| Yellowstone | vor allem Wyoming | Geysire, erster Nationalpark (1872) |\n| Grand Canyon | Arizona | Schlucht des Colorado River |\n| Yosemite | Kalifornien | Felswand El Capitan |\n| Everglades | Florida | Sumpf, Alligatoren |\n\n## Spitznamen\nFlorida = Sunshine State · Texas = Lone Star State · Kalifornien = Golden State · New York = Empire State · Arizona = Grand Canyon State · Alaska = The Last Frontier · Hawaii = Aloha State",
+  "regeln": [
+    {
+      "id": "trip",
+      "titel": "Von New York nach Los Angeles",
+      "text": "Rund 4500 Kilometer, vier Zeitzonen und fast jede Landschaft.",
+      "beispiel": "New York, St. Louis, Denver, Los Angeles",
+      "karten": [
+        {
+          "titel": "Die erste Hälfte",
+          "text": "Du startest in New York und fährst über die Appalachen nach Pittsburgh. Durch Ohio, Indiana und Illinois wird das Land flach. In St. Louis überquerst du den Mississippi. Dort steht der Gateway Arch, ein 192 Meter hoher Bogen: das Tor zum Westen.",
+          "merke": "St. Louis = Tor zum Westen",
+          "bild": "karte",
+          "orte": [
+            [
+              "New York",
+              -74,
+              40.7
+            ],
+            [
+              "Pittsburgh",
+              -80,
+              40.4
+            ],
+            [
+              "St. Louis",
+              -90.2,
+              38.6
+            ]
+          ]
+        },
+        {
+          "titel": "Die zweite Hälfte",
+          "text": "Hinter St. Louis kommen Hunderte Kilometer Prärie in Kansas. Dann tauchen bei Denver die Rocky Mountains auf. Durch Utah und die Wüste von Nevada geht es über Las Vegas bis nach Los Angeles am Pazifik.",
+          "merke": "Prärie, Rockies, Wüste, Pazifik",
+          "bild": "karte",
+          "orte": [
+            [
+              "Denver",
+              -105,
+              39.7
+            ],
+            [
+              "Las Vegas",
+              -115.1,
+              36.2
+            ],
+            [
+              "Los Angeles",
+              -118.2,
+              34
+            ]
+          ]
+        },
+        {
+          "titel": "Route 66",
+          "text": "Die Route 66 führte ab 1926 von Chicago nach Santa Monica bei Los Angeles, fast 4000 Kilometer. In den 1930ern flohen viele Familien auf ihr vor Dürre und Armut nach Kalifornien. Heute ist sie offiziell aufgehoben, aber Teile sind Touristenziele.",
+          "merke": "Route 66: Chicago – Santa Monica",
+          "bild": "highway"
+        }
+      ]
+    },
+    {
+      "id": "parks",
+      "titel": "Nationalparks",
+      "text": "Die USA haben über 60 Nationalparks. Yellowstone war 1872 der erste der Welt.",
+      "beispiel": "Yellowstone, Yosemite, Grand Canyon",
+      "karten": [
+        {
+          "titel": "Eine Idee für die Welt",
+          "text": "1872 stellte der Kongress Yellowstone unter Schutz, als ersten Nationalpark der Welt. Er liegt auf einem riesigen Vulkan. Deshalb gibt es dort rund die Hälfte aller aktiven Geysire der Erde. Heute haben die USA über 60 Nationalparks.",
+          "merke": "Yellowstone: Vulkan und Geysire",
+          "bild": "geysir"
+        },
+        {
+          "titel": "Rekorde in Kalifornien",
+          "text": "Im Sequoia-Nationalpark steht General Sherman, mit 84 Metern Höhe nicht der höchste, aber der Baum mit dem größten Volumen der Welt. Im Yosemite-Nationalpark ragt El Capitan auf, eine Felswand von rund 900 Metern. Kletterer brauchen dafür meist mehrere Tage.",
+          "merke": "El Capitan: rund 900 m Fels",
+          "bild": "mammutbaum"
+        },
+        {
+          "titel": "Hitze und Sumpf",
+          "text": "Death Valley ist der heißeste Ort der USA: 1913 wurden 56,7 Grad gemessen, das gilt als Weltrekord. Der tiefste Punkt liegt 86 Meter unter dem Meeresspiegel. Die Everglades in Florida sind dagegen ein Sumpf, in dem Alligatoren und Krokodile leben.",
+          "merke": "Death Valley: 86 m unter dem Meer",
+          "bild": "wueste"
+        }
+      ]
+    },
+    {
+      "id": "namen",
+      "titel": "Kennzeichen und Spitznamen",
+      "text": "Auf vielen Nummernschildern steht der Spitzname des Staates.",
+      "beispiel": "Sunshine State = Florida",
+      "karten": [
+        {
+          "titel": "Schilder raten",
+          "text": "Jeder Staat gestaltet seine Nummernschilder selbst, oft mit Spitzname oder Motto. Florida wirbt mit „Sunshine State“, New York nennt sich „Empire State“ – daher hat das Empire State Building seinen Namen. „License Plate Game“ heißt das Spiel, auf Reisen Schilder zu sammeln.",
+          "merke": "New York = Empire State",
+          "bild": "flagge-sterne"
+        },
+        {
+          "titel": "Stern und Gold",
+          "text": "Texas war von 1836 bis 1845 eine eigene Republik mit einem Stern auf der Flagge, daher „Lone Star State“. Kaliforniens „Golden State“ erinnert an den Goldrausch von 1848/49. Arizona ist der „Grand Canyon State“.",
+          "merke": "Texas = Lone Star State",
+          "bild": "karte",
+          "orte": [
+            [
+              "Texas",
+              -99,
+              31.3
+            ],
+            [
+              "Kalifornien",
+              -120,
+              37
+            ],
+            [
+              "Arizona",
+              -111.7,
+              34.3
+            ]
+          ]
+        },
+        {
+          "titel": "Weit weg",
+          "text": "Die beiden jüngsten Staaten kamen 1959 dazu. Alaska heißt „The Last Frontier“, das letzte Grenzland. Hawaii ist der „Aloha State“. Aloha heißt Hallo und Tschüss, aber auch Liebe und Mitgefühl.",
+          "merke": "Alaska und Hawaii: seit 1959",
+          "bild": "karte-alle"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "trip-1",
+      "typ": "auswahl",
+      "regel": "trip",
+      "karte": 0,
+      "frage": "Welchen großen Fluss überquerst du bei St. Louis?",
+      "optionen": [
+        "Den Mississippi",
+        "Den Hudson",
+        "Den Colorado",
+        "Den Rio Grande"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er trennt dort Illinois und Missouri."
+    },
+    {
+      "id": "trip-2",
+      "typ": "auswahl",
+      "regel": "trip",
+      "karte": 1,
+      "frage": "Welches Gebirge siehst du bei Denver?",
+      "optionen": [
+        "Die Rocky Mountains",
+        "Die Appalachen",
+        "Die Alpen",
+        "Die Anden"
+      ],
+      "richtig": 0,
+      "erklaerung": "Denver liegt am Ostrand der Rockies."
+    },
+    {
+      "id": "trip-3",
+      "typ": "auswahl",
+      "regel": "trip",
+      "karte": 2,
+      "frage": "Wo begann die Route 66?",
+      "optionen": [
+        "In Chicago",
+        "In New York",
+        "In Miami",
+        "In Seattle"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie endete in Santa Monica in Kalifornien."
+    },
+    {
+      "id": "trip-4",
+      "typ": "richtigfalsch",
+      "regel": "trip",
+      "karte": 0,
+      "aussage": "Der Gateway Arch steht in St. Louis.",
+      "richtig": true,
+      "erklaerung": "Er erinnert an die Siedler, die nach Westen zogen."
+    },
+    {
+      "id": "trip-5",
+      "typ": "auswahl",
+      "regel": "trip",
+      "karte": 1,
+      "frage": "Durch welche Landschaft fährst du in Nevada?",
+      "optionen": [
+        "Wüste",
+        "Regenwald",
+        "Sumpf",
+        "Tundra"
+      ],
+      "richtig": 0,
+      "erklaerung": "Nevada ist der trockenste Staat der USA."
+    },
+    {
+      "id": "trip-6",
+      "typ": "ordnen",
+      "regel": "trip",
+      "karte": 1,
+      "frage": "Bringe die Städte von Osten nach Westen in die richtige Reihenfolge.",
+      "teile": [
+        "New York",
+        "St. Louis",
+        "Denver",
+        "Los Angeles"
+      ],
+      "erklaerung": "Einmal quer durchs Land."
+    },
+    {
+      "id": "parks-1",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 0,
+      "frage": "Wann wurde Yellowstone Nationalpark?",
+      "optionen": [
+        "1872",
+        "1776",
+        "1945",
+        "1969"
+      ],
+      "richtig": 0,
+      "erklaerung": "Er war der erste Nationalpark der Welt."
+    },
+    {
+      "id": "parks-2",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 1,
+      "frage": "Was ist El Capitan?",
+      "optionen": [
+        "Eine Felswand",
+        "Ein Baum",
+        "Ein Geysir",
+        "Ein Schiff"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie steht im Yosemite-Nationalpark."
+    },
+    {
+      "id": "parks-3",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 2,
+      "frage": "Was ist an Death Valley besonders?",
+      "optionen": [
+        "Teile liegen unter dem Meeresspiegel",
+        "Es liegt in Alaska",
+        "Dort regnet es täglich",
+        "Es ist der höchste Berg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der tiefste Punkt liegt 86 Meter darunter."
+    },
+    {
+      "id": "parks-4",
+      "typ": "richtigfalsch",
+      "regel": "parks",
+      "karte": 0,
+      "aussage": "Unter Yellowstone liegt ein Vulkan.",
+      "richtig": true,
+      "erklaerung": "Seine Wärme treibt die Geysire an."
+    },
+    {
+      "id": "parks-5",
+      "typ": "richtigfalsch",
+      "regel": "parks",
+      "karte": 1,
+      "aussage": "General Sherman ist der höchste Baum der Welt.",
+      "richtig": false,
+      "erklaerung": "Er hat das größte Volumen. Höher werden die Küstenmammutbäume."
+    },
+    {
+      "id": "parks-6",
+      "typ": "zuordnen",
+      "regel": "parks",
+      "karte": 2,
+      "frage": "Was gehört zu welchem Park?",
+      "paare": [
+        [
+          "Yellowstone",
+          "Geysire"
+        ],
+        [
+          "Everglades",
+          "Alligatoren"
+        ],
+        [
+          "Yosemite",
+          "El Capitan"
+        ]
+      ],
+      "erklaerung": "Jeder Park hat seinen Star."
+    },
+    {
+      "id": "namen-1",
+      "typ": "auswahl",
+      "regel": "namen",
+      "karte": 0,
+      "frage": "Welcher Staat ist der „Empire State“?",
+      "optionen": [
+        "New York",
+        "Texas",
+        "Florida",
+        "Ohio"
+      ],
+      "richtig": 0,
+      "erklaerung": "Das Empire State Building ist danach benannt."
+    },
+    {
+      "id": "namen-2",
+      "typ": "auswahl",
+      "regel": "namen",
+      "karte": 1,
+      "frage": "Warum heißt Texas „Lone Star State“?",
+      "optionen": [
+        "Wegen des einen Sterns auf der Flagge",
+        "Wegen eines Filmstars",
+        "Wegen eines Meteoriten",
+        "Wegen der dunklen Nächte"
+      ],
+      "richtig": 0,
+      "erklaerung": "Texas war einmal eine eigene Republik."
+    },
+    {
+      "id": "namen-3",
+      "typ": "auswahl",
+      "regel": "namen",
+      "karte": 2,
+      "frage": "Wie nennt man Alaska?",
+      "optionen": [
+        "The Last Frontier",
+        "Golden State",
+        "Sunshine State",
+        "Keystone State"
+      ],
+      "richtig": 0,
+      "erklaerung": "Frontier heißt Grenzland."
+    },
+    {
+      "id": "namen-4",
+      "typ": "richtigfalsch",
+      "regel": "namen",
+      "karte": 1,
+      "aussage": "„Golden State“ ist der Spitzname von Kalifornien.",
+      "richtig": true,
+      "erklaerung": "Er erinnert an den Goldrausch."
+    },
+    {
+      "id": "namen-5",
+      "typ": "auswahl",
+      "regel": "namen",
+      "karte": 0,
+      "frage": "Was sammelt man beim „License Plate Game“?",
+      "optionen": [
+        "Gesehene Nummernschilder",
+        "Teller",
+        "Muscheln",
+        "Briefmarken"
+      ],
+      "richtig": 0,
+      "erklaerung": "License plate heißt Nummernschild."
+    },
+    {
+      "id": "namen-6",
+      "typ": "zuordnen",
+      "regel": "namen",
+      "karte": 2,
+      "frage": "Welcher Spitzname gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Sunshine State",
+          "Florida"
+        ],
+        [
+          "Aloha State",
+          "Hawaii"
+        ],
+        [
+          "Grand Canyon State",
+          "Arizona"
+        ],
+        [
+          "Keystone State",
+          "Pennsylvania"
+        ]
+      ],
+      "erklaerung": "Vier Schilder, vier Staaten."
+    }
+  ]
+}

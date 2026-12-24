@@ -1,0 +1,355 @@
+{
+  "id": "usa-roadtrip-4",
+  "fach": "USA",
+  "titel": "Bonus: Road Trip, Parks und Spitznamen",
+  "klasse": 4,
+  "check": 8,
+  "kapitel": 11,
+  "merkzettel": "# Road Trip, Parks und Spitznamen\n\n- Von **New York** nach **Los Angeles** fährt man rund **4500 Kilometer**.\n- **Route 66**: berühmte alte Straße von Chicago nach Kalifornien\n- **Yellowstone** ist der älteste Nationalpark der Welt (1872).\n- **Sunshine State** = Florida, **Lone Star State** = Texas, **Golden State** = Kalifornien",
+  "regeln": [
+    {
+      "id": "trip",
+      "titel": "Einmal quer durchs Land",
+      "text": "Von New York nach Los Angeles sind es rund 4500 Kilometer.",
+      "beispiel": "New York → St. Louis → Denver → Los Angeles",
+      "karten": [
+        {
+          "titel": "Von Küste zu Küste",
+          "text": "Einen „Road Trip“ nennt man eine lange Reise mit dem Auto. Von New York am Atlantik bis Los Angeles am Pazifik sind es rund 4500 Kilometer. Man fährt mehrere Tage lang! Auf der Karte siehst du Start, Halt und Ziel.",
+          "merke": "Road Trip = lange Autoreise",
+          "bild": "karte",
+          "orte": [
+            [
+              "New York",
+              -74,
+              40.7
+            ],
+            [
+              "Denver",
+              -105,
+              39.7
+            ],
+            [
+              "Los Angeles",
+              -118.2,
+              34
+            ]
+          ]
+        },
+        {
+          "titel": "Die Uhr umstellen",
+          "text": "Unterwegs musst du dreimal die Uhr zurückstellen. In den USA gibt es nämlich mehrere Zeitzonen. Wenn es in New York 12 Uhr mittags ist, ist es in Los Angeles erst 9 Uhr morgens.",
+          "merke": "New York ist 3 Stunden weiter.",
+          "bild": "karte-zeit"
+        },
+        {
+          "titel": "Route 66",
+          "text": "Die Route 66 ist eine berühmte alte Straße. Sie führte von Chicago bis nach Kalifornien. Heute gibt es schnellere Autobahnen. Viele Reisende fahren trotzdem auf den alten Stücken, weil es dort so schön altmodisch aussieht.",
+          "merke": "Route 66: Chicago bis Kalifornien",
+          "bild": "highway"
+        }
+      ]
+    },
+    {
+      "id": "parks",
+      "titel": "Nationalparks",
+      "text": "In Nationalparks ist die Natur geschützt. Der älteste ist Yellowstone.",
+      "beispiel": "Yellowstone, Grand Canyon, Everglades",
+      "karten": [
+        {
+          "titel": "Der erste der Welt",
+          "text": "1872 wurde Yellowstone der erste Nationalpark der Welt. Dort schießt heißes Wasser aus der Erde! So eine Quelle heißt Geysir. Der Geysir „Old Faithful“ spritzt mehrmals am Tag. Im Park leben Bisons, Wölfe und Bären.",
+          "merke": "Yellowstone: seit 1872",
+          "bild": "geysir"
+        },
+        {
+          "titel": "Riesen aus Holz",
+          "text": "In Kalifornien wachsen Mammutbäume. Einer hat sogar einen Namen: General Sherman. Er ist 84 Meter hoch und der Baum mit dem meisten Holz der Welt. Ganz viele Kinder müssten sich an den Händen halten, um ihn zu umarmen.",
+          "merke": "General Sherman: 84 Meter hoch",
+          "bild": "mammutbaum"
+        },
+        {
+          "titel": "Schlucht und Sumpf",
+          "text": "Der Grand Canyon in Arizona ist eine riesige Schlucht. Ein Fluss hat sie in Millionen Jahren gegraben. Ganz anders sind die Everglades in Florida: ein warmes Sumpfland, in dem Alligatoren leben.",
+          "merke": "Everglades: Alligatoren in Florida",
+          "bild": "canyon"
+        }
+      ]
+    },
+    {
+      "id": "namen",
+      "titel": "Spitznamen der Staaten",
+      "text": "Jeder Staat hat einen Spitznamen. Oft steht er auf dem Nummernschild.",
+      "beispiel": "Florida = Sunshine State",
+      "karten": [
+        {
+          "titel": "Sonne auf dem Schild",
+          "text": "Jeder Staat hat eigene Nummernschilder für Autos. Oft steht ein Spitzname oder ein Spruch darauf. Florida heißt „Sunshine State“, also Sonnenschein-Staat. Kinder in den USA spielen im Auto gern: Wer entdeckt die meisten verschiedenen Schilder?",
+          "merke": "Florida = Sunshine State",
+          "bild": "flagge-sterne"
+        },
+        {
+          "titel": "Ein einsamer Stern",
+          "text": "Texas heißt „Lone Star State“. Das bedeutet: Staat mit dem einsamen Stern. Auf der Flagge von Texas ist nämlich nur ein einziger Stern. Kalifornien heißt „Golden State“, weil dort viel Gold gefunden wurde.",
+          "merke": "Texas = Lone Star State",
+          "bild": "karte",
+          "orte": [
+            [
+              "Texas",
+              -99,
+              31.3
+            ],
+            [
+              "Kalifornien",
+              -120,
+              37
+            ]
+          ]
+        },
+        {
+          "titel": "Aloha!",
+          "text": "Hawaii ist der „Aloha State“. Aloha sagt man dort zur Begrüßung und zum Abschied. Alaska nennt man „The Last Frontier“, das letzte wilde Grenzland. Dort leben mehr Bären als in jedem anderen Staat.",
+          "merke": "Hawaii = Aloha State",
+          "bild": "karte-alle"
+        }
+      ]
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "trip-1",
+      "typ": "auswahl",
+      "regel": "trip",
+      "karte": 0,
+      "frage": "Was ist ein „Road Trip“?",
+      "optionen": [
+        "Eine lange Autoreise",
+        "Ein Tanz",
+        "Ein Zelt"
+      ],
+      "richtig": 0,
+      "erklaerung": "Road heißt Straße, trip heißt Reise."
+    },
+    {
+      "id": "trip-2",
+      "typ": "auswahl",
+      "regel": "trip",
+      "karte": 1,
+      "frage": "In New York ist es 12 Uhr. Wie spät ist es in Los Angeles?",
+      "optionen": [
+        "9 Uhr",
+        "12 Uhr",
+        "15 Uhr"
+      ],
+      "richtig": 0,
+      "erklaerung": "Los Angeles liegt weiter im Westen, dort geht die Sonne später auf."
+    },
+    {
+      "id": "trip-3",
+      "typ": "auswahl",
+      "regel": "trip",
+      "karte": 2,
+      "frage": "Wie heißt die berühmte alte Straße?",
+      "optionen": [
+        "Route 66",
+        "Straße 7",
+        "Highway 1000"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sie führte von Chicago nach Kalifornien."
+    },
+    {
+      "id": "trip-4",
+      "typ": "richtigfalsch",
+      "regel": "trip",
+      "karte": 0,
+      "aussage": "New York liegt am Atlantik und Los Angeles am Pazifik.",
+      "richtig": true,
+      "erklaerung": "Dazwischen liegt das ganze Land."
+    },
+    {
+      "id": "trip-5",
+      "typ": "auswahl",
+      "regel": "trip",
+      "karte": 0,
+      "frage": "Wie weit ist es ungefähr von New York nach Los Angeles?",
+      "optionen": [
+        "4500 Kilometer",
+        "45 Kilometer",
+        "450 Kilometer"
+      ],
+      "richtig": 0,
+      "erklaerung": "Mit dem Auto dauert das mehrere Tage."
+    },
+    {
+      "id": "trip-6",
+      "typ": "richtigfalsch",
+      "regel": "trip",
+      "karte": 2,
+      "aussage": "Die Route 66 begann in Chicago.",
+      "richtig": true,
+      "erklaerung": "Und sie endete in Kalifornien."
+    },
+    {
+      "id": "parks-1",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 0,
+      "frage": "Wie heißt der älteste Nationalpark der Welt?",
+      "optionen": [
+        "Yellowstone",
+        "Everglades",
+        "Disneyland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es gibt ihn seit 1872."
+    },
+    {
+      "id": "parks-2",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 1,
+      "frage": "Wer oder was ist „General Sherman“ im Park?",
+      "optionen": [
+        "Ein riesiger Baum",
+        "Ein Bär",
+        "Ein Berg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Der Baum ist nach einem General benannt."
+    },
+    {
+      "id": "parks-3",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 2,
+      "frage": "Welche Tiere leben in den Everglades?",
+      "optionen": [
+        "Alligatoren",
+        "Eisbären",
+        "Pinguine"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dort ist es warm und sumpfig."
+    },
+    {
+      "id": "parks-4",
+      "typ": "richtigfalsch",
+      "regel": "parks",
+      "karte": 0,
+      "aussage": "Ein Geysir spritzt heißes Wasser in die Luft.",
+      "richtig": true,
+      "erklaerung": "„Old Faithful“ macht das mehrmals am Tag."
+    },
+    {
+      "id": "parks-5",
+      "typ": "auswahl",
+      "regel": "parks",
+      "karte": 2,
+      "frage": "Was hat den Grand Canyon gegraben?",
+      "optionen": [
+        "Ein Fluss",
+        "Ein Bagger",
+        "Ein Riese"
+      ],
+      "richtig": 0,
+      "erklaerung": "Es war der Colorado River, über Millionen Jahre."
+    },
+    {
+      "id": "parks-6",
+      "typ": "richtigfalsch",
+      "regel": "parks",
+      "karte": 2,
+      "aussage": "Die Everglades liegen in Alaska.",
+      "richtig": false,
+      "erklaerung": "Sie liegen im warmen Florida."
+    },
+    {
+      "id": "namen-1",
+      "typ": "auswahl",
+      "regel": "namen",
+      "karte": 0,
+      "frage": "Welcher Staat ist der „Sunshine State“?",
+      "optionen": [
+        "Florida",
+        "Alaska",
+        "New York"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sunshine heißt Sonnenschein."
+    },
+    {
+      "id": "namen-2",
+      "typ": "auswahl",
+      "regel": "namen",
+      "karte": 1,
+      "frage": "Wie viele Sterne hat die Flagge von Texas?",
+      "optionen": [
+        "1",
+        "5",
+        "50"
+      ],
+      "richtig": 0,
+      "erklaerung": "Deshalb heißt Texas „Lone Star State“."
+    },
+    {
+      "id": "namen-3",
+      "typ": "auswahl",
+      "regel": "namen",
+      "karte": 2,
+      "frage": "Welcher Staat ist der „Aloha State“?",
+      "optionen": [
+        "Hawaii",
+        "Texas",
+        "Pennsylvania"
+      ],
+      "richtig": 0,
+      "erklaerung": "Aloha ist ein hawaiianischer Gruß."
+    },
+    {
+      "id": "namen-4",
+      "typ": "richtigfalsch",
+      "regel": "namen",
+      "karte": 1,
+      "aussage": "Kalifornien heißt „Golden State“.",
+      "richtig": true,
+      "erklaerung": "Dort wurde viel Gold gefunden."
+    },
+    {
+      "id": "namen-5",
+      "typ": "auswahl",
+      "regel": "namen",
+      "karte": 0,
+      "frage": "Wo steht der Spitzname oft?",
+      "optionen": [
+        "Auf dem Nummernschild",
+        "Auf dem Schulbuch",
+        "Auf dem Briefkasten"
+      ],
+      "richtig": 0,
+      "erklaerung": "Jeder Staat hat eigene Schilder."
+    },
+    {
+      "id": "namen-6",
+      "typ": "zuordnen",
+      "regel": "namen",
+      "karte": 2,
+      "frage": "Welcher Spitzname gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Sunshine State",
+          "Florida"
+        ],
+        [
+          "Lone Star State",
+          "Texas"
+        ],
+        [
+          "Aloha State",
+          "Hawaii"
+        ]
+      ],
+      "erklaerung": "Drei Staaten, drei Namen."
+    }
+  ]
+}
