@@ -1,0 +1,2281 @@
+{
+  "id": "usa-staaten-7",
+  "fach": "USA",
+  "titel": "50 Staaten und Hauptstädte",
+  "klasse": 7,
+  "check": 30,
+  "merkzettel": "# 50 Staaten und Hauptstädte\nAlle Bundesstaaten der USA, nach Regionen geordnet. Die Regionen sind nicht amtlich: Delaware und Maryland stehen in manchen Büchern beim Northeast.\n\n## Northeast – der Nordosten\nHierzu gehören: Connecticut, Maine, Massachusetts, New Hampshire, New Jersey, New York, Pennsylvania, Rhode Island, Vermont.\n\n- Connecticut: **Hartford**\n- Maine: **Augusta**\n- Massachusetts: **Boston**\n- New Hampshire: **Concord**\n- New Jersey: **Trenton**\n- New York: **Albany**\n- Pennsylvania: **Harrisburg**\n- Rhode Island: **Providence**\n- Vermont: **Montpelier**\n\n**Beispiel:** Connecticut → Hartford\n\n**Merkspruch:** Klein und eng beieinander – aber 9 Staaten.\n\n## Southeast – der Südosten\nHierzu gehören: Alabama, Arkansas, Delaware, Florida, Georgia, Kentucky, Louisiana, Maryland, Mississippi, North Carolina, South Carolina, Tennessee, Virginia, West Virginia.\n\n- Alabama: **Montgomery**\n- Arkansas: **Little Rock**\n- Delaware: **Dover**\n- Florida: **Tallahassee**\n- Georgia: **Atlanta**\n- Kentucky: **Frankfort**\n- Louisiana: **Baton Rouge**\n- Maryland: **Annapolis**\n- Mississippi: **Jackson**\n- North Carolina: **Raleigh**\n- South Carolina: **Columbia**\n- Tennessee: **Nashville**\n- Virginia: **Richmond**\n- West Virginia: **Charleston**\n\n**Beispiel:** Alabama → Montgomery\n\n**Merkspruch:** Die größte Gruppe: 14 Staaten.\n\n## Midwest – der Mittlere Westen\nHierzu gehören: Illinois, Indiana, Iowa, Kansas, Michigan, Minnesota, Missouri, Nebraska, North Dakota, Ohio, South Dakota, Wisconsin.\n\n- Illinois: **Springfield**\n- Indiana: **Indianapolis**\n- Iowa: **Des Moines**\n- Kansas: **Topeka**\n- Michigan: **Lansing**\n- Minnesota: **Saint Paul**\n- Missouri: **Jefferson City**\n- Nebraska: **Lincoln**\n- North Dakota: **Bismarck**\n- Ohio: **Columbus**\n- South Dakota: **Pierre**\n- Wisconsin: **Madison**\n\n**Beispiel:** Illinois → Springfield\n\n**Merkspruch:** Rund um die Great Lakes und die Prärie: 12 Staaten.\n\n## Southwest – der Südwesten\nHierzu gehören: Arizona, New Mexico, Oklahoma, Texas.\n\n- Arizona: **Phoenix**\n- New Mexico: **Santa Fe**\n- Oklahoma: **Oklahoma City**\n- Texas: **Austin**\n\n**Beispiel:** Arizona → Phoenix\n\n**Merkspruch:** Nur 4 Staaten, aber riesig.\n\n## West – der Westen\nHierzu gehören: Alaska, California, Colorado, Hawaii, Idaho, Montana, Nevada, Oregon, Utah, Washington, Wyoming.\n\n- Alaska: **Juneau**\n- California: **Sacramento**\n- Colorado: **Denver**\n- Hawaii: **Honolulu**\n- Idaho: **Boise**\n- Montana: **Helena**\n- Nevada: **Carson City**\n- Oregon: **Salem**\n- Utah: **Salt Lake City**\n- Washington: **Olympia**\n- Wyoming: **Cheyenne**\n\n**Beispiel:** Alaska → Juneau\n\n**Merkspruch:** Von den Rocky Mountains bis zum Pazifik, dazu Alaska und Hawaii: 11 Staaten.\n\n## Typische Fallen\nDie Hauptstadt eines Staates ist oft nicht die bekannteste Stadt. Und Washington, D.C. ist die Hauptstadt der ganzen USA, gehört aber zu keinem Bundesstaat.\n\n**Beispiel:** New York → Albany, nicht New York City\n\n**Merkspruch:** Berühmt heißt nicht Hauptstadt.",
+  "regeln": [
+    {
+      "id": "northeast",
+      "titel": "Northeast – der Nordosten",
+      "text": "Hierzu gehören: Connecticut, Maine, Massachusetts, New Hampshire, New Jersey, New York, Pennsylvania, Rhode Island, Vermont.",
+      "beispiel": "Connecticut → Hartford",
+      "merkspruch": "Klein und eng beieinander – aber 9 Staaten."
+    },
+    {
+      "id": "southeast",
+      "titel": "Southeast – der Südosten",
+      "text": "Hierzu gehören: Alabama, Arkansas, Delaware, Florida, Georgia, Kentucky, Louisiana, Maryland, Mississippi, North Carolina, South Carolina, Tennessee, Virginia, West Virginia.",
+      "beispiel": "Alabama → Montgomery",
+      "merkspruch": "Die größte Gruppe: 14 Staaten."
+    },
+    {
+      "id": "midwest",
+      "titel": "Midwest – der Mittlere Westen",
+      "text": "Hierzu gehören: Illinois, Indiana, Iowa, Kansas, Michigan, Minnesota, Missouri, Nebraska, North Dakota, Ohio, South Dakota, Wisconsin.",
+      "beispiel": "Illinois → Springfield",
+      "merkspruch": "Rund um die Great Lakes und die Prärie: 12 Staaten."
+    },
+    {
+      "id": "southwest",
+      "titel": "Southwest – der Südwesten",
+      "text": "Hierzu gehören: Arizona, New Mexico, Oklahoma, Texas.",
+      "beispiel": "Arizona → Phoenix",
+      "merkspruch": "Nur 4 Staaten, aber riesig."
+    },
+    {
+      "id": "west",
+      "titel": "West – der Westen",
+      "text": "Hierzu gehören: Alaska, California, Colorado, Hawaii, Idaho, Montana, Nevada, Oregon, Utah, Washington, Wyoming.",
+      "beispiel": "Alaska → Juneau",
+      "merkspruch": "Von den Rocky Mountains bis zum Pazifik, dazu Alaska und Hawaii: 11 Staaten."
+    },
+    {
+      "id": "fallen",
+      "titel": "Typische Fallen",
+      "text": "Die Hauptstadt eines Staates ist oft nicht die bekannteste Stadt. Und Washington, D.C. ist die Hauptstadt der ganzen USA, gehört aber zu keinem Bundesstaat.",
+      "beispiel": "New York → Albany, nicht New York City",
+      "merkspruch": "Berühmt heißt nicht Hauptstadt."
+    }
+  ],
+  "aufgaben": [
+    {
+      "id": "s1",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Wie heißt die Hauptstadt von Connecticut?",
+      "optionen": [
+        "Hartford",
+        "New Haven",
+        "Augusta",
+        "Boston"
+      ],
+      "richtig": 0,
+      "erklaerung": "Hartford ist die Hauptstadt von Connecticut. New Haven liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "New Haven ist es nicht, auch wenn die Stadt in Connecticut liegt.",
+        "Der Name beginnt mit „Ha…“."
+      ]
+    },
+    {
+      "id": "s2",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Von welchem Bundesstaat ist Hartford die Hauptstadt?",
+      "optionen": [
+        "Connecticut",
+        "Maine",
+        "Massachusetts",
+        "New Hampshire"
+      ],
+      "richtig": 0,
+      "erklaerung": "Hartford ist die Hauptstadt von Connecticut. Spitzname des Staates: „Constitution State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Constitution State“.",
+        "Der Name beginnt mit „Co…“ und hat 11 Buchstaben."
+      ]
+    },
+    {
+      "id": "s3",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Wie heißt die Hauptstadt von Maine?",
+      "optionen": [
+        "Augusta",
+        "Portland",
+        "Boston",
+        "Concord"
+      ],
+      "richtig": 0,
+      "erklaerung": "Augusta ist die Hauptstadt von Maine. Portland liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Portland ist es nicht, auch wenn die Stadt in Maine liegt.",
+        "Der Name beginnt mit „Au…“."
+      ]
+    },
+    {
+      "id": "s4",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Von welchem Bundesstaat ist Augusta die Hauptstadt?",
+      "optionen": [
+        "Maine",
+        "Massachusetts",
+        "New Hampshire",
+        "New Jersey"
+      ],
+      "richtig": 0,
+      "erklaerung": "Augusta ist die Hauptstadt von Maine. Spitzname des Staates: „Pine Tree State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Pine Tree State“.",
+        "Der Name beginnt mit „Ma…“ und hat 5 Buchstaben."
+      ]
+    },
+    {
+      "id": "s5",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Wie heißt die Hauptstadt von Massachusetts?",
+      "optionen": [
+        "Boston",
+        "Cambridge",
+        "Concord",
+        "Trenton"
+      ],
+      "richtig": 0,
+      "erklaerung": "Boston ist die Hauptstadt von Massachusetts. Cambridge liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Cambridge ist es nicht, auch wenn die Stadt in Massachusetts liegt.",
+        "Der Name beginnt mit „Bo…“."
+      ]
+    },
+    {
+      "id": "s6",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Von welchem Bundesstaat ist Boston die Hauptstadt?",
+      "optionen": [
+        "Massachusetts",
+        "New Hampshire",
+        "New Jersey",
+        "New York"
+      ],
+      "richtig": 0,
+      "erklaerung": "Boston ist die Hauptstadt von Massachusetts. Spitzname des Staates: „Bay State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Bay State“.",
+        "Der Name beginnt mit „Ma…“ und hat 13 Buchstaben."
+      ]
+    },
+    {
+      "id": "s7",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Wie heißt die Hauptstadt von New Hampshire?",
+      "optionen": [
+        "Concord",
+        "Manchester",
+        "Trenton",
+        "Albany"
+      ],
+      "richtig": 0,
+      "erklaerung": "Concord ist die Hauptstadt von New Hampshire. Manchester liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Manchester ist es nicht, auch wenn die Stadt in New Hampshire liegt.",
+        "Der Name beginnt mit „Co…“."
+      ]
+    },
+    {
+      "id": "s8",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Von welchem Bundesstaat ist Concord die Hauptstadt?",
+      "optionen": [
+        "New Hampshire",
+        "New Jersey",
+        "New York",
+        "Pennsylvania"
+      ],
+      "richtig": 0,
+      "erklaerung": "Concord ist die Hauptstadt von New Hampshire. Spitzname des Staates: „Granite State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Granite State“.",
+        "Der Name beginnt mit „New H…“ und hat 12 Buchstaben."
+      ]
+    },
+    {
+      "id": "s9",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Wie heißt die Hauptstadt von New Jersey?",
+      "optionen": [
+        "Trenton",
+        "Newark",
+        "Albany",
+        "Harrisburg"
+      ],
+      "richtig": 0,
+      "erklaerung": "Trenton ist die Hauptstadt von New Jersey. Newark liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Newark ist es nicht, auch wenn die Stadt in New Jersey liegt.",
+        "Der Name beginnt mit „Tr…“."
+      ]
+    },
+    {
+      "id": "s10",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Von welchem Bundesstaat ist Trenton die Hauptstadt?",
+      "optionen": [
+        "New Jersey",
+        "New York",
+        "Pennsylvania",
+        "Rhode Island"
+      ],
+      "richtig": 0,
+      "erklaerung": "Trenton ist die Hauptstadt von New Jersey. Spitzname des Staates: „Garden State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Garden State“.",
+        "Der Name beginnt mit „New J…“ und hat 9 Buchstaben."
+      ]
+    },
+    {
+      "id": "s11",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Wie heißt die Hauptstadt von New York?",
+      "optionen": [
+        "Albany",
+        "New York City",
+        "Harrisburg",
+        "Providence"
+      ],
+      "richtig": 0,
+      "erklaerung": "Albany ist die Hauptstadt von New York. New York City liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "New York City ist es nicht, auch wenn die Stadt in New York liegt.",
+        "Der Name beginnt mit „Al…“."
+      ]
+    },
+    {
+      "id": "s12",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Von welchem Bundesstaat ist Albany die Hauptstadt?",
+      "optionen": [
+        "New York",
+        "Pennsylvania",
+        "Rhode Island",
+        "Vermont"
+      ],
+      "richtig": 0,
+      "erklaerung": "Albany ist die Hauptstadt von New York. Spitzname des Staates: „Empire State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Empire State“.",
+        "Der Name beginnt mit „New Y…“ und hat 7 Buchstaben."
+      ]
+    },
+    {
+      "id": "s13",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Wie heißt die Hauptstadt von Pennsylvania?",
+      "optionen": [
+        "Harrisburg",
+        "Philadelphia",
+        "Providence",
+        "Montpelier"
+      ],
+      "richtig": 0,
+      "erklaerung": "Harrisburg ist die Hauptstadt von Pennsylvania. Philadelphia liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Philadelphia ist es nicht, auch wenn die Stadt in Pennsylvania liegt.",
+        "Der Name beginnt mit „Ha…“."
+      ]
+    },
+    {
+      "id": "s14",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Von welchem Bundesstaat ist Harrisburg die Hauptstadt?",
+      "optionen": [
+        "Pennsylvania",
+        "Rhode Island",
+        "Vermont",
+        "Connecticut"
+      ],
+      "richtig": 0,
+      "erklaerung": "Harrisburg ist die Hauptstadt von Pennsylvania. Spitzname des Staates: „Keystone State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Keystone State“.",
+        "Der Name beginnt mit „Pe…“ und hat 12 Buchstaben."
+      ]
+    },
+    {
+      "id": "s15",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Wie heißt die Hauptstadt von Rhode Island?",
+      "optionen": [
+        "Providence",
+        "Newport",
+        "Montpelier",
+        "Hartford"
+      ],
+      "richtig": 0,
+      "erklaerung": "Providence ist die Hauptstadt von Rhode Island. Newport liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Newport ist es nicht, auch wenn die Stadt in Rhode Island liegt.",
+        "Der Name beginnt mit „Pr…“."
+      ]
+    },
+    {
+      "id": "s16",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Von welchem Bundesstaat ist Providence die Hauptstadt?",
+      "optionen": [
+        "Rhode Island",
+        "Vermont",
+        "Connecticut",
+        "Maine"
+      ],
+      "richtig": 0,
+      "erklaerung": "Providence ist die Hauptstadt von Rhode Island. Spitzname des Staates: „Ocean State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Ocean State“.",
+        "Der Name beginnt mit „Rhode I…“ und hat 11 Buchstaben."
+      ]
+    },
+    {
+      "id": "s17",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Wie heißt die Hauptstadt von Vermont?",
+      "optionen": [
+        "Montpelier",
+        "Burlington",
+        "Hartford",
+        "Augusta"
+      ],
+      "richtig": 0,
+      "erklaerung": "Montpelier ist die Hauptstadt von Vermont. Burlington liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Burlington ist es nicht, auch wenn die Stadt in Vermont liegt.",
+        "Der Name beginnt mit „Mo…“."
+      ]
+    },
+    {
+      "id": "s18",
+      "typ": "auswahl",
+      "regel": "northeast",
+      "frage": "Von welchem Bundesstaat ist Montpelier die Hauptstadt?",
+      "optionen": [
+        "Vermont",
+        "Connecticut",
+        "Maine",
+        "Massachusetts"
+      ],
+      "richtig": 0,
+      "erklaerung": "Montpelier ist die Hauptstadt von Vermont. Spitzname des Staates: „Green Mountain State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Green Mountain State“.",
+        "Der Name beginnt mit „Ve…“ und hat 7 Buchstaben."
+      ]
+    },
+    {
+      "id": "s19",
+      "typ": "zuordnen",
+      "regel": "northeast",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Connecticut",
+          "Hartford"
+        ],
+        [
+          "Maine",
+          "Augusta"
+        ],
+        [
+          "Massachusetts",
+          "Boston"
+        ],
+        [
+          "New Hampshire",
+          "Concord"
+        ],
+        [
+          "New Jersey",
+          "Trenton"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Nordosten (Northeast)."
+    },
+    {
+      "id": "s20",
+      "typ": "zuordnen",
+      "regel": "northeast",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "New York",
+          "Albany"
+        ],
+        [
+          "Pennsylvania",
+          "Harrisburg"
+        ],
+        [
+          "Rhode Island",
+          "Providence"
+        ],
+        [
+          "Vermont",
+          "Montpelier"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Nordosten (Northeast)."
+    },
+    {
+      "id": "s21",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Alabama?",
+      "optionen": [
+        "Montgomery",
+        "Birmingham",
+        "Little Rock",
+        "Dover"
+      ],
+      "richtig": 0,
+      "erklaerung": "Montgomery ist die Hauptstadt von Alabama. Birmingham liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Birmingham ist es nicht, auch wenn die Stadt in Alabama liegt.",
+        "Der Name beginnt mit „Mo…“."
+      ]
+    },
+    {
+      "id": "s22",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Montgomery die Hauptstadt?",
+      "optionen": [
+        "Alabama",
+        "Arkansas",
+        "Delaware",
+        "Florida"
+      ],
+      "richtig": 0,
+      "erklaerung": "Montgomery ist die Hauptstadt von Alabama. Spitzname des Staates: „Yellowhammer State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Yellowhammer State“.",
+        "Der Name beginnt mit „Al…“ und hat 7 Buchstaben."
+      ]
+    },
+    {
+      "id": "s23",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Arkansas?",
+      "optionen": [
+        "Little Rock",
+        "Fayetteville",
+        "Dover",
+        "Tallahassee"
+      ],
+      "richtig": 0,
+      "erklaerung": "Little Rock ist die Hauptstadt von Arkansas. Fayetteville liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Fayetteville ist es nicht, auch wenn die Stadt in Arkansas liegt.",
+        "Der Name beginnt mit „Li…“."
+      ]
+    },
+    {
+      "id": "s24",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Little Rock die Hauptstadt?",
+      "optionen": [
+        "Arkansas",
+        "Delaware",
+        "Florida",
+        "Georgia"
+      ],
+      "richtig": 0,
+      "erklaerung": "Little Rock ist die Hauptstadt von Arkansas. Spitzname des Staates: „Natural State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Natural State“.",
+        "Der Name beginnt mit „Ar…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s25",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Delaware?",
+      "optionen": [
+        "Dover",
+        "Wilmington",
+        "Tallahassee",
+        "Atlanta"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dover ist die Hauptstadt von Delaware. Wilmington liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Wilmington ist es nicht, auch wenn die Stadt in Delaware liegt.",
+        "Der Name beginnt mit „Do…“."
+      ]
+    },
+    {
+      "id": "s26",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Dover die Hauptstadt?",
+      "optionen": [
+        "Delaware",
+        "Florida",
+        "Georgia",
+        "Kentucky"
+      ],
+      "richtig": 0,
+      "erklaerung": "Dover ist die Hauptstadt von Delaware. Spitzname des Staates: „First State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „First State“.",
+        "Der Name beginnt mit „De…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s27",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Florida?",
+      "optionen": [
+        "Tallahassee",
+        "Miami",
+        "Atlanta",
+        "Frankfort"
+      ],
+      "richtig": 0,
+      "erklaerung": "Tallahassee ist die Hauptstadt von Florida. Miami liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Miami ist es nicht, auch wenn die Stadt in Florida liegt.",
+        "Der Name beginnt mit „Ta…“."
+      ]
+    },
+    {
+      "id": "s28",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Tallahassee die Hauptstadt?",
+      "optionen": [
+        "Florida",
+        "Georgia",
+        "Kentucky",
+        "Louisiana"
+      ],
+      "richtig": 0,
+      "erklaerung": "Tallahassee ist die Hauptstadt von Florida. Spitzname des Staates: „Sunshine State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Sunshine State“.",
+        "Der Name beginnt mit „Fl…“ und hat 7 Buchstaben."
+      ]
+    },
+    {
+      "id": "s29",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Georgia?",
+      "optionen": [
+        "Atlanta",
+        "Savannah",
+        "Frankfort",
+        "Baton Rouge"
+      ],
+      "richtig": 0,
+      "erklaerung": "Atlanta ist die Hauptstadt von Georgia. Savannah liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Savannah ist es nicht, auch wenn die Stadt in Georgia liegt.",
+        "Der Name beginnt mit „At…“."
+      ]
+    },
+    {
+      "id": "s30",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Atlanta die Hauptstadt?",
+      "optionen": [
+        "Georgia",
+        "Kentucky",
+        "Louisiana",
+        "Maryland"
+      ],
+      "richtig": 0,
+      "erklaerung": "Atlanta ist die Hauptstadt von Georgia. Spitzname des Staates: „Peach State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Peach State“.",
+        "Der Name beginnt mit „Ge…“ und hat 7 Buchstaben."
+      ]
+    },
+    {
+      "id": "s31",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Kentucky?",
+      "optionen": [
+        "Frankfort",
+        "Louisville",
+        "Baton Rouge",
+        "Annapolis"
+      ],
+      "richtig": 0,
+      "erklaerung": "Frankfort ist die Hauptstadt von Kentucky. Louisville liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Louisville ist es nicht, auch wenn die Stadt in Kentucky liegt.",
+        "Der Name beginnt mit „Fr…“."
+      ]
+    },
+    {
+      "id": "s32",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Frankfort die Hauptstadt?",
+      "optionen": [
+        "Kentucky",
+        "Louisiana",
+        "Maryland",
+        "Mississippi"
+      ],
+      "richtig": 0,
+      "erklaerung": "Frankfort ist die Hauptstadt von Kentucky. Spitzname des Staates: „Bluegrass State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Bluegrass State“.",
+        "Der Name beginnt mit „Ke…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s33",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Louisiana?",
+      "optionen": [
+        "Baton Rouge",
+        "New Orleans",
+        "Annapolis",
+        "Jackson"
+      ],
+      "richtig": 0,
+      "erklaerung": "Baton Rouge ist die Hauptstadt von Louisiana. New Orleans liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "New Orleans ist es nicht, auch wenn die Stadt in Louisiana liegt.",
+        "Der Name beginnt mit „Ba…“."
+      ]
+    },
+    {
+      "id": "s34",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Baton Rouge die Hauptstadt?",
+      "optionen": [
+        "Louisiana",
+        "Maryland",
+        "Mississippi",
+        "North Carolina"
+      ],
+      "richtig": 0,
+      "erklaerung": "Baton Rouge ist die Hauptstadt von Louisiana. Spitzname des Staates: „Pelican State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Pelican State“.",
+        "Der Name beginnt mit „Lo…“ und hat 9 Buchstaben."
+      ]
+    },
+    {
+      "id": "s35",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Maryland?",
+      "optionen": [
+        "Annapolis",
+        "Baltimore",
+        "Jackson",
+        "Raleigh"
+      ],
+      "richtig": 0,
+      "erklaerung": "Annapolis ist die Hauptstadt von Maryland. Baltimore liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Baltimore ist es nicht, auch wenn die Stadt in Maryland liegt.",
+        "Der Name beginnt mit „An…“."
+      ]
+    },
+    {
+      "id": "s36",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Annapolis die Hauptstadt?",
+      "optionen": [
+        "Maryland",
+        "Mississippi",
+        "North Carolina",
+        "South Carolina"
+      ],
+      "richtig": 0,
+      "erklaerung": "Annapolis ist die Hauptstadt von Maryland. Spitzname des Staates: „Old Line State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Old Line State“.",
+        "Der Name beginnt mit „Ma…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s37",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Mississippi?",
+      "optionen": [
+        "Jackson",
+        "Biloxi",
+        "Raleigh",
+        "Columbia"
+      ],
+      "richtig": 0,
+      "erklaerung": "Jackson ist die Hauptstadt von Mississippi. Biloxi liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Biloxi ist es nicht, auch wenn die Stadt in Mississippi liegt.",
+        "Der Name beginnt mit „Ja…“."
+      ]
+    },
+    {
+      "id": "s38",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Jackson die Hauptstadt?",
+      "optionen": [
+        "Mississippi",
+        "North Carolina",
+        "South Carolina",
+        "Tennessee"
+      ],
+      "richtig": 0,
+      "erklaerung": "Jackson ist die Hauptstadt von Mississippi. Spitzname des Staates: „Magnolia State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Magnolia State“.",
+        "Der Name beginnt mit „Mi…“ und hat 11 Buchstaben."
+      ]
+    },
+    {
+      "id": "s39",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von North Carolina?",
+      "optionen": [
+        "Raleigh",
+        "Charlotte",
+        "Columbia",
+        "Nashville"
+      ],
+      "richtig": 0,
+      "erklaerung": "Raleigh ist die Hauptstadt von North Carolina. Charlotte liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Charlotte ist es nicht, auch wenn die Stadt in North Carolina liegt.",
+        "Der Name beginnt mit „Ra…“."
+      ]
+    },
+    {
+      "id": "s40",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Raleigh die Hauptstadt?",
+      "optionen": [
+        "North Carolina",
+        "South Carolina",
+        "Tennessee",
+        "Virginia"
+      ],
+      "richtig": 0,
+      "erklaerung": "Raleigh ist die Hauptstadt von North Carolina. Spitzname des Staates: „Tar Heel State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Tar Heel State“.",
+        "Der Name beginnt mit „North C…“ und hat 13 Buchstaben."
+      ]
+    },
+    {
+      "id": "s41",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von South Carolina?",
+      "optionen": [
+        "Columbia",
+        "Charleston",
+        "Nashville",
+        "Richmond"
+      ],
+      "richtig": 0,
+      "erklaerung": "Columbia ist die Hauptstadt von South Carolina. Charleston liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Charleston ist es nicht, auch wenn die Stadt in South Carolina liegt.",
+        "Der Name beginnt mit „Co…“."
+      ]
+    },
+    {
+      "id": "s42",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Columbia die Hauptstadt?",
+      "optionen": [
+        "South Carolina",
+        "Tennessee",
+        "Virginia",
+        "West Virginia"
+      ],
+      "richtig": 0,
+      "erklaerung": "Columbia ist die Hauptstadt von South Carolina. Spitzname des Staates: „Palmetto State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Palmetto State“.",
+        "Der Name beginnt mit „South C…“ und hat 13 Buchstaben."
+      ]
+    },
+    {
+      "id": "s43",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Tennessee?",
+      "optionen": [
+        "Nashville",
+        "Memphis",
+        "Richmond",
+        "Charleston"
+      ],
+      "richtig": 0,
+      "erklaerung": "Nashville ist die Hauptstadt von Tennessee. Memphis liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Memphis ist es nicht, auch wenn die Stadt in Tennessee liegt.",
+        "Der Name beginnt mit „Na…“."
+      ]
+    },
+    {
+      "id": "s44",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Nashville die Hauptstadt?",
+      "optionen": [
+        "Tennessee",
+        "Virginia",
+        "West Virginia",
+        "Alabama"
+      ],
+      "richtig": 0,
+      "erklaerung": "Nashville ist die Hauptstadt von Tennessee. Spitzname des Staates: „Volunteer State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Volunteer State“.",
+        "Der Name beginnt mit „Te…“ und hat 9 Buchstaben."
+      ]
+    },
+    {
+      "id": "s45",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von Virginia?",
+      "optionen": [
+        "Richmond",
+        "Virginia Beach",
+        "Charleston",
+        "Montgomery"
+      ],
+      "richtig": 0,
+      "erklaerung": "Richmond ist die Hauptstadt von Virginia. Virginia Beach liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Virginia Beach ist es nicht, auch wenn die Stadt in Virginia liegt.",
+        "Der Name beginnt mit „Ri…“."
+      ]
+    },
+    {
+      "id": "s46",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Richmond die Hauptstadt?",
+      "optionen": [
+        "Virginia",
+        "West Virginia",
+        "Alabama",
+        "Arkansas"
+      ],
+      "richtig": 0,
+      "erklaerung": "Richmond ist die Hauptstadt von Virginia. Spitzname des Staates: „Old Dominion“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Old Dominion“.",
+        "Der Name beginnt mit „Vi…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s47",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Wie heißt die Hauptstadt von West Virginia?",
+      "optionen": [
+        "Charleston",
+        "Huntington",
+        "Montgomery",
+        "Little Rock"
+      ],
+      "richtig": 0,
+      "erklaerung": "Charleston ist die Hauptstadt von West Virginia. Huntington liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Huntington ist es nicht, auch wenn die Stadt in West Virginia liegt.",
+        "Der Name beginnt mit „Ch…“."
+      ]
+    },
+    {
+      "id": "s48",
+      "typ": "auswahl",
+      "regel": "southeast",
+      "frage": "Von welchem Bundesstaat ist Charleston die Hauptstadt?",
+      "optionen": [
+        "West Virginia",
+        "Alabama",
+        "Arkansas",
+        "Delaware"
+      ],
+      "richtig": 0,
+      "erklaerung": "Charleston ist die Hauptstadt von West Virginia. Spitzname des Staates: „Mountain State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Mountain State“.",
+        "Der Name beginnt mit „West V…“ und hat 12 Buchstaben."
+      ]
+    },
+    {
+      "id": "s49",
+      "typ": "zuordnen",
+      "regel": "southeast",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Alabama",
+          "Montgomery"
+        ],
+        [
+          "Arkansas",
+          "Little Rock"
+        ],
+        [
+          "Delaware",
+          "Dover"
+        ],
+        [
+          "Florida",
+          "Tallahassee"
+        ],
+        [
+          "Georgia",
+          "Atlanta"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Südosten (Southeast)."
+    },
+    {
+      "id": "s50",
+      "typ": "zuordnen",
+      "regel": "southeast",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Kentucky",
+          "Frankfort"
+        ],
+        [
+          "Louisiana",
+          "Baton Rouge"
+        ],
+        [
+          "Maryland",
+          "Annapolis"
+        ],
+        [
+          "Mississippi",
+          "Jackson"
+        ],
+        [
+          "North Carolina",
+          "Raleigh"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Südosten (Southeast)."
+    },
+    {
+      "id": "s51",
+      "typ": "zuordnen",
+      "regel": "southeast",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "South Carolina",
+          "Columbia"
+        ],
+        [
+          "Tennessee",
+          "Nashville"
+        ],
+        [
+          "Virginia",
+          "Richmond"
+        ],
+        [
+          "West Virginia",
+          "Charleston"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Südosten (Southeast)."
+    },
+    {
+      "id": "s52",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Illinois?",
+      "optionen": [
+        "Springfield",
+        "Chicago",
+        "Indianapolis",
+        "Des Moines"
+      ],
+      "richtig": 0,
+      "erklaerung": "Springfield ist die Hauptstadt von Illinois. Chicago liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Chicago ist es nicht, auch wenn die Stadt in Illinois liegt.",
+        "Der Name beginnt mit „Sp…“."
+      ]
+    },
+    {
+      "id": "s53",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Springfield die Hauptstadt?",
+      "optionen": [
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas"
+      ],
+      "richtig": 0,
+      "erklaerung": "Springfield ist die Hauptstadt von Illinois. Spitzname des Staates: „Prairie State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Prairie State“.",
+        "Der Name beginnt mit „Il…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s54",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Indiana?",
+      "optionen": [
+        "Indianapolis",
+        "Fort Wayne",
+        "Des Moines",
+        "Topeka"
+      ],
+      "richtig": 0,
+      "erklaerung": "Indianapolis ist die Hauptstadt von Indiana. Fort Wayne liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Fort Wayne ist es nicht, auch wenn die Stadt in Indiana liegt.",
+        "Der Name beginnt mit „In…“."
+      ]
+    },
+    {
+      "id": "s55",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Indianapolis die Hauptstadt?",
+      "optionen": [
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Michigan"
+      ],
+      "richtig": 0,
+      "erklaerung": "Indianapolis ist die Hauptstadt von Indiana. Spitzname des Staates: „Hoosier State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Hoosier State“.",
+        "Der Name beginnt mit „In…“ und hat 7 Buchstaben."
+      ]
+    },
+    {
+      "id": "s56",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Iowa?",
+      "optionen": [
+        "Des Moines",
+        "Cedar Rapids",
+        "Topeka",
+        "Lansing"
+      ],
+      "richtig": 0,
+      "erklaerung": "Des Moines ist die Hauptstadt von Iowa. Cedar Rapids liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Cedar Rapids ist es nicht, auch wenn die Stadt in Iowa liegt.",
+        "Der Name beginnt mit „De…“."
+      ]
+    },
+    {
+      "id": "s57",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Des Moines die Hauptstadt?",
+      "optionen": [
+        "Iowa",
+        "Kansas",
+        "Michigan",
+        "Minnesota"
+      ],
+      "richtig": 0,
+      "erklaerung": "Des Moines ist die Hauptstadt von Iowa. Spitzname des Staates: „Hawkeye State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Hawkeye State“.",
+        "Der Name beginnt mit „Io…“ und hat 4 Buchstaben."
+      ]
+    },
+    {
+      "id": "s58",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Kansas?",
+      "optionen": [
+        "Topeka",
+        "Wichita",
+        "Lansing",
+        "Saint Paul"
+      ],
+      "richtig": 0,
+      "erklaerung": "Topeka ist die Hauptstadt von Kansas. Wichita liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Wichita ist es nicht, auch wenn die Stadt in Kansas liegt.",
+        "Der Name beginnt mit „To…“."
+      ]
+    },
+    {
+      "id": "s59",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Topeka die Hauptstadt?",
+      "optionen": [
+        "Kansas",
+        "Michigan",
+        "Minnesota",
+        "Missouri"
+      ],
+      "richtig": 0,
+      "erklaerung": "Topeka ist die Hauptstadt von Kansas. Spitzname des Staates: „Sunflower State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Sunflower State“.",
+        "Der Name beginnt mit „Ka…“ und hat 6 Buchstaben."
+      ]
+    },
+    {
+      "id": "s60",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Michigan?",
+      "optionen": [
+        "Lansing",
+        "Detroit",
+        "Saint Paul",
+        "Jefferson City"
+      ],
+      "richtig": 0,
+      "erklaerung": "Lansing ist die Hauptstadt von Michigan. Detroit liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Detroit ist es nicht, auch wenn die Stadt in Michigan liegt.",
+        "Der Name beginnt mit „La…“."
+      ]
+    },
+    {
+      "id": "s61",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Lansing die Hauptstadt?",
+      "optionen": [
+        "Michigan",
+        "Minnesota",
+        "Missouri",
+        "Nebraska"
+      ],
+      "richtig": 0,
+      "erklaerung": "Lansing ist die Hauptstadt von Michigan. Spitzname des Staates: „Great Lakes State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Great Lakes State“.",
+        "Der Name beginnt mit „Mi…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s62",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Minnesota?",
+      "optionen": [
+        "Saint Paul",
+        "Minneapolis",
+        "Jefferson City",
+        "Lincoln"
+      ],
+      "richtig": 0,
+      "erklaerung": "Saint Paul ist die Hauptstadt von Minnesota. Minneapolis liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Minneapolis ist es nicht, auch wenn die Stadt in Minnesota liegt.",
+        "Der Name beginnt mit „Sa…“."
+      ]
+    },
+    {
+      "id": "s63",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Saint Paul die Hauptstadt?",
+      "optionen": [
+        "Minnesota",
+        "Missouri",
+        "Nebraska",
+        "North Dakota"
+      ],
+      "richtig": 0,
+      "erklaerung": "Saint Paul ist die Hauptstadt von Minnesota. Spitzname des Staates: „North Star State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „North Star State“.",
+        "Der Name beginnt mit „Mi…“ und hat 9 Buchstaben."
+      ]
+    },
+    {
+      "id": "s64",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Missouri?",
+      "optionen": [
+        "Jefferson City",
+        "St. Louis",
+        "Lincoln",
+        "Bismarck"
+      ],
+      "richtig": 0,
+      "erklaerung": "Jefferson City ist die Hauptstadt von Missouri. St. Louis liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "St. Louis ist es nicht, auch wenn die Stadt in Missouri liegt.",
+        "Der Name beginnt mit „Je…“."
+      ]
+    },
+    {
+      "id": "s65",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Jefferson City die Hauptstadt?",
+      "optionen": [
+        "Missouri",
+        "Nebraska",
+        "North Dakota",
+        "Ohio"
+      ],
+      "richtig": 0,
+      "erklaerung": "Jefferson City ist die Hauptstadt von Missouri. Spitzname des Staates: „Show Me State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Show Me State“.",
+        "Der Name beginnt mit „Mi…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s66",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Nebraska?",
+      "optionen": [
+        "Lincoln",
+        "Omaha",
+        "Bismarck",
+        "Columbus"
+      ],
+      "richtig": 0,
+      "erklaerung": "Lincoln ist die Hauptstadt von Nebraska. Omaha liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Omaha ist es nicht, auch wenn die Stadt in Nebraska liegt.",
+        "Der Name beginnt mit „Li…“."
+      ]
+    },
+    {
+      "id": "s67",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Lincoln die Hauptstadt?",
+      "optionen": [
+        "Nebraska",
+        "North Dakota",
+        "Ohio",
+        "South Dakota"
+      ],
+      "richtig": 0,
+      "erklaerung": "Lincoln ist die Hauptstadt von Nebraska. Spitzname des Staates: „Cornhusker State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Cornhusker State“.",
+        "Der Name beginnt mit „Ne…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s68",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von North Dakota?",
+      "optionen": [
+        "Bismarck",
+        "Fargo",
+        "Columbus",
+        "Pierre"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bismarck ist die Hauptstadt von North Dakota. Fargo liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Fargo ist es nicht, auch wenn die Stadt in North Dakota liegt.",
+        "Der Name beginnt mit „Bi…“."
+      ]
+    },
+    {
+      "id": "s69",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Bismarck die Hauptstadt?",
+      "optionen": [
+        "North Dakota",
+        "Ohio",
+        "South Dakota",
+        "Wisconsin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Bismarck ist die Hauptstadt von North Dakota. Spitzname des Staates: „Peace Garden State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Peace Garden State“.",
+        "Der Name beginnt mit „North D…“ und hat 11 Buchstaben."
+      ]
+    },
+    {
+      "id": "s70",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Ohio?",
+      "optionen": [
+        "Columbus",
+        "Cleveland",
+        "Pierre",
+        "Madison"
+      ],
+      "richtig": 0,
+      "erklaerung": "Columbus ist die Hauptstadt von Ohio. Cleveland liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Cleveland ist es nicht, auch wenn die Stadt in Ohio liegt.",
+        "Der Name beginnt mit „Co…“."
+      ]
+    },
+    {
+      "id": "s71",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Columbus die Hauptstadt?",
+      "optionen": [
+        "Ohio",
+        "South Dakota",
+        "Wisconsin",
+        "Illinois"
+      ],
+      "richtig": 0,
+      "erklaerung": "Columbus ist die Hauptstadt von Ohio. Spitzname des Staates: „Buckeye State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Buckeye State“.",
+        "Der Name beginnt mit „Oh…“ und hat 4 Buchstaben."
+      ]
+    },
+    {
+      "id": "s72",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von South Dakota?",
+      "optionen": [
+        "Pierre",
+        "Sioux Falls",
+        "Madison",
+        "Springfield"
+      ],
+      "richtig": 0,
+      "erklaerung": "Pierre ist die Hauptstadt von South Dakota. Sioux Falls liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Sioux Falls ist es nicht, auch wenn die Stadt in South Dakota liegt.",
+        "Der Name beginnt mit „Pi…“."
+      ]
+    },
+    {
+      "id": "s73",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Pierre die Hauptstadt?",
+      "optionen": [
+        "South Dakota",
+        "Wisconsin",
+        "Illinois",
+        "Indiana"
+      ],
+      "richtig": 0,
+      "erklaerung": "Pierre ist die Hauptstadt von South Dakota. Spitzname des Staates: „Mount Rushmore State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Mount Rushmore State“.",
+        "Der Name beginnt mit „South D…“ und hat 11 Buchstaben."
+      ]
+    },
+    {
+      "id": "s74",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Wie heißt die Hauptstadt von Wisconsin?",
+      "optionen": [
+        "Madison",
+        "Milwaukee",
+        "Springfield",
+        "Indianapolis"
+      ],
+      "richtig": 0,
+      "erklaerung": "Madison ist die Hauptstadt von Wisconsin. Milwaukee liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Milwaukee ist es nicht, auch wenn die Stadt in Wisconsin liegt.",
+        "Der Name beginnt mit „Ma…“."
+      ]
+    },
+    {
+      "id": "s75",
+      "typ": "auswahl",
+      "regel": "midwest",
+      "frage": "Von welchem Bundesstaat ist Madison die Hauptstadt?",
+      "optionen": [
+        "Wisconsin",
+        "Illinois",
+        "Indiana",
+        "Iowa"
+      ],
+      "richtig": 0,
+      "erklaerung": "Madison ist die Hauptstadt von Wisconsin. Spitzname des Staates: „Badger State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Badger State“.",
+        "Der Name beginnt mit „Wi…“ und hat 9 Buchstaben."
+      ]
+    },
+    {
+      "id": "s76",
+      "typ": "zuordnen",
+      "regel": "midwest",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Illinois",
+          "Springfield"
+        ],
+        [
+          "Indiana",
+          "Indianapolis"
+        ],
+        [
+          "Iowa",
+          "Des Moines"
+        ],
+        [
+          "Kansas",
+          "Topeka"
+        ],
+        [
+          "Michigan",
+          "Lansing"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Mittleren Westen (Midwest)."
+    },
+    {
+      "id": "s77",
+      "typ": "zuordnen",
+      "regel": "midwest",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Minnesota",
+          "Saint Paul"
+        ],
+        [
+          "Missouri",
+          "Jefferson City"
+        ],
+        [
+          "Nebraska",
+          "Lincoln"
+        ],
+        [
+          "North Dakota",
+          "Bismarck"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Mittleren Westen (Midwest)."
+    },
+    {
+      "id": "s78",
+      "typ": "zuordnen",
+      "regel": "midwest",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Ohio",
+          "Columbus"
+        ],
+        [
+          "South Dakota",
+          "Pierre"
+        ],
+        [
+          "Wisconsin",
+          "Madison"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Mittleren Westen (Midwest)."
+    },
+    {
+      "id": "s79",
+      "typ": "auswahl",
+      "regel": "southwest",
+      "frage": "Wie heißt die Hauptstadt von Arizona?",
+      "optionen": [
+        "Phoenix",
+        "Tucson",
+        "Santa Fe",
+        "Oklahoma City"
+      ],
+      "richtig": 0,
+      "erklaerung": "Phoenix ist die Hauptstadt von Arizona. Tucson liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Tucson ist es nicht, auch wenn die Stadt in Arizona liegt.",
+        "Der Name beginnt mit „Ph…“."
+      ]
+    },
+    {
+      "id": "s80",
+      "typ": "auswahl",
+      "regel": "southwest",
+      "frage": "Von welchem Bundesstaat ist Phoenix die Hauptstadt?",
+      "optionen": [
+        "Arizona",
+        "New Mexico",
+        "Oklahoma",
+        "Texas"
+      ],
+      "richtig": 0,
+      "erklaerung": "Phoenix ist die Hauptstadt von Arizona. Spitzname des Staates: „Grand Canyon State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Grand Canyon State“.",
+        "Der Name beginnt mit „Ar…“ und hat 7 Buchstaben."
+      ]
+    },
+    {
+      "id": "s81",
+      "typ": "auswahl",
+      "regel": "southwest",
+      "frage": "Wie heißt die Hauptstadt von New Mexico?",
+      "optionen": [
+        "Santa Fe",
+        "Albuquerque",
+        "Oklahoma City",
+        "Austin"
+      ],
+      "richtig": 0,
+      "erklaerung": "Santa Fe ist die Hauptstadt von New Mexico. Albuquerque liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Albuquerque ist es nicht, auch wenn die Stadt in New Mexico liegt.",
+        "Der Name beginnt mit „Sa…“."
+      ]
+    },
+    {
+      "id": "s82",
+      "typ": "auswahl",
+      "regel": "southwest",
+      "frage": "Von welchem Bundesstaat ist Santa Fe die Hauptstadt?",
+      "optionen": [
+        "New Mexico",
+        "Oklahoma",
+        "Texas",
+        "Arizona"
+      ],
+      "richtig": 0,
+      "erklaerung": "Santa Fe ist die Hauptstadt von New Mexico. Spitzname des Staates: „Land of Enchantment“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Land of Enchantment“.",
+        "Der Name beginnt mit „New M…“ und hat 9 Buchstaben."
+      ]
+    },
+    {
+      "id": "s83",
+      "typ": "auswahl",
+      "regel": "southwest",
+      "frage": "Wie heißt die Hauptstadt von Oklahoma?",
+      "optionen": [
+        "Oklahoma City",
+        "Tulsa",
+        "Austin",
+        "Phoenix"
+      ],
+      "richtig": 0,
+      "erklaerung": "Oklahoma City ist die Hauptstadt von Oklahoma. Tulsa liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Tulsa ist es nicht, auch wenn die Stadt in Oklahoma liegt.",
+        "Der Name beginnt mit „Ok…“."
+      ]
+    },
+    {
+      "id": "s84",
+      "typ": "auswahl",
+      "regel": "southwest",
+      "frage": "Von welchem Bundesstaat ist Oklahoma City die Hauptstadt?",
+      "optionen": [
+        "Oklahoma",
+        "Texas",
+        "Arizona",
+        "New Mexico"
+      ],
+      "richtig": 0,
+      "erklaerung": "Oklahoma City ist die Hauptstadt von Oklahoma. Spitzname des Staates: „Sooner State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Sooner State“.",
+        "Der Name beginnt mit „Ok…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s85",
+      "typ": "auswahl",
+      "regel": "southwest",
+      "frage": "Wie heißt die Hauptstadt von Texas?",
+      "optionen": [
+        "Austin",
+        "Houston",
+        "Phoenix",
+        "Santa Fe"
+      ],
+      "richtig": 0,
+      "erklaerung": "Austin ist die Hauptstadt von Texas. Houston liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Houston ist es nicht, auch wenn die Stadt in Texas liegt.",
+        "Der Name beginnt mit „Au…“."
+      ]
+    },
+    {
+      "id": "s86",
+      "typ": "auswahl",
+      "regel": "southwest",
+      "frage": "Von welchem Bundesstaat ist Austin die Hauptstadt?",
+      "optionen": [
+        "Texas",
+        "Arizona",
+        "New Mexico",
+        "Oklahoma"
+      ],
+      "richtig": 0,
+      "erklaerung": "Austin ist die Hauptstadt von Texas. Spitzname des Staates: „Lone Star State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Lone Star State“.",
+        "Der Name beginnt mit „Te…“ und hat 5 Buchstaben."
+      ]
+    },
+    {
+      "id": "s87",
+      "typ": "zuordnen",
+      "regel": "southwest",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Arizona",
+          "Phoenix"
+        ],
+        [
+          "New Mexico",
+          "Santa Fe"
+        ],
+        [
+          "Oklahoma",
+          "Oklahoma City"
+        ],
+        [
+          "Texas",
+          "Austin"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Südwesten (Southwest)."
+    },
+    {
+      "id": "s88",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Alaska?",
+      "optionen": [
+        "Juneau",
+        "Anchorage",
+        "Sacramento",
+        "Denver"
+      ],
+      "richtig": 0,
+      "erklaerung": "Juneau ist die Hauptstadt von Alaska. Anchorage liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Anchorage ist es nicht, auch wenn die Stadt in Alaska liegt.",
+        "Der Name beginnt mit „Ju…“."
+      ]
+    },
+    {
+      "id": "s89",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Juneau die Hauptstadt?",
+      "optionen": [
+        "Alaska",
+        "California",
+        "Colorado",
+        "Hawaii"
+      ],
+      "richtig": 0,
+      "erklaerung": "Juneau ist die Hauptstadt von Alaska. Spitzname des Staates: „Last Frontier“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Last Frontier“.",
+        "Der Name beginnt mit „Al…“ und hat 6 Buchstaben."
+      ]
+    },
+    {
+      "id": "s90",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von California?",
+      "optionen": [
+        "Sacramento",
+        "Los Angeles",
+        "Denver",
+        "Honolulu"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sacramento ist die Hauptstadt von California. Los Angeles liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Los Angeles ist es nicht, auch wenn die Stadt in California liegt.",
+        "Der Name beginnt mit „Sa…“."
+      ]
+    },
+    {
+      "id": "s91",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Sacramento die Hauptstadt?",
+      "optionen": [
+        "California",
+        "Colorado",
+        "Hawaii",
+        "Idaho"
+      ],
+      "richtig": 0,
+      "erklaerung": "Sacramento ist die Hauptstadt von California. Spitzname des Staates: „Golden State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Golden State“.",
+        "Der Name beginnt mit „Ca…“ und hat 10 Buchstaben."
+      ]
+    },
+    {
+      "id": "s92",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Colorado?",
+      "optionen": [
+        "Denver",
+        "Colorado Springs",
+        "Honolulu",
+        "Boise"
+      ],
+      "richtig": 0,
+      "erklaerung": "Denver ist die Hauptstadt von Colorado. Colorado Springs liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Colorado Springs ist es nicht, auch wenn die Stadt in Colorado liegt.",
+        "Der Name beginnt mit „De…“."
+      ]
+    },
+    {
+      "id": "s93",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Denver die Hauptstadt?",
+      "optionen": [
+        "Colorado",
+        "Hawaii",
+        "Idaho",
+        "Montana"
+      ],
+      "richtig": 0,
+      "erklaerung": "Denver ist die Hauptstadt von Colorado. Spitzname des Staates: „Centennial State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Centennial State“.",
+        "Der Name beginnt mit „Co…“ und hat 8 Buchstaben."
+      ]
+    },
+    {
+      "id": "s94",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Hawaii?",
+      "optionen": [
+        "Honolulu",
+        "Hilo",
+        "Boise",
+        "Helena"
+      ],
+      "richtig": 0,
+      "erklaerung": "Honolulu ist die Hauptstadt von Hawaii. Hilo liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Hilo ist es nicht, auch wenn die Stadt in Hawaii liegt.",
+        "Der Name beginnt mit „Ho…“."
+      ]
+    },
+    {
+      "id": "s95",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Honolulu die Hauptstadt?",
+      "optionen": [
+        "Hawaii",
+        "Idaho",
+        "Montana",
+        "Nevada"
+      ],
+      "richtig": 0,
+      "erklaerung": "Honolulu ist die Hauptstadt von Hawaii. Spitzname des Staates: „Aloha State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Aloha State“.",
+        "Der Name beginnt mit „Ha…“ und hat 6 Buchstaben."
+      ]
+    },
+    {
+      "id": "s96",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Idaho?",
+      "optionen": [
+        "Boise",
+        "Idaho Falls",
+        "Helena",
+        "Carson City"
+      ],
+      "richtig": 0,
+      "erklaerung": "Boise ist die Hauptstadt von Idaho. Idaho Falls liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Idaho Falls ist es nicht, auch wenn die Stadt in Idaho liegt.",
+        "Der Name beginnt mit „Bo…“."
+      ]
+    },
+    {
+      "id": "s97",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Boise die Hauptstadt?",
+      "optionen": [
+        "Idaho",
+        "Montana",
+        "Nevada",
+        "Oregon"
+      ],
+      "richtig": 0,
+      "erklaerung": "Boise ist die Hauptstadt von Idaho. Spitzname des Staates: „Gem State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Gem State“.",
+        "Der Name beginnt mit „Id…“ und hat 5 Buchstaben."
+      ]
+    },
+    {
+      "id": "s98",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Montana?",
+      "optionen": [
+        "Helena",
+        "Billings",
+        "Carson City",
+        "Salem"
+      ],
+      "richtig": 0,
+      "erklaerung": "Helena ist die Hauptstadt von Montana. Billings liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Billings ist es nicht, auch wenn die Stadt in Montana liegt.",
+        "Der Name beginnt mit „He…“."
+      ]
+    },
+    {
+      "id": "s99",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Helena die Hauptstadt?",
+      "optionen": [
+        "Montana",
+        "Nevada",
+        "Oregon",
+        "Utah"
+      ],
+      "richtig": 0,
+      "erklaerung": "Helena ist die Hauptstadt von Montana. Spitzname des Staates: „Treasure State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Treasure State“.",
+        "Der Name beginnt mit „Mo…“ und hat 7 Buchstaben."
+      ]
+    },
+    {
+      "id": "s100",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Nevada?",
+      "optionen": [
+        "Carson City",
+        "Las Vegas",
+        "Salem",
+        "Salt Lake City"
+      ],
+      "richtig": 0,
+      "erklaerung": "Carson City ist die Hauptstadt von Nevada. Las Vegas liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Las Vegas ist es nicht, auch wenn die Stadt in Nevada liegt.",
+        "Der Name beginnt mit „Ca…“."
+      ]
+    },
+    {
+      "id": "s101",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Carson City die Hauptstadt?",
+      "optionen": [
+        "Nevada",
+        "Oregon",
+        "Utah",
+        "Washington"
+      ],
+      "richtig": 0,
+      "erklaerung": "Carson City ist die Hauptstadt von Nevada. Spitzname des Staates: „Silver State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Silver State“.",
+        "Der Name beginnt mit „Ne…“ und hat 6 Buchstaben."
+      ]
+    },
+    {
+      "id": "s102",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Oregon?",
+      "optionen": [
+        "Salem",
+        "Portland",
+        "Salt Lake City",
+        "Olympia"
+      ],
+      "richtig": 0,
+      "erklaerung": "Salem ist die Hauptstadt von Oregon. Portland liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Portland ist es nicht, auch wenn die Stadt in Oregon liegt.",
+        "Der Name beginnt mit „Sa…“."
+      ]
+    },
+    {
+      "id": "s103",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Salem die Hauptstadt?",
+      "optionen": [
+        "Oregon",
+        "Utah",
+        "Washington",
+        "Wyoming"
+      ],
+      "richtig": 0,
+      "erklaerung": "Salem ist die Hauptstadt von Oregon. Spitzname des Staates: „Beaver State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Beaver State“.",
+        "Der Name beginnt mit „Or…“ und hat 6 Buchstaben."
+      ]
+    },
+    {
+      "id": "s104",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Utah?",
+      "optionen": [
+        "Salt Lake City",
+        "Provo",
+        "Olympia",
+        "Cheyenne"
+      ],
+      "richtig": 0,
+      "erklaerung": "Salt Lake City ist die Hauptstadt von Utah. Provo liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Provo ist es nicht, auch wenn die Stadt in Utah liegt.",
+        "Der Name beginnt mit „Sa…“."
+      ]
+    },
+    {
+      "id": "s105",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Salt Lake City die Hauptstadt?",
+      "optionen": [
+        "Utah",
+        "Washington",
+        "Wyoming",
+        "Alaska"
+      ],
+      "richtig": 0,
+      "erklaerung": "Salt Lake City ist die Hauptstadt von Utah. Spitzname des Staates: „Beehive State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Beehive State“.",
+        "Der Name beginnt mit „Ut…“ und hat 4 Buchstaben."
+      ]
+    },
+    {
+      "id": "s106",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Washington?",
+      "optionen": [
+        "Olympia",
+        "Seattle",
+        "Cheyenne",
+        "Juneau"
+      ],
+      "richtig": 0,
+      "erklaerung": "Olympia ist die Hauptstadt von Washington. Seattle liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Seattle ist es nicht, auch wenn die Stadt in Washington liegt.",
+        "Der Name beginnt mit „Ol…“."
+      ]
+    },
+    {
+      "id": "s107",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Olympia die Hauptstadt?",
+      "optionen": [
+        "Washington",
+        "Wyoming",
+        "Alaska",
+        "California"
+      ],
+      "richtig": 0,
+      "erklaerung": "Olympia ist die Hauptstadt von Washington. Spitzname des Staates: „Evergreen State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Evergreen State“.",
+        "Der Name beginnt mit „Wa…“ und hat 10 Buchstaben."
+      ]
+    },
+    {
+      "id": "s108",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Wie heißt die Hauptstadt von Wyoming?",
+      "optionen": [
+        "Cheyenne",
+        "Casper",
+        "Juneau",
+        "Sacramento"
+      ],
+      "richtig": 0,
+      "erklaerung": "Cheyenne ist die Hauptstadt von Wyoming. Casper liegt auch dort, ist aber nicht die Hauptstadt.",
+      "tipps": [
+        "Casper ist es nicht, auch wenn die Stadt in Wyoming liegt.",
+        "Der Name beginnt mit „Ch…“."
+      ]
+    },
+    {
+      "id": "s109",
+      "typ": "auswahl",
+      "regel": "west",
+      "frage": "Von welchem Bundesstaat ist Cheyenne die Hauptstadt?",
+      "optionen": [
+        "Wyoming",
+        "Alaska",
+        "California",
+        "Colorado"
+      ],
+      "richtig": 0,
+      "erklaerung": "Cheyenne ist die Hauptstadt von Wyoming. Spitzname des Staates: „Equality State“.",
+      "tipps": [
+        "Der Spitzname des Staates ist „Equality State“.",
+        "Der Name beginnt mit „Wy…“ und hat 7 Buchstaben."
+      ]
+    },
+    {
+      "id": "s110",
+      "typ": "zuordnen",
+      "regel": "west",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Alaska",
+          "Juneau"
+        ],
+        [
+          "California",
+          "Sacramento"
+        ],
+        [
+          "Colorado",
+          "Denver"
+        ],
+        [
+          "Hawaii",
+          "Honolulu"
+        ],
+        [
+          "Idaho",
+          "Boise"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Westen (West)."
+    },
+    {
+      "id": "s111",
+      "typ": "zuordnen",
+      "regel": "west",
+      "frage": "Welche Hauptstadt gehört zu welchem Staat?",
+      "paare": [
+        [
+          "Montana",
+          "Helena"
+        ],
+        [
+          "Nevada",
+          "Carson City"
+        ],
+        [
+          "Oregon",
+          "Salem"
+        ],
+        [
+          "Utah",
+          "Salt Lake City"
+        ],
+        [
+          "Washington",
+          "Olympia"
+        ],
+        [
+          "Wyoming",
+          "Cheyenne"
+        ]
+      ],
+      "erklaerung": "Alle diese Staaten liegen im Westen (West)."
+    },
+    {
+      "id": "s112",
+      "typ": "richtigfalsch",
+      "regel": "fallen",
+      "aussage": "New York City ist die Hauptstadt des Bundesstaates New York.",
+      "richtig": false,
+      "erklaerung": "Die Hauptstadt ist Albany. New York City ist nur viel größer und bekannter."
+    },
+    {
+      "id": "s113",
+      "typ": "richtigfalsch",
+      "regel": "fallen",
+      "aussage": "Washington, D.C. liegt im Bundesstaat Washington.",
+      "richtig": false,
+      "erklaerung": "Der Bundesstaat Washington liegt ganz im Nordwesten am Pazifik. Washington, D.C. liegt im Osten und gehört zu keinem Bundesstaat."
+    },
+    {
+      "id": "s114",
+      "typ": "richtigfalsch",
+      "regel": "fallen",
+      "aussage": "Sacramento ist die Hauptstadt von California.",
+      "richtig": true,
+      "erklaerung": "Genau, nicht Los Angeles oder San Francisco."
+    },
+    {
+      "id": "s115",
+      "typ": "richtigfalsch",
+      "regel": "fallen",
+      "aussage": "Chicago ist die Hauptstadt von Illinois.",
+      "richtig": false,
+      "erklaerung": "Die Hauptstadt von Illinois ist Springfield."
+    },
+    {
+      "id": "s116",
+      "typ": "richtigfalsch",
+      "regel": "fallen",
+      "aussage": "Las Vegas ist die Hauptstadt von Nevada.",
+      "richtig": false,
+      "erklaerung": "Die Hauptstadt von Nevada ist Carson City."
+    },
+    {
+      "id": "s117",
+      "typ": "richtigfalsch",
+      "regel": "fallen",
+      "aussage": "Charleston ist die Hauptstadt von South Carolina.",
+      "richtig": false,
+      "erklaerung": "Ein Charleston gibt es auch in South Carolina, Hauptstadt ist dort aber Columbia. Das Charleston in West Virginia ist eine Hauptstadt."
+    },
+    {
+      "id": "s118",
+      "typ": "auswahl",
+      "regel": "fallen",
+      "frage": "Welche dieser Städte ist wirklich eine Hauptstadt?",
+      "optionen": [
+        "Austin",
+        "Houston",
+        "Miami",
+        "Chicago"
+      ],
+      "richtig": 0,
+      "erklaerung": "Austin ist die Hauptstadt von Texas. Die anderen drei sind große Städte, aber keine Hauptstädte."
+    },
+    {
+      "id": "s119",
+      "typ": "auswahl",
+      "regel": "fallen",
+      "frage": "Welche dieser Städte ist wirklich eine Hauptstadt?",
+      "optionen": [
+        "Denver",
+        "Seattle",
+        "Detroit",
+        "New Orleans"
+      ],
+      "richtig": 0,
+      "erklaerung": "Denver ist die Hauptstadt von Colorado. Seattle, Detroit und New Orleans sind keine Hauptstädte."
+    },
+    {
+      "id": "s120",
+      "typ": "auswahl",
+      "regel": "fallen",
+      "frage": "Welche Stadt ist KEINE Hauptstadt eines Bundesstaates?",
+      "optionen": [
+        "Philadelphia",
+        "Boston",
+        "Atlanta",
+        "Phoenix"
+      ],
+      "richtig": 0,
+      "erklaerung": "Die Hauptstadt von Pennsylvania ist Harrisburg. Boston (Massachusetts), Atlanta (Georgia) und Phoenix (Arizona) sind Hauptstädte."
+    },
+    {
+      "id": "s121",
+      "typ": "auswahl",
+      "regel": "fallen",
+      "frage": "Welche Hauptstadt ist nach einem US-Präsidenten benannt?",
+      "optionen": [
+        "Lincoln",
+        "Austin",
+        "Denver",
+        "Boston"
+      ],
+      "richtig": 0,
+      "erklaerung": "Lincoln in Nebraska heißt nach Abraham Lincoln. Auch Jefferson City, Jackson und Madison tragen Namen von Präsidenten."
+    },
+    {
+      "id": "s122",
+      "typ": "luecke",
+      "regel": "fallen",
+      "frage": "Wie heißt die Hauptstadt von Florida?",
+      "loesungen": [
+        "Tallahassee"
+      ],
+      "erklaerung": "Tallahassee – mit zwei l, zwei s und zwei e. Miami und Orlando sind bekannter."
+    },
+    {
+      "id": "s123",
+      "typ": "luecke",
+      "regel": "fallen",
+      "frage": "Wie heißt die Hauptstadt der USA?",
+      "loesungen": [
+        "Washington, D.C.",
+        "Washington D.C.",
+        "Washington DC",
+        "Washington, DC",
+        "Washington"
+      ],
+      "erklaerung": "Washington, D.C. – D.C. steht für „District of Columbia“."
+    }
+  ]
+}

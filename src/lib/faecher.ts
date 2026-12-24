@@ -23,6 +23,7 @@ const FAECHER: Record<string, FachStil> = {
   sport: { icon: '🏃', hell: '#5f6a7e', dunkel: '#b8c2d6' },
   franzoesisch: { icon: '🇫🇷', hell: '#2563a8', dunkel: '#7fb2ec' },
   latein: { icon: '🏺', hell: '#8a5a2b', dunkel: '#d9a46c' },
+  usa: { icon: '🇺🇸', hell: '#a8324a', dunkel: '#ff9db0' },
   sachunterricht: { icon: '🔬', hell: '#0f766e', dunkel: '#5eead4' },
 };
 const ALIAS: Record<string, string> = {

@@ -361,6 +361,7 @@ export const FACH_DEFS: FachDef[] = [
   { id: 'fach-musik', fach: 'Musik', name: 'Taktgeber', icon: 'note', farbe: '#D94BB0' },
   { id: 'fach-erdkunde', fach: 'Erdkunde', name: 'Weltenkenner', icon: 'globe', farbe: '#1E9EC2' },
   { id: 'fach-sachunterricht', fach: 'Sachunterricht', name: 'Entdecker', icon: 'compass', farbe: '#16A58E' },
+  { id: 'fach-usa', fach: 'USA', name: 'Stars & Stripes', icon: 'star', farbe: '#C23A55' },
 ];
 
 /** In der Grundschule gibt es keine Probearbeit – diese Abzeichen fallen dort weg. */
